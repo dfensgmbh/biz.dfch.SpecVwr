@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-11-30T10:56:12.920+01:00'
+updated: '2026-11-30T19:48:11.577+01:00'
 version: 1.0.0
 ---
 
@@ -52,6 +52,19 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-11-30 18:50:00.000Z - Project plan created
+
+The project plan from initiation to operation is in TSK
+f7468942-1f7e-4f56-ae74-a143c498b8e3 ("SpecVwr Project Plan"). It has five
+phases (P0 to P4, deadline 2027-02-20, operation until June 2027) and maps
+each task to the competencies of the Informatiker/-in EFZ 2021 validation.
+This task list stays the place for the setup and the interviews; tasks 13,
+16 and 17 here are also tasks 24, 14 and 9 in the plan.
+
+Where to continue: the P0 tasks of the plan (CISO interview, charter,
+context diagram, personas, process model, REQ and UC), and here tasks 4,
+8 and 11.
 
 ### 2026-11-29 16:57:30.000Z - BA interview recorded, 3.0060 researched
 

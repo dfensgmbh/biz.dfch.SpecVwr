@@ -1,0 +1,82 @@
+---
+classification: null
+created: '2026-11-30T19:47:24.854+01:00'
+id: f7468942-1f7e-4f56-ae74-a143c498b8e3
+status: draft
+type: tsk
+updated: '2026-11-30T19:47:24.854+01:00'
+version: 1.0.0
+---
+
+# SpecVwr Project Plan
+
+<!-- Project plan for SpecVwr from initiation to operation. Phases: P0
+initiation and elicitation (until 2026-12-18), P1 research and concept
+(2026-12-14 to 2027-01-08), P2 realisation in three two-week iterations
+(2027-01-11 to 2027-02-12), P3 delivery and acceptance (2027-02-15 to
+2027-02-20, fixed deadline with priority 1), P4 operation and support
+(2027-02-22 to 2027-06). Each task names the competencies (HK) of the
+Informatiker/-in EFZ 2021 validation, Applikationsentwicklung, for which it
+gives evidence. Task list for the setup and the interviews: TSK
+99136108-dccf-45ba-a974-ded247d4a2c9. Keep the dossier work small: it must
+be normal project work, not extra scope. -->
+
+- [x] Task 1 (P0; HK a1.2, g1.1): Interview the specmgr maintainer and a business analyst (QA 850d1d09-40af-480b-b716-33295a157159)
+- [x] Task 2 (P1; HK a3.1, a3.2): Research the OpenCode v2 plugin API: MCP calls and RPC between the server part and the TUI part (notes in QA 1.0040 and 3.0060)
+- [ ] Task 3 (P0; HK a1.2, b3.1, c3.1, g3.1): Interview the CISO about the classified docs, the local-only rule and the security requirements
+- [ ] Task 4 (P0; HK a1.1): Write the project charter as GOL artifacts: goals, cost, time, quality, scope, roles and method
+- [ ] Task 5 (P0; HK a1.3, h1.1): Draw the system context diagram with the interfaces to OpenCode, the SpecMgr docs and the file system
+- [ ] Task 6 (P0; HK a1.4): Record the goal conflicts and their resolution (scope against deadline, diagram against table, languages) as DEC artifacts
+- [ ] Task 7 (P0; HK g1.2): Write personas for the business analyst, the architect and the tester, and review them with the maintainer
+- [ ] Task 8 (P0; HK b4.1 to b4.4): Model the BA elicitation process as-is and to-be with SpecVwr in BPMN, with triggers, results, roles, tools and outputs
+- [ ] Task 9 (P0; HK a1.5, a1.7, g1.1, g1.4, g1.5): Turn the answered QA questions into REQ and UC artifacts with id, source, priority and criticality
+- [ ] Task 10 (P0; HK a1.6, g1.3, g1.7): Review the REQ and UC artifacts in a walkthrough with the maintainer and the BA, and record the findings
+- [ ] Task 11 (P0; HK a2.1 to a2.3): Compare HERMES, Scrum and Kanban for this project, select a process model, tailor it and record it as a DEC
+- [ ] Task 12 (P1; HK a3.3, a3.4, g4.1): Compare the variants for reading the docs (parse the Markdown files or start the SpecMgr MCP server as a child process) and for the TUI table, with potentials and risks
+- [ ] Task 13 (P1; HK a3.5, g4.5): Build a proof of concept: a minimal OpenCode v2 plugin that reads the docs in its server part and gives them to its TUI part through RPC, on Windows and Linux
+- [ ] Task 14 (P1; HK g4.2, g4.3): Make a weighted scoring (Nutzwertanalyse) of the variants with the maintainer and record the decision as a DEC (TSK 99136108 task 16)
+- [ ] Task 15 (P1; HK c1.1 to c1.4, c4.1 to c4.5): Analyse a real SpecMgr docs folder: types, references, languages, invalid artifacts and missing references
+- [ ] Task 16 (P1; HK c1.5 to c1.7, c2.1): Define the data model of the docs index (artifacts, references, language variants) and select where the index is kept
+- [ ] Task 17 (P1; HK g3.1 to g3.5, c3.2 to c3.4): Make a threat model with OWASP sources, record the risks as RSK artifacts, update the REQ artifacts and review them with the maintainer
+- [ ] Task 18 (P1; HK g2.1 to g2.5): Make UI mockups and a clickable prototype of the table and the artifact view, review them with the BA and record the changes
+- [ ] Task 19 (P1; HK g4.4, h1.2, h1.3): Write the realisation concept with the layer model (TUI part, RPC, server part, docs index, file system)
+- [ ] Task 20 (P1; HK h1.4 to h1.6, h2.1 to h2.4): Define the platform, the integration and deployment practices and the artifact management (npm package or local plugin folder for offline environments), and review them in the team
+- [ ] Task 21 (P1; HK a4.1 to a4.5, g1.6): Make the work breakdown with estimates, types, dependencies, milestones and iteration goals
+- [ ] Task 22 (P1; HK a5.1 to a5.4): Present the variants and the concept to the maintainer and the BA
+- [ ] Task 23 (P1; HK b1.1 to b1.5, g5.1): Set up the development workstation and a Linux test machine, and record the setup
+- [ ] Task 24 (P2; HK h3.1, h3.2, g5.5): Set up the CI pipeline with just recipes and the selected gates (TSK 99136108 task 13)
+- [ ] Task 25 (P2; HK g6.1 to g6.4): Write the test concept: test environment, test types, test cases from the UC artifacts with expected results
+- [ ] Task 26 (P2; HK g5.2, g5.4, g5.6): Implement the server part: read the docs, build the index, provide the RPC methods, show warnings for invalid artifacts
+- [ ] Task 27 (P2; HK g2.6, g5.3, g5.4): Implement the TUI part: table with filter, search, sort, paging, clickable references, languages, artifact view and copy of the UUID, keyboard-only
+- [ ] Task 28 (P2; HK g6.5 to g6.8, c2.3 to c2.5, c4.6): Implement the automated tests, run performance tests with a generated and anonymised corpus of some thousand docs (first page within 20 s, next page within 7 s) and record the results
+- [ ] Task 29 (P2; HK a6.1 to a6.5): Hold an iteration review after each iteration and report the progress with a burndown and corrective actions
+- [ ] Task 30 (P2; HK g5.7): Record changes to the realisation concept with their reasons
+- [ ] Task 31 (P2; HK h3.3 to h3.5): Package SpecVwr and version the release artifacts
+- [ ] Task 32 (P3; HK g6.9, c3.8): Review the implementation against the security concept and fix the findings
+- [ ] Task 33 (P3; HK a7.1 to a7.3, h3.6, h3.7): Agree on the acceptance criteria and procedure with the maintainer, deliver release 1.0.0 and the documentation
+- [ ] Task 34 (P3; HK a7.4, a7.5): Plan and give a short training for the BA with a user guide
+- [ ] Task 35 (P3; HK a7.6, a7.7): Run the acceptance test, record the protocol and archive the project results
+- [ ] Task 36 (P4; HK h4.1, h4.2, h4.4): Monitor the dependencies and OpenCode releases regularly (npm audit, Dependabot, changelogs) and record the checks
+- [ ] Task 37 (P4; HK b2.1 to b2.4, h4.3, h4.5, h4.6): Take support requests from the BA, architects and testers, analyse problems in a structured way and record the solutions
+- [ ] Task 38 (P4; HK b3.2 to b3.4): Advise the users on the handling of classified docs in OpenCode (chat content goes to the AI model provider)
+
+## Recent Updates
+
+<!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-11-30 12:00:00.000Z - Created
+
+Created from the competencies of the Informatiker/-in EFZ 2021 validation
+(Applikationsentwicklung) and the state of TSK
+99136108-dccf-45ba-a974-ded247d4a2c9. Tasks 1 and 2 are already done.
+
+Coverage: strong evidence for a1 to a7, b4, c1, g1 to g6, h2 and h3; medium
+for b1, b2, b3, c4, h1 and h4. Weak: c2 (SpecVwr has no database; claim it
+only if the performance tests justify an index) and c3 (SpecVwr owns no data;
+backup, access rights and encryption do not fit). Precisions that ask for
+team work (g1.2, g1.6, g3.4, h1.6) need reviews with the maintainer or
+colleagues. The German coverage matrix is in the efz-validation-2027
+repository.
+
+Where to continue: P0 tasks 3 to 11, in parallel with TSK 99136108 tasks
+4, 8 and 11.
