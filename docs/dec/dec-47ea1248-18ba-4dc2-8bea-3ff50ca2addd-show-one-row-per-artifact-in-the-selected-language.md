@@ -1,0 +1,94 @@
+---
+classification: null
+created: '2026-11-30T20:01:58.089+01:00'
+id: 47ea1248-18ba-4dc2-8bea-3ff50ca2addd
+status: proposed
+type: dec
+updated: '2026-11-30T20:02:15.453+01:00'
+version: 1.0.0
+---
+
+# Show One Row per Artifact in the Selected Language
+
+## Context and Problem Statement
+
+specmgr docs can have translations (for example `docs/req/de/`). The
+maintainer wants the user to see only the docs of one selected language
+(QA 3.0040). The BA wants a list of the artifacts in all languages
+(QA 3.0041). How must the table show the language variants?
+
+## Decision Drivers
+
+- The default language is EN (QA 3.0040).
+- The user must see which other languages are available for each doc
+  (QA 3.0040, 3.0041).
+- The table must stay clear with some thousand docs (QA 2.0010).
+
+## Considered Options
+
+One row per artifact in the selected language; one row per language
+variant.
+
+## Decision Outcome
+
+The table shows one row per artifact, in the selected language (default
+EN). When an artifact exists in more than one language, the language cell
+shows all additional languages, and each one opens that language variant.
+
+### Consequences
+
+- The number of rows does not grow with the number of languages.
+- SpecVwr must find the language variants of each artifact.
+
+### Confirmation
+
+Decision of 2026-11-29 that merges the answers 3.0040 and 3.0041.
+
+## Roles and Responsibilities
+
+### Accountable
+
+The specmgr maintainer (architect).
+
+### Responsible
+
+- Irene Hofstetter (developer)
+
+### Consulted
+
+- A business analyst (user)
+
+### Informed
+
+- The users of SpecVwr (business analysts, architects, testers)
+
+## Tags
+
+- goal-conflict
+- user-interface
+- languages
+
+## Source
+
+QA 850d1d09-40af-480b-b716-33295a157159 (3.0040, 3.0041), decision of 2026-11-29.
+
+## Pros and Cons
+
+### Option 1: One row per artifact in the selected language
+
+Pro: a clear table; all languages are visible and can be opened. Con: the
+variants of other languages are one click away.
+
+### Option 2: One row per language variant
+
+Pro: all variants are directly in the table. Con: the table grows with
+each language; the same artifact appears several times.
+
+## Updates
+
+<!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-11-30 19:00:00.000Z - Created
+
+Recorded from the decision of 2026-11-29 in QA
+850d1d09-40af-480b-b716-33295a157159.

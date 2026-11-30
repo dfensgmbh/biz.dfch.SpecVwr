@@ -4,7 +4,7 @@ created: '2026-11-22T17:12:51.304+01:00'
 id: 850d1d09-40af-480b-b716-33295a157159
 status: draft
 type: qa
-updated: '2026-11-30T10:56:00.201+01:00'
+updated: '2026-11-30T20:13:13.726+01:00'
 version: 1.0.0
 ---
 
@@ -18,12 +18,13 @@ This guide prepares the stakeholder interviews for SpecVwr (competencies a1
 and g1: clarify goals, constraints, system context, interfaces, goal
 conflicts, personas and acceptance criteria).
 
-Two stakeholder groups are interviewed:
+Three stakeholder groups are interviewed:
 
 - **M**: the specmgr maintainer (supplies the artifacts and the data format);
-- **U**: the people who will work with SpecVwr (users).
+- **U**: the people who will work with SpecVwr (users);
+- **C**: the CISO (security and data protection).
 
-Each question has an HTML comment that names its audience (M or U). A
+Each question has an HTML comment that names its audience (M, U or C). A
 question for both groups is split into one question per group: the M
 question keeps its number, the U question gets the next number. Questions
 with the comment "follow-up from the review" were added after the review of
@@ -32,7 +33,9 @@ the maintainer answers.
 Interviewer: Irene Hofstetter. Dates:
 
 - Maintainer: 2026-11-22 (answers recorded); follow-up questions open.
-- Users: TODO (the answers are still open).
+- Users: a business analyst on 2026-11-29 (answers recorded).
+- Maintainer, project charter questions 0.0070 to 0.0120: TODO.
+- CISO: TODO (questions 6.0040 to 6.0140).
 
 ### Raw Requirements
 
@@ -154,6 +157,54 @@ to work when I need it, and that is in 6 months (early June 2027).
 Decision 2026-11-29: the deadline stays 2027-02-20 (see 0.0030 and 0.0060).
 The BA does not need SpecVwr that early; the BA needs it in early June
 2027.
+
+<!-- Audience: M; project charter (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af) -->
+
+> **0.0070**: Maintainer: Who is the client of SpecVwr for d-fens, and who
+> decides on the scope, the priorities and the acceptance? Suggestion: you
+> as the client and product owner.
+
+TODO: answer pending
+
+<!-- Audience: M; project charter -->
+
+> **0.0080**: Maintainer: How much effort (hours) is available for SpecVwr
+> until 2027-02-20 and until June 2027? Are there other costs, for example
+> licences, an AI model subscription or a Linux test computer, and who
+> pays them?
+
+TODO: answer pending
+
+<!-- Audience: M; project charter -->
+
+> **0.0090**: Maintainer: Do you agree with the suggested roles in the
+> project charter (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af)? Who is the
+> second person who approves the pull requests, and who is the code owner?
+
+TODO: answer pending
+
+<!-- Audience: M; project charter -->
+
+> **0.0100**: Maintainer: How and how often do you want to get the
+> progress of the project? Suggestion: a short written report after each
+> two-week iteration and at each milestone.
+
+TODO: answer pending
+
+<!-- Audience: M; project charter -->
+
+> **0.0110**: Maintainer: Besides the acceptance criteria (1.0070), the CI
+> gates (7.0010) and the load times (2.0030), which quality goals are
+> important to you (for example documentation, test coverage)?
+
+TODO: answer pending
+
+<!-- Audience: M; project charter, process model -->
+
+> **0.0120**: Maintainer: Does d-fens require a project method (for
+> example HERMES or Scrum), or can the project choose its own?
+
+TODO: answer pending
 
 ## Functional Suitability
 
@@ -465,6 +516,100 @@ No. No data leaves the local computer. There is no exception.
 
 No. SpecVwr does not have to deal with this.
 
+<!-- Audience: C -->
+
+> **6.0040**: CISO: Which security rules and guidelines of d-fens apply to
+> SpecVwr (for example an information security policy, a classification
+> scheme, rules for software development)?
+
+TODO: answer pending
+
+<!-- Audience: C -->
+
+> **6.0050**: CISO: Which classification levels do SpecMgr docs have, and
+> who may see which level? The maintainer decided that SpecVwr shows all
+> docs, regardless of the classification (6.0010). Do you agree, or must
+> SpecVwr show the classification, warn, or hide content?
+
+TODO: answer pending
+
+<!-- Audience: C -->
+
+> **6.0060**: CISO: SpecVwr reads the docs from the local disk and sends no
+> data outside the computer (6.0020). May SpecVwr write data to the disk,
+> for example an index, a cache or a log file with doc titles or content?
+> If yes, which protection is necessary (location, access rights,
+> encryption, deletion)?
+
+TODO: answer pending
+
+<!-- Audience: C -->
+
+> **6.0070**: CISO: OpenCode sends the chat content to an AI model
+> provider. The maintainer decided that SpecVwr does not have to keep doc
+> content out of the chat (6.0030). Do you agree? Which rules apply to the
+> users for classified docs in OpenCode?
+
+TODO: answer pending
+
+<!-- Audience: C -->
+
+> **6.0080**: CISO: Which threats do you see for a tool like SpecVwr? Our
+> first list: harmful content in a doc (for example terminal control
+> characters or links), a docs path that points outside the project, a
+> changed or harmful package in the supply chain, and doc content in the
+> clipboard. What is missing?
+
+TODO: answer pending
+
+<!-- Audience: C -->
+
+> **6.0090**: CISO: SpecVwr can copy the UUID of a doc to the clipboard
+> (1.0050). Is this permitted? May SpecVwr copy other content (for
+> example titles) to the clipboard?
+
+TODO: answer pending
+
+<!-- Audience: C -->
+
+> **6.0100**: CISO: How must SpecVwr be installed in classified
+> environments: from the npm registry, from a local folder, or from an
+> internal registry? Which rules apply to dependencies (pinned versions,
+> SBOM, permitted licences, vulnerability scans)?
+
+TODO: answer pending
+
+<!-- Audience: C -->
+
+> **6.0110**: CISO: Can SpecMgr docs contain personal data (for example
+> names of interview partners)? If yes, which data protection rules (nDSG)
+> apply to SpecVwr?
+
+TODO: answer pending
+
+<!-- Audience: C -->
+
+> **6.0120**: CISO: Which security checks are necessary before the release
+> (for example a code review, SAST, a dependency scan, a penetration test),
+> and who approves the release from a security point of view?
+
+TODO: answer pending
+
+<!-- Audience: C -->
+
+> **6.0130**: CISO: How must security problems be reported and fixed after
+> the release (for example a contact, a reaction time, update obligations
+> for OpenCode and the dependencies)?
+
+TODO: answer pending
+
+<!-- Audience: C; acceptance criteria -->
+
+> **6.0140**: CISO: How will you know at the acceptance that SpecVwr meets
+> your security requirements?
+
+TODO: answer pending
+
 ## Maintainability
 
 <!-- Audience: M -->
@@ -559,3 +704,4 @@ and later transferred into REQ and UC artifacts.
 
 - Acceptance criteria maintainer: TODO
 - Acceptance criteria users: TODO
+- Acceptance criteria CISO: TODO (6.0140)

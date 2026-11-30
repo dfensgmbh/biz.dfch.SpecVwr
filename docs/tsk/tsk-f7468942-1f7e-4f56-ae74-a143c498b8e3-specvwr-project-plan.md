@@ -4,7 +4,7 @@ created: '2026-11-30T19:47:24.854+01:00'
 id: f7468942-1f7e-4f56-ae74-a143c498b8e3
 status: draft
 type: tsk
-updated: '2026-11-30T19:47:24.854+01:00'
+updated: '2026-11-30T20:13:36.560+01:00'
 version: 1.0.0
 ---
 
@@ -29,6 +29,9 @@ be normal project work, not extra scope. -->
 - [ ] Task 6 (P0; HK a1.4): Record the goal conflicts and their resolution (scope against deadline, diagram against table, languages) as DEC artifacts
 - [ ] Task 7 (P0; HK g1.2): Write personas for the business analyst, the architect and the tester, and review them with the maintainer
 - [ ] Task 8 (P0; HK b4.1 to b4.4): Model the BA elicitation process as-is and to-be with SpecVwr in BPMN, with triggers, results, roles, tools and outputs
+- [ ] Task 39 (P0; HK a1.2, b4.1, b4.2): Observe the BA in a real SpecMgr session after an interview (shadowing) and record the observations
+- [ ] Task 40 (P0; HK a1.2, g2.5): Walk the BA and the maintainer through a screen mockup with a time jump ("imagine it is June 2027 …") and record the answers
+- [ ] Task 41 (P0; HK a1.7): Interview the maintainer about the requirements management rules (QA a3356be2-3423-4433-9ba8-435d2f9f1b7c), record the rules as a DEC or SOP and update the GOL, REQ and UC artifacts to match
 - [ ] Task 9 (P0; HK a1.5, a1.7, g1.1, g1.4, g1.5): Turn the answered QA questions into REQ and UC artifacts with id, source, priority and criticality
 - [ ] Task 10 (P0; HK a1.6, g1.3, g1.7): Review the REQ and UC artifacts in a walkthrough with the maintainer and the BA, and record the findings
 - [ ] Task 11 (P0; HK a2.1 to a2.3): Compare HERMES, Scrum and Kanban for this project, select a process model, tailor it and record it as a DEC
@@ -63,6 +66,34 @@ be normal project work, not extra scope. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-11-30 19:30:00.000Z - P0 drafts for a1
+
+Drafts made from the interview answers, all with status draft and to be
+reviewed with the maintainer:
+
+- Task 4: project charter TXT d7a57676-d5e3-48f2-88ba-c8673ad181af with
+  suggested roles, and four goals (GOL 7ce2584e, b81c9c0c, d637f63d,
+  fcb3a8e1). Cost, method, reviewer and code owner are asked in QA
+  850d1d09-40af-480b-b716-33295a157159, 0.0070 to 0.0120.
+- Task 3: CISO questions 6.0040 to 6.0140 in the same QA.
+- Task 5: system context TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d
+  (PlantUML, not rendered).
+- Task 9: 27 REQ and 5 UC artifacts. Their open points are in the Notes of
+  each REQ and in the Open Issues of each UC.
+- Tasks 39 and 40 added (shadowing and time jump, decided by Irene); task 41
+  added with the new QA a3356be2-3423-4433-9ba8-435d2f9f1b7c on the
+  requirements management rules.
+
+No task is ticked: each one is done only after the review.
+
+### 2026-11-30 19:15:00.000Z - Task 6 drafted
+
+The goal conflicts and the other decisions from the interviews are DEC
+artifacts with status `proposed` (see TSK
+99136108-dccf-45ba-a974-ded247d4a2c9). Task 6 stays open until the
+maintainer has reviewed them. The draft DEC
+d2b567df-ca4d-499b-b1c5-b9420659df25 prepares tasks 12 to 14.
 
 ### 2026-11-30 12:00:00.000Z - Created
 

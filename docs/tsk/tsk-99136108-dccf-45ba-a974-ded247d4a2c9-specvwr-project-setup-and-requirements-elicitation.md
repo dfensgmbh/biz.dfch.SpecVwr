@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-11-30T19:48:11.577+01:00'
+updated: '2026-11-30T20:13:37.693+01:00'
 version: 1.0.0
 ---
 
@@ -52,6 +52,34 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-11-30 19:30:00.000Z - Task 17 drafted
+
+The answered QA questions are now 4 GOL, 27 REQ and 5 UC artifacts with
+status draft (see the newest entry of TSK
+f7468942-1f7e-4f56-ae74-a143c498b8e3). Task 17 stays open until the review
+with the maintainer and the BA. New open questions are in QA
+850d1d09-40af-480b-b716-33295a157159 (0.0070 to 0.0120 for the
+maintainer, 6.0040 to 6.0140 for the CISO) and in QA
+a3356be2-3423-4433-9ba8-435d2f9f1b7c (requirements management rules).
+QA 1.0010 (artifact and reference types) still has no answer; several
+REQs depend on it.
+
+### 2026-11-30 19:15:00.000Z - Decisions recorded as DEC artifacts
+
+The decisions from the interviews are now DEC artifacts in `docs/dec/`:
+ten with status `proposed` (OpenCode v2 plugin, table instead of diagram,
+deadline before scope, read-only, TUI only, no ADRs and FEATs, new types
+through a code change, one row per artifact with a language cell, warnings
+for invalid artifacts and missing data, all docs shown and all data kept
+local) and one with status `draft`: DEC
+d2b567df-ca4d-499b-b1c5-b9420659df25 ("How SpecVwr Reads the SpecMgr
+Docs"), the DEC of task 16. Its outcome stays open until the answer to
+3.0060.
+
+Next steps: the maintainer reviews the ten `proposed` DECs and sets them to
+`accepted`. Changes to `docs/dec/` need the review of the code owner
+(AGENTS.md).
 
 ### 2026-11-30 18:50:00.000Z - Project plan created
 
