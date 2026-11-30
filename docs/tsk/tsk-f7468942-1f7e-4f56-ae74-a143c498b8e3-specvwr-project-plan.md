@@ -4,7 +4,7 @@ created: '2026-11-30T19:47:24.854+01:00'
 id: f7468942-1f7e-4f56-ae74-a143c498b8e3
 status: draft
 type: tsk
-updated: '2026-11-30T20:13:36.560+01:00'
+updated: '2026-11-30T22:00:24.000+01:00'
 version: 1.0.0
 ---
 
@@ -15,7 +15,7 @@ initiation and elicitation (until 2026-12-18), P1 research and concept
 (2026-12-14 to 2027-01-08), P2 realisation in three two-week iterations
 (2027-01-11 to 2027-02-12), P3 delivery and acceptance (2027-02-15 to
 2027-02-20, fixed deadline with priority 1), P4 operation and support
-(2027-02-22 to 2027-06). Each task names the competencies (HK) of the
+(2027-02-22 to 2027-06-11). Each task names the competencies (HK) of the
 Informatiker/-in EFZ 2021 validation, Applikationsentwicklung, for which it
 gives evidence. Task list for the setup and the interviews: TSK
 99136108-dccf-45ba-a974-ded247d4a2c9. Keep the dossier work small: it must
@@ -27,10 +27,10 @@ be normal project work, not extra scope. -->
 - [ ] Task 4 (P0; HK a1.1): Write the project charter as GOL artifacts: goals, cost, time, quality, scope, roles and method
 - [ ] Task 5 (P0; HK a1.3, h1.1): Draw the system context diagram with the interfaces to OpenCode, the SpecMgr docs and the file system
 - [ ] Task 6 (P0; HK a1.4): Record the goal conflicts and their resolution (scope against deadline, diagram against table, languages) as DEC artifacts
-- [ ] Task 7 (P0; HK g1.2): Write personas for the business analyst, the architect and the tester, and review them with the maintainer
-- [ ] Task 8 (P0; HK b4.1 to b4.4): Model the BA elicitation process as-is and to-be with SpecVwr in BPMN, with triggers, results, roles, tools and outputs
-- [ ] Task 39 (P0; HK a1.2, b4.1, b4.2): Observe the BA in a real SpecMgr session after an interview (shadowing) and record the observations
-- [ ] Task 40 (P0; HK a1.2, g2.5): Walk the BA and the maintainer through a screen mockup with a time jump ("imagine it is June 2027 …") and record the answers
+- [ ] Task 7 (P1; HK g1.2): Write personas for the business analyst, the architect and the tester, and review them with the maintainer
+- [ ] Task 8 (P1; HK b4.1 to b4.4): Model the BA elicitation process as-is and to-be with SpecVwr in BPMN, with triggers, results, roles, tools and outputs
+- [ ] Task 39 (P1; HK a1.2, b4.1, b4.2): Observe the BA in a real SpecMgr session after an interview (shadowing) and record the observations
+- [ ] Task 40 (P1; HK a1.2, g2.5): Walk the BA and the maintainer through a screen mockup with a time jump ("imagine it is June 2027 …") and record the answers
 - [ ] Task 41 (P0; HK a1.7): Interview the maintainer about the requirements management rules (QA a3356be2-3423-4433-9ba8-435d2f9f1b7c), record the rules as a DEC or SOP and update the GOL, REQ and UC artifacts to match
 - [ ] Task 9 (P0; HK a1.5, a1.7, g1.1, g1.4, g1.5): Turn the answered QA questions into REQ and UC artifacts with id, source, priority and criticality
 - [ ] Task 10 (P0; HK a1.6, g1.3, g1.7): Review the REQ and UC artifacts in a walkthrough with the maintainer and the BA, and record the findings
@@ -50,7 +50,7 @@ be normal project work, not extra scope. -->
 - [ ] Task 24 (P2; HK h3.1, h3.2, g5.5): Set up the CI pipeline with just recipes and the selected gates (TSK 99136108 task 13)
 - [ ] Task 25 (P2; HK g6.1 to g6.4): Write the test concept: test environment, test types, test cases from the UC artifacts with expected results
 - [ ] Task 26 (P2; HK g5.2, g5.4, g5.6): Implement the server part: read the docs, build the index, provide the RPC methods, show warnings for invalid artifacts
-- [ ] Task 27 (P2; HK g2.6, g5.3, g5.4): Implement the TUI part: table with filter, search, sort, paging, clickable references, languages, artifact view and copy of the UUID, keyboard-only
+- [ ] Task 27 (P2; HK g2.6, g5.3, g5.4): Implement the TUI part: table with filter, search, sort, paging, clickable references in both directions (incoming references: REQ d3310bd9-8c77-48d1-9073-6b05127dfb62), languages, artifact view and copy of the UUID, keyboard-only
 - [ ] Task 28 (P2; HK g6.5 to g6.8, c2.3 to c2.5, c4.6): Implement the automated tests, run performance tests with a generated and anonymised corpus of some thousand docs (first page within 20 s, next page within 7 s) and record the results
 - [ ] Task 29 (P2; HK a6.1 to a6.5): Hold an iteration review after each iteration and report the progress with a burndown and corrective actions
 - [ ] Task 30 (P2; HK g5.7): Record changes to the realisation concept with their reasons
@@ -66,6 +66,30 @@ be normal project work, not extra scope. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-11-30 21:15:00.000Z - Charter review: incoming references and end of P4
+
+Decided by Irene in the review of the project charter (TXT
+d7a57676-d5e3-48f2-88ba-c8673ad181af):
+
+- The incoming references (the docs that refer to a doc) are in the scope
+  of the first version: new REQ d3310bd9-8c77-48d1-9073-6b05127dfb62
+  (MUST). Task 27 now names them. The maintainer confirms the scope change
+  in QA 850d1d09-40af-480b-b716-33295a157159, 1.0080; the acceptance
+  criteria (task 33, QA 1.0070) must then include them.
+- P4 ends on 2027-06-11.
+
+### 2026-11-30 21:00:24.000Z - Tasks 7, 8, 39 and 40 moved to P1
+
+Decided by Irene in the review of the project charter (TXT
+d7a57676-d5e3-48f2-88ba-c8673ad181af): P0 ends on 2026-12-18 only with
+the tasks that the concept needs (3, 4, 5, 6, 41, 9, 10 and 11). The
+personas, the BPMN model, the shadowing and the time jump run in P1
+together with the concept. Reason: twelve P0 tasks were open, several need appointments with
+other people, and the deadline has priority over the scope (DEC
+59fa2ac3-762a-45df-844f-a211fde6a2c9). The end of P0 stays realistic
+because the project lead and the stakeholders have much time for the
+project in December 2026.
 
 ### 2026-11-30 19:30:00.000Z - P0 drafts for a1
 

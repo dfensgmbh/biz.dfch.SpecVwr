@@ -4,7 +4,7 @@ created: '2026-11-30T20:08:29.420+01:00'
 id: fcb3a8e1-db52-455e-94c1-33b4c359c0a9
 status: draft
 type: gol
-updated: '2026-11-30T20:08:29.420+01:00'
+updated: '2026-11-30T22:00:24.000+01:00'
 version: 1.0.0
 ---
 
@@ -18,6 +18,17 @@ After the project, employees of the d-fens organisation maintain SpecVwr.
 SpecVwr follows the OpenCode v2 plugin conventions and the same process and
 CI rules as biz.dfch.SpecMgrDemo. New SpecMgr artifact types are added
 through a code change.
+
+The goal is met when:
+
+1. All CI gates pass on the `main` branch at the delivery of release 1.0.0
+   (REQ 0eeae506-a7e9-4f41-8bf7-141aaa21c024).
+2. The developer documentation describes the setup, the architecture and
+   how to add a new SpecMgr artifact type (DEC
+   d3449452-ae91-4f67-b9c8-821a92985add).
+3. In P4, an employee of d-fens other than the developer makes a small
+   change (for example a new column) with only the documentation, and the
+   CI gates pass.
 
 ## Priority
 
@@ -33,6 +44,16 @@ QA 850d1d09-40af-480b-b716-33295a157159, 0.0030, 7.0010 and 8.0010 (maintainer)
 
 ## Related Artifacts
 
+### Requirements
+
+- REQ 0eeae506-a7e9-4f41-8bf7-141aaa21c024: Pass the CI Gates Before a Merge
+- REQ 555544de-a3a9-40bd-b066-eefef50b410a: Follow the OpenCode v2 Plugin Conventions
+
 ### Decisions
 
 - DEC d3449452-ae91-4f67-b9c8-821a92985add: Add New Artifact Types Through a Code Change
+
+## Notes
+
+2026-11-30: the measurable criteria were added after the review of the
+project charter (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af).

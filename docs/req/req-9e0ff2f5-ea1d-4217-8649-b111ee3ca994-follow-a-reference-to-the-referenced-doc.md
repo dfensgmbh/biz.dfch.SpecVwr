@@ -4,7 +4,7 @@ created: '2026-11-30T20:09:55.215+01:00'
 id: 9e0ff2f5-ea1d-4217-8649-b111ee3ca994
 status: draft
 type: req
-updated: '2026-11-30T20:09:55.215+01:00'
+updated: '2026-11-30T22:00:24.000+01:00'
 version: 1.0.0
 ---
 
@@ -52,6 +52,6 @@ QA 850d1d09-40af-480b-b716-33295a157159, 0.0020 and 1.0070 (maintainer), 0.0021 
 
 ## Notes
 
-Open: which reference types SpecVwr shows (QA 1.0010 has no answer yet),
-and whether it also shows the incoming references (the docs that refer to
-a doc).
+Open: which reference types SpecVwr shows (QA 1.0010 has no answer yet).
+The incoming references (the docs that refer to a doc) are REQ
+d3310bd9-8c77-48d1-9073-6b05127dfb62 (QA 1.0080).

@@ -4,7 +4,7 @@ created: '2026-11-22T17:12:51.304+01:00'
 id: 850d1d09-40af-480b-b716-33295a157159
 status: draft
 type: qa
-updated: '2026-11-30T20:13:13.726+01:00'
+updated: '2026-11-30T22:00:24.000+01:00'
 version: 1.0.0
 ---
 
@@ -34,7 +34,7 @@ Interviewer: Irene Hofstetter. Dates:
 
 - Maintainer: 2026-11-22 (answers recorded); follow-up questions open.
 - Users: a business analyst on 2026-11-29 (answers recorded).
-- Maintainer, project charter questions 0.0070 to 0.0120: TODO.
+- Maintainer, project charter questions 0.0070 to 0.0120 and 1.0080: TODO.
 - CISO: TODO (questions 6.0040 to 6.0140).
 
 ### Raw Requirements
@@ -171,7 +171,11 @@ TODO: answer pending
 > **0.0080**: Maintainer: How much effort (hours) is available for SpecVwr
 > until 2027-02-20 and until June 2027? Are there other costs, for example
 > licences, an AI model subscription or a Linux test computer, and who
-> pays them?
+> pays them? Suggestion (project charter TXT
+> d7a57676-d5e3-48f2-88ba-c8673ad181af, section Cost): the developer works
+> 2 days per week, 3 days per week in December 2026; about 220 hours until
+> 2027-02-20 and 256 hours until 2027-06-11. How much time do you and the
+> business analyst plan for interviews, reviews and the acceptance?
 
 TODO: answer pending
 
@@ -297,6 +301,19 @@ The terminal interface (TUI).
 > follow the references between them.
 
 Yes, these are the acceptance criteria for the first version.
+
+<!-- Audience: M; follow-up from the review of the project charter -->
+
+> **1.0080**: Maintainer: The business analyst wants to see how new
+> artifacts relate to the existing ones (0.0021, 0.0050). SpecVwr follows
+> the references of a doc (REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994), but
+> does not show which docs refer to it. These incoming references show
+> which docs are impacted by a change, one of the main reasons for SpecVwr.
+> Do you confirm that the first version MUST show them (REQ
+> d3310bd9-8c77-48d1-9073-6b05127dfb62, priority 10), and that they become
+> part of the acceptance criteria in 1.0070?
+
+TODO: answer pending
 
 ## Performance Efficiency
 

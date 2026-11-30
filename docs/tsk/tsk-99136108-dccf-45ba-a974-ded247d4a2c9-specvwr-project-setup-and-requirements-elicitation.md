@@ -35,7 +35,7 @@ current state and where to continue. -->
 
 - [x] Task 10: Add the missing entries to the local AI usage log
 
-- [ ] Task 11: Get the maintainer's answers to the follow-up questions in the QA (1.0060, 1.0070, 2.0030, 3.0050, 3.0060, 4.0030, 5.0020, 5.0030, 6.0030)
+- [ ] Task 11: Get the maintainer's answers to the follow-up questions in the QA (1.0060, 1.0070, 1.0080, 2.0030, 3.0050, 3.0060, 4.0030, 5.0020, 5.0030, 6.0030)
 
 - [x] Task 12: Confirm whether an OpenCode plugin can call MCP tools, in the OpenCode source code or with the OpenCode maintainers (TODO in QA 1.0040)
 
@@ -56,6 +56,37 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-11-30 21:25:00.000Z - Project charter: block 2 reviewed, handover
+
+Irene reviewed block 2 of the project charter (TXT
+d7a57676-d5e3-48f2-88ba-c8673ad181af): Cost has her effort estimate (2
+days per week, 3 in December 2026; about 220 hours until 2027-02-20, 256
+hours in P4), offered to the maintainer as a suggestion in QA 0.0080.
+Quality is split into Product and Process.
+
+Where to continue: block 3 of the charter (roles: who approves Irene's
+working time and is therefore the client, a backup reviewer; method:
+provisional phase model with iterations until task 11; communication:
+receivers, channels, escalation). The suggestions are in TSK
+867208c3-9706-4985-a7c2-d0498b8c26de in the efz-validation-2027
+repository. Then prepare the meeting with the maintainer (QA 0.0070 to
+0.0120, 1.0080).
+
+### 2026-11-30 21:15:00.000Z - Project charter: block 1 reviewed
+
+Irene reviewed block 1 of the project charter (TXT
+d7a57676-d5e3-48f2-88ba-c8673ad181af: goals, scope, time). Changes: Out of
+Scope as a list, new section Constraints, measurable
+criteria in GOL b81c9c0c and GOL fcb3a8e1, new REQ
+d3310bd9-8c77-48d1-9073-6b05127dfb62 (incoming references, MUST), QA
+1.0080 for the maintainer (added to task 11), P4 ends on 2027-06-11, plan
+tasks 7, 8, 39 and 40 moved to P1 (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3).
+
+This changes "Where to continue" of the handover below: step 2 continues
+with block 2 (cost, quality) and block 3 (roles, method, communication) of
+the charter; step 3 also includes QA 1.0080; in step 4, shadowing and the
+time jump (plan tasks 39 and 40) are now in P1, not before the end of P0.
 
 ### 2026-11-30 20:40:00.000Z - Handover: state and where to continue
 
