@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-11-30T20:13:37.693+01:00'
+updated: '2026-11-30T20:51:30.577+01:00'
 version: 1.0.0
 ---
 
@@ -49,9 +49,19 @@ current state and where to continue. -->
 
 - [ ] Task 17: Turn the answered QA questions into goals, requirements and use cases (GOL, REQ, UC)
 
+- [ ] Task 18: Request the code owner as reviewer of PR #1 in GitHub (`gh pr edit 1 --add-reviewer <login>`), so that the review shows in the reviewer's queue
+
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-11-30 19:50:00.000Z - PR #1 description updated, review agreed
+
+The description of PR #1 now covers all 13 commits (elicitation,
+specification, planning) and has review notes: `docs/dec/` needs the review
+of the code owner, and all specification artifacts are drafts. The owner
+agreed to review PR #1. Task 18 added: request the owner as reviewer in
+GitHub. Task 4 stays open until the approval and the merge.
 
 ### 2026-11-30 19:30:00.000Z - Task 17 drafted
 
