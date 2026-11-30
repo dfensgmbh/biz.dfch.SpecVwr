@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-11-22T18:58:47.489+01:00'
+updated: '2026-11-30T10:56:12.920+01:00'
 version: 1.0.0
 ---
 
@@ -27,7 +27,7 @@ current state and where to continue. -->
 
 - [x] Task 6: Set the interview date and update the introduction of the QA
 
-- [ ] Task 7: Name the users to interview (business analysts, architects, testers; QA 0.0040)
+- [x] Task 7: Name the users to interview (business analysts, architects, testers; QA 0.0040)
 
 - [ ] Task 8: Interview the users and record the answers in the QA
 
@@ -52,6 +52,46 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-11-29 16:57:30.000Z - BA interview recorded, 3.0060 researched
+
+A business analyst was interviewed; the answers are in the QA. The only
+other interview will be with the CISO (task 7 done; task 8 stays open until
+then). Decisions: the first page loads within 20 seconds, each next page
+within 7 seconds; search, filter and sort are best effort within these
+limits. Missing data and invalid artifacts show a warning.
+
+Research for 3.0060 (OpenCode commit f04bba6, note in the QA): a plugin can
+give data to its TUI part through its own RPC methods; no OpenCode API calls
+MCP tools, but a plugin can probably talk to the SpecMgr MCP server itself.
+3.0060 waits for the maintainer.
+
+The language answers 3.0040 and 3.0041 are merged in a decision in the QA.
+The deadline stays 2027-02-20; the BA needs SpecVwr in early June 2027
+(0.0061). Question 4.0020 was dropped.
+
+State (checked 2026-11-30): all work is on the branch `setup/specmgr`, which
+is pushed. PR #1 (setup/specmgr into dev) is open, has no merge conflicts
+and waits for the approval of a second person (task 4). No code exists yet.
+
+Still open: 3.0060 (task 11); the CISO interview (task 8). Where to
+continue: the answer to 3.0060, then task 16 (decision on how SpecVwr reads
+the docs). Conventions are in AGENTS.md.
+
+### 2026-11-29 16:10:00.000Z - Task 11: eight of nine answers recorded
+
+The maintainer answered 1.0060 (TUI), 1.0070, 2.0030, 3.0050, 4.0030,
+5.0020, 5.0030 and 6.0030; the answers are in the QA. Main results: the
+first version supports the TUI only, and not ADRs (deprecated) or FEATs.
+Each page must load within 7 seconds. Keyboard-only use must be possible.
+Invalid artifacts and missing references show a warning.
+
+Still open: 3.0060 (may SpecVwr start the SpecMgr MCP server itself?).
+Task 11 stays open until it has an answer.
+
+Where to continue: get the answer to 3.0060, then task 16 (decision on how
+SpecVwr reads the docs). Tasks 7 and 8 can run in parallel. The answered
+questions can already go into task 17.
 
 ### 2026-11-22 17:55:42.322Z - Task 12 done: plugins cannot call MCP tools
 

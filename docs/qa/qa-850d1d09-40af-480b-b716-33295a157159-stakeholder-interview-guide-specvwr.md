@@ -4,7 +4,7 @@ created: '2026-11-22T17:12:51.304+01:00'
 id: 850d1d09-40af-480b-b716-33295a157159
 status: draft
 type: qa
-updated: '2026-11-22T18:55:40.745+01:00'
+updated: '2026-11-30T10:56:00.201+01:00'
 version: 1.0.0
 ---
 
@@ -63,7 +63,9 @@ SpecVwr must do.
 > **0.0011**: User: What is your role in the specmgr environment, and how
 > often do you work with specmgr artifacts?
 
-TODO: answer pending
+I am a business analyst (BA) and work with the programme on a daily basis.
+I conduct interviews and create SpecMgr artifacts. These artifacts are the
+foundation for the future architecture work of the architects.
 
 <!-- Audience: M -->
 
@@ -82,7 +84,10 @@ I can search, filter, sort and track references in SpecMgr docs.
 > **0.0021**: User: Which problem should SpecVwr solve for you, and how will
 > you know that the project is a success (goals)?
 
-TODO: answer pending
+I want to get a quick and thorough overview of the various SpecMgr
+artifacts. I want to see the relations between artifacts more easily and
+more quickly. If I can navigate between referenced artifacts, this is a
+huge plus.
 
 <!-- Audience: M -->
 
@@ -103,15 +108,18 @@ TODO: answer pending
 > **0.0031**: User: Which constraints apply (deadlines, budget, licence,
 > required technologies, operating systems)?
 
-TODO: answer pending
+I have nothing to do with any of these. The project manager is responsible
+for them.
 
 <!-- Audience: M -->
 
 > **0.0040**: Which other people or groups should we interview or inform?
 
 Users are mainly business analysts, architects and testers. They can
-contribute to this QA. TODO: Irene Hofstetter names the people and groups to
-interview or inform.
+contribute to this QA.
+
+We have interviewed the architect (the maintainer) and a user (a business
+analyst). The only other interview will be with the CISO.
 
 <!-- Audience: U; personas -->
 
@@ -119,7 +127,11 @@ interview or inform.
 > who are you in that situation, what do you want to know, and how much time
 > do you have?
 
-TODO: answer pending
+During or after my interviews, I create SpecMgr artifacts. Then I want to
+see the relations between the artifacts. SpecVwr helps me here. In
+addition, when artifacts already exist and I conduct a new interview or a
+follow-up, I want to see how the new artifacts relate to the existing ones.
+SpecVwr also helps me to find contradictions in the specification.
 
 <!-- Audience: M; goal conflicts -->
 
@@ -136,7 +148,12 @@ functionality is acceptable.
 > example scope against deadline, overview against level of detail)? Which
 > one has priority?
 
-TODO: answer pending
+I, the BA, am only interested in the functionality of the app. It just has
+to work when I need it, and that is in 6 months (early June 2027).
+
+Decision 2026-11-29: the deadline stays 2027-02-20 (see 0.0030 and 0.0060).
+The BA does not need SpecVwr that early; the BA needs it in early June
+2027.
 
 ## Functional Suitability
 
@@ -152,14 +169,17 @@ TODO: answer pending
 > **1.0020**: Which functions do you need in the table (filter, search, sort,
 > colour by status, only the artifacts that one artifact refers to)?
 
-TODO: answer pending
+Filter by column, on multiple columns at a time. Search in columns, one
+column at a time. Search hits are highlighted. I think of sort and filter
+functions similar to common spreadsheet apps (for example Microsoft Excel).
 
 <!-- Audience: U -->
 
 > **1.0030**: What should be shown after a click on an artifact or a
 > reference cell (the full artifact, a summary, only the frontmatter)?
 
-TODO: answer pending
+When I click on an artifact, I want to see the formatted frontmatter, the
+title and a rich, scrollable Markdown view of the artifact.
 
 <!-- Audience: M -->
 
@@ -198,7 +218,9 @@ the OpenCode API. This was not tested. See 3.0060.
 > **1.0041**: User: Is "read-only" correct for the first version? Which write
 > functions would be necessary later?
 
-TODO: answer pending
+I don't understand the question. Ask the architect.
+
+Note: the architect (the maintainer) answered this question in 1.0040.
 
 <!-- Audience: M -->
 
@@ -215,7 +237,7 @@ document.
 > one must the first version support? Is the other one needed before the
 > deadline?
 
-TODO: answer pending
+The terminal interface (TUI).
 
 <!-- Audience: M; follow-up from the review of the maintainer answers -->
 
@@ -223,7 +245,7 @@ TODO: answer pending
 > meet? Draft from 0.0020: a user can search, filter and sort the docs, and
 > follow the references between them.
 
-TODO: answer pending
+Yes, these are the acceptance criteria for the first version.
 
 ## Performance Efficiency
 
@@ -239,7 +261,7 @@ references (about 20 on average). Tables must support paging.
 
 > **2.0020**: How long can it take until the table is shown?
 
-TODO: answer pending
+I want to see the first page within 20 seconds.
 
 <!-- Audience: M; follow-up from the review of the maintainer answers -->
 
@@ -247,7 +269,9 @@ TODO: answer pending
 > only the page that is shown (see 2.0010). How long can a search, a filter
 > or a sort take with some thousands of docs?
 
-TODO: answer pending
+The first page must load within 20 seconds (see 2.0020). Each next page
+must load within 7 seconds. Search, filter and sort are best effort within
+these limits.
 
 ## Compatibility
 
@@ -293,7 +317,13 @@ are available.
 > **3.0041**: User: Must translated artifacts (for example docs/req/de/) be
 > shown, and how?
 
-TODO: answer pending
+The table should list the artifacts in all languages and have a cell that
+shows the available languages of each artifact.
+
+Decision 2026-11-29 (merges 3.0040 and 3.0041): the table shows one row per
+artifact, in the selected language (default EN). When an artifact exists in
+more than one language, the language cell shows all additional languages,
+and each one opens that language variant.
 
 <!-- Audience: M; follow-up from the review of the maintainer answers -->
 
@@ -302,7 +332,8 @@ TODO: answer pending
 > `SPECMGR_FEAT_DIR` (default `.specmgr/feat`). Must SpecVwr show ADRs and
 > FEATs, and must it read these variables too?
 
-TODO: answer pending
+ADRs are deprecated; SpecVwr does not support them. The first version does
+not support FEATs.
 
 <!-- Audience: M; follow-up from the review of the maintainer answers -->
 
@@ -311,7 +342,41 @@ TODO: answer pending
 > itself and read the docs through it, instead of parsing the Markdown
 > files itself. Is this permitted, and is it preferred?
 
-TODO: answer pending
+TODO: answer pending. The question stays open until the maintainer has read
+the research note below.
+
+Note: checked in the OpenCode source code on 2026-11-29 (repository
+`anomalyco/opencode`, branch `dev`, commit
+[f04bba6](https://github.com/anomalyco/opencode/tree/f04bba69c15c60d09a8d02c090dce1d4adfc5d86/packages/plugin/src)).
+Nothing was built or run.
+
+- RPC (`ctx.rpc`, `promise/rpc.ts`): a plugin registers its own RPC methods
+  and events with `ctx.rpc.register(definition, handlers)`. A client calls
+  them with `client.rpc(definition)`. A TUI plugin gets the client as
+  `context.client` (`tui/context.ts`). OpenCode uses this pattern itself:
+  the goal feature of the TUI calls `context.client.rpc(Goal.Definition)`.
+  So the server part of SpecVwr can read the docs, and its TUI part can get
+  them through RPC, without the AI model.
+- RPC does not call MCP tools. It only calls methods that a plugin
+  registered.
+- MCP (`ctx.mcp`, `promise/mcp.ts`): still only `list`, `transform` and
+  `reload`, as in 1.0040. The client API also has `mcp.resource.catalog`
+  (a list of MCP resources). No API calls an MCP tool.
+  `@opencode/client/mcp` works in the other direction: a client gives tools
+  to the AI model.
+- OpenCode's own web search plugin (`core/src/plugin/websearch/mcp.ts`)
+  sends `tools/call` requests to an MCP server with its own HTTP client,
+  outside the OpenCode MCP API. So a plugin that talks to an MCP server
+  itself is a pattern that OpenCode uses.
+- The plugin README describes no sandbox, and the plugin code runs in the
+  OpenCode process. So the server part of SpecVwr can probably start the
+  SpecMgr MCP server (`uvx ... specmgr mcp`, see `.mcp.json`) as a child
+  process and call its tools with an MCP client library. This was not
+  tested.
+
+Possible design: the server part of SpecVwr reads the docs (from the
+Markdown files or through its own SpecMgr MCP connection) and gives them to
+the TUI part through RPC.
 
 ## Interaction Capability
 
@@ -328,7 +393,7 @@ an architect.)
 > **4.0020**: Which existing tools show tables the way you want? What do you
 > dislike about these tools?
 
-TODO: answer pending
+Dropped on 2026-11-29.
 
 <!-- Audience: M; follow-up from the review of the maintainer answers -->
 
@@ -337,7 +402,7 @@ TODO: answer pending
 > requirements apply (for example keyboard-only use, contrast, colour
 > blindness, screen readers, a standard such as WCAG)?
 
-TODO: answer pending
+Keyboard-only use must be possible.
 
 ## Reliability
 
@@ -353,7 +418,7 @@ Show a warning. If SpecMgr gives an error, show the error.
 > **5.0011**: User: What should happen when an artifact is invalid or a
 > reference points to a missing artifact?
 
-TODO: answer pending
+It must show a warning, highlighted in colour.
 
 <!-- Audience: M; follow-up from the review of the maintainer answers -->
 
@@ -361,7 +426,8 @@ TODO: answer pending
 > error". SpecVwr reads the files directly and does not call SpecMgr (see
 > 3.0010). Which errors do you mean?
 
-TODO: answer pending
+If SpecVwr uses SpecMgr and SpecMgr gives an error, SpecVwr shows it. If
+SpecVwr does not use SpecMgr, this point is obsolete.
 
 <!-- Audience: M; follow-up from the review of the maintainer answers -->
 
@@ -369,7 +435,7 @@ TODO: answer pending
 > reference shows a warning, and 9.0010 says that missing data shows an
 > error. When does SpecVwr show a warning, and when an error?
 
-TODO: answer pending
+SpecVwr shows a warning.
 
 ## Security
 
@@ -397,7 +463,7 @@ No. No data leaves the local computer. There is no exception.
 > gets into the chat (for example as a tool result), so that classified
 > content does not leave the computer?
 
-TODO: answer pending
+No. SpecVwr does not have to deal with this.
 
 ## Maintainability
 
@@ -475,12 +541,15 @@ Yes. We will then update SpecVwr. No automatic discovery.
 
 Not known at this time. Missing data will show an error.
 
+Update 2026-11-29: missing data shows a warning, not an error (see 5.0030
+and 9.0011).
+
 <!-- Audience: U -->
 
 > **9.0011**: User: Can an incorrect or incomplete view cause wrong decisions?
 > How should SpecVwr show that data is missing?
 
-TODO: answer pending
+Missing data must show a warning.
 
 ## More Information
 
