@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-11-30T20:51:30.577+01:00'
+updated: '2026-11-30T21:29:36.767+01:00'
 version: 1.0.0
 ---
 
@@ -54,6 +54,37 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-11-30 20:40:00.000Z - Handover: state and where to continue
+
+State: all work is on the branch `setup/specmgr`. PR #1 (setup/specmgr into
+dev) has an updated description and waits for the review of the owner, who
+agreed to review it (task 4; task 18: request him as reviewer in GitHub).
+The specification is drafted: 11 DEC (10 proposed, 1 draft), 4 GOL, 27 REQ,
+5 UC, the project charter (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af), the
+system context (TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d), the questions
+for the maintainer (QA 850d1d09-40af-480b-b716-33295a157159, 0.0070 to
+0.0120; QA a3356be2-3423-4433-9ba8-435d2f9f1b7c) and for the CISO (6.0040
+to 6.0140). The project plan is TSK f7468942-1f7e-4f56-ae74-a143c498b8e3.
+No code exists yet.
+
+PlantUML: a local renderer is being installed (script in
+biz.dfch.LlmOps, feat-57, PR #58; local copy
+`%USERPROFILE%\tools\staging\install-plantuml-windows.ps1`). After the
+install and a restart of the tools, `SPECMGR_PLANTUML_JAR` is set and
+specmgr `validate_plantuml` can render diagrams.
+
+Where to continue:
+
+1. Check the PlantUML install (feat-57 ACC-001 to ACC-005 in LlmOps) and
+   render the context diagram of TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d.
+2. Review the drafts with Irene, in this order: project charter and roles,
+   GOL, DEC, REQ (in groups), UC and the system context.
+3. Prepare the meeting with the maintainer: QA 0.0070 to 0.0120, QA
+   a3356be2, the review of the DECs (status accepted), QA 3.0060 and
+   1.0010, the system context.
+4. Then the CISO interview, shadowing and time jump (plan tasks 39 and 40)
+   and the requirements walkthrough (plan task 10). P0 ends on 2026-12-18.
 
 ### 2026-11-30 19:50:00.000Z - PR #1 description updated, review agreed
 
