@@ -4,13 +4,13 @@ created: '2026-11-30T20:11:13.954+01:00'
 id: 096aa39b-899c-4bbc-905a-3f3ed160b56d
 status: draft
 type: txt
-updated: '2026-11-30T20:11:13.954+01:00'
+updated: '2026-11-30T22:05:45.309+01:00'
 version: 1.0.0
 ---
 
 # System Context of SpecVwr
 
-<!-- Context and boundary of the first version of SpecVwr (competency a1.3). Draft made from the interview answers; to be reviewed with the maintainer. The PlantUML diagram was not rendered: no PlantUML renderer is installed on the development computer, and the diagram must not go to a public PlantUML server. -->
+<!-- Context and boundary of the first version of SpecVwr (competency a1.3). Draft made from the interview answers; to be reviewed with the maintainer. The PlantUML diagram is rendered locally (never on a public PlantUML server) to docs/img/ with scripts/render-diagrams.sh. -->
 
 This document shows the system context of the first version of SpecVwr: the users, the neighbour systems, the interfaces between them, and what is inside and outside the system boundary. It is a draft from the interviews (QA 850d1d09-40af-480b-b716-33295a157159) and the decisions in docs/dec/. It must be reviewed with the maintainer.
 
@@ -53,6 +53,10 @@ MA ..> DOCS : defines the doc format
 @enduml
 ```
 
+Rendered image (generated from the block above with `scripts/render-diagrams.sh`; do not edit it by hand, render it again after each change of the block):
+
+![System context of SpecVwr](../img/txt-096aa39b-899c-4bbc-905a-3f3ed160b56d-system-context-of-specvwr.svg)
+
 ## Interfaces
 
 | No. | From | To | What goes over the interface | Source |
@@ -89,6 +93,10 @@ Outside the boundary (other systems are responsible):
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-11-30 21:05:00.000Z - Diagram rendered
+
+The diagram is rendered locally to an SVG in docs/img/ and linked below the PlantUML block, so that it shows on GitHub. The diagram itself is unchanged.
 
 ### 2026-11-30 19:20:00.000Z - Created
 

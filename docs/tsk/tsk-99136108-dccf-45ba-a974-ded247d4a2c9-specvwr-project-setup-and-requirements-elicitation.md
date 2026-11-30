@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-11-30T21:29:36.767+01:00'
+updated: '2026-11-30T22:05:54.059+01:00'
 version: 1.0.0
 ---
 
@@ -50,6 +50,8 @@ current state and where to continue. -->
 - [ ] Task 17: Turn the answered QA questions into goals, requirements and use cases (GOL, REQ, UC)
 
 - [ ] Task 18: Request the code owner as reviewer of PR #1 in GitHub (`gh pr edit 1 --add-reviewer <login>`), so that the review shows in the reviewer's queue
+
+- [ ] Task 19: Add `scripts/render-diagrams.sh --check` as a CI gate (a `just` recipe and a CI job), so that a pull request with a missing or out-of-date diagram SVG fails; together with task 13 and task 24 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3)
 
 ## Recent Updates
 
