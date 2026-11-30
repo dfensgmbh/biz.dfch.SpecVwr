@@ -156,7 +156,7 @@ to work when I need it, and that is in 6 months (early June 2027).
 
 Decision 2026-11-29: the deadline stays 2027-02-20 (see 0.0030 and 0.0060).
 The BA does not need SpecVwr that early; the BA needs it in early June
-2027.
+2027\.
 
 <!-- Audience: M; project charter (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af) -->
 
