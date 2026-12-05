@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-05T18:36:29.426+01:00'
+updated: '2026-12-05T19:03:18.561+01:00'
 version: 1.0.0
 ---
 
@@ -56,6 +56,40 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-05 18:05:00.000Z - Handover: state and where to continue
+
+State: all work is on the branch `setup/specmgr` (last commit 9f43cfb),
+pushed and clean. PR #1 (setup/specmgr into dev) waits for the review of
+the maintainer (GitHub `dfch`, requested). GitHub issue #2 lists all open
+items for the maintainer, assigned to `dfch`. No code exists yet.
+
+Done on 2026-12-05: the project charter is reviewed (all three blocks;
+client: Irene's superior; product owner, reviewer and code owner: the
+maintainer); the four GOL are reviewed (HK a1.6); QA a3356be2 is cancelled
+and task 41 of the plan changed; the QA 850d1d09 has the meeting agenda
+and new questions 0.0062, 0.0063, 0.0130, 0.0140, 0.0150; the charter has a
+Gantt chart of the plan; P2 starts on 2027-01-04, P1 ends on 2027-01-01.
+AGENTS.md: every chart and diagram is PlantUML, the repository has SVG
+only.
+
+Where to continue:
+
+1. The maintainer meeting of 2026-12-05: Irene writes the answers into QA
+   850d1d09 (agenda in its introduction). Then write the answers in full
+   sentences (Irene checks them) and carry them over: DECs to `accepted`
+   (only after the go of the maintainer, which Irene reports), REQ levels
+   after 0.0062 (also DEC 47ea1248), priority ranges after 0.0063 (task 41),
+   DEC d2b567df after 3.0060 (task 16), charter and GOL open points, close
+   the items in issue #2.
+2. Irene gets the approval of the budget (charter section Cost) from her
+   superior.
+3. Review the drafts with Irene: DECs, then REQs in groups, UCs, the system
+   context. Write the requirements management rules as a DEC or SOP (task
+   41).
+4. Then the CISO interview (task 8 here, task 3 of the plan), the
+   requirements walkthrough (task 10 of the plan) and the process model
+   (task 11 of the plan). P0 ends on 2026-12-18.
 
 ### 2026-12-05 17:30:00.000Z - Meeting with the maintainer prepared
 
