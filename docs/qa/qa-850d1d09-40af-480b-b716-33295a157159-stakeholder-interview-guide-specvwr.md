@@ -4,7 +4,7 @@ created: '2026-11-22T17:12:51.304+01:00'
 id: 850d1d09-40af-480b-b716-33295a157159
 status: draft
 type: qa
-updated: '2026-12-05T13:45:49.612+01:00'
+updated: '2026-12-05T14:19:05.152+01:00'
 version: 1.0.0
 ---
 
@@ -34,7 +34,8 @@ Interviewer: Irene Hofstetter. Dates:
 
 - Maintainer: 2026-11-22 (answers recorded); follow-up questions open.
 - Users: a business analyst on 2026-11-29 (answers recorded).
-- Maintainer, project charter questions 0.0070 to 0.0120 and 1.0080: TODO.
+- Maintainer, project charter questions 0.0062, 0.0070 to 0.0120 and
+  1.0080: TODO.
 - CISO: TODO (questions 6.0040 to 6.0140).
 
 ### Raw Requirements
@@ -157,6 +158,21 @@ to work when I need it, and that is in 6 months (early June 2027).
 Decision 2026-11-29: the deadline stays 2027-02-20 (see 0.0030 and 0.0060).
 The BA does not need SpecVwr that early; the BA needs it in early June
 2027\.
+
+<!-- Audience: M; goal conflicts, minimum scope (GOL d637f63d-b85e-4898-845c-578a38e19c1b) -->
+
+> **0.0062**: Maintainer: Reduced functionality is acceptable (0.0060),
+> but 26 of the 27 requirements have the level MUST, so nothing can be
+> dropped when the deadline is at risk. Do you agree to change these
+> requirements to SHOULD? Suggestion: (1) REQ
+> 0e5b76b5-a109-4b53-8339-e25586372c77, copy the UUID to the clipboard:
+> the whole requirement; (2) REQ 472493f8-07c9-43b9-8dba-c187a2362bf1:
+> filter on one column stays MUST, filter on more than one column at the
+> same time becomes SHOULD; (3) REQ
+> 7dceb03d-f390-46a9-afa5-a1fcf76236c0: one row per doc in English stays
+> MUST, the language cell with the other languages becomes SHOULD.
+
+TODO: answer pending
 
 <!-- Audience: M; project charter (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af) -->
 

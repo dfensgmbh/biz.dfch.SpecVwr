@@ -4,7 +4,7 @@ created: '2026-11-30T20:09:54.889+01:00'
 id: 472493f8-07c9-43b9-8dba-c187a2362bf1
 status: draft
 type: req
-updated: '2026-11-30T20:09:54.889+01:00'
+updated: '2026-12-05T14:01:53.027+01:00'
 version: 1.0.0
 ---
 
@@ -42,4 +42,4 @@ QA 850d1d09-40af-480b-b716-33295a157159, 0.0020 (maintainer), 1.0020 (business a
 
 ### Goals
 
-- GOL 7ce2584e-06f3-48de-8d7e-100c04963d54: Find and Navigate SpecMgr Docs in OpenCode
+- GOL 7ce2584e-06f3-48de-8d7e-100c04963d54: Find SpecMgr Docs in OpenCode

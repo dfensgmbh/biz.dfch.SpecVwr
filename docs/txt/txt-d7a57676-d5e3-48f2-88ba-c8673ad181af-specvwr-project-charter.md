@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-05T13:46:21.264+01:00'
+updated: '2026-12-05T14:01:54.486+01:00'
 version: 1.0.0
 ---
 
@@ -16,7 +16,7 @@ This charter states the goals, the scope, the time, the cost, the quality, the r
 
 ## Goals
 
-- GOL 7ce2584e-06f3-48de-8d7e-100c04963d54: Find and Navigate SpecMgr Docs in OpenCode
+- GOL 7ce2584e-06f3-48de-8d7e-100c04963d54: Find SpecMgr Docs in OpenCode
 - GOL b81c9c0c-8f80-4265-b117-971533c5abb0: See the Relations Between Artifacts Quickly
 - GOL d637f63d-b85e-4898-845c-578a38e19c1b: Deliver the First Version by 2027-02-20
 - GOL fcb3a8e1-db52-455e-94c1-33b4c359c0a9: Keep SpecVwr Easy to Maintain for d-fens

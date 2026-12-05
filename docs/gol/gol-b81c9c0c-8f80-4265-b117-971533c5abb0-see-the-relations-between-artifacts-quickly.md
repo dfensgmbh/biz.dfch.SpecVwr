@@ -4,19 +4,20 @@ created: '2026-11-30T20:08:29.263+01:00'
 id: b81c9c0c-8f80-4265-b117-971533c5abb0
 status: draft
 type: gol
-updated: '2026-11-30T22:00:24.000+01:00'
+updated: '2026-12-05T14:01:15.720+01:00'
 version: 1.0.0
 ---
 
 # See the Relations Between Artifacts Quickly
 
-The users get a quick and thorough overview of the SpecMgr artifacts and see how they relate to each other.
+The users get a quick overview of the SpecMgr artifacts and see how they relate to each other.
 
 ## Description
 
 During and after an interview, the business analyst creates SpecMgr
 artifacts and wants to see how the new artifacts relate to the existing
-ones. SpecVwr also helps to find contradictions in the specification. The
+ones. When the relations are visible, contradictions in the specification
+are easier to find; this is a reason for the goal, not a criterion. The
 specification is the basis for the work of the architects.
 
 The goal is met when, at the acceptance:
@@ -61,3 +62,8 @@ QA 850d1d09-40af-480b-b716-33295a157159, 0.0011, 0.0021 and 0.0050 (business ana
 
 2026-11-30: the measurable criteria were added after the review of the
 project charter (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af).
+
+2026-12-05: "thorough" removed from the statement, because no criterion
+measures it; finding contradictions is now a reason in the description.
+Following the references is only in this goal, not in GOL
+7ce2584e-06f3-48de-8d7e-100c04963d54.

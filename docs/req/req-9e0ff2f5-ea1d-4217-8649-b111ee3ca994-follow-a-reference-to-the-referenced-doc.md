@@ -4,7 +4,7 @@ created: '2026-11-30T20:09:55.215+01:00'
 id: 9e0ff2f5-ea1d-4217-8649-b111ee3ca994
 status: draft
 type: req
-updated: '2026-11-30T22:00:24.000+01:00'
+updated: '2026-12-05T14:01:52.407+01:00'
 version: 1.0.0
 ---
 
@@ -47,7 +47,6 @@ QA 850d1d09-40af-480b-b716-33295a157159, 0.0020 and 1.0070 (maintainer), 0.0021 
 
 ### Goals
 
-- GOL 7ce2584e-06f3-48de-8d7e-100c04963d54: Find and Navigate SpecMgr Docs in OpenCode
 - GOL b81c9c0c-8f80-4265-b117-971533c5abb0: See the Relations Between Artifacts Quickly
 
 ## Notes

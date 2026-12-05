@@ -4,7 +4,7 @@ created: '2026-11-30T20:08:29.420+01:00'
 id: fcb3a8e1-db52-455e-94c1-33b4c359c0a9
 status: draft
 type: gol
-updated: '2026-11-30T22:00:24.000+01:00'
+updated: '2026-12-05T14:01:16.137+01:00'
 version: 1.0.0
 ---
 
@@ -28,7 +28,11 @@ The goal is met when:
    d3449452-ae91-4f67-b9c8-821a92985add).
 3. In P4, an employee of d-fens other than the developer makes a small
    change (for example a new column) with only the documentation, and the
-   CI gates pass.
+   CI gates pass. The maintainer agreed to make this change.
+
+Open: which CI gates of biz.dfch.SpecMgrDemo apply to SpecVwr (task 13 of
+TSK 99136108-dccf-45ba-a974-ded247d4a2c9, task 24 of the project plan TSK
+f7468942-1f7e-4f56-ae74-a143c498b8e3); criterion 1 depends on it.
 
 ## Priority
 

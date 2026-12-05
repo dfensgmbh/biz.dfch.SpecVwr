@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-05T13:46:24.711+01:00'
+updated: '2026-12-05T14:19:40.110+01:00'
 version: 1.0.0
 ---
 
@@ -56,6 +56,21 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-05 13:20:00.000Z - GOL reviewed
+
+Irene reviewed the four GOL against the criteria of HK a1.6. GOL 7ce2584e
+is renamed to "Find SpecMgr Docs in OpenCode" and has measurable criteria
+(search, filter, sort, open a doc); following references is only in GOL
+b81c9c0c. GOL d637f63d names the product owner as the one who accepts and
+has an open point: the minimum scope. New QA 850d1d09 0.0062 asks the
+maintainer to change three REQs (or parts) to SHOULD: 0e5b76b5, 472493f8,
+7dceb03d. The REQ levels change only after the answer. GOL fcb3a8e1: the
+maintainer agreed to make the test change in P4. The meaning of the
+priority score is still open (QA a3356be2, 0.0050).
+
+Where to continue: review the DECs, then the REQs in groups, the UCs and
+the system context.
 
 ### 2026-12-05 12:40:43.000Z - Charter block 3 reviewed, task 18 done
 
