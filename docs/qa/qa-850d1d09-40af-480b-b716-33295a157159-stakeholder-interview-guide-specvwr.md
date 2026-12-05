@@ -4,7 +4,7 @@ created: '2026-11-22T17:12:51.304+01:00'
 id: 850d1d09-40af-480b-b716-33295a157159
 status: draft
 type: qa
-updated: '2026-12-05T14:19:05.152+01:00'
+updated: '2026-12-05T18:29:04.737+01:00'
 version: 1.0.0
 ---
 
@@ -34,9 +34,24 @@ Interviewer: Irene Hofstetter. Dates:
 
 - Maintainer: 2026-11-22 (answers recorded); follow-up questions open.
 - Users: a business analyst on 2026-11-29 (answers recorded).
-- Maintainer, project charter questions 0.0062, 0.0070 to 0.0120 and
-  1.0080: TODO.
+- Maintainer: 2026-12-05, open questions (see the agenda below).
 - CISO: TODO (questions 6.0040 to 6.0140).
+
+Agenda of the maintainer meeting on 2026-12-05, sorted by priority. Blocks
+1 and 2 are the minimum; the rest can follow by mail.
+
+1. Decisions that block the concept: 3.0060 (how SpecVwr reads the docs;
+   read the research note first; DEC d2b567df-ca4d-499b-b1c5-b9420659df25),
+   1.0010 (artifact and reference types), 1.0080 (incoming references),
+   0.0062 (minimum scope), 0.0063 (meaning of the priority).
+2. Roles and project charter: 0.0070 (product owner), 0.0090 (backup
+   reviewer), 0.0100 (progress reports), 0.0120 (project method), 0.0080
+   (stakeholder effort, other costs), 0.0110 (quality goals), 0.0150
+   (review of PR #1).
+3. The proposed decisions: 0.0130.
+4. If time is left: 7.0020 (delivery as an npm package), 7.0010 (CI gates
+   of biz.dfch.SpecMgrDemo that apply), 0.0140 (commit scope), the system
+   context (TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d).
 
 ### Raw Requirements
 
@@ -174,6 +189,17 @@ The BA does not need SpecVwr that early; the BA needs it in early June
 
 TODO: answer pending
 
+<!-- Audience: M; priority of REQ and GOL, moved from QA a3356be2-3423-4433-9ba8-435d2f9f1b7c, 0.0050 -->
+
+> **0.0063**: Maintainer: specmgr gives REQ and GOL a priority from 0 to 99
+> (lower number is higher priority), but does not say what the ranges
+> mean. Do you agree with these ranges? Suggestion: 0 to 9 = needed for
+> the deadline and the acceptance; 10 to 29 = core functions of the first
+> version; 30 to 49 = first version if time permits; 50 and higher = later
+> versions. As product owner, you set the priorities.
+
+TODO: answer pending
+
 <!-- Audience: M; project charter (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af) -->
 
 > **0.0070**: Maintainer: The superior of the developer approves the
@@ -225,6 +251,43 @@ TODO: answer pending
 
 > **0.0120**: Maintainer: Does d-fens require a project method (for
 > example HERMES or Scrum), or can the project choose its own?
+
+TODO: answer pending
+
+<!-- Audience: M; decisions in docs/dec/ -->
+
+> **0.0130**: Maintainer: Do you accept the ten proposed decisions (status
+> `accepted`)? If not, which ones do you want to change? DEC
+> 1c383064-b767-4329-b02b-6ce2159da815 (OpenCode v2 plugin), DEC
+> 265b9a03-c075-4e66-8eef-1e55c44aaf17 (all docs shown, all data local),
+> DEC 29aeb2a0-ddf1-4011-a7d2-ff08f049259a (no ADRs and FEATs), DEC
+> 31ec07ed-0384-4379-94a2-9bafd9cc291a (TUI only), DEC
+> 47ea1248-18ba-4dc2-8bea-3ff50ca2addd (one row per artifact in the
+> selected language; depends on 0.0062), DEC
+> 55a9631b-a606-4bcb-9c98-964b47fb3053 (read-only), DEC
+> 59fa2ac3-762a-45df-844f-a211fde6a2c9 (deadline before scope), DEC
+> 6aebed76-8d20-4fe1-be22-f5f36eec0e0b (table instead of diagram), DEC
+> d3449452-ae91-4f67-b9c8-821a92985add (new types through a code change),
+> DEC f2633a37-873f-4ed7-b7d6-eb3d68986061 (warnings for invalid
+> artifacts and missing data).
+
+TODO: answer pending
+
+<!-- Audience: M; AGENTS.md, task 15 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9 -->
+
+> **0.0140**: Maintainer: Commit messages use the specmgr feature number as
+> scope, for example `feat(feat-001): …` (7.0010). Which scope do commits
+> get that belong to no feature (setup, documentation, configuration)?
+> Suggestion: no scope, for example `docs: add the task list` (the current
+> rule in AGENTS.md).
+
+TODO: answer pending
+
+<!-- Audience: M; task 4 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9 -->
+
+> **0.0150**: Maintainer: You are requested as reviewer of PR #1
+> (setup/specmgr into dev; elicitation, specification and planning). When
+> can you review it?
 
 TODO: answer pending
 

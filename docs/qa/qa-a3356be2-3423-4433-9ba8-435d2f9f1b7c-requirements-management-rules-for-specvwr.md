@@ -2,9 +2,9 @@
 classification: null
 created: '2026-11-30T20:12:13.690+01:00'
 id: a3356be2-3423-4433-9ba8-435d2f9f1b7c
-status: draft
+status: cancelled
 type: qa
-updated: '2026-11-30T20:12:13.690+01:00'
+updated: '2026-12-05T18:29:48.437+01:00'
 version: 1.0.0
 ---
 
@@ -180,6 +180,15 @@ TODO: answer pending
 
 ## More Information
 
-After the interview: record the rules as a DEC (or as an SOP if they
-describe a procedure), and update the existing GOL, REQ and UC artifacts
-to match (tags, priorities, status).
+2026-12-05: cancelled by Irene Hofstetter before the interview. The specmgr
+templates and schemas already define most attributes: the UUID as
+identifier, `version` as format version (the history is in Git), Source,
+the status values, Level (RFC 2119), and the priority scale 0 to 99 for REQ
+and GOL (lower number is higher priority; UC priority is free text; RSK has
+probability and impact instead, which covers the criticality; DEC has no
+priority). The rules for changes are in AGENTS.md. The only open question
+for the maintainer, the meaning of the priority ranges, moved to QA
+850d1d09-40af-480b-b716-33295a157159, 0.0063. The maintainer gives the go
+for the status `accepted`. The project conventions (tags, Kano, links) go
+into a DEC or SOP that Irene writes (task 41 of the project plan TSK
+f7468942-1f7e-4f56-ae74-a143c498b8e3).

@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-05T14:19:40.110+01:00'
+updated: '2026-12-05T18:29:55.068+01:00'
 version: 1.0.0
 ---
 
@@ -56,6 +56,21 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-05 17:30:00.000Z - Meeting with the maintainer prepared
+
+The maintainer meeting is on 2026-12-05. QA
+850d1d09-40af-480b-b716-33295a157159 has the agenda in its introduction
+and new questions 0.0063 (meaning of the priority), 0.0130 (accept the ten
+proposed DECs), 0.0140 (commit scope, task 15) and 0.0150 (review of PR
+#1). QA a3356be2-3423-4433-9ba8-435d2f9f1b7c is cancelled (see TSK
+f7468942-1f7e-4f56-ae74-a143c498b8e3, task 41). The maintainer gives the
+go for the status `accepted`; Irene reports it.
+
+Where to continue: Irene writes the answers into QA 850d1d09 during the
+meeting. After the meeting: write the answers in full sentences, set the
+accepted DECs to `accepted`, change the REQ levels after 0.0062, update
+the charter, the GOL and the task lists.
 
 ### 2026-12-05 13:20:00.000Z - GOL reviewed
 

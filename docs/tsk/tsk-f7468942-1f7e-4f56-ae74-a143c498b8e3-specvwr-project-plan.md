@@ -4,7 +4,7 @@ created: '2026-11-30T19:47:24.854+01:00'
 id: f7468942-1f7e-4f56-ae74-a143c498b8e3
 status: draft
 type: tsk
-updated: '2026-11-30T22:00:24.000+01:00'
+updated: '2026-12-05T18:29:52.623+01:00'
 version: 1.0.0
 ---
 
@@ -31,7 +31,7 @@ be normal project work, not extra scope. -->
 - [ ] Task 8 (P1; HK b4.1 to b4.4): Model the BA elicitation process as-is and to-be with SpecVwr in BPMN, with triggers, results, roles, tools and outputs
 - [ ] Task 39 (P1; HK a1.2, b4.1, b4.2): Observe the BA in a real SpecMgr session after an interview (shadowing) and record the observations
 - [ ] Task 40 (P1; HK a1.2, g2.5): Walk the BA and the maintainer through a screen mockup with a time jump ("imagine it is June 2027 …") and record the answers
-- [ ] Task 41 (P0; HK a1.7): Interview the maintainer about the requirements management rules (QA a3356be2-3423-4433-9ba8-435d2f9f1b7c), record the rules as a DEC or SOP and update the GOL, REQ and UC artifacts to match
+- [ ] Task 41 (P0; HK a1.7): Define the requirements management rules on the basis of the specmgr templates, record them as a DEC or SOP (the maintainer confirms the priority ranges, QA 850d1d09-40af-480b-b716-33295a157159, 0.0063) and update the GOL, REQ and UC artifacts to match
 - [ ] Task 9 (P0; HK a1.5, a1.7, g1.1, g1.4, g1.5): Turn the answered QA questions into REQ and UC artifacts with id, source, priority and criticality
 - [ ] Task 10 (P0; HK a1.6, g1.3, g1.7): Review the REQ and UC artifacts in a walkthrough with the maintainer and the BA, and record the findings
 - [ ] Task 11 (P0; HK a2.1 to a2.3): Compare HERMES, Scrum and Kanban for this project, select a process model, tailor it and record it as a DEC
@@ -66,6 +66,14 @@ be normal project work, not extra scope. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-05 17:30:00.000Z - Task 41 changed: rules instead of an interview
+
+Irene cancelled QA a3356be2-3423-4433-9ba8-435d2f9f1b7c (requirements
+management rules): the specmgr templates and schemas already define most
+attributes. Task 41 is now to define the rules and record them as a DEC
+or SOP; only the meaning of the priority ranges goes to the maintainer (QA
+850d1d09-40af-480b-b716-33295a157159, 0.0063).
 
 ### 2026-11-30 21:15:00.000Z - Charter review: incoming references and end of P4
 
