@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-11-30T22:20:00.000+01:00'
+updated: '2026-12-05T13:46:21.264+01:00'
 version: 1.0.0
 ---
 
@@ -75,7 +75,7 @@ Effort of the project lead and developer (estimate by Irene Hofstetter, 8 hours 
 | 2027-02-22 to 2027-06-11, P4 (16 weeks) | 2 | 32 | 256 |
 | Total | | about 59 | about 475 |
 
-Open (QA 0.0080): the maintainer confirms this budget; the effort of the stakeholders (interviews, reviews, acceptance); other costs (licences, AI model subscription, a Linux test computer) and who pays them.
+Open: the client (the superior of the project lead) approves this budget, because the client approves the working time (see Roles). Open (QA 0.0080): the effort of the stakeholders (interviews, reviews, acceptance); other costs (licences, AI model subscription, a Linux test computer) and who pays them.
 
 ## Quality
 
@@ -98,32 +98,51 @@ Open (QA 0.0080): the maintainer confirms this budget; the effort of the stakeho
 
 Open (QA 0.0110): other quality goals of the maintainer.
 
-## Roles (Suggestion)
+## Roles
 
 | Role | Person | Responsibilities |
 |---|---|---|
-| Client and product owner | specmgr maintainer (architect) | sets the goals and priorities, decides on scope changes, accepts the release |
+| Client | superior of the project lead (d-fens) | approves the working time of the project lead, decides on changes to the deadline or the effort |
+| Product owner | specmgr maintainer (architect) | sets the goals and priorities, decides on the scope within the available time, accepts the release |
 | Project lead and developer | Irene Hofstetter | plans, elicits and documents the requirements, designs, builds, tests and delivers SpecVwr, reports the progress |
 | Key user | business analyst | gives requirements, reviews prototypes and requirements, takes part in the acceptance |
 | Users | architects, testers | give feedback, use SpecVwr after the delivery |
 | Security advisor | CISO | gives the security requirements, reviews the security concept |
-| Reviewer | Open: a person other than the developer | approves each pull request (AGENTS.md) |
-| Code owner | Open (suggestion: the maintainer) | reviews changes to CI, justfile, gate scripts and decisions |
+| Reviewer | specmgr maintainer | approves each pull request (AGENTS.md); agreed to review PR #1 |
+| Code owner | specmgr maintainer | reviews changes to CI, justfile, gate scripts and decisions |
 | Maintainers after the project | d-fens employees | maintain SpecVwr after the handover (QA 7.0010) |
 
-Open (QA 0.0070 and 0.0090): who is the client for d-fens, who approves pull requests, who is the code owner.
+The client is the superior of the project lead because the superior approves the working time for SpecVwr. The maintainer is therefore the product owner, not the client.
+
+Open (QA 0.0070): the maintainer confirms the role of product owner. Open (QA 0.0090): a backup reviewer. The maintainer is product owner, reviewer and code owner; without a backup, each pull request in P2 waits for one person.
 
 ## Method
 
-Open: the process model is selected in task 11 of the project plan (comparison of HERMES, Scrum and Kanban, then tailoring). Open (QA 0.0120): does d-fens require a method?
+Provisional: a phase model with five phases (P0 initiation to P4 operation, similar to HERMES) and an iterative realisation in P2 (three iterations of two weeks, similar to Scrum: plan the iteration, build, review the result with the business analyst). The phases give fixed milestones for the deadline (see Time); the iterations give early feedback from the users.
+
+The final choice and the tailoring are task 11 of the project plan (comparison of HERMES, Scrum and Kanban, recorded as a DEC) by 2026-12-18. Open (QA 0.0120): does d-fens require a method?
 
 ## Communication
 
-Suggestion: a short progress report to the maintainer after each iteration and at each milestone. Open (QA 0.0100).
+| Receiver | What | Channel | When |
+|---|---|---|---|
+| Client (superior) | progress, used effort, risks for the deadline | short meeting or mail | at each milestone (see Time) |
+| Product owner (maintainer) | progress, open questions, decisions for review | short written report, pull requests, DEC artifacts | after each iteration and at each milestone |
+| Key user (business analyst) | requirements and prototypes for review, acceptance test | meeting or mail | requirements walkthrough in P0, end of each iteration, acceptance |
+| Security advisor (CISO) | security requirements, security concept | meeting or mail | interview in P0, review of the security concept, security review before the release |
+| Users (architects, testers) | release notes, user documentation | mail | at the release |
+
+Escalation: when the deadline is at risk, the project lead informs the product owner at once, with a proposal for the scope that is dropped (the deadline has priority over the scope, DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9). The product owner decides on the scope. When dropping scope is not sufficient and the deadline or the effort must change, the client decides.
+
+Open (QA 0.0100): the maintainer confirms the channel and the frequency.
 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-05 12:40:43.000Z - Block 3 reviewed (roles, method, communication)
+
+Reviewed by Irene Hofstetter. Roles: the superior of the project lead approves the working time and is the client; the maintainer is the product owner, the reviewer and the code owner (the maintainer agreed to review PR #1). The backup reviewer is a new open point in QA 0.0090. Method: provisional phase model with three iterations in P2; the final choice is task 11 of the project plan. Communication: receivers, channels, frequency and the escalation path are added. Cost: the client, not the maintainer, approves the budget; QA 0.0080 now asks the maintainer only for the stakeholder effort and the other costs.
 
 ### 2026-11-30 21:20:00.000Z - Block 2 reviewed (cost, quality)
 

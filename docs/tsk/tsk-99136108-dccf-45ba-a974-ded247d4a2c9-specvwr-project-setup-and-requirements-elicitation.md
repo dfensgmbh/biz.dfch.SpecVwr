@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-11-30T22:05:54.059+01:00'
+updated: '2026-12-05T13:46:24.711+01:00'
 version: 1.0.0
 ---
 
@@ -49,13 +49,34 @@ current state and where to continue. -->
 
 - [ ] Task 17: Turn the answered QA questions into goals, requirements and use cases (GOL, REQ, UC)
 
-- [ ] Task 18: Request the code owner as reviewer of PR #1 in GitHub (`gh pr edit 1 --add-reviewer <login>`), so that the review shows in the reviewer's queue
+- [x] Task 18: Request the code owner as reviewer of PR #1 in GitHub (`gh pr edit 1 --add-reviewer <login>`), so that the review shows in the reviewer's queue
 
 - [ ] Task 19: Add `scripts/render-diagrams.sh --check` as a CI gate (a `just` recipe and a CI job), so that a pull request with a missing or out-of-date diagram SVG fails; together with task 13 and task 24 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3)
 
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-05 12:40:43.000Z - Charter block 3 reviewed, task 18 done
+
+Irene reviewed block 3 of the project charter (TXT
+d7a57676-d5e3-48f2-88ba-c8673ad181af). Roles: her superior approves her
+working time and is the client; the maintainer is the product owner, the
+reviewer and the code owner. Method: provisional phase model (P0 to P4)
+with three iterations of two weeks in P2; the final choice stays task 11
+of the project plan. Communication: receivers, channels, frequency and the
+escalation path. QA 0.0070 and 0.0090 now ask the maintainer to confirm the
+product owner role and to name a backup reviewer.
+
+Task 18 done: the maintainer (GitHub `dfch`) is requested as reviewer of
+PR #1. Task 4 stays open until the approval and the merge.
+
+Where to continue: the charter is reviewed (all three blocks). Next, review
+the drafts with Irene: GOL, DEC, REQ (in groups), UC and the system
+context. Then prepare the meeting with the maintainer (QA 0.0070 to 0.0120,
+1.0080, QA a3356be2, the review of the DECs, QA 3.0060 and 1.0010). Irene
+gets the approval of the budget (charter section Cost) from her superior,
+the client. P0 ends on 2026-12-18.
 
 ### 2026-11-30 21:25:00.000Z - Project charter: block 2 reviewed, handover
 

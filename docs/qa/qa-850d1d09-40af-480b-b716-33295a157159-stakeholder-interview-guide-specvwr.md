@@ -4,7 +4,7 @@ created: '2026-11-22T17:12:51.304+01:00'
 id: 850d1d09-40af-480b-b716-33295a157159
 status: draft
 type: qa
-updated: '2026-11-30T22:00:24.000+01:00'
+updated: '2026-12-05T13:45:49.612+01:00'
 version: 1.0.0
 ---
 
@@ -160,30 +160,32 @@ The BA does not need SpecVwr that early; the BA needs it in early June
 
 <!-- Audience: M; project charter (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af) -->
 
-> **0.0070**: Maintainer: Who is the client of SpecVwr for d-fens, and who
-> decides on the scope, the priorities and the acceptance? Suggestion: you
-> as the client and product owner.
+> **0.0070**: Maintainer: The superior of the developer approves the
+> working time for SpecVwr and is therefore the client. Do you agree to be
+> the product owner, who decides on the scope, the priorities and the
+> acceptance?
 
 TODO: answer pending
 
 <!-- Audience: M; project charter -->
 
-> **0.0080**: Maintainer: How much effort (hours) is available for SpecVwr
-> until 2027-02-20 and until June 2027? Are there other costs, for example
-> licences, an AI model subscription or a Linux test computer, and who
-> pays them? Suggestion (project charter TXT
+> **0.0080**: Maintainer: How much time do you and the business analyst
+> plan for interviews, reviews and the acceptance? Are there other costs,
+> for example licences, an AI model subscription or a Linux test computer,
+> and who pays them? For information (project charter TXT
 > d7a57676-d5e3-48f2-88ba-c8673ad181af, section Cost): the developer works
 > 2 days per week, 3 days per week in December 2026; about 220 hours until
-> 2027-02-20 and 256 hours until 2027-06-11. How much time do you and the
-> business analyst plan for interviews, reviews and the acceptance?
+> 2027-02-20 and 256 hours until 2027-06-11. The client (the superior of
+> the developer) approves this effort.
 
 TODO: answer pending
 
 <!-- Audience: M; project charter -->
 
 > **0.0090**: Maintainer: Do you agree with the suggested roles in the
-> project charter (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af)? Who is the
-> second person who approves the pull requests, and who is the code owner?
+> project charter (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af)? You are
+> suggested as reviewer and code owner. Who reviews the pull requests when
+> you are not available (backup reviewer)?
 
 TODO: answer pending
 
