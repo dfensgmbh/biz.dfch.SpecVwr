@@ -39,6 +39,13 @@ Until the maintainer decides otherwise, a commit that belongs to no feature
   ignored by git and must never be committed. Add new entries at the top of
   its `## Updates` section: state what the AI did, what the user did or
   decided, and which files or artifacts are affected.
+- Make every chart and diagram with PlantUML (for example the system
+  context, sequence diagrams, BPMN-like process models and Gantt charts).
+  Do not use other tools or formats (no Mermaid, no hand-made images).
+  Images in the repository are SVG only; never commit PNG or other raster
+  images. An agent may render a temporary PNG preview to check a diagram,
+  but only in a temporary folder outside the repository, and must delete
+  it afterwards.
 - Diagrams are PlantUML blocks (` ```plantuml `) in the specmgr documents.
   Each block has a rendered SVG in `docs/img/`, made by
   `scripts/render-diagrams.sh` and linked below the block. Whenever you add,
