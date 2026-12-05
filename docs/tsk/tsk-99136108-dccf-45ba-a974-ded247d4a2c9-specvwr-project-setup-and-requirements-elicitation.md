@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-05T18:29:55.068+01:00'
+updated: '2026-12-05T18:36:29.426+01:00'
 version: 1.0.0
 ---
 
@@ -66,6 +66,9 @@ proposed DECs), 0.0140 (commit scope, task 15) and 0.0150 (review of PR
 #1). QA a3356be2-3423-4433-9ba8-435d2f9f1b7c is cancelled (see TSK
 f7468942-1f7e-4f56-ae74-a143c498b8e3, task 41). The maintainer gives the
 go for the status `accepted`; Irene reports it.
+
+All open items for the maintainer are also in GitHub issue #2 (assigned
+to the maintainer), with links to the questions, the DECs and PR #1.
 
 Where to continue: Irene writes the answers into QA 850d1d09 during the
 meeting. After the meeting: write the answers in full sentences, set the

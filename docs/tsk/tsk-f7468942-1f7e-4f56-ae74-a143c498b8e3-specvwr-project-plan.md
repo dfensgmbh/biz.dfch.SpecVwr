@@ -4,7 +4,7 @@ created: '2026-11-30T19:47:24.854+01:00'
 id: f7468942-1f7e-4f56-ae74-a143c498b8e3
 status: draft
 type: tsk
-updated: '2026-12-05T18:29:52.623+01:00'
+updated: '2026-12-05T18:59:04.388+01:00'
 version: 1.0.0
 ---
 
@@ -12,8 +12,8 @@ version: 1.0.0
 
 <!-- Project plan for SpecVwr from initiation to operation. Phases: P0
 initiation and elicitation (until 2026-12-18), P1 research and concept
-(2026-12-14 to 2027-01-08), P2 realisation in three two-week iterations
-(2027-01-11 to 2027-02-12), P3 delivery and acceptance (2027-02-15 to
+(2026-12-14 to 2027-01-01), P2 realisation in three two-week iterations
+(2027-01-04 to 2027-02-12), P3 delivery and acceptance (2027-02-15 to
 2027-02-20, fixed deadline with priority 1), P4 operation and support
 (2027-02-22 to 2027-06-11). Each task names the competencies (HK) of the
 Informatiker/-in EFZ 2021 validation, Applikationsentwicklung, for which it
@@ -66,6 +66,15 @@ be normal project work, not extra scope. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-05 17:50:00.000Z - Gantt chart
+
+The Gantt chart of this plan is in the section Time of the project charter
+(TXT d7a57676-d5e3-48f2-88ba-c8673ad181af). Change the chart when a phase,
+a milestone or the phase of a task changes.
+
+Decided by Irene: P2 starts on 2027-01-04 (one week earlier), so that the
+three iterations of two weeks fit until 2027-02-12. P1 ends on 2027-01-01.
 
 ### 2026-12-05 17:30:00.000Z - Task 41 changed: rules instead of an interview
 

@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-05T14:01:54.486+01:00'
+updated: '2026-12-05T18:59:01.056+01:00'
 version: 1.0.0
 ---
 
@@ -52,8 +52,8 @@ These conditions limit the solution; they are not goals.
 | Milestone | Date |
 |---|---|
 | Requirements reviewed (end of P0) | 2026-12-18 |
-| Concept and proof of concept (end of P1) | 2027-01-08 |
-| Three iterations of two weeks (P2) | 2027-01-11 to 2027-02-12 |
+| Concept and proof of concept (end of P1) | 2027-01-01 |
+| Three iterations of two weeks (P2) | 2027-01-04 to 2027-02-12 |
 | Release 1.0.0 accepted (P3) | 2027-02-20 (fixed) |
 | Operation and support (P4) | 2027-02-22 to 2027-06-11 |
 
@@ -62,6 +62,98 @@ P0 ends on 2026-12-18 only with the work that the concept needs: the CISO interv
 P4 lasts until 2027-06-11 because the business analyst needs SpecVwr in early June 2027 (QA 0.0061).
 
 Project plan: TSK f7468942-1f7e-4f56-ae74-a143c498b8e3.
+
+Gantt chart of the project plan. Each task is shown over its whole phase,
+because the plan gives only the phase of each task; the start and the
+duration of each task follow from the work breakdown (task 21 of the
+project plan).
+
+```plantuml
+@startgantt
+title SpecVwr Project Plan
+printscale weekly
+Project starts 2026-11-22
+today is 2026-12-05 and is colored in Orange
+
+-- P0 Initiation and elicitation --
+[P0 Initiation and elicitation] as [P0] starts 2026-11-22 and ends 2026-12-18
+[P0] is colored in SteelBlue
+[T1 Interviews: maintainer and BA] as [T1] starts 2026-11-22 and ends 2026-11-29
+[T1] is 100% completed
+[T3 CISO interview] as [T3] starts 2026-11-22 and ends 2026-12-18
+[T4 Project charter] as [T4] starts 2026-11-22 and ends 2026-12-18
+[T5 System context] as [T5] starts 2026-11-22 and ends 2026-12-18
+[T6 Goal conflicts as DEC] as [T6] starts 2026-11-22 and ends 2026-12-18
+[T41 Requirements management rules] as [T41] starts 2026-11-22 and ends 2026-12-18
+[T9 REQ and UC artifacts] as [T9] starts 2026-11-22 and ends 2026-12-18
+[T10 Requirements walkthrough] as [T10] starts 2026-11-22 and ends 2026-12-18
+[T11 Process model (DEC)] as [T11] starts 2026-11-22 and ends 2026-12-18
+[Maintainer meeting] happens 2026-12-05
+[Requirements reviewed (end of P0)] happens 2026-12-18
+
+-- P1 Research and concept --
+[P1 Research and concept] as [P1] starts 2026-12-14 and ends 2027-01-01
+[P1] is colored in SteelBlue
+[T2 Research OpenCode plugin API] as [T2] starts 2026-11-22 and ends 2026-11-29
+[T2] is 100% completed
+[T7 Personas] as [T7] starts 2026-12-14 and ends 2027-01-01
+[T8 BPMN as-is and to-be] as [T8] starts 2026-12-14 and ends 2027-01-01
+[T39 Shadowing of the BA] as [T39] starts 2026-12-14 and ends 2027-01-01
+[T40 Time jump with mockup] as [T40] starts 2026-12-14 and ends 2027-01-01
+[T12 Variants: reading the docs, TUI table] as [T12] starts 2026-12-14 and ends 2027-01-01
+[T13 Proof of concept] as [T13] starts 2026-12-14 and ends 2027-01-01
+[T14 Weighted scoring and DEC] as [T14] starts 2026-12-14 and ends 2027-01-01
+[T15 Analyse a docs folder] as [T15] starts 2026-12-14 and ends 2027-01-01
+[T16 Data model of the index] as [T16] starts 2026-12-14 and ends 2027-01-01
+[T17 Threat model and RSK] as [T17] starts 2026-12-14 and ends 2027-01-01
+[T18 Mockups and prototype] as [T18] starts 2026-12-14 and ends 2027-01-01
+[T19 Realisation concept] as [T19] starts 2026-12-14 and ends 2027-01-01
+[T20 Platform and deployment] as [T20] starts 2026-12-14 and ends 2027-01-01
+[T21 Work breakdown] as [T21] starts 2026-12-14 and ends 2027-01-01
+[T22 Present the concept] as [T22] starts 2026-12-14 and ends 2027-01-01
+[T23 Workstation and Linux test machine] as [T23] starts 2026-12-14 and ends 2027-01-01
+[Concept and proof of concept (end of P1)] happens 2027-01-01
+
+-- P2 Realisation --
+[P2 Realisation] as [P2] starts 2027-01-04 and ends 2027-02-12
+[P2] is colored in SteelBlue
+[Iteration 1] as [I1] starts 2027-01-04 and ends 2027-01-15
+[Iteration 2] as [I2] starts 2027-01-18 and ends 2027-01-29
+[Iteration 3] as [I3] starts 2027-02-01 and ends 2027-02-12
+[I1] is colored in LightSteelBlue
+[I2] is colored in LightSteelBlue
+[I3] is colored in LightSteelBlue
+[T24 CI pipeline and gates] as [T24] starts 2027-01-04 and ends 2027-02-12
+[T25 Test concept] as [T25] starts 2027-01-04 and ends 2027-02-12
+[T26 Server part] as [T26] starts 2027-01-04 and ends 2027-02-12
+[T27 TUI part] as [T27] starts 2027-01-04 and ends 2027-02-12
+[T28 Automated and performance tests] as [T28] starts 2027-01-04 and ends 2027-02-12
+[T29 Iteration reviews] as [T29] starts 2027-01-04 and ends 2027-02-12
+[T30 Changes to the concept] as [T30] starts 2027-01-04 and ends 2027-02-12
+[T31 Package and version] as [T31] starts 2027-01-04 and ends 2027-02-12
+
+-- P3 Delivery and acceptance --
+[P3 Delivery and acceptance] as [P3] starts 2027-02-15 and ends 2027-02-20
+[P3] is colored in SteelBlue
+[T32 Security review] as [T32] starts 2027-02-15 and ends 2027-02-20
+[T33 Deliver release 1.0.0] as [T33] starts 2027-02-15 and ends 2027-02-20
+[T34 Training for the BA] as [T34] starts 2027-02-15 and ends 2027-02-20
+[T35 Acceptance test] as [T35] starts 2027-02-15 and ends 2027-02-20
+[Release 1.0.0 accepted (fixed)] happens 2027-02-20
+
+-- P4 Operation and support --
+[P4 Operation and support] as [P4] starts 2027-02-22 and ends 2027-06-11
+[P4] is colored in SteelBlue
+[T36 Monitor dependencies] as [T36] starts 2027-02-22 and ends 2027-06-11
+[T37 Support] as [T37] starts 2027-02-22 and ends 2027-06-11
+[T38 Advice on classified docs] as [T38] starts 2027-02-22 and ends 2027-06-11
+[End of operation and support] happens 2027-06-11
+@endgantt
+```
+
+Rendered image (generated from the block above with `scripts/render-diagrams.sh`; do not edit it by hand, render it again after each change of the block):
+
+![Gantt chart of the SpecVwr project plan](../img/txt-d7a57676-d5e3-48f2-88ba-c8673ad181af-specvwr-project-charter.svg)
 
 ## Cost
 
@@ -139,6 +231,10 @@ Open (QA 0.0100): the maintainer confirms the channel and the frequency.
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-05 17:50:00.000Z - Gantt chart added
+
+A Gantt chart of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) is in the section Time, as a PlantUML block with a rendered SVG. Each task is shown over its whole phase; the dates of each task follow from the work breakdown (task 21). The chart showed that three iterations of two weeks did not fit into P2 (2027-01-11 to 2027-02-12, five weeks). Decided by Irene Hofstetter: P2 starts one week earlier, on 2027-01-04; P1 ends on 2027-01-01 and is one week shorter.
 
 ### 2026-12-05 12:40:43.000Z - Block 3 reviewed (roles, method, communication)
 
