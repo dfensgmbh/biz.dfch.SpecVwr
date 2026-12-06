@@ -4,7 +4,7 @@ created: '2026-12-06T13:14:03.331+01:00'
 id: 60951a8f-b40d-4bd5-b84b-7d57ca92eb8c
 status: draft
 type: txt
-updated: '2026-12-06T13:19:30.804+01:00'
+updated: '2026-12-06T13:23:44.064+01:00'
 version: 1.0.0
 ---
 
@@ -51,7 +51,9 @@ Open P0 tasks of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): ta
 
 | | Hours this week | Hours since the start | Budget until the release |
 |---|---|---|---|
-| Project lead | TODO | TODO | about 220 h |
+| Project lead | 4 h | not recorded before this week | about 220 h |
+
+From this report on, the hours are recorded every week, so that the estimate and the actual effort can be compared.
 
 ## Risks and Issues
 
@@ -78,4 +80,4 @@ Open P0 tasks of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): ta
 
 ### 2026-12-06 13:30:00.000Z - Created
 
-Draft of the first weekly report. The project lead fills in the effort and checks the content before the GitHub issue is created.
+Draft of the first weekly report. The project lead checked the content and gave the effort (4 h this week); the GitHub issue for the product owner is created.
