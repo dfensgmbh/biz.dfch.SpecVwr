@@ -4,7 +4,7 @@ created: '2026-11-30T19:47:24.854+01:00'
 id: f7468942-1f7e-4f56-ae74-a143c498b8e3
 status: draft
 type: tsk
-updated: '2026-12-05T18:59:04.388+01:00'
+updated: '2026-12-06T13:05:40.834+01:00'
 version: 1.0.0
 ---
 
@@ -31,23 +31,23 @@ be normal project work, not extra scope. -->
 - [ ] Task 8 (P1; HK b4.1 to b4.4): Model the BA elicitation process as-is and to-be with SpecVwr in BPMN, with triggers, results, roles, tools and outputs
 - [ ] Task 39 (P1; HK a1.2, b4.1, b4.2): Observe the BA in a real SpecMgr session after an interview (shadowing) and record the observations
 - [ ] Task 40 (P1; HK a1.2, g2.5): Walk the BA and the maintainer through a screen mockup with a time jump ("imagine it is June 2027 …") and record the answers
-- [ ] Task 41 (P0; HK a1.7): Define the requirements management rules on the basis of the specmgr templates, record them as a DEC or SOP (the maintainer confirms the priority ranges, QA 850d1d09-40af-480b-b716-33295a157159, 0.0063) and update the GOL, REQ and UC artifacts to match
+- [ ] Task 41 (P0; HK a1.7): Define the requirements management rules on the basis of the specmgr templates, record them as a DEC or SOP (the level decides whether a requirement is in the first version, the priority does not; QA 850d1d09-40af-480b-b716-33295a157159, 0.0063) and update the GOL, REQ and UC artifacts to match
 - [ ] Task 9 (P0; HK a1.5, a1.7, g1.1, g1.4, g1.5): Turn the answered QA questions into REQ and UC artifacts with id, source, priority and criticality
 - [ ] Task 10 (P0; HK a1.6, g1.3, g1.7): Review the REQ and UC artifacts in a walkthrough with the maintainer and the BA, and record the findings
-- [ ] Task 11 (P0; HK a2.1 to a2.3): Compare HERMES, Scrum and Kanban for this project, select a process model, tailor it and record it as a DEC
-- [ ] Task 12 (P1; HK a3.3, a3.4, g4.1): Compare the variants for reading the docs (parse the Markdown files or start the SpecMgr MCP server as a child process) and for the TUI table, with potentials and risks
-- [ ] Task 13 (P1; HK a3.5, g4.5): Build a proof of concept: a minimal OpenCode v2 plugin that reads the docs in its server part and gives them to its TUI part through RPC, on Windows and Linux
+- [x] Task 11 (P0; HK a2.1 to a2.3): Compare HERMES, Scrum and Kanban for this project, select a process model, tailor it and record it as a DEC (DEC d1e56d63-ef11-4b24-b226-8b2be1047175, accepted 2026-12-06)
+- [ ] Task 12 (P1; HK a3.3, a3.4, g4.1): Compare the variants for reading the docs (parse the Markdown files or call the specmgr CLI; a second SpecMgr instance is not permitted, QA 3.0060) and for the TUI table, with potentials and risks
+- [ ] Task 13 (P1; HK a3.5, g4.5): Build a proof of concept (spike): a minimal OpenCode v2 plugin that reads the docs in its server part and gives them to its TUI part through RPC, on Windows and Linux; measure both variants of task 12 and the search for UUIDs in the free text with some thousand docs (QA 1.0010, 3.0060)
 - [ ] Task 14 (P1; HK g4.2, g4.3): Make a weighted scoring (Nutzwertanalyse) of the variants with the maintainer and record the decision as a DEC (TSK 99136108 task 16)
 - [ ] Task 15 (P1; HK c1.1 to c1.4, c4.1 to c4.5): Analyse a real SpecMgr docs folder: types, references, languages, invalid artifacts and missing references
 - [ ] Task 16 (P1; HK c1.5 to c1.7, c2.1): Define the data model of the docs index (artifacts, references, language variants) and select where the index is kept
 - [ ] Task 17 (P1; HK g3.1 to g3.5, c3.2 to c3.4): Make a threat model with OWASP sources, record the risks as RSK artifacts, update the REQ artifacts and review them with the maintainer
 - [ ] Task 18 (P1; HK g2.1 to g2.5): Make UI mockups and a clickable prototype of the table and the artifact view, review them with the BA and record the changes
-- [ ] Task 19 (P1; HK g4.4, h1.2, h1.3): Write the realisation concept with the layer model (TUI part, RPC, server part, docs index, file system)
+- [ ] Task 19 (P1; HK g4.4, h1.2, h1.3): Write the realisation concept with the layer model (TUI part, RPC, server part, docs index, file system) and the architecture model with the seven viewpoints of Rozanski and Woods in the Structurizr DSL (REQ 37f868d0-a671-4a02-8316-0a46c52b3007)
 - [ ] Task 20 (P1; HK h1.4 to h1.6, h2.1 to h2.4): Define the platform, the integration and deployment practices and the artifact management (npm package or local plugin folder for offline environments), and review them in the team
-- [ ] Task 21 (P1; HK a4.1 to a4.5, g1.6): Make the work breakdown with estimates, types, dependencies, milestones and iteration goals
+- [ ] Task 21 (P1; HK a4.1 to a4.5, g1.6): Make the work breakdown with estimates, types, dependencies, milestones and iteration goals, and define how the priority of the requirements sets the order of the work (QA 0.0063)
 - [ ] Task 22 (P1; HK a5.1 to a5.4): Present the variants and the concept to the maintainer and the BA
 - [ ] Task 23 (P1; HK b1.1 to b1.5, g5.1): Set up the development workstation and a Linux test machine, and record the setup
-- [ ] Task 24 (P2; HK h3.1, h3.2, g5.5): Set up the CI pipeline with just recipes and the selected gates (TSK 99136108 task 13)
+- [ ] Task 24 (P2; HK h3.1, h3.2, g5.5): Set up the CI pipeline with just recipes and the selected gates (QA 7.0010: all gates of biz.dfch.SpecMgrDemo except Java, plus the diagram check, 99 % line coverage); the gates are active from the start of P2, so prepare them at the end of P1
 - [ ] Task 25 (P2; HK g6.1 to g6.4): Write the test concept: test environment, test types, test cases from the UC artifacts with expected results
 - [ ] Task 26 (P2; HK g5.2, g5.4, g5.6): Implement the server part: read the docs, build the index, provide the RPC methods, show warnings for invalid artifacts
 - [ ] Task 27 (P2; HK g2.6, g5.3, g5.4): Implement the TUI part: table with filter, search, sort, paging, clickable references in both directions (incoming references: REQ d3310bd9-8c77-48d1-9073-6b05127dfb62), languages, artifact view and copy of the UUID, keyboard-only
@@ -66,6 +66,19 @@ be normal project work, not extra scope. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-06 12:00:00.000Z - Maintainer meeting carried over
+
+Task 11 is done (DEC d1e56d63-ef11-4b24-b226-8b2be1047175, accepted).
+Tasks 12 and 13 compare parsing the Markdown files with calling the
+specmgr CLI and measure the search for UUIDs in the free text. Task 19
+includes the architecture model (Rozanski and Woods, Structurizr). Task 21
+defines how the priority orders the work. Task 24: all gates are active
+from the start of P2. New quality requirements: REQ
+5d94e14a-5632-4d7b-ad14-eb27b06bf24c (99 % line coverage), REQ
+37f868d0-a671-4a02-8316-0a46c52b3007 (architecture model). Risks: RSK
+4d714447-4ab2-484f-9d81-995a01ad2046 (only one reviewer, accepted), RSK
+77136291-c264-4a44-9e09-e00e7d3a711f (no scope buffer).
 
 ### 2026-12-05 17:50:00.000Z - Gantt chart
 

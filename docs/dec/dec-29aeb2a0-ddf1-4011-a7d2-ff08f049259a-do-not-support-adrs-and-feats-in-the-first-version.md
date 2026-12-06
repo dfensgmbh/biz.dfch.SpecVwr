@@ -2,9 +2,9 @@
 classification: null
 created: '2026-11-30T20:01:57.680+01:00'
 id: 29aeb2a0-ddf1-4011-a7d2-ff08f049259a
-status: proposed
+status: accepted
 type: dec
-updated: '2026-11-30T20:02:15.240+01:00'
+updated: '2026-12-06T13:00:39.606+01:00'
 version: 1.0.0
 ---
 
@@ -28,8 +28,9 @@ FEATs.
 
 ## Decision Outcome
 
-SpecVwr does not support ADRs. The first version does not support FEATs.
-SpecVwr reads only `SPECMGR_DOCS_DIR` (default `docs`).
+SpecVwr does not support ADRs. The first version does not support FEATs
+and SYSRSs (QA 850d1d09-40af-480b-b716-33295a157159, 1.0010). SpecVwr
+reads only `SPECMGR_DOCS_DIR` (default `docs`).
 
 ### Consequences
 
@@ -78,6 +79,14 @@ cannot be followed.
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-06 12:00:00.000Z - Accepted with SYSRS
+
+Accepted by the product owner (the maintainer) in the meeting of
+2026-12-06 (QA 850d1d09-40af-480b-b716-33295a157159, 0.0130), with a
+change: the first version also does not support SYSRSs (1.0010). The
+title still names only ADRs and FEATs, so that the references to this
+decision stay valid.
 
 ### 2026-11-30 19:00:00.000Z - Created
 

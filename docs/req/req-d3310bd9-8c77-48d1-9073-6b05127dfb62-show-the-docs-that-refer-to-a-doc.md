@@ -4,7 +4,7 @@ created: '2026-11-30T22:00:24.000+01:00'
 id: d3310bd9-8c77-48d1-9073-6b05127dfb62
 status: draft
 type: req
-updated: '2026-11-30T22:00:24.000+01:00'
+updated: '2026-12-06T13:01:25.501+01:00'
 version: 1.0.0
 ---
 
@@ -19,6 +19,9 @@ see how they relate to the existing ones. The outgoing references of a doc
 are shown by REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994; this requirement
 adds the other direction, for example all decisions and requirements that
 refer to a goal.
+
+A reference is a structured reference or the UUID of the doc in the free
+text of another doc (QA 850d1d09-40af-480b-b716-33295a157159, 1.0010).
 
 The incoming references show which docs are impacted when a doc changes.
 This is one of the main reasons for SpecVwr, so the requirement is in the
@@ -62,5 +65,6 @@ Review of the project charter by Irene Hofstetter on 2026-11-30, from GOL b81c9c
 
 2026-11-30: Irene Hofstetter put the incoming references in the scope of
 the first version (review of the project charter TXT
-d7a57676-d5e3-48f2-88ba-c8673ad181af). Open: the maintainer confirms this
-scope change (QA 850d1d09-40af-480b-b716-33295a157159, 1.0080).
+d7a57676-d5e3-48f2-88ba-c8673ad181af). 2026-12-06: the maintainer
+confirmed it; the incoming references are part of the acceptance criteria
+(QA 850d1d09-40af-480b-b716-33295a157159, 1.0080).

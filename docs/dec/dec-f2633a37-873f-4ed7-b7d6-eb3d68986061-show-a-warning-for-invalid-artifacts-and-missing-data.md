@@ -2,9 +2,9 @@
 classification: null
 created: '2026-11-30T20:01:58.310+01:00'
 id: f2633a37-873f-4ed7-b7d6-eb3d68986061
-status: proposed
+status: accepted
 type: dec
-updated: '2026-11-30T20:02:15.564+01:00'
+updated: '2026-12-06T13:00:40.808+01:00'
 version: 1.0.0
 ---
 
@@ -90,6 +90,11 @@ Pro: none. Con: an incomplete view can cause wrong decisions.
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-06 12:00:00.000Z - Accepted
+
+Accepted by the product owner (the maintainer) in the meeting of
+2026-12-06 (QA 850d1d09-40af-480b-b716-33295a157159, 0.0130).
 
 ### 2026-11-30 19:00:00.000Z - Created
 

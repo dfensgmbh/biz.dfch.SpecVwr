@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-06T12:15:00.000+01:00'
 id: d1e56d63-ef11-4b24-b226-8b2be1047175
-status: proposed
+status: accepted
 type: dec
-updated: '2026-12-06T12:15:00.000+01:00'
+updated: '2026-12-06T13:00:40.974+01:00'
 version: 1.0.0
 ---
 
@@ -66,9 +66,8 @@ Information.
 ### Confirmation
 
 The maintainer agreed to the method and its reasons on 2026-12-06 (QA
-850d1d09-40af-480b-b716-33295a157159, 0.0120). Open: the developer reviews
-the tailoring, and the product owner confirms it; then the status changes
-to accepted.
+850d1d09-40af-480b-b716-33295a157159, 0.0120). The product owner accepted
+the tailoring as written on 2026-12-06 (0.0130).
 
 ## Roles and Responsibilities
 
@@ -161,6 +160,12 @@ Tailoring (proposal):
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-06 12:00:00.000Z - Accepted
+
+The product owner (the maintainer) accepted the method and the tailoring
+as written in the meeting of 2026-12-06 (QA
+850d1d09-40af-480b-b716-33295a157159, 0.0120 and 0.0130).
 
 ### 2026-12-06 11:15:00.000Z - Created
 

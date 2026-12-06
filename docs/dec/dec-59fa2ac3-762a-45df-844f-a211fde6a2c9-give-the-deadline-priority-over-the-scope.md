@@ -2,9 +2,9 @@
 classification: null
 created: '2026-11-30T20:01:57.061+01:00'
 id: 59fa2ac3-762a-45df-844f-a211fde6a2c9
-status: proposed
+status: accepted
 type: dec
-updated: '2026-11-30T20:02:14.907+01:00'
+updated: '2026-12-06T13:00:40.243+01:00'
 version: 1.0.0
 ---
 
@@ -89,6 +89,16 @@ the maintainer; the risk of a late project grows.
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-06 12:00:00.000Z - Accepted
+
+Accepted by the product owner (the maintainer) in the meeting of
+2026-12-06 (QA 850d1d09-40af-480b-b716-33295a157159, 0.0130). All
+requirements stay MUST (0.0062), so no scope is dropped in advance. When
+the deadline is at risk, the product owner decides at that time what is
+dropped or whether the deadline moves; the project lead informs the
+product owner at once (project charter TXT
+d7a57676-d5e3-48f2-88ba-c8673ad181af, section Communication).
 
 ### 2026-11-30 19:00:00.000Z - Created
 

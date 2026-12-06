@@ -2,9 +2,9 @@
 classification: null
 created: '2026-11-30T20:01:57.878+01:00'
 id: d3449452-ae91-4f67-b9c8-821a92985add
-status: proposed
+status: accepted
 type: dec
-updated: '2026-11-30T20:02:15.342+01:00'
+updated: '2026-12-06T13:00:40.644+01:00'
 version: 1.0.0
 ---
 
@@ -83,6 +83,11 @@ each new type needs a release.
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-06 12:00:00.000Z - Accepted
+
+Accepted by the product owner (the maintainer) in the meeting of
+2026-12-06 (QA 850d1d09-40af-480b-b716-33295a157159, 0.0130).
 
 ### 2026-11-30 19:00:00.000Z - Created
 

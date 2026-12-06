@@ -4,7 +4,7 @@ created: '2026-11-22T17:12:51.304+01:00'
 id: 850d1d09-40af-480b-b716-33295a157159
 status: draft
 type: qa
-updated: '2026-12-06T12:56:15.391+01:00'
+updated: '2026-12-06T13:05:36.847+01:00'
 version: 1.0.0
 ---
 
@@ -34,7 +34,7 @@ Interviewer: Irene Hofstetter. Dates:
 
 - Maintainer: 2026-11-22 (answers recorded); follow-up questions open.
 - Users: a business analyst on 2026-11-29 (answers recorded).
-- Maintainer: 2026-12-05, open questions (see the agenda below).
+- Maintainer: meeting on 2026-12-06 (answers recorded; agenda below).
 - CISO: TODO (questions 6.0040 to 6.0140).
 
 Agenda of the maintainer meeting on 2026-12-05, sorted by priority. Blocks

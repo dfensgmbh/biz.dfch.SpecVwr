@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-05T19:08:59.397+01:00'
+updated: '2026-12-06T13:03:30.180+01:00'
 version: 1.0.0
 ---
 
@@ -167,13 +167,25 @@ Effort of the project lead and developer (estimate by Irene Hofstetter, 8 hours 
 | 2027-02-22 to 2027-06-11, P4 (16 weeks) | 2 | 32 | 256 |
 | Total | | about 59 | about 475 |
 
-The client (the superior of the project lead) approved this budget on 2026-12-05. Open (QA 0.0080): the effort of the stakeholders (interviews, reviews, acceptance); other costs (licences, AI model subscription, a Linux test computer) and who pays them.
+The client (the superior of the project lead) approved this budget on 2026-12-05.
+
+Effort of all roles (estimate of the project lead from the tasks of the project plan; confirmed by the client on 2026-12-06, QA 0.0080):
+
+| Role | Until the release (P0 to P3) | P4 | Total |
+|---|---|---|---|
+| Project lead and developer | about 220 h | 256 h | about 475 h |
+| Maintainer (product owner, reviewer, code owner) | about 40 h | about 16 h | about 56 h |
+| Business analyst (key user) | about 14 h | about 8 h | about 22 h |
+| CISO (security advisor) | about 3.5 h | none | about 3.5 h |
+| Total | about 278 h | about 280 h | about 557 h |
+
+Other costs: none. The equipment (for example a Linux test computer) and the subscriptions are available (QA 0.0080).
 
 ## Quality
 
 ### Product
 
-- The acceptance criteria of the first version: a user can search, filter and sort the docs, follow the references between them (QA 1.0070), and see the docs that refer to a doc (REQ d3310bd9-8c77-48d1-9073-6b05127dfb62; the maintainer confirms in QA 1.0080).
+- The acceptance criteria of the first version: a user can search, filter and sort the docs, follow the references between them (QA 1.0070), and see the docs that refer to a doc (REQ d3310bd9-8c77-48d1-9073-6b05127dfb62; confirmed in QA 1.0080).
 - The measurable criteria of GOL b81c9c0c-8f80-4265-b117-971533c5abb0 and GOL fcb3a8e1-db52-455e-94c1-33b4c359c0a9.
 - The load-time limits (REQ 316a93c5-4a82-4ebf-8937-36d731c36924, REQ a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e).
 - All functions work with the keyboard only (REQ 9cd9aa50-cce0-443a-9399-2fbb57b739f7).
@@ -187,8 +199,10 @@ The client (the superior of the project lead) approved this budget on 2026-12-05
 - A test concept with test cases from the use cases (task 25 of the project plan).
 - A security review of the implementation against the security concept before the release (task 32).
 - An acceptance test with a written record (task 35).
+- Unit tests with at least 99 % line coverage (REQ 5d94e14a-5632-4d7b-ad14-eb27b06bf24c).
+- An architecture model with all seven viewpoints of Rozanski and Woods, as a C4 model in the Structurizr DSL (REQ 37f868d0-a671-4a02-8316-0a46c52b3007).
 
-Open (QA 0.0110): other quality goals of the maintainer.
+The maintainer confirmed these quality goals on 2026-12-06 (QA 0.0110).
 
 ## Roles
 
@@ -206,31 +220,31 @@ Open (QA 0.0110): other quality goals of the maintainer.
 
 The client is the superior of the project lead because the superior approves the working time for SpecVwr. The maintainer is therefore the product owner, not the client.
 
-Open (QA 0.0070): the maintainer confirms the role of product owner. Open (QA 0.0090): a backup reviewer. The maintainer is product owner, reviewer and code owner; without a backup, each pull request in P2 waits for one person.
+The maintainer confirmed the role of product owner on 2026-12-06 (QA 0.0070). There is no backup reviewer (QA 0.0090): each pull request waits for the maintainer. The product owner accepts this risk (RSK 4d714447-4ab2-484f-9d81-995a01ad2046, strategy accept).
 
 ## Method
 
-Provisional: a phase model with five phases (P0 initiation to P4 operation, similar to HERMES) and an iterative realisation in P2 (three iterations of two weeks, similar to Scrum: plan the iteration, build, review the result with the business analyst). The phases give fixed milestones for the deadline (see Time); the iterations give early feedback from the users.
-
-The final choice and the tailoring are task 11 of the project plan (comparison of HERMES, Scrum and Kanban, recorded as a DEC) by 2026-12-18. Open (QA 0.0120): does d-fens require a method?
+HERMES 2022 as the frame (phases P0 to P4 with milestones, see Time) with three Scrum-style iterations of two weeks in P2 (DEC d1e56d63-ef11-4b24-b226-8b2be1047175, accepted on 2026-12-06). d-fens does not require a method; the project chose its own (QA 0.0120). The phases give fixed milestones for the deadline; the iterations give early feedback from the users and let the requirements change between the iterations. The tailoring (roles, no daily stand-up, written retrospective, definition of done, weekly reports) is in the DEC.
 
 ## Communication
 
 | Receiver | What | Channel | When |
 |---|---|---|---|
 | Client (superior) | progress, used effort, risks for the deadline | short meeting or mail | at each milestone (see Time) |
-| Product owner (maintainer) | progress, open questions, decisions for review | short written report, pull requests, DEC artifacts | after each iteration and at each milestone |
+| Product owner (maintainer) | progress, open questions, decisions for review | weekly report as a SpecMgr TXT document, with a GitHub issue that links to the TXT and is assigned to the product owner; pull requests; DEC artifacts | every week (QA 0.0100) |
 | Key user (business analyst) | requirements and prototypes for review, acceptance test | meeting or mail | requirements walkthrough in P0, end of each iteration, acceptance |
 | Security advisor (CISO) | security requirements, security concept | meeting or mail | interview in P0, review of the security concept, security review before the release |
 | Users (architects, testers) | release notes, user documentation | mail | at the release |
 
-Escalation: when the deadline is at risk, the project lead informs the product owner at once, with a proposal for the scope that is dropped (the deadline has priority over the scope, DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9). The product owner decides on the scope. When dropping scope is not sufficient and the deadline or the effort must change, the client decides.
-
-Open (QA 0.0100): the maintainer confirms the channel and the frequency.
+Escalation: when the deadline is at risk, the project lead informs the product owner at once, with a proposal for the scope that is dropped (the deadline has priority over the scope, DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9). All requirements are MUST (QA 0.0062), so no scope is dropped in advance; the product owner decides at that time what is dropped or whether the deadline moves. When the effort must change, the client decides.
 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-06 12:00:00.000Z - Maintainer meeting carried over
+
+From the meeting of 2026-12-06 (QA 850d1d09-40af-480b-b716-33295a157159): Cost has the effort of all roles, confirmed by the client, and no other costs; Quality has 99 % line coverage and the architecture model (Rozanski and Woods, Structurizr); Roles: the maintainer is product owner, no backup reviewer (risk accepted); Method is final (DEC d1e56d63-ef11-4b24-b226-8b2be1047175); Communication has the weekly report; the escalation reflects that all requirements stay MUST.
 
 ### 2026-12-05 18:10:00.000Z - Budget approved
 

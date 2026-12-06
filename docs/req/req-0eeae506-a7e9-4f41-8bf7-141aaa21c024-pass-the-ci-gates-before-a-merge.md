@@ -4,7 +4,7 @@ created: '2026-11-30T20:09:57.350+01:00'
 id: 0eeae506-a7e9-4f41-8bf7-141aaa21c024
 status: draft
 type: req
-updated: '2026-11-30T20:09:57.350+01:00'
+updated: '2026-12-06T13:01:47.781+01:00'
 version: 1.0.0
 ---
 
@@ -17,10 +17,15 @@ Each pull request to dev or main MUST pass the CI gates and MUST have the approv
 The rules are the same as in biz.dfch.SpecMgrDemo: each CI job runs one
 just recipe, each action is pinned to a full commit SHA, and CODEOWNERS
 protects the CI configuration, the justfile, the gate scripts and the
-decisions. Gates: valid specmgr docs, Conventional Commits with the feature
-number as scope, permitted licences (SBOM), lint, unit tests, end-to-end
-tests with an accessibility check, mutation tests, architecture tests,
-traceability, and scans for vulnerabilities, secrets and workflows.
+decisions. Gates for SpecVwr (QA 850d1d09-40af-480b-b716-33295a157159,
+7.0010): valid specmgr docs, Conventional Commits (feature number as
+scope; no scope for commits that belong to no feature, 0.0140), permitted
+licences (SBOM), lint, unit tests with 99 % line coverage (0.0110),
+end-to-end tests that check that all functions work with the keyboard
+only, mutation tests, architecture tests, traceability, scans for
+vulnerabilities, secrets and workflows, and `scripts/render-diagrams.sh
+--check`. The gates for the Java backend of biz.dfch.SpecMgrDemo do not
+apply.
 
 ## Characteristics
 
@@ -52,5 +57,7 @@ QA 850d1d09-40af-480b-b716-33295a157159, 7.0010 (maintainer)
 
 ## Notes
 
-Open: which SpecMgrDemo gates apply to SpecVwr (TSK
-99136108-dccf-45ba-a974-ded247d4a2c9, task 13).
+2026-12-06: the maintainer selected the gates (QA
+850d1d09-40af-480b-b716-33295a157159, 7.0010): all gates of
+biz.dfch.SpecMgrDemo except the Java gates, plus the diagram check, from
+the start of P2; not introduced step by step.

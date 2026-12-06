@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-05T19:09:01.211+01:00'
+updated: '2026-12-06T13:05:15.208+01:00'
 version: 1.0.0
 ---
 
@@ -35,17 +35,17 @@ current state and where to continue. -->
 
 - [x] Task 10: Add the missing entries to the local AI usage log
 
-- [ ] Task 11: Get the maintainer's answers to the follow-up questions in the QA (1.0060, 1.0070, 1.0080, 2.0030, 3.0050, 3.0060, 4.0030, 5.0020, 5.0030, 6.0030)
+- [x] Task 11: Get the maintainer's answers to the follow-up questions in the QA (1.0060, 1.0070, 1.0080, 2.0030, 3.0050, 3.0060, 4.0030, 5.0020, 5.0030, 6.0030)
 
 - [x] Task 12: Confirm whether an OpenCode plugin can call MCP tools, in the OpenCode source code or with the OpenCode maintainers (TODO in QA 1.0040)
 
-- [ ] Task 13: Select the SpecMgrDemo CI gates that apply to SpecVwr (TODO in QA 7.0010)
+- [x] Task 13: Select the SpecMgrDemo CI gates that apply to SpecVwr (TODO in QA 7.0010)
 
-- [ ] Task 14: Confirm the delivery as an npm package built with the OpenCode plugin API (TODO in QA 7.0020)
+- [x] Task 14: Confirm the delivery as an npm package built with the OpenCode plugin API (TODO in QA 7.0020)
 
-- [ ] Task 15: Confirm with the maintainer the commit scope for commits that belong to no feature (AGENTS.md uses no scope until then)
+- [x] Task 15: Confirm with the maintainer the commit scope for commits that belong to no feature (AGENTS.md uses no scope until then)
 
-- [ ] Task 16: Record how SpecVwr reads the docs (Markdown files or SpecMgr MCP server) as a decision (DEC), after tasks 11 and 12
+- [ ] Task 16: Record how SpecVwr reads the docs (Markdown files or specmgr CLI) as a decision (DEC d2b567df-ca4d-499b-b1c5-b9420659df25), after the proof of concept (tasks 12 to 14 of the project plan)
 
 - [ ] Task 17: Turn the answered QA questions into goals, requirements and use cases (GOL, REQ, UC)
 
@@ -53,9 +53,45 @@ current state and where to continue. -->
 
 - [ ] Task 19: Add `scripts/render-diagrams.sh --check` as a CI gate (a `just` recipe and a CI job), so that a pull request with a missing or out-of-date diagram SVG fails; together with task 13 and task 24 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3)
 
+- [ ] Task 20: Make a template for the weekly report (specmgr TXT) and write the first report with a GitHub issue assigned to the product owner (QA 0.0100, AGENTS.md)
+
+- [ ] Task 21: Update the system context (TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d) after the proof of concept and review it with the maintainer (decided on 2026-12-06)
+
+- [ ] Task 22: The product owner confirms the probability and impact of RSK 4d714447-4ab2-484f-9d81-995a01ad2046 and RSK 77136291-c264-4a44-9e09-e00e7d3a711f
+
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-06 12:30:00.000Z - Maintainer meeting held and carried over
+
+Irene held the meeting with the maintainer on 2026-12-06; the answers are
+in QA 850d1d09-40af-480b-b716-33295a157159 (commit 6d45078). Carried over:
+
+- DECs: eleven decisions accepted (including DEC
+  d1e56d63-ef11-4b24-b226-8b2be1047175, the process model, and DEC
+  29aeb2a0-ddf1-4011-a7d2-ff08f049259a with SYSRS); DEC
+  d2b567df-ca4d-499b-b1c5-b9420659df25 stays draft until the proof of
+  concept (no second SpecMgr instance; specmgr CLI calls are acceptable).
+- REQs: types without ADR, FEAT and SYSRS (REQ 12682c70, title and file
+  renamed); references are structured references and UUIDs in the free
+  text (REQ 9e0ff2f5, d3310bd9); public npm package (REQ 4234b4d7); the
+  CI gates (REQ 0eeae506); new REQ 5d94e14a (99 % line coverage) and REQ
+  37f868d0 (architecture model, Rozanski and Woods, Structurizr). All
+  requirements stay MUST (0.0062).
+- Charter: effort of all roles (confirmed by the client), no other costs,
+  quality goals, product owner, no backup reviewer, method final, weekly
+  report, escalation.
+- GOL d637f63d, b81c9c0c, fcb3a8e1 updated. New RSK 4d714447 (only one
+  reviewer, accepted) and RSK 77136291 (no scope buffer).
+- AGENTS.md: commit scope, weekly report, Structurizr exception.
+- Tasks 11, 13, 14 and 15 are done; new tasks 20 to 22.
+
+Where to continue: the weekly report (task 20, the first one this week);
+the maintainer reviews PR #1 until 2026-12-11 (task 4); review the REQs
+and UCs with Irene (task 17), then the requirements walkthrough (task 10
+of the plan) and the CISO interview (task 8). P0 ends on 2026-12-18. P1
+starts with the proof of concept (tasks 12 and 13 of the plan).
 
 ### 2026-12-05 18:05:00.000Z - Handover: state and where to continue
 

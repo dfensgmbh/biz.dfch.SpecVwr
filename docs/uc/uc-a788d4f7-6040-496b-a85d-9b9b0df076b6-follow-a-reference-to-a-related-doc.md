@@ -4,7 +4,7 @@ created: '2026-11-30T20:10:44.188+01:00'
 id: a788d4f7-6040-496b-a85d-9b9b0df076b6
 status: draft
 type: uc
-updated: '2026-11-30T20:10:44.188+01:00'
+updated: '2026-12-06T13:06:05.372+01:00'
 version: 1.0.0
 ---
 
@@ -84,15 +84,14 @@ Top
 
 ## Open Issues
 
-- Which reference types SpecVwr shows (QA 1.0010 has no answer yet).
-- Does SpecVwr also show the incoming references (the docs that refer to this doc)?
 - How far back can the user go (a history of the navigation)?
 
 ## Related Information
 
 ### Notes
 
-- Requirements: REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994, REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937, REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3.
+- Requirements: REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994, REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937, REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3, REQ d3310bd9-8c77-48d1-9073-6b05127dfb62.
+- 2026-12-06 (QA 1.0010, 1.0080): a reference is a structured reference or the UUID of another doc in the free text; SpecVwr also shows the incoming references (MUST).
 - Source: QA 850d1d09-40af-480b-b716-33295a157159, 0.0020, 0.0021, 1.0070, 5.0010, 5.0011.
 
 ### Assumptions

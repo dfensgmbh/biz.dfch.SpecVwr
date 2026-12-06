@@ -23,9 +23,15 @@ The rules for pull requests, reviews and commit messages come from answer
 7.0010 in the stakeholder interview guide
 (QA 850d1d09-40af-480b-b716-33295a157159).
 
-Until the maintainer decides otherwise, a commit that belongs to no feature
-(setup, documentation, configuration) has no scope, for example
-`docs: add the task list`.
+A commit that belongs to no feature (setup, documentation, configuration)
+has no scope, for example `docs: add the task list` (decided by the
+maintainer, QA 0.0140).
+
+## Weekly report
+
+Every week, the project lead writes a progress report as a specmgr TXT
+document and creates a GitHub issue that links to the TXT and is assigned
+to the product owner (GitHub `dfch`) (QA 0.0100).
 
 ## Project conventions
 
@@ -39,7 +45,13 @@ Until the maintainer decides otherwise, a commit that belongs to no feature
   ignored by git and must never be committed. Add new entries at the top of
   its `## Updates` section: state what the AI did, what the user did or
   decided, and which files or artifacts are affected.
-- Make every chart and diagram with PlantUML (for example the system
+- Exception for the architecture model: it is a C4 model in the
+  Structurizr DSL with all seven viewpoints of Rozanski and Woods (REQ
+  37f868d0-a671-4a02-8316-0a46c52b3007). Its views are exported to SVG
+  with the Structurizr CLI, which runs locally in a container (directly
+  to SVG, or to C4-PlantUML and then with the local PlantUML). Never use
+  a Structurizr cloud service or another public server.
+- Make every other chart and diagram with PlantUML (for example the system
   context, sequence diagrams, BPMN-like process models and Gantt charts).
   Do not use other tools or formats (no Mermaid, no hand-made images).
   Images in the repository are SVG only; never commit PNG or other raster

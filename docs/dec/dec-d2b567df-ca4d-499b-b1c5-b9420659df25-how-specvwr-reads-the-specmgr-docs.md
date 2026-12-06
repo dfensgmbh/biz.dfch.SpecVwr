@@ -4,7 +4,7 @@ created: '2026-11-30T20:01:58.742+01:00'
 id: d2b567df-ca4d-499b-b1c5-b9420659df25
 status: draft
 type: dec
-updated: '2026-11-30T20:01:58.742+01:00'
+updated: '2026-12-06T12:59:33.793+01:00'
 version: 1.0.0
 ---
 
@@ -33,14 +33,21 @@ and call its tools, and give the data to the TUI part through RPC
 ## Considered Options
 
 Parse the Markdown files in SpecVwr; start the SpecMgr MCP server as a
-child process and call its tools.
+child process and call its tools (not permitted); call the specmgr CLI.
 
 ## Decision Outcome
 
-Not decided yet. The decision waits for the answer of the maintainer to
-3.0060 (TSK 99136108-dccf-45ba-a974-ded247d4a2c9, tasks 11 and 16) and for
-the proof of concept and the weighted scoring in the project plan (TSK
-f7468942-1f7e-4f56-ae74-a143c498b8e3, tasks 12 to 14).
+Not decided yet. The maintainer answered 3.0060 on 2026-12-06: first a
+proof of concept (spike); SpecMgr is always a dependency, so Python is
+always available; SpecVwr must not start a second SpecMgr instance; short
+calls of the specmgr CLI are acceptable. The decision follows from the
+proof of concept and the weighted scoring in the project plan (TSK
+f7468942-1f7e-4f56-ae74-a143c498b8e3, tasks 12 to 14). The proof of
+concept compares two variants: parse the Markdown files in SpecVwr, or
+call the specmgr CLI. It also measures how long it takes to find the
+UUIDs of other docs in the free text of some thousand docs, because
+SpecVwr shows both structured references and references in the free text
+(QA 1.0010).
 
 ### Confirmation
 
@@ -76,12 +83,26 @@ TypeScript and keep them up to date.
 ### Option 2: Start the SpecMgr MCP server as a child process
 
 Pro: SpecMgr parses and validates; its errors can be shown (QA 5.0020).
-Con: needs Python and uvx on the computer of each user; not tested; the
-speed with some thousand docs is unknown.
+Con: not permitted; SpecVwr must not start a second SpecMgr instance (QA
+3.0060, 2026-12-06).
+
+### Option 3: Call the specmgr CLI
+
+Pro: SpecMgr parses and validates; Python is always available, because
+SpecMgr is a dependency; short CLI calls are permitted (QA 3.0060). Con:
+one process per call; the speed with some thousand docs is unknown; the
+proof of concept measures it.
 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-06 12:00:00.000Z - Answer to 3.0060
+
+The maintainer answered 3.0060 in the meeting of 2026-12-06: no second
+SpecMgr instance, short specmgr CLI calls are acceptable, a proof of
+concept comes first. Option 2 is not permitted; option 3 (specmgr CLI) is
+new. The status stays draft until the proof of concept.
 
 ### 2026-11-30 19:00:00.000Z - Created
 
