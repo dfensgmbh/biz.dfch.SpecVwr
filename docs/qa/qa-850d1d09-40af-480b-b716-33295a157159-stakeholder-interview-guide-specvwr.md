@@ -4,7 +4,7 @@ created: '2026-11-22T17:12:51.304+01:00'
 id: 850d1d09-40af-480b-b716-33295a157159
 status: draft
 type: qa
-updated: '2026-12-05T18:29:04.737+01:00'
+updated: '2026-12-06T12:56:15.391+01:00'
 version: 1.0.0
 ---
 
@@ -187,7 +187,8 @@ The BA does not need SpecVwr that early; the BA needs it in early June
 > 7dceb03d-f390-46a9-afa5-a1fcf76236c0: one row per doc in English stays
 > MUST, the language cell with the other languages becomes SHOULD.
 
-TODO: answer pending
+Answer of the maintainer (meeting of 2026-12-06): no. All three
+requirements stay MUST.
 
 <!-- Audience: M; priority of REQ and GOL, moved from QA a3356be2-3423-4433-9ba8-435d2f9f1b7c, 0.0050 -->
 
@@ -198,7 +199,11 @@ TODO: answer pending
 > version; 30 to 49 = first version if time permits; 50 and higher = later
 > versions. As product owner, you set the priorities.
 
-TODO: answer pending
+Answer of the maintainer (meeting of 2026-12-06): a MUST requirement is a
+MUST regardless of its priority. The priority does not decide whether a
+requirement is in the first version. How the priority is used (for
+example the order of the work in the iterations) is decided in the
+project plan (task 21 of TSK f7468942-1f7e-4f56-ae74-a143c498b8e3).
 
 <!-- Audience: M; project charter (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af) -->
 
@@ -207,7 +212,8 @@ TODO: answer pending
 > the product owner, who decides on the scope, the priorities and the
 > acceptance?
 
-TODO: answer pending
+Answer of the maintainer (meeting of 2026-12-06): yes, the maintainer is
+the product owner.
 
 <!-- Audience: M; project charter -->
 
@@ -220,7 +226,40 @@ TODO: answer pending
 > 2027-02-20 and 256 hours until 2027-06-11. The client (the superior of
 > the developer) approves this effort.
 
-TODO: answer pending
+Answer of the maintainer (meeting of 2026-12-06): the equipment (for
+example a Linux test computer) and the subscriptions are available; there
+are no other costs.
+
+Effort of the stakeholders: estimate of the developer from the tasks of
+the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3). The client
+(the superior of the developer) confirmed these hours for all roles on
+2026-12-06.
+
+| Role | Until the release (P0 to P3) | P4 | Total |
+|---|---|---|---|
+| Developer and project lead | about 220 h | 256 h | about 475 h |
+| Maintainer (product owner, reviewer, code owner) | about 40 h | about 16 h | about 56 h |
+| Business analyst (key user) | about 14 h | about 8 h | about 22 h |
+| CISO (security advisor) | about 3.5 h | none | about 3.5 h |
+| Total | about 278 h | about 280 h | about 557 h |
+
+Maintainer until the release: weekly reports (3 h), pull request reviews
+(18 h), requirements walkthrough (2 h), spike result and weighted scoring
+(2 h), personas, time jump and threat model review (3 h), concept
+presentation (2 h), three iteration plannings and reviews (6 h),
+acceptance criteria and acceptance test (4 h). In P4: weekly reports
+(4 h), pull request reviews (8 h), test change with only the
+documentation (4 h, GOL fcb3a8e1-db52-455e-94c1-33b4c359c0a9).
+
+Business analyst until the release: walkthrough, shadowing, time jump and
+prototype review (6.5 h), three iteration reviews (3 h), training and
+acceptance test (4.5 h). In P4: feedback and support requests (8 h).
+
+CISO: interview, review of the security concept and security review
+before the release (3.5 h).
+
+The largest uncertainty is the pull request reviews in P2, because there
+is no backup reviewer (0.0090).
 
 <!-- Audience: M; project charter -->
 
@@ -229,7 +268,9 @@ TODO: answer pending
 > suggested as reviewer and code owner. Who reviews the pull requests when
 > you are not available (backup reviewer)?
 
-TODO: answer pending
+Answer of the maintainer (meeting of 2026-12-06): no backup reviewer. Pull
+requests wait for the maintainer. The risk of delays is accepted (risk
+strategy "accept").
 
 <!-- Audience: M; project charter -->
 
@@ -237,7 +278,9 @@ TODO: answer pending
 > progress of the project? Suggestion: a short written report after each
 > two-week iteration and at each milestone.
 
-TODO: answer pending
+Answer of the maintainer (meeting of 2026-12-06): a weekly report, written
+as a SpecMgr TXT document. For each report, create a GitHub issue that
+links to the TXT and is assigned to the product owner.
 
 <!-- Audience: M; project charter -->
 
@@ -245,14 +288,57 @@ TODO: answer pending
 > gates (7.0010) and the load times (2.0030), which quality goals are
 > important to you (for example documentation, test coverage)?
 
-TODO: answer pending
+Answer of the maintainer (meeting of 2026-12-06):
+
+- All quality goals in the section Quality of the project charter (TXT
+  d7a57676-d5e3-48f2-88ba-c8673ad181af): CI gates, a second reviewer, a
+  test concept, a security review, an acceptance test with a written
+  record, and the developer documentation (GOL
+  fcb3a8e1-db52-455e-94c1-33b4c359c0a9).
+- An architecture model after the viewpoint model of Rozanski and Woods,
+  made with C4 and Structurizr: all seven viewpoints (Context,
+  Functional, Information, Concurrency, Development, Deployment,
+  Operational). The model is written in the Structurizr DSL; the
+  Structurizr CLI runs locally in a container and the views are exported
+  to SVG.
+- Test coverage of 99 % (line coverage).
 
 <!-- Audience: M; project charter, process model -->
 
 > **0.0120**: Maintainer: Does d-fens require a project method (for
 > example HERMES or Scrum), or can the project choose its own?
 
-TODO: answer pending
+Answer of the maintainer (2026-12-06): the project can choose its own
+method. The maintainer agrees with the proposed hybrid method and its
+reasons:
+
+- Method: HERMES 2022 as the frame (phases P0 to P4 with milestones),
+  with the realization in three iterations of two weeks in the style of
+  Scrum.
+- Reasons:
+  - One developer works on the project. Pure Scrum needs three roles
+    (product owner, Scrum Master, developers) and a team. The maintainer
+    is the product owner (0.0070), so the hybrid method has a clear
+    client for the milestones and the acceptance.
+  - The requirements still change (open questions in this guide). The
+    iterations deliver a tested increment and let the requirements
+    change between the iterations.
+  - The deadline is fixed and comes before the scope (DEC
+    59fa2ac3-762a-45df-844f-a211fde6a2c9). The HERMES phases and
+    milestones give a plan for the full project, and the iterations
+    give regular control of progress.
+  - The HERMES phases give a clear start (goals, variants, decisions)
+    and a clear end (acceptance criteria, handover, closing).
+  - HERMES 2022 supports tailoring and an agile approach.
+- Alternatives that were not selected:
+  - Pure Scrum: not suitable for one person, and no clear project start
+    and handover.
+  - Kanban: no iteration planning and no estimates, and no milestones
+    for the reports and the acceptance.
+  - Pure HERMES (classic approach): no iterative development, so changed
+    requirements are more difficult to include.
+- The decision is recorded in DEC d1e56d63-ef11-4b24-b226-8b2be1047175
+  (task 11 of the project plan, TSK f7468942-1f7e-4f56-ae74-a143c498b8e3).
 
 <!-- Audience: M; decisions in docs/dec/ -->
 
@@ -271,7 +357,24 @@ TODO: answer pending
 > DEC f2633a37-873f-4ed7-b7d6-eb3d68986061 (warnings for invalid
 > artifacts and missing data).
 
-TODO: answer pending
+Answer of the maintainer (meeting of 2026-12-06): accepted, with these
+notes:
+
+- DEC 29aeb2a0-ddf1-4011-a7d2-ff08f049259a: accepted with a change; SYSRS
+  is also not supported in the first version (1.0010).
+- DEC 265b9a03-c075-4e66-8eef-1e55c44aaf17: accepted; the CISO interview
+  can extend it.
+- DEC 47ea1248-18ba-4dc2-8bea-3ff50ca2addd: accepted as it is; the
+  language cell stays MUST (0.0062).
+- DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9: accepted. When the deadline is
+  at risk, the maintainer decides at that time what is dropped or whether
+  the deadline moves; all requirements stay MUST (0.0062). The escalation
+  path is in the section Communication of the project charter.
+- The other six DECs: accepted as they are.
+- DEC d1e56d63-ef11-4b24-b226-8b2be1047175 (process model, 0.0120): the
+  maintainer accepts the method and the tailoring as written.
+- DEC d2b567df-ca4d-499b-b1c5-b9420659df25 stays draft until the proof of
+  concept (3.0060).
 
 <!-- Audience: M; AGENTS.md, task 15 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9 -->
 
@@ -281,7 +384,7 @@ TODO: answer pending
 > Suggestion: no scope, for example `docs: add the task list` (the current
 > rule in AGENTS.md).
 
-TODO: answer pending
+Answer of the maintainer (meeting of 2026-12-06): no scope, as suggested.
 
 <!-- Audience: M; task 4 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9 -->
 
@@ -289,7 +392,8 @@ TODO: answer pending
 > (setup/specmgr into dev; elicitation, specification and planning). When
 > can you review it?
 
-TODO: answer pending
+Answer of the maintainer (meeting of 2026-12-06): this week (until
+2026-12-11).
 
 ## Functional Suitability
 
@@ -298,7 +402,10 @@ TODO: answer pending
 > **1.0010**: Which artifact types and which reference types must be visible
 > in the table, and which can be left out?
 
-TODO: answer pending
+Answer of the maintainer (meeting of 2026-12-06): all artifact types
+except ADR, FEAT and SYSRS. References: both types, the structured
+references (the lists in `## Related Artifacts`) and the UUIDs of other
+docs in the free text.
 
 <!-- Audience: U -->
 
@@ -394,7 +501,9 @@ Yes, these are the acceptance criteria for the first version.
 > d3310bd9-8c77-48d1-9073-6b05127dfb62, priority 10), and that they become
 > part of the acceptance criteria in 1.0070?
 
-TODO: answer pending
+Answer of the maintainer (meeting of 2026-12-06): confirmed. The first
+version MUST show the incoming references; they are part of the
+acceptance criteria.
 
 ## Performance Efficiency
 
@@ -491,8 +600,12 @@ not support FEATs.
 > itself and read the docs through it, instead of parsing the Markdown
 > files itself. Is this permitted, and is it preferred?
 
-TODO: answer pending. The question stays open until the maintainer has read
-the research note below.
+Answer of the maintainer (meeting of 2026-12-06): first a proof of concept
+(spike), then this question is answered. SpecMgr is always a dependency
+of SpecVwr, so Python is always available on the computer of the user.
+SpecVwr must not start a second SpecMgr instance. Short calls of the
+specmgr CLI are acceptable. Which variant SpecVwr uses is decided with
+the spike.
 
 Note: checked in the OpenCode source code on 2026-11-29 (repository
 `anomalyco/opencode`, branch `dev`, commit
@@ -747,7 +860,16 @@ Process and CI: the same rules as biz.dfch.SpecMgrDemo
 - CODEOWNERS: a change to the CI configuration, the `justfile`, the gate
   scripts or the decisions (`docs/dec/`) needs the review of the owner.
 
-TODO: select the SpecMgrDemo gates that apply to SpecVwr (SpecMgrDemo also
+Gates for SpecVwr, decided by the maintainer (meeting of 2026-12-06): all
+gates of biz.dfch.SpecMgrDemo except the gates for its Java backend, plus
+`scripts/render-diagrams.sh --check`. The unit tests have a coverage
+target of 99 % (0.0110). The end-to-end tests check that all functions
+work with the keyboard only (REQ 9cd9aa50-cce0-443a-9399-2fbb57b739f7)
+instead of a browser accessibility check. The maintainer chose this full
+set, not the proposal to introduce the gates step by step over the three
+iterations.
+
+Former TODO: select the SpecMgrDemo gates that apply to SpecVwr (SpecMgrDemo also
 has gates for its Java backend).
 
 <!-- Audience: M -->
@@ -757,7 +879,11 @@ has gates for its Java backend).
 
 As an OpenCode plugin, in the way that OpenCode recommends.
 
-TODO: confirm this suggestion. Publish SpecVwr as an npm package that is
+Confirmed by the maintainer (meeting of 2026-12-06): SpecVwr is published
+as a public npm package (npmjs.com). The CISO interview (6.0100) can
+still add conditions for classified environments.
+
+Suggestion that was confirmed: publish SpecVwr as an npm package that is
 built with the OpenCode plugin API (`@opencode/plugin`, see 7.0010). Users
 add it to the `plugins` list in `opencode.json(c)` with a pinned version
 (for example `<package>@1.0.0`), or they install it with
