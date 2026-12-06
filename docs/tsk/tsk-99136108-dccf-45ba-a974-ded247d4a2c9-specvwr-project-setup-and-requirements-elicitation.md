@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-06T13:05:15.208+01:00'
+updated: '2026-12-06T13:25:28.856+01:00'
 version: 1.0.0
 ---
 
@@ -53,7 +53,7 @@ current state and where to continue. -->
 
 - [ ] Task 19: Add `scripts/render-diagrams.sh --check` as a CI gate (a `just` recipe and a CI job), so that a pull request with a missing or out-of-date diagram SVG fails; together with task 13 and task 24 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3)
 
-- [ ] Task 20: Make a template for the weekly report (specmgr TXT) and write the first report with a GitHub issue assigned to the product owner (QA 0.0100, AGENTS.md)
+- [x] Task 20: Make a template for the weekly report (specmgr TXT) and write the first report with a GitHub issue assigned to the product owner (QA 0.0100, AGENTS.md); the first report, TXT 60951a8f-b40d-4bd5-b84b-7d57ca92eb8c with issue #3, is the template for the next ones
 
 - [ ] Task 21: Update the system context (TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d) after the proof of concept and review it with the maintainer (decided on 2026-12-06)
 
