@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-05T18:59:01.056+01:00'
+updated: '2026-12-05T19:08:59.397+01:00'
 version: 1.0.0
 ---
 
@@ -167,7 +167,7 @@ Effort of the project lead and developer (estimate by Irene Hofstetter, 8 hours 
 | 2027-02-22 to 2027-06-11, P4 (16 weeks) | 2 | 32 | 256 |
 | Total | | about 59 | about 475 |
 
-Open: the client (the superior of the project lead) approves this budget, because the client approves the working time (see Roles). Open (QA 0.0080): the effort of the stakeholders (interviews, reviews, acceptance); other costs (licences, AI model subscription, a Linux test computer) and who pays them.
+The client (the superior of the project lead) approved this budget on 2026-12-05. Open (QA 0.0080): the effort of the stakeholders (interviews, reviews, acceptance); other costs (licences, AI model subscription, a Linux test computer) and who pays them.
 
 ## Quality
 
@@ -231,6 +231,10 @@ Open (QA 0.0100): the maintainer confirms the channel and the frequency.
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-05 18:10:00.000Z - Budget approved
+
+Irene Hofstetter got the approval of the budget (section Cost) from her superior, the client.
 
 ### 2026-12-05 17:50:00.000Z - Gantt chart added
 

@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-05T19:03:18.561+01:00'
+updated: '2026-12-05T19:09:01.211+01:00'
 version: 1.0.0
 ---
 
@@ -82,8 +82,8 @@ Where to continue:
    after 0.0062 (also DEC 47ea1248), priority ranges after 0.0063 (task 41),
    DEC d2b567df after 3.0060 (task 16), charter and GOL open points, close
    the items in issue #2.
-2. Irene gets the approval of the budget (charter section Cost) from her
-   superior.
+2. Done: Irene got the approval of the budget (charter section Cost) from
+   her superior on 2026-12-05.
 3. Review the drafts with Irene: DECs, then REQs in groups, UCs, the system
    context. Write the requirements management rules as a DEC or SOP (task
    41).
