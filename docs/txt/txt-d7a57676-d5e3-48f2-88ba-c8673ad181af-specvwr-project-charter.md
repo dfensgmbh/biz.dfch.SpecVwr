@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-07T14:41:51.454+01:00'
+updated: '2026-12-07T15:36:39.547+01:00'
 version: 1.0.0
 ---
 
@@ -139,6 +139,7 @@ today is 2026-12-07 and is colored in Orange
 [T32 Security review] as [T32] starts 2027-02-15 and ends 2027-02-20
 [T33 Deliver release 1.0.0] as [T33] starts 2027-02-15 and ends 2027-02-20
 [T34 Training for the BA] as [T34] starts 2027-02-15 and ends 2027-02-20
+[T38 Advice on classified docs] as [T38] starts 2027-02-15 and ends 2027-02-20
 [T35 Acceptance test] as [T35] starts 2027-02-15 and ends 2027-02-20
 [Release 1.0.0 accepted (fixed)] happens 2027-02-20
 
@@ -146,8 +147,7 @@ today is 2026-12-07 and is colored in Orange
 [P4 Operation and support] as [P4] starts 2027-02-22 and ends 2027-06-11
 [P4] is colored in SteelBlue
 [T36 Monitor dependencies] as [T36] starts 2027-02-22 and ends 2027-06-11
-[T37 Support] as [T37] starts 2027-02-22 and ends 2027-06-11
-[T38 Advice on classified docs] as [T38] starts 2027-02-22 and ends 2027-06-11
+[T37 Support] as [T37] starts 2027-02-15 and ends 2027-06-11
 [End of operation and support] happens 2027-06-11
 @endgantt
 ```
@@ -242,6 +242,10 @@ Escalation: when the deadline is at risk, the project lead informs the product o
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 14:40:00.000Z - Advice and support earlier
+
+Decided by Irene Hofstetter: the advice on classified docs (task 38) is now in P3 together with the training, and the support (task 37) starts at the acceptance in P3 (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3). The Gantt chart shows the new dates.
 
 ### 2026-12-07 13:45:00.000Z - Corrections from the review of PR #1
 

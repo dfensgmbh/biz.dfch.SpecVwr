@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-07T14:06:41.407+01:00'
+updated: '2026-12-07T15:16:11.449+01:00'
 version: 1.0.0
 ---
 
@@ -87,7 +87,7 @@ Where to continue:
    77136291 (asked in PR #1) and approves PR #1 (by 2026-12-11).
 3. Weekly report 2026-W50 (TXT and issue, like TXT 60951a8f and issue
    #3) at the end of the week; Irene gives her hours.
-4. Then the CISO interview (task 8), the requirements management rules
+4. Then the CISO interview (task 3), the requirements management rules
    (task 41 of the plan), and the proof of concept in P1.
 
 Lessons for agents: look up the full UUID before each reference; check

@@ -4,7 +4,7 @@ created: '2026-11-30T19:47:24.854+01:00'
 id: f7468942-1f7e-4f56-ae74-a143c498b8e3
 status: draft
 type: tsk
-updated: '2026-12-07T15:07:42.896+01:00'
+updated: '2026-12-07T15:36:30.405+01:00'
 version: 1.0.0
 ---
 
@@ -23,7 +23,7 @@ be normal project work, not extra scope. -->
 
 - [x] Task 1 (P0; HK a1.2, g1.1): Interview the specmgr maintainer and a business analyst (QA 850d1d09-40af-480b-b716-33295a157159)
 - [x] Task 2 (P1; HK a3.1, a3.2): Research the OpenCode v2 plugin API: MCP calls and RPC between the server part and the TUI part (notes in QA 1.0040 and 3.0060)
-- [ ] Task 3 (P0; HK a1.2, b3.1, c3.1, g3.1): Interview the CISO about the classified docs, the local-only rule and the security requirements
+- [ ] Task 3 (P0; HK a1.2, b3.1, c3.1, g3.1): Interview the CISO about the classified docs, the local-only rule and the security requirements (meeting on 2026-12-08, guide QA f1070db2-2f12-4885-99ae-ad067904eb48)
 - [x] Task 4 (P0; HK a1.1): Write the project charter as GOL artifacts: goals, cost, time, quality, scope, roles and method (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, done 2026-12-07)
 - [ ] Task 5 (P0; HK a1.3, h1.1): Draw the system context diagram with the interfaces to OpenCode, the SpecMgr docs and the file system; P0 version in TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d (2026-12-07), updated after the proof of concept and then reviewed with the maintainer (task 21 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9)
 - [x] Task 6 (P0; HK a1.4): Record the goal conflicts and their resolution (scope against deadline, diagram against table, languages) as DEC artifacts (DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9, DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b, DEC 47ea1248-18ba-4dc2-8bea-3ff50ca2addd, done 2026-12-07)
@@ -33,7 +33,7 @@ be normal project work, not extra scope. -->
 - [ ] Task 40 (P1; HK a1.2, g2.5): Walk the BA and the maintainer through a screen mockup with a time jump ("imagine it is June 2027 …") and record the answers
 - [ ] Task 41 (P0; HK a1.7): Define the requirements management rules on the basis of the specmgr templates, record them as a DEC or SOP (the level decides whether a requirement is in the first version, the priority does not; QA 850d1d09-40af-480b-b716-33295a157159, 0.0063) and update the GOL, REQ and UC artifacts to match
 - [ ] Task 9 (P0; HK a1.5, a1.7, g1.1, g1.4, g1.5): Turn the answered QA questions into REQ and UC artifacts with id, source, priority and criticality
-- [ ] Task 10 (P0; HK a1.6, g1.3, g1.7): Review the REQ and UC artifacts in a walkthrough with the maintainer and the BA, and record the findings
+- [ ] Task 10 (P0; HK a1.6, g1.3, g1.7, g1.8): Review the REQ and UC artifacts in a walkthrough with the maintainer and the BA, and record the findings
 - [x] Task 11 (P0; HK a2.1 to a2.3): Compare HERMES, Scrum and Kanban for this project, select a process model, tailor it and record it as a DEC (DEC d1e56d63-ef11-4b24-b226-8b2be1047175, accepted 2026-12-06)
 - [ ] Task 12 (P1; HK a3.3, a3.4, g4.1): Compare the variants for reading the docs (parse the Markdown files or call the specmgr CLI; a second SpecMgr instance is not permitted, QA 3.0060) and for the TUI table, with potentials and risks
 - [ ] Task 13 (P1; HK a3.5, g4.5): Build a proof of concept (spike): a minimal OpenCode v2 plugin that reads the docs in its server part and gives them to its TUI part through RPC, on Windows and Linux; measure both variants of task 12 and the search for UUIDs in the free text with some thousand docs (QA 1.0010, 3.0060), and check how SpecVwr reads the frontmatter of SVG docs (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3); check how and when SpecVwr reads the docs again after a change (on open, on a key, or when files change; QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 1.0070)
@@ -46,7 +46,7 @@ be normal project work, not extra scope. -->
 - [ ] Task 20 (P1; HK h1.4 to h1.6, h2.1 to h2.4): Define the platform, the integration and deployment practices and the artifact management (npm package or local plugin folder for offline environments), and review them in the team
 - [ ] Task 21 (P1; HK a4.1 to a4.5, g1.6): Make the work breakdown with estimates, types, dependencies, milestones and iteration goals, and define how the priority of the requirements sets the order of the work (QA 0.0063)
 - [ ] Task 22 (P1; HK a5.1 to a5.4): Present the variants and the concept to the maintainer and the BA
-- [ ] Task 23 (P1; HK b1.1 to b1.5, g5.1): Set up the development workstation and a Linux test machine, and record the setup
+- [ ] Task 23 (P1; HK b1.1 to b1.6, g5.1): Set up the development workstation (including an ergonomic desk and chair) and a Linux test machine, and record the setup
 - [ ] Task 42 (P1; HK a4, a6): Checkpoint at the end of P1, after the proof of concept and the work breakdown (task 21): review the effort estimate against the quality targets with the product owner (99 % line coverage, seven viewpoints, all gates from iteration 1); the product owner decides before P2 whether a target changes (RSK 77136291-c264-4a44-9e09-e00e7d3a711f)
 - [ ] Task 24 (P2; HK h3.1, h3.2, g5.5): Set up the CI pipeline with just recipes and the selected gates (QA 7.0010: all gates of biz.dfch.SpecMgrDemo except Java, plus the diagram check, 99 % line coverage); the gates are active from the start of P2, so prepare them at the end of P1
 - [ ] Task 25 (P2; HK g6.1 to g6.4): Write the test concept: test environment, test types, test cases from the UC artifacts with expected results
@@ -59,14 +59,25 @@ be normal project work, not extra scope. -->
 - [ ] Task 32 (P3; HK g6.9, c3.8): Review the implementation against the security concept and fix the findings
 - [ ] Task 33 (P3; HK a7.1 to a7.3, h3.6, h3.7): Agree on the acceptance criteria and procedure with the maintainer, deliver release 1.0.0 and the documentation
 - [ ] Task 34 (P3; HK a7.4, a7.5): Plan and give a short training for the BA with a user guide
+- [ ] Task 38 (P3; HK b3.2 to b3.4): Advise the users on the handling of classified docs in OpenCode (chat content goes to the AI model provider), on the basis of the rules of the CISO (QA f1070db2-2f12-4885-99ae-ad067904eb48), together with the training of task 34
 - [ ] Task 35 (P3; HK a7.6, a7.7): Run the acceptance test, record the protocol and archive the project results
 - [ ] Task 36 (P4; HK h4.1, h4.2, h4.4): Monitor the dependencies and OpenCode releases regularly (npm audit, Dependabot, changelogs) and record the checks
-- [ ] Task 37 (P4; HK b2.1 to b2.4, h4.3, h4.5, h4.6): Take support requests from the BA, architects and testers, analyse problems in a structured way and record the solutions
-- [ ] Task 38 (P4; HK b3.2 to b3.4): Advise the users on the handling of classified docs in OpenCode (chat content goes to the AI model provider)
+- [ ] Task 37 (P3 to P4; HK b2.1 to b2.4, h4.3, h4.5, h4.6): Take support requests from the BA, architects and testers from the acceptance in P3 on, analyse problems in a structured way and record the solutions in a support log
 
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 14:40:00.000Z - Advice and support earlier, two HK gaps closed
+
+Decided by Irene after a check of the plan against all Präzisierungen of
+the competencies. Task 38 (advice on classified docs) moves from P4 to P3,
+together with the training of task 34, on the basis of the CISO rules.
+Task 37 (support) starts at the acceptance in P3, with a support log, so
+that there are enough support cases before the end of P4. Task 23 now
+includes the ergonomic workplace (b1.6); task 10 now includes the update
+of the requirements after the findings (g1.8). The Gantt chart in the
+project charter shows the new dates.
 
 ### 2026-12-07 14:10:00.000Z - Tasks 4 and 6 done
 
