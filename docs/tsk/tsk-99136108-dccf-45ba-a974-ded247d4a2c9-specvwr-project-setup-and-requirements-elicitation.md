@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-06T13:25:28.856+01:00'
+updated: '2026-12-07T10:46:29.565+01:00'
 version: 1.0.0
 ---
 
@@ -57,11 +57,23 @@ current state and where to continue. -->
 
 - [ ] Task 21: Update the system context (TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d) after the proof of concept and review it with the maintainer (decided on 2026-12-06)
 
-- [ ] Task 22: The product owner confirms the probability and impact of RSK 4d714447-4ab2-484f-9d81-995a01ad2046 and RSK 77136291-c264-4a44-9e09-e00e7d3a711f
+- [x] Task 22: The product owner confirms the probability and impact of RSK 4d714447-4ab2-484f-9d81-995a01ad2046 and RSK 77136291-c264-4a44-9e09-e00e7d3a711f
 
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 09:50:00.000Z - Task 22 done: risks confirmed by the product owner
+
+The product owner confirmed both risks on 2026-12-07:
+
+- RSK 4d714447-4ab2-484f-9d81-995a01ad2046 (only one reviewer): confirmed
+  without changes; initial and residual 3 x 3, strategy accept.
+- RSK 77136291-c264-4a44-9e09-e00e7d3a711f (no scope buffer): confirmed
+  with one change; initial 3 x 4, residual 3 x 4 (not 2 x 4), because the
+  mitigation mainly finds delays early. The residual probability can go
+  down to 2 when the project plan has the checkpoint at the end of P1 that
+  the product owner requested in the review of PR #1.
 
 ### 2026-12-06 12:30:00.000Z - Maintainer meeting held and carried over
 

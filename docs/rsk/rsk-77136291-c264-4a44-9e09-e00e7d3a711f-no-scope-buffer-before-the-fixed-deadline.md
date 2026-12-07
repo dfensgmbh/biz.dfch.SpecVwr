@@ -4,13 +4,13 @@ created: '2026-12-06T13:03:22.879+01:00'
 id: 77136291-c264-4a44-9e09-e00e7d3a711f
 status: open
 type: rsk
-updated: '2026-12-06T13:03:22.879+01:00'
+updated: '2026-12-07T10:46:08.277+01:00'
 version: 1.0.0
 ---
 
 # No Scope Buffer Before the Fixed Deadline
 
-<!-- Probability and impact are a proposal of the project lead; the product owner confirms them. -->
+<!-- Probability and impact were proposed by the project lead and confirmed by the product owner on 2026-12-07 with one change: the residual probability is 3, not 2, because the mitigation mainly finds delays early but does not make them less probable. When the project plan has a checkpoint at the end of P1 (review of the effort estimate against the quality targets before P2, requested in the review of PR #1), the residual probability can go down to 2. -->
 
 ## Cause
 
@@ -45,7 +45,7 @@ The weekly report to the product owner shows delays early (QA 0.0100). The proof
 
 ## Residual Assessment
 
-### Probability 2
+### Probability 3
 
 ### Impact 4
 

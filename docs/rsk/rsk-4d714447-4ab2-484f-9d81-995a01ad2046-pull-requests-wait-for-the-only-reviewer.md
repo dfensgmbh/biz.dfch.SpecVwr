@@ -4,13 +4,13 @@ created: '2026-12-06T13:03:22.647+01:00'
 id: 4d714447-4ab2-484f-9d81-995a01ad2046
 status: open
 type: rsk
-updated: '2026-12-06T13:03:22.647+01:00'
+updated: '2026-12-07T10:46:01.750+01:00'
 version: 1.0.0
 ---
 
 # Pull Requests Wait for the Only Reviewer
 
-<!-- Probability and impact are a proposal of the project lead; the product owner confirms them. -->
+<!-- Probability and impact were proposed by the project lead and confirmed by the product owner on 2026-12-07 without changes (strategy accept). -->
 
 ## Cause
 
