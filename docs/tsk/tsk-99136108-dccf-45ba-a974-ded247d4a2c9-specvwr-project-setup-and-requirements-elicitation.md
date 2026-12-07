@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-07T13:38:28.914+01:00'
+updated: '2026-12-07T14:06:41.407+01:00'
 version: 1.0.0
 ---
 
@@ -62,6 +62,37 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 13:05:00.000Z - Handover: walkthrough prepared
+
+State: branch `setup/specmgr`, last commit fc4c4eb. PR #1 has the review
+of the product owner (comments worked in, dc02053) but no approval yet;
+it must not be merged without his approval. Issue #2 (open items) and
+issue #3 (weekly report 2026-W49) are open. The walkthrough guide is QA
+a3dbc7a1-c850-44d6-b436-4a16ce7494e7 (agenda, 15 questions, check
+criteria of a1.6).
+
+A second agent session (started in efz-validation-2027) works on the same
+documents: at handover it had uncommitted changes to the system context
+(TXT 096aa39b and its SVG) and the project plan (TSK f7468942). Do not
+commit files of another session; stage only your own files.
+
+Where to continue:
+
+1. 2026-12-08: requirements walkthrough with the BA (task 10 of the
+   plan). Irene writes the answers into QA a3dbc7a1; then carry the
+   findings over into the REQs and UCs, and add an entry to the evidence
+   journal (a1.6, g1.3).
+2. The product owner confirms the residual probability 2 of RSK
+   77136291 (asked in PR #1) and approves PR #1 (by 2026-12-11).
+3. Weekly report 2026-W50 (TXT and issue, like TXT 60951a8f and issue
+   #3) at the end of the week; Irene gives her hours.
+4. Then the CISO interview (task 8), the requirements management rules
+   (task 41 of the plan), and the proof of concept in P1.
+
+Lessons for agents: look up the full UUID before each reference; check
+the result of `specmgr lint` (run it with `PYTHONIOENCODING=utf-8`)
+before each commit; never merge without the approval of the reviewer.
 
 ### 2026-12-07 10:30:00.000Z - Review of PR #1 worked in
 
