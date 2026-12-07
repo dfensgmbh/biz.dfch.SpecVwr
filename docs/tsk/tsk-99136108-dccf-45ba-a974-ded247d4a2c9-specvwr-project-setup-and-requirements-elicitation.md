@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-07T16:09:35.902+01:00'
+updated: '2026-12-07T16:41:07.199+01:00'
 version: 1.0.0
 ---
 
@@ -65,11 +65,11 @@ current state and where to continue. -->
 
 ### 2026-12-07 15:30:00.000Z - Handover: second review worked in, CISO meeting prepared
 
-State: branch `setup/specmgr`, last commit ceba817, in sync with origin.
-PR #1 has the second review of the product owner (c6d0682 by the product
-owner; inline points done in 775a1a0). All review threads have a reply;
-the PR description and a PR comment answer the questions of the product
-owner. The product owner approves after the walkthrough and the CISO
+State: branch `setup/specmgr`, last commit dd12f4d (by the product
+owner), in sync with origin. PR #1 has the second review of the product
+owner (c6d0682 by the product owner; inline points done in 775a1a0). All
+12 review threads are resolved; the PR description and a PR comment
+answer the questions of the product owner. The product owner approves after the walkthrough and the CISO
 meeting, by 2026-12-11. Merge only with "Squash and merge" and delete
 every `Co-authored-by` line from the squash message (note in the PR
 description). Issues #2, #3 and #4 are open; issue #4 is done on a topic
@@ -80,9 +80,13 @@ Done today: residual probability 2 of RSK
 done; QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7 has the review points;
 new QA f1070db2-2f12-4885-99ae-ad067904eb48 (CISO meeting guide); plan
 (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): task 38 in P3, task 37 from
-P3 on, b1.6 in task 23, g1.8 in task 10, persistent index as a variant
-in task 12 (with tasks 16 and 26), new task 43 (data security and roles
-concept); Gantt chart in the charter rendered again.
+P3 on, b1.6 in task 23, g1.8 in task 10, new task 43 (data security and
+roles concept); Gantt chart in the charter rendered again. The docs
+index is in memory only (decided by the product owner in dd12f4d): task
+12 compares own data structures with SQLite in memory; the index is
+never written to the disk. The product owner is the team member for the
+team tasks (about 8 h in P1, charter and RSK
+4d714447-4ab2-484f-9d81-995a01ad2046).
 
 Where to continue:
 
@@ -102,8 +106,12 @@ Where to continue:
 4. No second developer: the product owner is the team member for the
    tasks that need a team (tasks 7, 17, 20, 21; role in the charter).
    Plan these sessions early in P1, because he is also the only reviewer
-   (RSK 4d714447-4ab2-484f-9d81-995a01ad2046). The coverage matrix in
-   efz-validation-2027 is still from 2026-11-30 and needs an update.
+   (RSK 4d714447-4ab2-484f-9d81-995a01ad2046).
+5. Irene asks the client to confirm the about 8 h of the product owner
+   as team member (charter, Cost: "The client confirms this change");
+   then record the confirmation in the charter and in the evidence
+   journal (a1.1), and name the new effort in the weekly report 2026-W50.
+6. OIA II on 2026-12-10 at 08:30 (efz-validation-2027).
 
 Lessons for agents: look up every full UUID before you write it (a typed
 UUID was wrong once today); change specmgr documents, also PlantUML
