@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-07T15:36:39.547+01:00'
+updated: '2026-12-07T15:46:50.051+01:00'
 version: 1.0.0
 ---
 
@@ -132,6 +132,7 @@ today is 2026-12-07 and is colored in Orange
 [T29 Iteration reviews] as [T29] starts 2027-01-04 and ends 2027-02-12
 [T30 Changes to the concept] as [T30] starts 2027-01-04 and ends 2027-02-12
 [T31 Package and version] as [T31] starts 2027-01-04 and ends 2027-02-12
+[T43 Data security and roles concept] as [T43] starts 2027-01-04 and ends 2027-02-12
 
 -- P3 Delivery and acceptance --
 [P3 Delivery and acceptance] as [P3] starts 2027-02-15 and ends 2027-02-20
@@ -245,7 +246,7 @@ Escalation: when the deadline is at risk, the project lead informs the product o
 
 ### 2026-12-07 14:40:00.000Z - Advice and support earlier
 
-Decided by Irene Hofstetter: the advice on classified docs (task 38) is now in P3 together with the training, and the support (task 37) starts at the acceptance in P3 (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3). The Gantt chart shows the new dates.
+Decided by Irene Hofstetter: the advice on classified docs (task 38) is now in P3 together with the training, and the support (task 37) starts at the acceptance in P3 (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3). The Gantt chart shows the new dates. The new task 43 (data security and roles concept, P2) is also in the chart.
 
 ### 2026-12-07 13:45:00.000Z - Corrections from the review of PR #1
 
