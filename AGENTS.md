@@ -18,6 +18,11 @@ Instructions for AI coding agents working in this repository.
   decisions (`docs/dec/`) needs the review of the code owner.
 - Do not add AI attribution to commit messages or pull requests: no
   `Co-Authored-By` trailer for an AI tool, no "Generated with" line.
+- Install the pre-commit hooks once per clone (`.pre-commit-config.yaml`,
+  pre-commit 4.7.0): `uv tool install pre-commit==4.7.0`, then
+  `pre-commit install`. The commit-msg hook blocks a commit whose message
+  has a `Co-authored-by` trailer for Claude (any upper and lower case).
+  Never bypass the hooks with `git commit --no-verify`.
 
 The rules for pull requests, reviews and commit messages come from answer
 7.0010 in the stakeholder interview guide
