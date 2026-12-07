@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-07T15:16:11.449+01:00'
+updated: '2026-12-07T16:01:35.184+01:00'
 version: 1.0.0
 ---
 
@@ -62,6 +62,54 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 15:30:00.000Z - Handover: second review worked in, CISO meeting prepared
+
+State: branch `setup/specmgr`, last commit ceba817, in sync with origin.
+PR #1 has the second review of the product owner (c6d0682 by the product
+owner; inline points done in 775a1a0). All review threads have a reply;
+the PR description and a PR comment answer the questions of the product
+owner. The product owner approves after the walkthrough and the CISO
+meeting, by 2026-12-11. Merge only with "Squash and merge" and delete
+every `Co-authored-by` line from the squash message (note in the PR
+description). Issues #2, #3 and #4 are open; issue #4 is done on a topic
+branch from `dev` after the merge.
+
+Done today: residual probability 2 of RSK
+77136291-c264-4a44-9e09-e00e7d3a711f confirmed; tasks 4 and 6 of the plan
+done; QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7 has the review points;
+new QA f1070db2-2f12-4885-99ae-ad067904eb48 (CISO meeting guide); plan
+(TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): task 38 in P3, task 37 from
+P3 on, b1.6 in task 23, g1.8 in task 10, persistent index as a variant
+in task 12 (with tasks 16 and 26), new task 43 (data security and roles
+concept); Gantt chart in the charter rendered again.
+
+Where to continue:
+
+1. 2026-12-08: requirements walkthrough with the BA (task 10, QA
+   a3dbc7a1, about 100 minutes); 30 minutes later the meeting with the
+   CISO (task 3, QA f1070db2, about 60 minutes). Irene writes the
+   answers into both guides.
+2. Then: copy the CISO answers to QA
+   850d1d09-40af-480b-b716-33295a157159 (6.0040 to 6.0150); make the
+   changes listed under More Information in both guides (REQs, UCs, new
+   REQs); tell the product owner in PR #1 which REQs changed; add entries
+   to the evidence journal (a1.6, g1.3, g1.7, g1.8; a1.2, b3.1, c3.1,
+   g3.1).
+3. Weekly report 2026-W50 (TXT and issue, like TXT 60951a8f and issue
+   #3): correct "all open questions answered" (the CISO questions were
+   open until 2026-12-08); Irene gives her hours (more than 8 h).
+4. Open with Irene: the answer of the EFZ office on the use of AI tools;
+   a team mate who joins as a developer (then update the roles in the
+   charter, RSK 4d714447-4ab2-484f-9d81-995a01ad2046 and the coverage
+   matrix in efz-validation-2027, which is still from 2026-11-30).
+
+Lessons for agents: look up every full UUID before you write it (a typed
+UUID was wrong once today); change specmgr documents, also PlantUML
+blocks, with the specmgr tools; the CISO interview is task 3, not task 8;
+texts on GitHub (PR descriptions, comments) must not mention AI tools,
+also not in a note about the merge; run `gh` with `--repo` from a
+temporary folder outside the repository.
 
 ### 2026-12-07 13:05:00.000Z - Handover: walkthrough prepared
 
