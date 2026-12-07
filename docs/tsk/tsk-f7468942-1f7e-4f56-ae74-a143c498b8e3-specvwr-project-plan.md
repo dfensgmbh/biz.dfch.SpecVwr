@@ -4,7 +4,7 @@ created: '2026-11-30T19:47:24.854+01:00'
 id: f7468942-1f7e-4f56-ae74-a143c498b8e3
 status: draft
 type: tsk
-updated: '2026-12-07T13:38:10.075+01:00'
+updated: '2026-12-07T13:58:40.000+01:00'
 version: 1.0.0
 ---
 
@@ -25,7 +25,7 @@ be normal project work, not extra scope. -->
 - [x] Task 2 (P1; HK a3.1, a3.2): Research the OpenCode v2 plugin API: MCP calls and RPC between the server part and the TUI part (notes in QA 1.0040 and 3.0060)
 - [ ] Task 3 (P0; HK a1.2, b3.1, c3.1, g3.1): Interview the CISO about the classified docs, the local-only rule and the security requirements
 - [ ] Task 4 (P0; HK a1.1): Write the project charter as GOL artifacts: goals, cost, time, quality, scope, roles and method
-- [ ] Task 5 (P0; HK a1.3, h1.1): Draw the system context diagram with the interfaces to OpenCode, the SpecMgr docs and the file system
+- [ ] Task 5 (P0; HK a1.3, h1.1): Draw the system context diagram with the interfaces to OpenCode, the SpecMgr docs and the file system; P0 version in TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d (2026-12-07), updated after the proof of concept and then reviewed with the maintainer (task 21 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9)
 - [ ] Task 6 (P0; HK a1.4): Record the goal conflicts and their resolution (scope against deadline, diagram against table, languages) as DEC artifacts
 - [ ] Task 7 (P1; HK g1.2): Write personas for the business analyst, the architect and the tester, and review them with the maintainer
 - [ ] Task 8 (P1; HK b4.1 to b4.4): Model the BA elicitation process as-is and to-be with SpecVwr in BPMN, with triggers, results, roles, tools and outputs
@@ -67,6 +67,15 @@ be normal project work, not extra scope. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 12:58:00.000Z - System context, P0 version
+
+Task 5: the system context (TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d) is
+updated to the P0 version with the results of the maintainer meeting of
+2026-12-06 (no second SpecMgr instance, specmgr CLI as variant B, SVG
+docs, public npm package). The task stays open: the document is updated
+after the proof of concept (tasks 12 and 13) and then reviewed with the
+maintainer (task 21 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9).
 
 ### 2026-12-07 10:30:00.000Z - Checkpoint at the end of P1
 
