@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-07T16:09:09.841+01:00'
+updated: '2026-12-07T16:33:12.002+01:00'
 version: 1.0.0
 ---
 
@@ -176,10 +176,12 @@ Effort of all roles (estimate from the tasks of the project plan, reviewed by th
 | Role | Until the release (P0 to P3) | P4 | Total |
 |---|---|---|---|
 | Project lead and developer | about 220 h | 256 h | about 475 h |
-| Maintainer (product owner, reviewer, code owner) | about 40 h | about 16 h | about 56 h |
+| Maintainer (product owner, reviewer, code owner, team member) | about 48 h | about 16 h | about 64 h |
 | Business analyst (key user) | about 14 h | about 8 h | about 22 h |
 | CISO (security advisor) | about 3.5 h | none | about 3.5 h |
-| Total | about 278 h | about 280 h | about 557 h |
+| Total | about 286 h | about 280 h | about 565 h |
+
+2026-12-07: the hours of the maintainer until the release include about 8 h as team member in P1 (personas about 2 h, security measures about 1 h, platform check about 1 h, estimates about 3 h, preparation about 1 h). The client confirms this change of the effort.
 
 Other costs: none. The equipment (for example a Linux test computer) and the subscriptions are available (QA 0.0080).
 
@@ -246,6 +248,10 @@ Escalation: when the deadline is at risk, the project lead informs the product o
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 16:30:00.000Z - Effort of the team member
+
+The product owner confirmed his role as team member (review of PR #1). The effort table now includes about 8 h for the team tasks in P1 (tasks 7, 17, 20 and 21); the client confirms this change.
 
 ### 2026-12-07 15:45:00.000Z - Product owner is also the team member
 

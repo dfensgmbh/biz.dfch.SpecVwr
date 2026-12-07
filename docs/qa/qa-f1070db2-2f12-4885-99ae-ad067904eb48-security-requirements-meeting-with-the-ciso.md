@@ -4,7 +4,7 @@ created: '2026-12-07T15:15:51.484+01:00'
 id: f1070db2-2f12-4885-99ae-ad067904eb48
 status: draft
 type: qa
-updated: '2026-12-07T15:35:48.583+01:00'
+updated: '2026-12-07T16:32:58.453+01:00'
 version: 1.0.0
 ---
 
@@ -121,10 +121,12 @@ TODO: answer pending
 
 > **6.0060**: Current state: SpecVwr reads the docs from the local disk
 > and sends no data outside the computer. To be fast with some thousand
-> docs, SpecVwr may need an index or a cache. May SpecVwr write data to
-> the disk, for example an index, a cache or a log file with doc titles or
-> content? If yes, which protection is necessary (location, access rights,
-> encryption, deletion)? May SpecVwr only keep this data in memory?
+> docs, SpecVwr uses an index. The product owner decided on 2026-12-07
+> that this index is in memory only (own data structures or SQLite in
+> memory) and is never written to the disk. Do you agree? May SpecVwr
+> write other data to the disk, for example a log file with doc titles
+> or content? If yes, which protection is necessary (location, access
+> rights, encryption, deletion)?
 
 TODO: answer pending
 

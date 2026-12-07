@@ -4,7 +4,7 @@ created: '2026-11-30T19:47:24.854+01:00'
 id: f7468942-1f7e-4f56-ae74-a143c498b8e3
 status: draft
 type: tsk
-updated: '2026-12-07T16:09:32.098+01:00'
+updated: '2026-12-07T16:32:47.265+01:00'
 version: 1.0.0
 ---
 
@@ -35,11 +35,11 @@ be normal project work, not extra scope. -->
 - [ ] Task 9 (P0; HK a1.5, a1.7, g1.1, g1.4, g1.5): Turn the answered QA questions into REQ and UC artifacts with id, source, priority and criticality
 - [ ] Task 10 (P0; HK a1.6, g1.3, g1.7, g1.8): Review the REQ and UC artifacts in a walkthrough with the maintainer and the BA, and record the findings
 - [x] Task 11 (P0; HK a2.1 to a2.3): Compare HERMES, Scrum and Kanban for this project, select a process model, tailor it and record it as a DEC (DEC d1e56d63-ef11-4b24-b226-8b2be1047175, accepted 2026-12-06)
-- [ ] Task 12 (P1; HK a3.3, a3.4, g4.1): Compare the variants for reading the docs (parse the Markdown files or call the specmgr CLI; a second SpecMgr instance is not permitted, QA 3.0060), for the docs index (in memory, or persistent in SQLite with full-text search; the proof of concept of task 13 measures both, and the CISO answer to 6.0060 decides whether data may be written to the disk) and for the TUI table, with potentials and risks
+- [ ] Task 12 (P1; HK a3.3, a3.4, g4.1): Compare the variants for reading the docs (parse the Markdown files or call the specmgr CLI; a second SpecMgr instance is not permitted, QA 3.0060), for the docs index (own data structures in memory, or SQLite in memory with full-text search; the index is in memory only and is never written to the disk, decided by the product owner on 2026-12-07; the proof of concept of task 13 measures both) and for the TUI table, with potentials and risks
 - [ ] Task 13 (P1; HK a3.5, g4.5): Build a proof of concept (spike): a minimal OpenCode v2 plugin that reads the docs in its server part and gives them to its TUI part through RPC, on Windows and Linux; measure both variants of task 12 and the search for UUIDs in the free text with some thousand docs (QA 1.0010, 3.0060), and check how SpecVwr reads the frontmatter of SVG docs (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3); check how and when SpecVwr reads the docs again after a change (on open, on a key, or when files change; QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 1.0070)
 - [ ] Task 14 (P1; HK g4.2, g4.3): Make a weighted scoring (Nutzwertanalyse) of the variants with the maintainer and record the decision as a DEC (TSK 99136108 task 16)
 - [ ] Task 15 (P1; HK c1.1 to c1.4, c4.1 to c4.5): Analyse a real SpecMgr docs folder: types, references, languages, invalid artifacts and missing references
-- [ ] Task 16 (P1; HK c1.5 to c1.7, c2.1): Define the data model of the docs index (artifacts, references, language variants) and select where the index is kept; for a persistent index, a normalised schema with referential integrity and a plan for the import of the docs and for schema changes between versions
+- [ ] Task 16 (P1; HK c1.5 to c1.7, c2.1): Define the data model of the docs index (artifacts, references, language variants) and select how the index is kept in memory; for SQLite in memory, a normalised schema with referential integrity and a plan for the import of the docs at each start (no schema changes between versions are necessary, because the index is built again at each start)
 - [ ] Task 17 (P1; HK g3.1 to g3.5, c3.2 to c3.4): Make a threat model with OWASP sources, record the risks as RSK artifacts, update the REQ artifacts, explain the security measures to the product owner as team member (g3.4) and review them with him
 - [ ] Task 18 (P1; HK g2.1 to g2.5): Make UI mockups and a clickable prototype of the table and the artifact view, review them with the BA and record the changes
 - [ ] Task 19 (P1; HK g4.4, h1.2, h1.3): Write the realisation concept with the layer model (TUI part, RPC, server part, docs index, file system) and the architecture model with the seven viewpoints of Rozanski and Woods in the Structurizr DSL (REQ 37f868d0-a671-4a02-8316-0a46c52b3007)
@@ -50,13 +50,13 @@ be normal project work, not extra scope. -->
 - [ ] Task 42 (P1; HK a4, a6): Checkpoint at the end of P1, after the proof of concept and the work breakdown (task 21): review the effort estimate against the quality targets with the product owner (99 % line coverage, seven viewpoints, all gates from iteration 1); the product owner decides before P2 whether a target changes (RSK 77136291-c264-4a44-9e09-e00e7d3a711f)
 - [ ] Task 24 (P2; HK h3.1, h3.2, g5.5): Set up the CI pipeline with just recipes and the selected gates (QA 7.0010: all gates of biz.dfch.SpecMgrDemo except Java, plus the diagram check, 99 % line coverage); the gates are active from the start of P2, so prepare them at the end of P1
 - [ ] Task 25 (P2; HK g6.1 to g6.4): Write the test concept: test environment, test types, test cases from the UC artifacts with expected results
-- [ ] Task 26 (P2; HK g5.2, g5.4, g5.6; c2.2, c2.6, c2.7 if the index is persistent): Implement the server part: read the docs, build the index, provide the RPC methods, show warnings for invalid artifacts; for a persistent index, implement the schema, import the docs into it and check the imported data for completeness and integrity against the files
+- [ ] Task 26 (P2; HK g5.2, g5.4, g5.6; c2.2, c2.6, c2.7 if the index uses SQLite): Implement the server part: read the docs, build the index in memory, provide the RPC methods, show warnings for invalid artifacts; for SQLite in memory, implement the schema, import the docs into it and check the imported data for completeness and integrity against the files
 - [ ] Task 27 (P2; HK g2.6, g5.3, g5.4): Implement the TUI part: table with filter, search, sort, paging, references that the user can select, in both directions (incoming references: REQ d3310bd9-8c77-48d1-9073-6b05127dfb62), languages, artifact view and copy of the UUID, keyboard-only
 - [ ] Task 28 (P2; HK g6.5 to g6.8, c2.3 to c2.5, c4.6): Implement the automated tests, run performance tests with a generated and anonymised corpus of some thousand docs (first page within 20 s, next page within 7 s) and record the results
 - [ ] Task 29 (P2; HK a6.1 to a6.5): Hold an iteration review after each iteration and report the progress with a burndown and corrective actions
 - [ ] Task 30 (P2; HK g5.7): Record changes to the realisation concept with their reasons
 - [ ] Task 31 (P2; HK h3.3 to h3.5): Package SpecVwr and version the release artifacts
-- [ ] Task 43 (P2; HK c3.4 to c3.7): Write and apply the data security and roles concept: who may merge and publish (CODEOWNERS, branch protection, 2FA for npm), protection of the CI secrets and signed packages (npm provenance), a backup of the project results (repository, issues, release artifacts) with a restore test, and encryption of the docs index if it is on the disk and the CISO requires it (QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0060); task 32 checks it (c3.8)
+- [ ] Task 43 (P2; HK c3.4 to c3.7): Write and apply the data security and roles concept: who may merge and publish (CODEOWNERS, branch protection, 2FA for npm), protection of the CI secrets and signed packages (npm provenance), a backup of the project results (repository, issues, release artifacts) with a restore test, and the protection of other data that SpecVwr writes to the disk, if the CISO permits it (for example a log file; the docs index is in memory only; QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0060); task 32 checks it (c3.8)
 - [ ] Task 32 (P3; HK g6.9, c3.8): Review the implementation against the security concept and fix the findings
 - [ ] Task 33 (P3; HK a7.1 to a7.3, h3.6, h3.7): Agree on the acceptance criteria and procedure with the maintainer, deliver release 1.0.0 and the documentation
 - [ ] Task 34 (P3; HK a7.4, a7.5): Plan and give a short training for the BA with a user guide
@@ -68,6 +68,16 @@ be normal project work, not extra scope. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 16:30:00.000Z - Docs index in memory only
+
+Decided by the product owner (review of PR #1): the docs index is in
+memory only and is never written to the disk. The proof of concept (task
+13) compares own data structures in memory with SQLite in memory (with
+full-text search); task 14 records the decision. Tasks 12, 16, 26 and 43
+no longer name a persistent index, schema changes between versions or the
+encryption of an index on the disk. The product owner confirmed his role
+as team member (tasks 7, 17, 20 and 21) and accepted task 43 as planned.
 
 ### 2026-12-07 15:45:00.000Z - Product owner is the team member for team tasks
 
