@@ -4,7 +4,7 @@ created: '2026-12-06T13:03:22.879+01:00'
 id: 77136291-c264-4a44-9e09-e00e7d3a711f
 status: open
 type: rsk
-updated: '2026-12-07T13:38:26.971+01:00'
+updated: '2026-12-07T14:14:39.693+01:00'
 version: 1.0.0
 ---
 
@@ -64,4 +64,4 @@ QA 850d1d09-40af-480b-b716-33295a157159, 0.0062, 0.0110 and 7.0010 (maintainer, 
 
 ## More Information
 
-2026-12-07: the product owner confirmed the residual assessment 3 x 4 and said that the residual probability can go down to 2 when the project plan has a checkpoint at the end of P1 (review of PR #1, issue #3). The checkpoint is now task 42 of the project plan, so the residual probability is 2. The product owner confirms this value.
+2026-12-07: the product owner confirmed the residual assessment 3 x 4 and said that the residual probability can go down to 2 when the project plan has a checkpoint at the end of P1 (review of PR #1, issue #3). The checkpoint is now task 42 of the project plan, so the residual probability is 2. The product owner still has to confirm this value (asked in PR #1).
