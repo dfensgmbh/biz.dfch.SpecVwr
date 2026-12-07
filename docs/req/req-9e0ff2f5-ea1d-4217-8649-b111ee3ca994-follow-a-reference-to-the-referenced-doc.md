@@ -4,13 +4,13 @@ created: '2026-11-30T20:09:55.215+01:00'
 id: 9e0ff2f5-ea1d-4217-8649-b111ee3ca994
 status: draft
 type: req
-updated: '2026-12-06T13:01:24.988+01:00'
+updated: '2026-12-07T10:52:20.170+01:00'
 version: 1.0.0
 ---
 
 # Follow a Reference to the Referenced Doc
 
-When a doc refers to another doc, SpecVwr MUST show the reference as a clickable cell that opens the referenced doc.
+When a doc refers to another doc, SpecVwr MUST show the reference as a cell that the user can select to open the referenced doc.
 
 ## Description
 

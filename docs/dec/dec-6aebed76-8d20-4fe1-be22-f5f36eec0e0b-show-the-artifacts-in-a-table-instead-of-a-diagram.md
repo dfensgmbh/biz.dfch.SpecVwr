@@ -4,7 +4,7 @@ created: '2026-11-30T20:01:56.835+01:00'
 id: 6aebed76-8d20-4fe1-be22-f5f36eec0e0b
 status: accepted
 type: dec
-updated: '2026-12-06T13:00:40.473+01:00'
+updated: '2026-12-07T10:52:17.338+01:00'
 version: 1.0.0
 ---
 
@@ -29,14 +29,16 @@ How must SpecVwr show the artifacts and their references?
 
 ## Considered Options
 
-A diagram with clickable nodes, and a spreadsheet-like table with clickable
-reference cells.
+A diagram with clickable nodes, and a spreadsheet-like table with reference
+cells that the user can select.
 
 ## Decision Outcome
 
-SpecVwr shows the docs in a spreadsheet-like table. A cell is clickable when
-a doc refers to another doc. A click on an artifact shows the formatted
-frontmatter, the title and a scrollable Markdown view (QA 1.0030).
+SpecVwr shows the docs in a spreadsheet-like table. When a doc refers to
+another doc, the user can select the reference cell to open the referenced
+doc. When the user selects an artifact, SpecVwr shows the formatted
+frontmatter, the title and a scrollable Markdown view (QA 1.0030). All of
+this works with the keyboard only (REQ 9cd9aa50-cce0-443a-9399-2fbb57b739f7).
 
 ### Consequences
 
@@ -94,6 +96,13 @@ references is less visible than in a diagram.
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 10:30:00.000Z - "Select" instead of "click"
+
+From the review of PR #1 by the product owner: all functions must work with
+the keyboard only (REQ 9cd9aa50-cce0-443a-9399-2fbb57b739f7). The Decision
+Outcome and the considered options now say "select" instead of "click" for
+the table. The decision itself does not change.
 
 ### 2026-12-06 12:00:00.000Z - Accepted
 

@@ -4,7 +4,7 @@ created: '2026-11-30T20:01:57.274+01:00'
 id: 55a9631b-a606-4bcb-9c98-964b47fb3053
 status: accepted
 type: dec
-updated: '2026-12-06T13:00:40.073+01:00'
+updated: '2026-12-07T10:52:14.798+01:00'
 version: 1.0.0
 ---
 
@@ -30,6 +30,9 @@ the Markdown files directly.
 ## Decision Outcome
 
 SpecVwr is read-only, for the first version and for the foreseeable future.
+The reason is a rule of governance: the SpecMgr MCP server is the only
+system that is permitted to change SpecMgr docs. The reason is not a
+technical limit of the OpenCode plugin API.
 
 ### Consequences
 
@@ -86,6 +89,14 @@ docs; risk of invalid docs.
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 10:30:00.000Z - Reason stated in the Decision Outcome
+
+From the review of PR #1 by the product owner: the Decision Outcome now
+states the reason for read-only, a rule of governance (only the SpecMgr MCP
+server changes SpecMgr docs). The missing MCP call function of the plugin
+API (Decision Drivers) is not the deciding point. The decision itself does
+not change.
 
 ### 2026-12-06 12:00:00.000Z - Accepted
 
