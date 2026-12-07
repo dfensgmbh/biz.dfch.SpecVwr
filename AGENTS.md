@@ -23,6 +23,11 @@ Instructions for AI coding agents working in this repository.
   `pre-commit install`. The commit-msg hook blocks a commit whose message
   has a `Co-authored-by` trailer for Claude (any upper and lower case).
   Never bypass the hooks with `git commit --no-verify`.
+- The CI workflow `.github/workflows/commit-messages.yml` runs the same
+  commit-msg hooks on every commit of a pull request and of each push to
+  `dev` and `main` (`scripts/check-commit-messages.sh`). Run it locally
+  with `scripts/check-commit-messages.sh origin/dev..HEAD` (on
+  `setup/specmgr`, add `--allow-known` until PR #1 is merged).
 
 The rules for pull requests, reviews and commit messages come from answer
 7.0010 in the stakeholder interview guide
