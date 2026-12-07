@@ -1,0 +1,241 @@
+---
+classification: null
+created: '2026-12-07T13:56:17.812+01:00'
+id: a3dbc7a1-c850-44d6-b436-4a16ce7494e7
+status: draft
+type: qa
+updated: '2026-12-07T13:56:17.812+01:00'
+version: 1.0.0
+---
+
+# Requirements Walkthrough With the Business Analyst
+
+## General
+
+### Introduction
+
+This guide is for the requirements walkthrough with the business analyst
+(BA) on 2026-12-08 (task 10 of the project plan TSK
+f7468942-1f7e-4f56-ae74-a143c498b8e3; competencies a1.6, g1.3, g1.7).
+Interviewer: Irene Hofstetter. Interviewee: a business analyst (key user).
+
+Goal: the BA checks the goals, use cases and requirements of the first
+version of SpecVwr. For each group, Irene shows the documents and asks the
+question. The BA checks each requirement against these criteria:
+
+- Understandable: is it clear what SpecVwr does?
+- Correct: is this what you need?
+- Complete: is something missing?
+- Necessary: do you really need it?
+- Testable: can you see at the acceptance whether it works?
+
+Write the answer below each question, in place of `TODO: answer pending`.
+Short notes are enough, for example "OK", "change: …", "missing: …",
+"unclear: …". Findings that change a requirement go into the list under
+More Information.
+
+Agenda (about 90 minutes), in this order:
+
+1. Goals (0.0010), 5 minutes.
+2. Use cases and functions (1.0010 to 1.0060), 45 minutes. This is the
+   main part.
+3. Speed, keyboard, warnings and security (2.0010, 4.0010, 4.0020,
+   5.0010, 6.0010), 25 minutes.
+4. Installation and computer (3.0010, 8.0010), 5 minutes.
+5. At the end: what is missing (0.0020), 10 minutes.
+
+Use simple words. Explain technical terms with an example of what the user
+does (lesson from QA 850d1d09-40af-480b-b716-33295a157159, 1.0041).
+
+### Raw Requirements
+
+The requirements come from the interviews in QA
+850d1d09-40af-480b-b716-33295a157159 (maintainer, BA, maintainer meeting
+of 2026-12-06) and from the review of PR #1 by the product owner
+(2026-12-07). The product owner decided that all requirements are MUST.
+The goals are GOL 7ce2584e-06f3-48de-8d7e-100c04963d54 (find docs), GOL
+b81c9c0c-8f80-4265-b117-971533c5abb0 (see the relations), GOL
+d637f63d-b85e-4898-845c-578a38e19c1b (deliver by 2027-02-20) and GOL
+fcb3a8e1-db52-455e-94c1-33b4c359c0a9 (easy to maintain).
+
+## Elicitation Context
+
+<!-- Audience: BA. Agenda point 1. Show GOL 7ce2584e and GOL b81c9c0c. -->
+
+> **0.0010**: The two goals for you are: "Find SpecMgr docs in OpenCode"
+> (search, filter, sort, open a doc) and "See the relations between
+> artifacts quickly" (follow references, see which docs refer to a doc,
+> first page within 20 seconds). Do these goals describe why you want
+> SpecVwr? Is a goal missing?
+
+TODO: answer pending
+
+<!-- Audience: BA. Agenda point 5: ask this question at the end. -->
+
+> **0.0020**: We went through all requirements. Is something missing that
+> you need in early June 2027? Is there a requirement that you do not need?
+
+TODO: answer pending
+
+## Functional Suitability
+
+<!-- Audience: BA. Show UC 88392659-e2a7-4aff-9071-ebc40d7dbafb (Browse the Docs in the Table); REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd (table), REQ f37bc57a-0585-42ef-aab2-69d1e418fb58 (pages), REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3 (types), REQ 3c3b3a6e-1b64-40d1-8651-a55c273ba772 (classification column), REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9 (unknown type). -->
+
+> **1.0010**: The table: SpecVwr shows one row for each doc, in pages.
+> It shows these types: GOL, REQ, UC, DEC, RSK, TSK, QA, PRB, SOP, VCR,
+> TXT and SVG; not ADR, FEAT and SYSRS. The classification is a column. A
+> doc of an unknown type gets a row marked "unsupported type". Which
+> columns do you need in the table (for example type, title, status,
+> classification, priority, updated)? In which order?
+
+TODO: answer pending
+
+<!-- Audience: BA. Show UC 54fc7288-f870-4b0d-93dc-a4c200f35429 (Find Docs With Search, Filter and Sort); REQ 80be3836-6781-4659-b3c1-d66bb3f51cad (search), REQ 472493f8-07c9-43b9-8dba-c187a2362bf1 (filter), REQ 15c537b0-6922-4690-9eb8-0af7ce4b037c (sort). -->
+
+> **1.0020**: Find docs: you search for a text in one column at a time,
+> and SpecVwr highlights the hits. You filter on one or more columns at
+> the same time, as in Excel. You sort by a column, ascending or
+> descending. Please walk through the use case "Find Docs With Search,
+> Filter and Sort". Does it match how you look for a doc? Is a search in
+> one column at a time enough, or do you also need a search in all
+> columns?
+
+TODO: answer pending
+
+<!-- Audience: BA. Show UC a16bd780-5710-4082-b4c7-68b71c4075d0 (Read a Doc); REQ 58c1fdb8-871a-4bd7-99d3-13e95d29474a (content), REQ 0e5b76b5-a109-4b53-8339-e25586372c77 (copy the UUID). -->
+
+> **1.0030**: Read a doc: when you open a doc, SpecVwr shows its
+> frontmatter, its title and its text, formatted, and you can scroll. You
+> can copy the UUID of the doc, for example to ask the AI agent in
+> OpenCode to change the doc. Please walk through the use case "Read a
+> Doc". What do you do after you have read a doc?
+
+TODO: answer pending
+
+<!-- Audience: BA. Show UC a788d4f7-6040-496b-a85d-9b9b0df076b6 (Follow a Reference to a Related Doc); REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994 (follow a reference), REQ d3310bd9-8c77-48d1-9073-6b05127dfb62 (incoming references), REQ 8cc825b6-57c1-4282-9f0b-fc2d6f46982f (unsupported types). -->
+
+> **1.0040**: References: when a doc refers to another doc, you select the
+> reference to open that doc. A reference is an entry under "Related
+> Artifacts" or a UUID in the text. For each doc, you also see which docs
+> refer to it, so you see what a change affects. A reference to an ADR, a
+> FEAT or a SYSRS shows "not shown" and no warning. Please walk through
+> the use case "Follow a Reference to a Related Doc". Where do you want to
+> see the docs that refer to a doc: in a column of the table, or when you
+> open the doc? Do you need a way back to the doc where you started?
+
+TODO: answer pending
+
+<!-- Audience: BA. Show UC abfa2eb2-c1f0-4043-8edc-f91969ca891e (Check New Artifacts After an Interview); REQ 840cc1d4-081c-48ed-92a7-0e1a77a441a8 (warning filter and count). This is the main use case of the BA (QA 850d1d09, 0.0050). -->
+
+> **1.0050**: Your main use case: after an interview you create new
+> artifacts and check how they relate to the existing ones, and you look
+> for contradictions. SpecVwr can show only the rows with warnings, and it
+> shows the number of warnings. Please walk through the use case "Check
+> New Artifacts After an Interview" step by step. Does it match your work
+> after an interview? Which step is missing or different?
+
+TODO: answer pending
+
+<!-- Audience: BA. Show REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0 (languages); DEC 47ea1248-18ba-4dc2-8bea-3ff50ca2addd. -->
+
+> **1.0060**: Languages: the table shows one row for each doc in the
+> selected language, English by default. A language cell shows the other
+> languages of the doc, and you select one to open it. When a doc does not
+> exist in the selected language, the row shows it in its own language
+> with a marker. Is this what you need?
+
+TODO: answer pending
+
+## Performance Efficiency
+
+<!-- Audience: BA. Show REQ 316a93c5-4a82-4ebf-8937-36d731c36924, REQ a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e, REQ 10e41b79-c642-4adf-8fec-9f2060315680. -->
+
+> **2.0010**: Speed: the first page of the table shows within 20 seconds,
+> each next page within 7 seconds. A search, a filter or a sort over all
+> docs should also be done in this time, but this is not guaranteed. How
+> many docs does your largest SpecMgr folder have? Is this speed good
+> enough for your work after an interview?
+
+TODO: answer pending
+
+## Compatibility
+
+<!-- Audience: BA. REQ c61eb452-905b-4133-87f2-ce2aca714e52, REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f, REQ 055b79d7-6787-4607-a178-c9b59f8c527d. -->
+
+> **3.0010**: SpecVwr runs in OpenCode in the terminal, on Linux and
+> Windows, and reads the docs folder that SpecMgr uses. Which operating
+> system do you use, and do you already use OpenCode in the terminal?
+
+TODO: answer pending
+
+## Interaction Capability
+
+<!-- Audience: BA. REQ 9cd9aa50-cce0-443a-9399-2fbb57b739f7 (keyboard only). -->
+
+> **4.0010**: You can use all functions with the keyboard only. Which
+> keys do you expect, for example the arrow keys to move, Enter to open,
+> Esc to go back, "/" to search? Do you know keys from other tools that
+> SpecVwr should use too?
+
+TODO: answer pending
+
+<!-- Audience: BA. REQ 884270b0-5c16-4827-acd5-2e72f3835012 (English user interface). -->
+
+> **4.0020**: The user interface of SpecVwr is in English only. Is this
+> OK for you and for the other users (architects, testers)?
+
+TODO: answer pending
+
+## Reliability
+
+<!-- Audience: BA. REQ e5afbfa8-8c8b-4a58-a047-e17275703744, REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937, REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd; DEC f2633a37-873f-4ed7-b7d6-eb3d68986061. -->
+
+> **5.0010**: Warnings and errors: when a doc is not valid or a reference
+> points to a doc that does not exist, SpecVwr shows a warning in colour
+> (also clear without colour) and shows all other docs. When SpecVwr
+> cannot work at all, for example the docs folder is missing, it shows an
+> error that names the problem. What must a warning tell you, so that you
+> can repair the doc?
+
+TODO: answer pending
+
+## Security
+
+<!-- Audience: BA. REQ c2f70569-d631-49ed-8d81-060b5e4334f4 (no changes), REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4 (local), REQ c4c064eb-3d97-442d-9d6a-a98790091728 (no content to the AI model), REQ 3c3b3a6e-1b64-40d1-8651-a55c273ba772 (classification column). -->
+
+> **6.0010**: SpecVwr only shows docs; you cannot change a doc in
+> SpecVwr. All data stays on your computer, and SpecVwr does not give doc
+> content to the AI model. The classification column shows you how
+> confidential a doc is before you paste text into the OpenCode chat. Is
+> this OK for your work? Do you need anything else for classified docs?
+
+TODO: answer pending
+
+## Maintainability
+
+## Flexibility
+
+<!-- Audience: BA. REQ 4234b4d7-8b63-487e-ade3-4afab3e52b82 (npm package). -->
+
+> **8.0010**: SpecVwr comes as an OpenCode plugin from npm. Who installs
+> OpenCode plugins on your computer: you, or the IT department? Does your
+> computer have access to the internet for this?
+
+TODO: answer pending
+
+## Safety
+
+## More Information
+
+Requirements that are technical and not part of the walkthrough with the
+BA (only for information): CI gates (REQ
+0eeae506-a7e9-4f41-8bf7-141aaa21c024), 99 % line coverage (REQ
+5d94e14a-5632-4d7b-ad14-eb27b06bf24c), architecture model (REQ
+37f868d0-a671-4a02-8316-0a46c52b3007), licence (REQ
+3c42b28e-8e91-4235-bf4b-e5597e95108f), OpenCode plugin conventions (REQ
+555544de-a3a9-40bd-b066-eefef50b410a).
+
+Findings (write one line for each finding: question, requirement, what
+changes):
+
+- TODO
