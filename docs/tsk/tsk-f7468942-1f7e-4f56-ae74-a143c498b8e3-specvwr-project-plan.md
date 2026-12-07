@@ -4,7 +4,7 @@ created: '2026-11-30T19:47:24.854+01:00'
 id: f7468942-1f7e-4f56-ae74-a143c498b8e3
 status: draft
 type: tsk
-updated: '2026-12-07T15:46:40.977+01:00'
+updated: '2026-12-07T16:09:32.098+01:00'
 version: 1.0.0
 ---
 
@@ -27,7 +27,7 @@ be normal project work, not extra scope. -->
 - [x] Task 4 (P0; HK a1.1): Write the project charter as GOL artifacts: goals, cost, time, quality, scope, roles and method (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, done 2026-12-07)
 - [ ] Task 5 (P0; HK a1.3, h1.1): Draw the system context diagram with the interfaces to OpenCode, the SpecMgr docs and the file system; P0 version in TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d (2026-12-07), updated after the proof of concept and then reviewed with the maintainer (task 21 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9)
 - [x] Task 6 (P0; HK a1.4): Record the goal conflicts and their resolution (scope against deadline, diagram against table, languages) as DEC artifacts (DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9, DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b, DEC 47ea1248-18ba-4dc2-8bea-3ff50ca2addd, done 2026-12-07)
-- [ ] Task 7 (P1; HK g1.2): Write personas for the business analyst, the architect and the tester, and review them with the maintainer
+- [ ] Task 7 (P1; HK g1.2): Develop personas for the business analyst, the architect and the tester in a team with the product owner (team member, see the Roles of the project charter)
 - [ ] Task 8 (P1; HK b4.1 to b4.4): Model the BA elicitation process as-is and to-be with SpecVwr in BPMN, with triggers, results, roles, tools and outputs
 - [ ] Task 39 (P1; HK a1.2, b4.1, b4.2): Observe the BA in a real SpecMgr session after an interview (shadowing) and record the observations
 - [ ] Task 40 (P1; HK a1.2, g2.5): Walk the BA and the maintainer through a screen mockup with a time jump ("imagine it is June 2027 …") and record the answers
@@ -40,11 +40,11 @@ be normal project work, not extra scope. -->
 - [ ] Task 14 (P1; HK g4.2, g4.3): Make a weighted scoring (Nutzwertanalyse) of the variants with the maintainer and record the decision as a DEC (TSK 99136108 task 16)
 - [ ] Task 15 (P1; HK c1.1 to c1.4, c4.1 to c4.5): Analyse a real SpecMgr docs folder: types, references, languages, invalid artifacts and missing references
 - [ ] Task 16 (P1; HK c1.5 to c1.7, c2.1): Define the data model of the docs index (artifacts, references, language variants) and select where the index is kept; for a persistent index, a normalised schema with referential integrity and a plan for the import of the docs and for schema changes between versions
-- [ ] Task 17 (P1; HK g3.1 to g3.5, c3.2 to c3.4): Make a threat model with OWASP sources, record the risks as RSK artifacts, update the REQ artifacts and review them with the maintainer
+- [ ] Task 17 (P1; HK g3.1 to g3.5, c3.2 to c3.4): Make a threat model with OWASP sources, record the risks as RSK artifacts, update the REQ artifacts, explain the security measures to the product owner as team member (g3.4) and review them with him
 - [ ] Task 18 (P1; HK g2.1 to g2.5): Make UI mockups and a clickable prototype of the table and the artifact view, review them with the BA and record the changes
 - [ ] Task 19 (P1; HK g4.4, h1.2, h1.3): Write the realisation concept with the layer model (TUI part, RPC, server part, docs index, file system) and the architecture model with the seven viewpoints of Rozanski and Woods in the Structurizr DSL (REQ 37f868d0-a671-4a02-8316-0a46c52b3007)
-- [ ] Task 20 (P1; HK h1.4 to h1.6, h2.1 to h2.4): Define the platform, the integration and deployment practices and the artifact management (npm package or local plugin folder for offline environments), and review them in the team
-- [ ] Task 21 (P1; HK a4.1 to a4.5, g1.6): Make the work breakdown with estimates, types, dependencies, milestones and iteration goals, and define how the priority of the requirements sets the order of the work (QA 0.0063)
+- [ ] Task 20 (P1; HK h1.4 to h1.6, h2.1 to h2.4): Define the platform, the integration and deployment practices and the artifact management (npm package or local plugin folder for offline environments), and review them in the team with the product owner (team member)
+- [ ] Task 21 (P1; HK a4.1 to a4.5, g1.6): Make the work breakdown with estimates, types, dependencies, milestones and iteration goals, and define how the priority of the requirements sets the order of the work (QA 0.0063); estimate the work packages in a team with the product owner (team member, g1.6)
 - [ ] Task 22 (P1; HK a5.1 to a5.4): Present the variants and the concept to the maintainer and the BA
 - [ ] Task 23 (P1; HK b1.1 to b1.6, g5.1): Set up the development workstation (including an ergonomic desk and chair) and a Linux test machine, and record the setup
 - [ ] Task 42 (P1; HK a4, a6): Checkpoint at the end of P1, after the proof of concept and the work breakdown (task 21): review the effort estimate against the quality targets with the product owner (99 % line coverage, seven viewpoints, all gates from iteration 1); the product owner decides before P2 whether a target changes (RSK 77136291-c264-4a44-9e09-e00e7d3a711f)
@@ -68,6 +68,16 @@ be normal project work, not extra scope. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 15:45:00.000Z - Product owner is the team member for team tasks
+
+Irene asked the product owner about a second team mate. The product owner
+decided that he does the tasks that need a team together with Irene,
+instead of a second developer. Tasks 7 (personas, g1.2), 17 (security
+measures, g3.4), 20 (platform check, h1.6) and 21 (estimates, g1.6) now
+name him as team member; the project charter has the new role. This adds
+work for the only reviewer (RSK 4d714447-4ab2-484f-9d81-995a01ad2046):
+plan these sessions early in P1.
 
 ### 2026-12-07 15:00:00.000Z - Persistent index as a variant, data security task
 

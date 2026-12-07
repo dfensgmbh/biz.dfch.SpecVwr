@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-07T16:01:35.184+01:00'
+updated: '2026-12-07T16:09:35.902+01:00'
 version: 1.0.0
 ---
 
@@ -99,10 +99,11 @@ Where to continue:
 3. Weekly report 2026-W50 (TXT and issue, like TXT 60951a8f and issue
    #3): correct "all open questions answered" (the CISO questions were
    open until 2026-12-08); Irene gives her hours (more than 8 h).
-4. Open with Irene: the answer of the EFZ office on the use of AI tools;
-   a team mate who joins as a developer (then update the roles in the
-   charter, RSK 4d714447-4ab2-484f-9d81-995a01ad2046 and the coverage
-   matrix in efz-validation-2027, which is still from 2026-11-30).
+4. No second developer: the product owner is the team member for the
+   tasks that need a team (tasks 7, 17, 20, 21; role in the charter).
+   Plan these sessions early in P1, because he is also the only reviewer
+   (RSK 4d714447-4ab2-484f-9d81-995a01ad2046). The coverage matrix in
+   efz-validation-2027 is still from 2026-11-30 and needs an update.
 
 Lessons for agents: look up every full UUID before you write it (a typed
 UUID was wrong once today); change specmgr documents, also PlantUML

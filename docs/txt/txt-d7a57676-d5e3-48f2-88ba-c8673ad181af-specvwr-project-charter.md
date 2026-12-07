@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-07T15:46:50.051+01:00'
+updated: '2026-12-07T16:09:09.841+01:00'
 version: 1.0.0
 ---
 
@@ -218,11 +218,14 @@ The maintainer confirmed these quality goals on 2026-12-06 (QA 0.0110).
 | Security advisor | CISO | gives the security requirements, reviews the security concept |
 | Reviewer | specmgr maintainer | approves each pull request (AGENTS.md); agreed to review PR #1 |
 | Code owner | specmgr maintainer | reviews changes to CI, justfile, gate scripts and decisions |
+| Team member | specmgr maintainer | works with the project lead on the tasks that need a team: personas (task 7), the explanation of the security measures (task 17), the check of the platform (task 20) and the estimates (task 21) |
 | Maintainers after the project | d-fens employees | maintain SpecVwr after the handover (QA 7.0010) |
 
 The client is the superior of the project lead because the superior approves the working time for SpecVwr. The maintainer is therefore the product owner, not the client.
 
 The maintainer confirmed the role of product owner on 2026-12-06 (QA 0.0070). There is no backup reviewer (QA 0.0090): each pull request waits for the maintainer. The product owner accepts this risk (RSK 4d714447-4ab2-484f-9d81-995a01ad2046, strategy accept).
+
+There is no second developer. On 2026-12-07 the product owner decided that he takes the role of the team member for the tasks that need a team, instead of a second team mate.
 
 ## Method
 
@@ -243,6 +246,10 @@ Escalation: when the deadline is at risk, the project lead informs the product o
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 15:45:00.000Z - Product owner is also the team member
+
+Irene Hofstetter asked the product owner whether a second team mate joins the project as a developer. The product owner decided that he does the tasks that need a team together with the project lead (personas, security measures, platform check, estimates). New role "Team member" in Roles.
 
 ### 2026-12-07 14:40:00.000Z - Advice and support earlier
 
