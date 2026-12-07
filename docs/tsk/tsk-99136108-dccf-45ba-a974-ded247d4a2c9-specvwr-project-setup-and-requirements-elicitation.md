@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-07T16:41:07.199+01:00'
+updated: '2026-12-07T16:44:55.286+01:00'
 version: 1.0.0
 ---
 
@@ -107,10 +107,9 @@ Where to continue:
    tasks that need a team (tasks 7, 17, 20, 21; role in the charter).
    Plan these sessions early in P1, because he is also the only reviewer
    (RSK 4d714447-4ab2-484f-9d81-995a01ad2046).
-5. Irene asks the client to confirm the about 8 h of the product owner
-   as team member (charter, Cost: "The client confirms this change");
-   then record the confirmation in the charter and in the evidence
-   journal (a1.1), and name the new effort in the weekly report 2026-W50.
+5. Done on 2026-12-07: the client confirmed the about 8 h of the product
+   owner as team member (charter, Cost). Name the new effort (about 286 h
+   until the release, about 565 h in total) in the weekly report 2026-W50.
 6. OIA II on 2026-12-10 at 08:30 (efz-validation-2027).
 
 Lessons for agents: look up every full UUID before you write it (a typed

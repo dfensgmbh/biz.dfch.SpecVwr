@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-07T16:33:12.002+01:00'
+updated: '2026-12-07T16:45:04.127+01:00'
 version: 1.0.0
 ---
 
@@ -181,7 +181,7 @@ Effort of all roles (estimate from the tasks of the project plan, reviewed by th
 | CISO (security advisor) | about 3.5 h | none | about 3.5 h |
 | Total | about 286 h | about 280 h | about 565 h |
 
-2026-12-07: the hours of the maintainer until the release include about 8 h as team member in P1 (personas about 2 h, security measures about 1 h, platform check about 1 h, estimates about 3 h, preparation about 1 h). The client confirms this change of the effort.
+2026-12-07: the hours of the maintainer until the release include about 8 h as team member in P1 (personas about 2 h, security measures about 1 h, platform check about 1 h, estimates about 3 h, preparation about 1 h). The client confirmed this change of the effort on 2026-12-07.
 
 Other costs: none. The equipment (for example a Linux test computer) and the subscriptions are available (QA 0.0080).
 
@@ -248,6 +248,10 @@ Escalation: when the deadline is at risk, the project lead informs the product o
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 16:45:00.000Z - Effort of the team member confirmed by the client
+
+Irene Hofstetter asked the client (her superior) to confirm the about 8 h of the product owner as team member in P1. The client confirmed the change on 2026-12-07. The effort until the release is now about 286 h, in total about 565 h.
 
 ### 2026-12-07 16:30:00.000Z - Effort of the team member
 
