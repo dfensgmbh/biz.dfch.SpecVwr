@@ -4,7 +4,7 @@ created: '2026-11-30T20:09:55.215+01:00'
 id: 9e0ff2f5-ea1d-4217-8649-b111ee3ca994
 status: draft
 type: req
-updated: '2026-12-07T10:52:20.170+01:00'
+updated: '2026-12-07T13:29:13.000+01:00'
 version: 1.0.0
 ---
 
@@ -57,5 +57,5 @@ QA 850d1d09-40af-480b-b716-33295a157159, 0.0020 and 1.0070 (maintainer), 0.0021 
 
 2026-12-06: the maintainer answered QA 1.0010: both types of references.
 The proof of concept measures how long it takes to find the UUIDs in the
-free text of some thousand docs. The incoming references (the docs that refer to a doc) are REQ
-d3310bd9-8c77-48d1-9073-6b05127dfb62 (QA 1.0080).
+free text of some thousand docs. The incoming references (the docs that
+refer to a doc) are REQ d3310bd9-8c77-48d1-9073-6b05127dfb62 (QA 1.0080).

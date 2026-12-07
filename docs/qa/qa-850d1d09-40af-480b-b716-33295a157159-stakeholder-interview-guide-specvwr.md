@@ -4,7 +4,7 @@ created: '2026-11-22T17:12:51.304+01:00'
 id: 850d1d09-40af-480b-b716-33295a157159
 status: draft
 type: qa
-updated: '2026-12-06T13:05:36.847+01:00'
+updated: '2026-12-07T13:29:13.000+01:00'
 version: 1.0.0
 ---
 
@@ -37,7 +37,8 @@ Interviewer: Irene Hofstetter. Dates:
 - Maintainer: meeting on 2026-12-06 (answers recorded; agenda below).
 - CISO: TODO (questions 6.0040 to 6.0140).
 
-Agenda of the maintainer meeting on 2026-12-05, sorted by priority. Blocks
+Agenda of the maintainer meeting (planned for 2026-12-05, held on
+2026-12-06), sorted by priority. Blocks
 1 and 2 are the minimum; the rest can follow by mail.
 
 1. Decisions that block the concept: 3.0060 (how SpecVwr reads the docs;
@@ -230,8 +231,8 @@ Answer of the maintainer (meeting of 2026-12-06): the equipment (for
 example a Linux test computer) and the subscriptions are available; there
 are no other costs.
 
-Effort of the stakeholders: estimate of the developer from the tasks of
-the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3). The client
+Effort of the stakeholders: estimate from the tasks of the project plan,
+reviewed by the developer (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3). The client
 (the superior of the developer) confirmed these hours for all roles on
 2026-12-06.
 

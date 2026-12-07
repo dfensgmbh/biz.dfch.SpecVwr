@@ -4,7 +4,7 @@ created: '2026-11-30T20:09:57.350+01:00'
 id: 0eeae506-a7e9-4f41-8bf7-141aaa21c024
 status: draft
 type: req
-updated: '2026-12-06T13:01:47.781+01:00'
+updated: '2026-12-07T13:37:11.157+01:00'
 version: 1.0.0
 ---
 
@@ -23,8 +23,9 @@ scope; no scope for commits that belong to no feature, 0.0140), permitted
 licences (SBOM), lint, unit tests with 99 % line coverage (0.0110),
 end-to-end tests that check that all functions work with the keyboard
 only, mutation tests, architecture tests, traceability, scans for
-vulnerabilities, secrets and workflows, and `scripts/render-diagrams.sh
---check`. The gates for the Java backend of biz.dfch.SpecMgrDemo do not
+vulnerabilities, secrets and workflows, `scripts/render-diagrams.sh
+--check`, and a check that compares the list of supported types with the
+types of SpecMgr (DEC d3449452-ae91-4f67-b9c8-821a92985add). The gates for the Java backend of biz.dfch.SpecMgrDemo do not
 apply.
 
 ## Characteristics

@@ -4,7 +4,7 @@ created: '2026-12-06T13:03:22.879+01:00'
 id: 77136291-c264-4a44-9e09-e00e7d3a711f
 status: open
 type: rsk
-updated: '2026-12-07T10:46:08.277+01:00'
+updated: '2026-12-07T13:38:26.971+01:00'
 version: 1.0.0
 ---
 
@@ -41,11 +41,11 @@ reduce
 
 ## Mitigation
 
-The weekly report to the product owner shows delays early (QA 0.0100). The proof of concept in P1 tests the load times before the realisation (tasks 12 and 13 of TSK f7468942-1f7e-4f56-ae74-a143c498b8e3). The project lead informs the product owner at once when the deadline is at risk, and the product owner decides at that time (project charter TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, section Communication). The work breakdown (task 21) orders the MUST requirements by priority.
+The weekly report to the product owner shows delays early (QA 0.0100). The proof of concept in P1 tests the load times before the realisation (tasks 12 and 13 of TSK f7468942-1f7e-4f56-ae74-a143c498b8e3). The project lead informs the product owner at once when the deadline is at risk, and the product owner decides at that time (project charter TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, section Communication). The work breakdown (task 21) orders the MUST requirements by priority. A fixed checkpoint at the end of P1 (task 42 of the project plan): after the proof of concept and the work breakdown, the project lead and the product owner compare the effort estimate with the quality targets, and the product owner decides before P2 starts whether a target changes (for example the coverage, the number of viewpoints, or the gates from iteration 1). This reduces the probability, because a change of scope is decided early and not at short notice in P3.
 
 ## Residual Assessment
 
-### Probability 3
+### Probability 2
 
 ### Impact 4
 
@@ -61,3 +61,7 @@ The specmgr maintainer (product owner)
 ## Source
 
 QA 850d1d09-40af-480b-b716-33295a157159, 0.0062, 0.0110 and 7.0010 (maintainer, meeting of 2026-12-06)
+
+## More Information
+
+2026-12-07: the product owner confirmed the residual assessment 3 x 4 and said that the residual probability can go down to 2 when the project plan has a checkpoint at the end of P1 (review of PR #1, issue #3). The checkpoint is now task 42 of the project plan, so the residual probability is 2. The product owner confirms this value.

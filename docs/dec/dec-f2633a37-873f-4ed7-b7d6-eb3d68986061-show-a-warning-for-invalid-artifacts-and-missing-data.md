@@ -4,7 +4,7 @@ created: '2026-11-30T20:01:58.310+01:00'
 id: f2633a37-873f-4ed7-b7d6-eb3d68986061
 status: accepted
 type: dec
-updated: '2026-12-06T13:00:40.808+01:00'
+updated: '2026-12-07T13:36:48.875+01:00'
 version: 1.0.0
 ---
 
@@ -30,7 +30,12 @@ A warning; an error; no message.
 
 SpecVwr shows a warning, highlighted in colour, when a doc is invalid, a
 reference points to a missing doc, or data is missing. It does not show an
-error for these cases.
+error for these cases. Problems with the whole setup are errors, because
+SpecVwr cannot show anything useful then: the docs folder is not found,
+the `.env` file cannot be read, or the format `version` of the docs is
+unknown. A filter shows only the rows with warnings, and SpecVwr shows the
+number of warnings, so that the business analyst finds contradictions
+quickly (QA 850d1d09-40af-480b-b716-33295a157159, 0.0050).
 
 ### Consequences
 
@@ -90,6 +95,11 @@ Pro: none. Con: an incomplete view can cause wrong decisions.
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 10:30:00.000Z - Errors for setup problems, warning filter
+
+Changed after the review of the product owner (PR #1): setup problems are
+errors; a filter for rows with warnings and a warning count are added.
 
 ### 2026-12-06 12:00:00.000Z - Accepted
 

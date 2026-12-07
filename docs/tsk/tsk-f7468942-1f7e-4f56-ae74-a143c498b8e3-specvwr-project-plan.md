@@ -4,7 +4,7 @@ created: '2026-11-30T19:47:24.854+01:00'
 id: f7468942-1f7e-4f56-ae74-a143c498b8e3
 status: draft
 type: tsk
-updated: '2026-12-06T13:05:40.834+01:00'
+updated: '2026-12-07T13:38:10.075+01:00'
 version: 1.0.0
 ---
 
@@ -36,7 +36,7 @@ be normal project work, not extra scope. -->
 - [ ] Task 10 (P0; HK a1.6, g1.3, g1.7): Review the REQ and UC artifacts in a walkthrough with the maintainer and the BA, and record the findings
 - [x] Task 11 (P0; HK a2.1 to a2.3): Compare HERMES, Scrum and Kanban for this project, select a process model, tailor it and record it as a DEC (DEC d1e56d63-ef11-4b24-b226-8b2be1047175, accepted 2026-12-06)
 - [ ] Task 12 (P1; HK a3.3, a3.4, g4.1): Compare the variants for reading the docs (parse the Markdown files or call the specmgr CLI; a second SpecMgr instance is not permitted, QA 3.0060) and for the TUI table, with potentials and risks
-- [ ] Task 13 (P1; HK a3.5, g4.5): Build a proof of concept (spike): a minimal OpenCode v2 plugin that reads the docs in its server part and gives them to its TUI part through RPC, on Windows and Linux; measure both variants of task 12 and the search for UUIDs in the free text with some thousand docs (QA 1.0010, 3.0060)
+- [ ] Task 13 (P1; HK a3.5, g4.5): Build a proof of concept (spike): a minimal OpenCode v2 plugin that reads the docs in its server part and gives them to its TUI part through RPC, on Windows and Linux; measure both variants of task 12 and the search for UUIDs in the free text with some thousand docs (QA 1.0010, 3.0060), and check how SpecVwr reads the frontmatter of SVG docs (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3)
 - [ ] Task 14 (P1; HK g4.2, g4.3): Make a weighted scoring (Nutzwertanalyse) of the variants with the maintainer and record the decision as a DEC (TSK 99136108 task 16)
 - [ ] Task 15 (P1; HK c1.1 to c1.4, c4.1 to c4.5): Analyse a real SpecMgr docs folder: types, references, languages, invalid artifacts and missing references
 - [ ] Task 16 (P1; HK c1.5 to c1.7, c2.1): Define the data model of the docs index (artifacts, references, language variants) and select where the index is kept
@@ -47,6 +47,7 @@ be normal project work, not extra scope. -->
 - [ ] Task 21 (P1; HK a4.1 to a4.5, g1.6): Make the work breakdown with estimates, types, dependencies, milestones and iteration goals, and define how the priority of the requirements sets the order of the work (QA 0.0063)
 - [ ] Task 22 (P1; HK a5.1 to a5.4): Present the variants and the concept to the maintainer and the BA
 - [ ] Task 23 (P1; HK b1.1 to b1.5, g5.1): Set up the development workstation and a Linux test machine, and record the setup
+- [ ] Task 42 (P1; HK a4, a6): Checkpoint at the end of P1, after the proof of concept and the work breakdown (task 21): review the effort estimate against the quality targets with the product owner (99 % line coverage, seven viewpoints, all gates from iteration 1); the product owner decides before P2 whether a target changes (RSK 77136291-c264-4a44-9e09-e00e7d3a711f)
 - [ ] Task 24 (P2; HK h3.1, h3.2, g5.5): Set up the CI pipeline with just recipes and the selected gates (QA 7.0010: all gates of biz.dfch.SpecMgrDemo except Java, plus the diagram check, 99 % line coverage); the gates are active from the start of P2, so prepare them at the end of P1
 - [ ] Task 25 (P2; HK g6.1 to g6.4): Write the test concept: test environment, test types, test cases from the UC artifacts with expected results
 - [ ] Task 26 (P2; HK g5.2, g5.4, g5.6): Implement the server part: read the docs, build the index, provide the RPC methods, show warnings for invalid artifacts
@@ -66,6 +67,15 @@ be normal project work, not extra scope. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 10:30:00.000Z - Checkpoint at the end of P1
+
+The product owner asked in the review of PR #1 for a fixed checkpoint at
+the end of P1. New task 42: after the proof of concept and the work
+breakdown, the effort estimate is reviewed against the quality targets,
+and the product owner decides before P2 whether a target changes. The
+Gantt chart in the project charter shows it as a milestone. Task 13 also
+checks the SVG docs.
 
 ### 2026-12-06 12:00:00.000Z - Maintainer meeting carried over
 

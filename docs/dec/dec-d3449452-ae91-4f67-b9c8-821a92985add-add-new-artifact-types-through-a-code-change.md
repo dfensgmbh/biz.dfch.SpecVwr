@@ -4,7 +4,7 @@ created: '2026-11-30T20:01:57.878+01:00'
 id: d3449452-ae91-4f67-b9c8-821a92985add
 status: accepted
 type: dec
-updated: '2026-12-06T13:00:40.644+01:00'
+updated: '2026-12-07T13:36:47.998+01:00'
 version: 1.0.0
 ---
 
@@ -31,7 +31,12 @@ changed in the code.
 ## Decision Outcome
 
 SpecVwr supports a fixed list of types. A new type needs a code change and
-a new release of SpecVwr. There is no automatic discovery.
+a new release of SpecVwr. There is no automatic discovery of the format of
+a new type. As a fallback, a doc of an unknown type still gets a row with
+its frontmatter and its raw Markdown, marked "unsupported type". So a new
+SpecMgr type is visible before the next SpecVwr release, and the view
+stays complete (DEC f2633a37-873f-4ed7-b7d6-eb3d68986061). A CI check
+compares the list of supported types with the types of SpecMgr.
 
 ### Consequences
 
@@ -83,6 +88,12 @@ each new type needs a release.
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 10:30:00.000Z - Fallback for unknown types
+
+Changed after the review of the product owner (PR #1): a doc of an
+unknown type gets a row marked "unsupported type"; a CI check compares the
+type list with SpecMgr.
 
 ### 2026-12-06 12:00:00.000Z - Accepted
 

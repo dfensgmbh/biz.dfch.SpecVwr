@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-06T13:03:30.180+01:00'
+updated: '2026-12-07T13:38:13.411+01:00'
 version: 1.0.0
 ---
 
@@ -52,7 +52,7 @@ These conditions limit the solution; they are not goals.
 | Milestone | Date |
 |---|---|
 | Requirements reviewed (end of P0) | 2026-12-18 |
-| Concept and proof of concept (end of P1) | 2027-01-01 |
+| Concept and proof of concept (end of P1), with the checkpoint on effort and quality targets (task 42) | 2027-01-01 |
 | Three iterations of two weeks (P2) | 2027-01-04 to 2027-02-12 |
 | Release 1.0.0 accepted (P3) | 2027-02-20 (fixed) |
 | Operation and support (P4) | 2027-02-22 to 2027-06-11 |
@@ -112,6 +112,7 @@ today is 2026-12-05 and is colored in Orange
 [T21 Work breakdown] as [T21] starts 2026-12-14 and ends 2027-01-01
 [T22 Present the concept] as [T22] starts 2026-12-14 and ends 2027-01-01
 [T23 Workstation and Linux test machine] as [T23] starts 2026-12-14 and ends 2027-01-01
+[T42 Checkpoint: effort and quality targets] happens 2027-01-01
 [Concept and proof of concept (end of P1)] happens 2027-01-01
 
 -- P2 Realisation --
@@ -169,7 +170,7 @@ Effort of the project lead and developer (estimate by Irene Hofstetter, 8 hours 
 
 The client (the superior of the project lead) approved this budget on 2026-12-05.
 
-Effort of all roles (estimate of the project lead from the tasks of the project plan; confirmed by the client on 2026-12-06, QA 0.0080):
+Effort of all roles (estimate from the tasks of the project plan, reviewed by the project lead; confirmed by the client on 2026-12-06, QA 0.0080):
 
 | Role | Until the release (P0 to P3) | P4 | Total |
 |---|---|---|---|
@@ -241,6 +242,10 @@ Escalation: when the deadline is at risk, the project lead informs the product o
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 10:30:00.000Z - Checkpoint at the end of P1
+
+On request of the product owner (review of PR #1): the end of P1 includes a checkpoint on the effort and the quality targets (task 42 of the project plan); the Gantt chart shows it as a milestone.
 
 ### 2026-12-06 12:00:00.000Z - Maintainer meeting carried over
 

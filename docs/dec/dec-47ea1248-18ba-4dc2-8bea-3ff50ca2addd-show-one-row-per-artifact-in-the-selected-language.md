@@ -4,7 +4,7 @@ created: '2026-11-30T20:01:58.089+01:00'
 id: 47ea1248-18ba-4dc2-8bea-3ff50ca2addd
 status: accepted
 type: dec
-updated: '2026-12-06T13:00:39.916+01:00'
+updated: '2026-12-07T13:37:09.950+01:00'
 version: 1.0.0
 ---
 
@@ -38,7 +38,14 @@ shows all additional languages, and each one opens that language variant.
 ### Consequences
 
 - The number of rows does not grow with the number of languages.
-- SpecVwr must find the language variants of each artifact.
+- SpecVwr must find the language variants of each artifact. The variants
+  of an artifact have the same UUID; a variant is in the subfolder of its
+  language (for example `docs/req/de/`).
+- When an artifact does not exist in the selected language (for example
+  only in DE), the row shows the artifact in its own language with a
+  marker; the row is not hidden.
+- A reference cell opens the variant in the selected language; when that
+  variant does not exist, it opens the EN variant.
 
 ### Confirmation
 
@@ -87,6 +94,12 @@ each language; the same artifact appears several times.
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 10:30:00.000Z - Missing language, matching, references
+
+Changed after the review of the product owner (PR #1): how variants are
+matched, what a row shows when the selected language is missing, and
+where a reference cell leads.
 
 ### 2026-12-06 12:00:00.000Z - Accepted
 

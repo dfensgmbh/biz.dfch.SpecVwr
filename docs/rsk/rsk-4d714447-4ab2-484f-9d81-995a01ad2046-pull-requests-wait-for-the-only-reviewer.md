@@ -4,7 +4,7 @@ created: '2026-12-06T13:03:22.647+01:00'
 id: 4d714447-4ab2-484f-9d81-995a01ad2046
 status: open
 type: rsk
-updated: '2026-12-07T10:46:01.750+01:00'
+updated: '2026-12-07T13:29:13.000+01:00'
 version: 1.0.0
 ---
 
@@ -41,7 +41,7 @@ accept
 
 ## Mitigation
 
-None; the product owner accepted the risk on 2026-12-06 (QA 0.0090). The weekly report shows open pull requests early.
+None (strategy accept); the product owner accepted the risk on 2026-12-06 (QA 0.0090). Monitoring: the weekly report lists the open pull requests.
 
 ## Residual Assessment
 

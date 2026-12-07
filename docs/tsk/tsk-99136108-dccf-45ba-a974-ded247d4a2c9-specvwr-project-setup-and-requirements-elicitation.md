@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-07T10:46:29.565+01:00'
+updated: '2026-12-07T13:38:28.914+01:00'
 version: 1.0.0
 ---
 
@@ -63,6 +63,29 @@ current state and where to continue. -->
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
 
+### 2026-12-07 10:30:00.000Z - Review of PR #1 worked in
+
+The product owner reviewed PR #1 on 2026-12-07, fixed the read-only reason
+and the keyboard wording himself (commit 6f80d36) and confirmed both risks
+(commit 7c22480; RSK 77136291 with residual 3 x 4). The other review
+comments are worked in; Irene decided that the new functions are MUST:
+
+- DECs 29aeb2a0 (neutral marker for unsupported types), d3449452
+  (fallback for unknown types, CI type check), 47ea1248 (missing language,
+  matching, reference target), f2633a37 (errors for setup problems,
+  warning filter and count), 265b9a03 (classification column, no tools
+  for the AI model).
+- REQs 12682c70 (explicit type list with SVG), 7dceb03d, 3c3b3a6e,
+  19241fc9, 0eeae506; new REQ 8cc825b6, 76b86c66, 31d2ae86, 840cc1d4,
+  c4c064eb.
+- Checkpoint at the end of P1 (task 42 of the plan, milestone in the
+  Gantt chart); RSK 77136291 residual probability 2, the product owner
+  confirms.
+
+Where to continue: the requirements walkthrough with the business analyst
+on 2026-12-08 (task 10 of the plan), including the new REQs; the product
+owner approves PR #1.
+
 ### 2026-12-07 09:50:00.000Z - Task 22 done: risks confirmed by the product owner
 
 The product owner confirmed both risks on 2026-12-07:
@@ -75,7 +98,7 @@ The product owner confirmed both risks on 2026-12-07:
   down to 2 when the project plan has the checkpoint at the end of P1 that
   the product owner requested in the review of PR #1.
 
-### 2026-12-06 12:30:00.000Z - Maintainer meeting held and carried over
+### 2026-12-06 12:05:00.000Z - Maintainer meeting held and carried over
 
 Irene held the meeting with the maintainer on 2026-12-06; the answers are
 in QA 850d1d09-40af-480b-b716-33295a157159 (commit 6d45078). Carried over:

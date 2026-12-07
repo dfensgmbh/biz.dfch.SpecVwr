@@ -4,7 +4,7 @@ created: '2026-11-30T20:09:55.941+01:00'
 id: 7dceb03d-f390-46a9-afa5-a1fcf76236c0
 status: draft
 type: req
-updated: '2026-11-30T20:09:55.941+01:00'
+updated: '2026-12-07T13:37:10.386+01:00'
 version: 1.0.0
 ---
 
@@ -15,7 +15,11 @@ SpecVwr MUST show one row for each doc in the selected language, with English as
 ## Description
 
 Each additional language in the language cell opens that language variant
-of the doc.
+of the doc. The variants of a doc have the same UUID. When a doc does not
+exist in the selected language, SpecVwr shows the row in the language of
+the doc with a marker and does not hide it. A reference cell opens the
+variant in the selected language, else the EN variant (DEC
+47ea1248-18ba-4dc2-8bea-3ff50ca2addd).
 
 ## Characteristics
 
@@ -45,5 +49,5 @@ QA 850d1d09-40af-480b-b716-33295a157159, 3.0040 (maintainer), 3.0041 (business a
 
 ## Notes
 
-Open: what SpecVwr shows when a doc does not exist in the selected
-language (only a translation exists).
+2026-12-07: decided by the product owner in the review of PR #1: the row
+is shown in the language of the doc with a marker.

@@ -4,7 +4,7 @@ created: '2026-11-30T20:01:58.532+01:00'
 id: 265b9a03-c075-4e66-8eef-1e55c44aaf17
 status: accepted
 type: dec
-updated: '2026-12-06T13:00:39.389+01:00'
+updated: '2026-12-07T13:36:49.420+01:00'
 version: 1.0.0
 ---
 
@@ -30,10 +30,13 @@ local.
 
 ## Decision Outcome
 
-SpecVwr shows all docs, regardless of their classification. SpecVwr sends
-no data outside the local computer, for example to a diagram service.
-Making sure that doc content does not get into the OpenCode chat is not a
-task of SpecVwr (QA 6.0030).
+SpecVwr shows all docs, regardless of their classification, and shows the
+classification in a column, so that the users see it before they paste
+content into the OpenCode chat. SpecVwr sends no data outside the local
+computer, for example to a diagram service. SpecVwr must not register
+tools that give doc content to the AI model. Making sure that the users do
+not paste doc content into the OpenCode chat is not a task of SpecVwr (QA
+6.0030).
 
 ### Consequences
 
@@ -90,6 +93,12 @@ SpecVwr relies on the protection of the environment.
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 10:30:00.000Z - Classification column, no tools for the AI model
+
+Changed after the review of the product owner (PR #1): the classification
+is a column; SpecVwr must not register tools that give doc content to the
+AI model. The CISO can extend this.
 
 ### 2026-12-06 12:00:00.000Z - Accepted
 

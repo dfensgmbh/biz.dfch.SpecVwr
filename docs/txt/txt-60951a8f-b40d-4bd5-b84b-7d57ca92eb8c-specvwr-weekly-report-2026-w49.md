@@ -78,6 +78,6 @@ From this report on, the hours are recorded every week, so that the estimate and
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
 
-### 2026-12-06 13:30:00.000Z - Created
+### 2026-12-06 12:25:00.000Z - Created
 
 Draft of the first weekly report. The project lead checked the content and gave the effort (8 h this week); the GitHub issue for the product owner is created.

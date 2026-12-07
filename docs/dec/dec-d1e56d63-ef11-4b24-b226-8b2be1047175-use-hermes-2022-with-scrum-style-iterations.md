@@ -4,7 +4,7 @@ created: '2026-12-06T12:15:00.000+01:00'
 id: d1e56d63-ef11-4b24-b226-8b2be1047175
 status: accepted
 type: dec
-updated: '2026-12-06T13:00:40.974+01:00'
+updated: '2026-12-07T13:29:13.000+01:00'
 version: 1.0.0
 ---
 
@@ -60,8 +60,8 @@ Information.
   project plan.
 - The product owner must have time for the planning and the review of each
   iteration and for the pull requests (no backup reviewer).
-- The section Method of the project charter must be updated from
-  "provisional" to this decision.
+- The section Method of the project charter is updated to this decision
+  (2026-12-06).
 
 ### Confirmation
 
@@ -133,7 +133,7 @@ tailoring must be clear so that the method stays simple for one developer.
 
 ## More Information
 
-Tailoring (proposal):
+Tailoring (accepted by the product owner on 2026-12-06, QA 0.0130):
 
 - Phases and milestones as in the project charter (section Time): P0
   initiation and elicitation, P1 research and concept, P2 realization, P3

@@ -4,7 +4,7 @@ created: '2026-11-30T20:01:57.680+01:00'
 id: 29aeb2a0-ddf1-4011-a7d2-ff08f049259a
 status: accepted
 type: dec
-updated: '2026-12-06T13:00:39.606+01:00'
+updated: '2026-12-07T13:36:46.835+01:00'
 version: 1.0.0
 ---
 
@@ -35,8 +35,12 @@ reads only `SPECMGR_DOCS_DIR` (default `docs`).
 ### Consequences
 
 - SpecVwr does not need to read `SPECMGR_ADR_DIR` and `SPECMGR_FEAT_DIR`.
-- A reference from a supported doc to an ADR or a FEAT cannot be followed.
-  How SpecVwr shows such a reference is still open.
+- A reference from a supported doc to an ADR, a FEAT or a SYSRS cannot be
+  followed. SpecVwr shows such a reference with a neutral marker, for
+  example "FEAT - not shown", and not with a warning. Otherwise every
+  reference to an old ADR or a FEAT would give a false warning, and the
+  users would learn to ignore warnings (DEC
+  f2633a37-873f-4ed7-b7d6-eb3d68986061).
 
 ### Confirmation
 
@@ -79,6 +83,11 @@ cannot be followed.
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 10:30:00.000Z - Neutral marker for unsupported types
+
+Changed after the review of the product owner (PR #1): a reference to an
+ADR, a FEAT or a SYSRS shows a neutral marker, not a warning.
 
 ### 2026-12-06 12:00:00.000Z - Accepted with SYSRS
 
