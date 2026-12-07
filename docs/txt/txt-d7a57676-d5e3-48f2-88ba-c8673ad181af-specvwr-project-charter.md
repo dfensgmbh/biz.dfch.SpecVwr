@@ -4,15 +4,15 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-07T13:38:13.411+01:00'
+updated: '2026-12-07T14:41:51.454+01:00'
 version: 1.0.0
 ---
 
 # SpecVwr Project Charter
 
-<!-- Draft of the project charter (competency a1.1: goals, cost, time, quality, scope, responsibilities and method). The roles are suggestions. Open points are marked "Open" and are asked in QA 850d1d09-40af-480b-b716-33295a157159 (0.0070 to 0.0120 and 1.0080). -->
+<!-- Project charter (competency a1.1: goals, cost, time, quality, scope, responsibilities and method). The roles and the effort were confirmed in the meeting of 2026-12-06 (QA 850d1d09-40af-480b-b716-33295a157159, 0.0070 to 0.0120 and 1.0080). -->
 
-This charter states the goals, the scope, the time, the cost, the quality, the roles and the method of the SpecVwr project. It is a draft made from the interviews; the roles are suggestions that the maintainer must confirm.
+This charter states the goals, the scope, the time, the cost, the quality, the roles and the method of the SpecVwr project. It is made from the interviews. In the meeting of 2026-12-06, the maintainer confirmed the roles (QA 0.0070, 0.0090), and the client confirmed the effort of all roles (QA 0.0080).
 
 ## Goals
 
@@ -28,7 +28,7 @@ In scope: a read-only OpenCode v2 plugin with a terminal user interface that sho
 Out of scope:
 
 - Changes to the docs: SpecVwr only reads them (DEC 55a9631b-a606-4bcb-9c98-964b47fb3053).
-- Showing ADRs and FEATs in the first version (DEC 29aeb2a0-ddf1-4011-a7d2-ff08f049259a).
+- Showing ADRs, FEATs and SYSRSs in the first version (DEC 29aeb2a0-ddf1-4011-a7d2-ff08f049259a).
 - A diagram view of the artifacts (DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b).
 - The OpenCode desktop and web interfaces in the first version (DEC 31ec07ed-0384-4379-94a2-9bafd9cc291a).
 - Other tools than OpenCode v2 (DEC 1c383064-b767-4329-b02b-6ce2159da815).
@@ -73,7 +73,7 @@ project plan).
 title SpecVwr Project Plan
 printscale weekly
 Project starts 2026-11-22
-today is 2026-12-05 and is colored in Orange
+today is 2026-12-07 and is colored in Orange
 
 -- P0 Initiation and elicitation --
 [P0 Initiation and elicitation] as [P0] starts 2026-11-22 and ends 2026-12-18
@@ -88,7 +88,7 @@ today is 2026-12-05 and is colored in Orange
 [T9 REQ and UC artifacts] as [T9] starts 2026-11-22 and ends 2026-12-18
 [T10 Requirements walkthrough] as [T10] starts 2026-11-22 and ends 2026-12-18
 [T11 Process model (DEC)] as [T11] starts 2026-11-22 and ends 2026-12-18
-[Maintainer meeting] happens 2026-12-05
+[Maintainer meeting] happens 2026-12-06
 [Requirements reviewed (end of P0)] happens 2026-12-18
 
 -- P1 Research and concept --
@@ -242,6 +242,10 @@ Escalation: when the deadline is at risk, the project lead informs the product o
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 13:45:00.000Z - Corrections from the review of PR #1
+
+From the review of PR #1 by the product owner: the header no longer calls the roles suggestions (confirmed on 2026-12-06); SYSRS is out of scope as in DEC 29aeb2a0-ddf1-4011-a7d2-ff08f049259a; the Gantt chart shows the maintainer meeting on 2026-12-06 (not 2026-12-05) and today as 2026-12-07.
 
 ### 2026-12-07 10:30:00.000Z - Checkpoint at the end of P1
 

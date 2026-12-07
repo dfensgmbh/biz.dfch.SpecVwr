@@ -4,7 +4,7 @@ created: '2026-11-30T20:09:55.744+01:00'
 id: a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e
 status: draft
 type: req
-updated: '2026-12-05T14:01:53.777+01:00'
+updated: '2026-12-07T14:40:44.860+01:00'
 version: 1.0.0
 ---
 
@@ -46,4 +46,6 @@ QA 850d1d09-40af-480b-b716-33295a157159, 2.0030 (maintainer)
 ## Notes
 
 Open: the same reference repository and computer as for the first page.
-Open: does "page" also include the result of a filter, a search or a sort?
+2026-12-07: the first page of the result of a filter, a search or a sort
+has the same limit of 7 seconds (REQ
+10e41b79-c642-4adf-8fec-9f2060315680, review of PR #1).

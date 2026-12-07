@@ -4,7 +4,7 @@ created: '2026-11-30T20:01:57.061+01:00'
 id: 59fa2ac3-762a-45df-844f-a211fde6a2c9
 status: accepted
 type: dec
-updated: '2026-12-06T13:00:40.243+01:00'
+updated: '2026-12-07T14:40:06.909+01:00'
 version: 1.0.0
 ---
 
@@ -32,13 +32,21 @@ deadline to early June 2027.
 
 ## Decision Outcome
 
-The deadline 2027-02-20 is fixed and has priority 1. Reduced functionality
-is acceptable. The deadline is not moved to the date of the BA.
+The deadline 2027-02-20 has priority 1. Reduced functionality is
+acceptable. The deadline is not moved to the date of the BA in advance.
+All requirements stay MUST (QA 0.0062), so no scope is dropped in advance.
+When the deadline is at risk, the project lead informs the product owner at
+once, and the product owner decides at that time what is dropped or whether
+the deadline moves (QA 0.0130; project charter TXT
+d7a57676-d5e3-48f2-88ba-c8673ad181af, section Communication).
 
 ### Consequences
 
 - The functions must be prioritised so that the most important ones are
   ready by 2027-02-20.
+- A change of scope or of the deadline is a decision of the product owner,
+  not of the project team. The checkpoint at the end of P1 (task 42 of the
+  project plan) is the planned point for this decision.
 - The time between 2027-02-20 and early June 2027 is available for
   corrections and support.
 
@@ -89,6 +97,15 @@ the maintainer; the risk of a late project grows.
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 13:45:00.000Z - Rule for a deadline at risk in the outcome
+
+From the review of PR #1 by the product owner: the rule of the acceptance
+(all requirements stay MUST; when the deadline is at risk, the product
+owner decides what is dropped or whether the deadline moves) is now in the
+Decision Outcome, not only in the Updates. "Fixed" is replaced by
+"priority 1", because the product owner can move the deadline. The
+checkpoint at the end of P1 (task 42) is named in the Consequences.
 
 ### 2026-12-06 12:00:00.000Z - Accepted
 

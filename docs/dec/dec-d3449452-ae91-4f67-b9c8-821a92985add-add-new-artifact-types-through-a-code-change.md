@@ -4,7 +4,7 @@ created: '2026-11-30T20:01:57.878+01:00'
 id: d3449452-ae91-4f67-b9c8-821a92985add
 status: accepted
 type: dec
-updated: '2026-12-07T13:36:47.998+01:00'
+updated: '2026-12-07T14:40:22.259+01:00'
 version: 1.0.0
 ---
 
@@ -35,8 +35,11 @@ a new release of SpecVwr. There is no automatic discovery of the format of
 a new type. As a fallback, a doc of an unknown type still gets a row with
 its frontmatter and its raw Markdown, marked "unsupported type". So a new
 SpecMgr type is visible before the next SpecVwr release, and the view
-stays complete (DEC f2633a37-873f-4ed7-b7d6-eb3d68986061). A CI check
-compares the list of supported types with the types of SpecMgr.
+stays complete (DEC f2633a37-873f-4ed7-b7d6-eb3d68986061). This fallback
+does not apply to ADR, FEAT and SYSRS: SpecVwr does not show them on
+purpose (DEC 29aeb2a0-ddf1-4011-a7d2-ff08f049259a) and shows a reference to
+them with a neutral marker (REQ 8cc825b6-57c1-4282-9f0b-fc2d6f46982f). A CI
+check compares the list of supported types with the types of SpecMgr.
 
 ### Consequences
 
@@ -88,6 +91,12 @@ each new type needs a release.
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 13:45:00.000Z - ADR, FEAT and SYSRS excluded from the fallback
+
+From the review of PR #1 by the product owner: the Decision Outcome now
+states that the "unsupported type" fallback does not apply to ADR, FEAT and
+SYSRS, as in REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9.
 
 ### 2026-12-07 10:30:00.000Z - Fallback for unknown types
 

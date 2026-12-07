@@ -4,7 +4,7 @@ created: '2026-11-30T20:01:56.601+01:00'
 id: 1c383064-b767-4329-b02b-6ce2159da815
 status: accepted
 type: dec
-updated: '2026-12-06T13:00:39.166+01:00'
+updated: '2026-12-07T14:39:59.268+01:00'
 version: 1.0.0
 ---
 
@@ -42,13 +42,16 @@ conventions (QA 7.0010) and runs only in OpenCode v2 (QA 3.0030).
 
 - The OpenCode plugin API sets the limits of SpecVwr. For example, it
   cannot call MCP tools (QA 1.0040).
-- The delivery follows the OpenCode recommendation. Publication as an npm
-  package is a suggestion that is not confirmed yet (QA 7.0020).
+- The delivery follows the OpenCode recommendation. SpecVwr is published as
+  a public npm package on npmjs.com (QA 7.0020, REQ
+  4234b4d7-8b63-487e-ade3-4afab3e52b82). The CISO interview (QA 6.0100) can
+  add conditions for classified environments.
 
 ### Confirmation
 
 Confirmed by the maintainer in the interview of 2026-11-22 (QA 0.0020,
-1.0040, 3.0030, 7.0010, 7.0020).
+1.0040, 3.0030, 7.0010, 7.0020). The public npm package was confirmed in
+the meeting of 2026-12-06 (QA 7.0020).
 
 ## Roles and Responsibilities
 
@@ -98,6 +101,12 @@ team must maintain a separate user interface.
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 13:45:00.000Z - Public npm package confirmed
+
+From the review of PR #1 by the product owner: the Consequences now state
+the public npm package that the maintainer confirmed in the meeting of
+2026-12-06 (QA 7.0020). The decision itself does not change.
 
 ### 2026-12-06 12:00:00.000Z - Accepted
 

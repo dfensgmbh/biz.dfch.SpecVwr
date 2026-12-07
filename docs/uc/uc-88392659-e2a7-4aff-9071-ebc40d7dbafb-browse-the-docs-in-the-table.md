@@ -4,7 +4,7 @@ created: '2026-11-30T20:10:13.773+01:00'
 id: 88392659-e2a7-4aff-9071-ebc40d7dbafb
 status: draft
 type: uc
-updated: '2026-11-30T20:10:13.773+01:00'
+updated: '2026-12-07T14:41:24.806+01:00'
 version: 1.0.0
 ---
 
@@ -36,7 +36,7 @@ User Goal
 
 ### Failed End Condition
 
-- SpecVwr shows a message that explains why it cannot show the docs (for example, no docs folder).
+- SpecVwr shows an error that explains why it cannot show the docs (for example, no docs folder).
 
 ### Primary Actor
 
@@ -77,21 +77,36 @@ First page within 20 seconds, each next page within 7 seconds.
 
 1. The user opens SpecVwr in OpenCode.
 2. SpecVwr gets the docs folder from SPECMGR_DOCS_DIR in the .env file, or uses docs.
-3. SpecVwr reads the docs of the supported types.
+3. SpecVwr reads the docs in the docs folder, except ADR, FEAT and SYSRS.
 4. SpecVwr shows the first page of the table: one row per doc in the selected language (default English), with a language cell for the additional languages.
 5. The user goes to the next page.
 6. SpecVwr shows the next page.
 
 ## Extensions
 
+### Extension 2a. The .env file exists but cannot be read
+
+1. SpecVwr shows an error that names the .env file.
+2. The use case ends.
+
 ### Extension 3a. A doc is not valid
 
 1. SpecVwr shows the row of the doc with a warning, highlighted in colour.
 2. Continue with step 4.
 
-### Extension 3b. The docs folder does not exist or is empty
+### Extension 3b. The docs folder does not exist
 
-1. SpecVwr shows a message with the folder that it looked for.
+1. SpecVwr shows an error with the folder that it looked for.
+2. The use case ends.
+
+### Extension 3c. A doc has a type that SpecVwr does not know
+
+1. SpecVwr shows the row of the doc with its frontmatter and its raw Markdown, marked "unsupported type".
+2. Continue with step 4.
+
+### Extension 3d. The docs have a format version that SpecVwr does not support
+
+1. SpecVwr shows an error with the format version that it found.
 2. The use case ends.
 
 ## Open Issues
@@ -99,12 +114,14 @@ First page within 20 seconds, each next page within 7 seconds.
 - Which columns the table shows.
 - How many rows a page has.
 - How the user opens SpecVwr in OpenCode (command, key, panel).
+- What SpecVwr shows when the docs folder exists but is empty: an error, or an empty table with a note (no REQ yet).
 
 ## Related Information
 
 ### Notes
 
-- Requirements: REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd, REQ f37bc57a-0585-42ef-aab2-69d1e418fb58, REQ 316a93c5-4a82-4ebf-8937-36d731c36924, REQ a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e, REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f, REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3, REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0, REQ e5afbfa8-8c8b-4a58-a047-e17275703744.
+- Requirements: REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd, REQ f37bc57a-0585-42ef-aab2-69d1e418fb58, REQ 316a93c5-4a82-4ebf-8937-36d731c36924, REQ a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e, REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f, REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3, REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0, REQ e5afbfa8-8c8b-4a58-a047-e17275703744, REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd, REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9.
+- 2026-12-07 (review of PR #1): problems with the whole setup are errors (REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd); a doc of an unknown type gets a row marked "unsupported type" (REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9).
 - Source: QA 850d1d09-40af-480b-b716-33295a157159, 0.0020, 0.0021, 2.0010 to 2.0030, 3.0010.
 
 ### Assumptions
