@@ -4,7 +4,7 @@ created: '2026-11-30T20:01:58.089+01:00'
 id: 47ea1248-18ba-4dc2-8bea-3ff50ca2addd
 status: accepted
 type: dec
-updated: '2026-12-07T13:37:09.950+01:00'
+updated: '2026-12-07T14:55:09.434+01:00'
 version: 1.0.0
 ---
 
@@ -45,7 +45,9 @@ shows all additional languages, and each one opens that language variant.
   only in DE), the row shows the artifact in its own language with a
   marker; the row is not hidden.
 - A reference cell opens the variant in the selected language; when that
-  variant does not exist, it opens the EN variant.
+  variant does not exist, it opens the EN variant. When the referenced
+  doc exists in neither language (for example only in DE), it opens the
+  doc in its own language (the same rule as for the rows).
 
 ### Confirmation
 
@@ -84,7 +86,8 @@ QA 850d1d09-40af-480b-b716-33295a157159 (3.0040, 3.0041), decision of 2026-11-29
 ### Option 1: One row per artifact in the selected language
 
 Pro: a clear table; all languages are visible and can be opened. Con: the
-variants of other languages are one click away.
+variants of other languages are one step away (the user selects the
+language cell).
 
 ### Option 2: One row per language variant
 
@@ -94,6 +97,13 @@ each language; the same artifact appears several times.
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 14:00:00.000Z - Reference to a doc in neither language
+
+Changed after the second review of the product owner (PR #1): a
+reference to a doc that exists in neither the selected language nor EN
+opens the doc in its own language. "One click away" is now "one step
+away" (keyboard only, REQ 9cd9aa50-cce0-443a-9399-2fbb57b739f7).
 
 ### 2026-12-07 10:30:00.000Z - Missing language, matching, references
 

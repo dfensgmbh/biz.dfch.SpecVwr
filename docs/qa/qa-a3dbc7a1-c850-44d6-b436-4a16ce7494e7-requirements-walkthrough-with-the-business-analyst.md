@@ -4,7 +4,7 @@ created: '2026-12-07T13:56:17.812+01:00'
 id: a3dbc7a1-c850-44d6-b436-4a16ce7494e7
 status: draft
 type: qa
-updated: '2026-12-07T13:56:17.812+01:00'
+updated: '2026-12-07T14:56:20.476+01:00'
 version: 1.0.0
 ---
 
@@ -34,15 +34,21 @@ Short notes are enough, for example "OK", "change: …", "missing: …",
 "unclear: …". Findings that change a requirement go into the list under
 More Information.
 
-Agenda (about 90 minutes), in this order:
+Agenda (about 100 minutes), in this order:
 
 1. Goals (0.0010), 5 minutes.
-2. Use cases and functions (1.0010 to 1.0060), 45 minutes. This is the
+2. Use cases and functions (1.0010 to 1.0070), 50 minutes. This is the
    main part.
 3. Speed, keyboard, warnings and security (2.0010, 4.0010, 4.0020,
    5.0010, 6.0010), 25 minutes.
-4. Installation and computer (3.0010, 8.0010), 5 minutes.
+4. Installation and computer (3.0010, 3.0020, 8.0010), 10 minutes.
 5. At the end: what is missing (0.0020), 10 minutes.
+
+The second review of PR #1 by the product owner (2026-12-07) found points
+that make some requirements not testable (numbers, rules that are not
+stated, UC steps without a REQ). They are in the questions below,
+marked "(review)". They do not block PR #1, but please get an answer for
+each of them.
 
 Use simple words. Explain technical terms with an example of what the user
 does (lesson from QA 850d1d09-40af-480b-b716-33295a157159, 1.0041).
@@ -98,7 +104,10 @@ TODO: answer pending
 > descending. Please walk through the use case "Find Docs With Search,
 > Filter and Sort". Does it match how you look for a doc? Is a search in
 > one column at a time enough, or do you also need a search in all
-> columns?
+> columns? (review) Must the search find a part of a word ("conf" finds
+> "configuration")? Must it ignore upper and lower case? "Filter as in
+> Excel": which kinds of filter do you need, for example select values
+> from a list, "contains a text", or a date range?
 
 TODO: answer pending
 
@@ -108,7 +117,10 @@ TODO: answer pending
 > frontmatter, its title and its text, formatted, and you can scroll. You
 > can copy the UUID of the doc, for example to ask the AI agent in
 > OpenCode to change the doc. Please walk through the use case "Read a
-> Doc". What do you do after you have read a doc?
+> Doc". What do you do after you have read a doc? (review) The use case
+> says that you then see the table again at the same position, and that
+> SpecVwr confirms the copy of the UUID. Do you need both? What if the
+> copy is not possible (for example in a terminal over SSH)?
 
 TODO: answer pending
 
@@ -122,6 +134,9 @@ TODO: answer pending
 > the use case "Follow a Reference to a Related Doc". Where do you want to
 > see the docs that refer to a doc: in a column of the table, or when you
 > open the doc? Do you need a way back to the doc where you started?
+> (review) Is one step back enough, or do you need a history of all the
+> docs you opened (back several steps)? When do you use the list of docs
+> that refer to a doc: in which step of your work?
 
 TODO: answer pending
 
@@ -132,7 +147,20 @@ TODO: answer pending
 > for contradictions. SpecVwr can show only the rows with warnings, and it
 > shows the number of warnings. Please walk through the use case "Check
 > New Artifacts After an Interview" step by step. Does it match your work
-> after an interview? Which step is missing or different?
+> after an interview? Which step is missing or different? (review) The use
+> case filters on the date of the last change: do you need this filter?
+> When you use the filter "only rows with warnings": where do you use it
+> in the use case? Must a row of an "unsupported type" count as a warning
+> (in the filter and in the number of warnings)?
+
+TODO: answer pending
+
+<!-- Audience: BA. Added after the second review of PR #1: no REQ says when SpecVwr reads the docs again. Also part of the proof of concept (task 13 of TSK f7468942-1f7e-4f56-ae74-a143c498b8e3). -->
+
+> **1.0070**: (review) While SpecVwr is open, you or the AI agent create
+> or change docs. When must SpecVwr show the change: only when you open
+> SpecVwr again, when you press a key to reload, or at once when a file
+> changes?
 
 TODO: answer pending
 
@@ -151,10 +179,13 @@ TODO: answer pending
 <!-- Audience: BA. Show REQ 316a93c5-4a82-4ebf-8937-36d731c36924, REQ a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e, REQ 10e41b79-c642-4adf-8fec-9f2060315680. -->
 
 > **2.0010**: Speed: the first page of the table shows within 20 seconds,
-> each next page within 7 seconds. A search, a filter or a sort over all
-> docs should also be done in this time, but this is not guaranteed. How
-> many docs does your largest SpecMgr folder have? Is this speed good
-> enough for your work after an interview?
+> each next page within 7 seconds. After a search, a filter or a sort, the
+> first page of the result shows within 7 seconds. How many docs does your
+> largest SpecMgr folder have? Is this speed good enough for your work
+> after an interview? (review) The requirements say "several hundred to
+> some thousand docs". To test the speed, we need a reference set of docs:
+> can you give us a real folder (or its size: number of docs per type, and
+> the largest doc) that we can use or copy for the tests?
 
 TODO: answer pending
 
@@ -168,6 +199,17 @@ TODO: answer pending
 
 TODO: answer pending
 
+<!-- Audience: BA. Added after the second review of PR #1: no REQ yet for the lowest OpenCode version, the minimum terminal size, how the user opens SpecVwr, and a terminal without clipboard. -->
+
+> **3.0020**: (review) Your OpenCode setup: which OpenCode version do you
+> use, and do you update it often? How large is your terminal window
+> usually (full screen, or a part of the screen)? How do you want to open
+> SpecVwr in OpenCode, for example with a command such as "/specvwr" or
+> with a key? Do you sometimes work in a terminal over SSH (where copy to
+> the clipboard may not work)?
+
+TODO: answer pending
+
 ## Interaction Capability
 
 <!-- Audience: BA. REQ 9cd9aa50-cce0-443a-9399-2fbb57b739f7 (keyboard only). -->
@@ -175,7 +217,8 @@ TODO: answer pending
 > **4.0010**: You can use all functions with the keyboard only. Which
 > keys do you expect, for example the arrow keys to move, Enter to open,
 > Esc to go back, "/" to search? Do you know keys from other tools that
-> SpecVwr should use too?
+> SpecVwr should use too? (review) Which OpenCode keys do you use often?
+> SpecVwr must not take them away.
 
 TODO: answer pending
 
@@ -195,7 +238,11 @@ TODO: answer pending
 > (also clear without colour) and shows all other docs. When SpecVwr
 > cannot work at all, for example the docs folder is missing, it shows an
 > error that names the problem. What must a warning tell you, so that you
-> can repair the doc?
+> can repair the doc? (review) Where do you want to see the warning: on
+> the whole row, or in the cell with the problem? When the docs folder is
+> empty: is this an error, or an empty table with a note? The warning
+> must also be clear without colour (some terminals show no colour, and
+> some users are colour-blind), for example with a symbol: is this OK?
 
 TODO: answer pending
 
@@ -234,6 +281,39 @@ BA (only for information): CI gates (REQ
 37f868d0-a671-4a02-8316-0a46c52b3007), licence (REQ
 3c42b28e-8e91-4235-bf4b-e5597e95108f), OpenCode plugin conventions (REQ
 555544de-a3a9-40bd-b066-eefef50b410a).
+
+Changes from the second review of PR #1 that follow the walkthrough (do
+them after the walkthrough, with the answers):
+
+- REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937: put "also clear without
+  colour" into the statement (now only in the Description of REQ
+  e5afbfa8-8c8b-4a58-a047-e17275703744); add where the warning is shown
+  (5.0010).
+- REQ 80be3836-6781-4659-b3c1-d66bb3f51cad: case and part-of-word rule
+  of the search; REQ 472493f8-07c9-43b9-8dba-c187a2362bf1 and REQ
+  15c537b0-6922-4690-9eb8-0af7ce4b037c: list of the filter kinds (1.0020).
+- REQ 316a93c5-4a82-4ebf-8937-36d731c36924, REQ
+  f37bc57a-0585-42ef-aab2-69d1e418fb58, GOL
+  b81c9c0c-8f80-4265-b117-971533c5abb0: the reference set of docs
+  (2.0010).
+- UC steps without a REQ: go back with a history (UC
+  a788d4f7-6040-496b-a85d-9b9b0df076b6), the table again at the same
+  position and the confirmation of the copy (UC
+  a16bd780-5710-4082-b4c7-68b71c4075d0), the filter on the date of the
+  last change (UC abfa2eb2-c1f0-4043-8edc-f91969ca891e). Add a REQ or
+  remove the step.
+- REQs that no UC uses: REQ 840cc1d4-081c-48ed-92a7-0e1a77a441a8, REQ
+  3c3b3a6e-1b64-40d1-8651-a55c273ba772, REQ
+  8cc825b6-57c1-4282-9f0b-fc2d6f46982f, and the incoming references of
+  REQ d3310bd9-8c77-48d1-9073-6b05127dfb62. Add a UC step for each.
+- REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9 and REQ
+  840cc1d4-081c-48ed-92a7-0e1a77a441a8: does an "unsupported type" row
+  count as a warning (1.0050)?
+- UC 88392659-e2a7-4aff-9071-ebc40d7dbafb: empty docs folder (5.0010).
+- New REQs: when SpecVwr reads the docs again (1.0070), the lowest
+  OpenCode version, the minimum terminal size, how the user opens
+  SpecVwr, no clipboard (3.0020), keys that conflict with OpenCode
+  (4.0010).
 
 Findings (write one line for each finding: question, requirement, what
 changes):

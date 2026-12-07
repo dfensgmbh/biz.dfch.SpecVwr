@@ -4,7 +4,7 @@ created: '2026-11-30T19:47:24.854+01:00'
 id: f7468942-1f7e-4f56-ae74-a143c498b8e3
 status: draft
 type: tsk
-updated: '2026-12-07T13:58:40.000+01:00'
+updated: '2026-12-07T15:07:42.896+01:00'
 version: 1.0.0
 ---
 
@@ -24,9 +24,9 @@ be normal project work, not extra scope. -->
 - [x] Task 1 (P0; HK a1.2, g1.1): Interview the specmgr maintainer and a business analyst (QA 850d1d09-40af-480b-b716-33295a157159)
 - [x] Task 2 (P1; HK a3.1, a3.2): Research the OpenCode v2 plugin API: MCP calls and RPC between the server part and the TUI part (notes in QA 1.0040 and 3.0060)
 - [ ] Task 3 (P0; HK a1.2, b3.1, c3.1, g3.1): Interview the CISO about the classified docs, the local-only rule and the security requirements
-- [ ] Task 4 (P0; HK a1.1): Write the project charter as GOL artifacts: goals, cost, time, quality, scope, roles and method
+- [x] Task 4 (P0; HK a1.1): Write the project charter as GOL artifacts: goals, cost, time, quality, scope, roles and method (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, done 2026-12-07)
 - [ ] Task 5 (P0; HK a1.3, h1.1): Draw the system context diagram with the interfaces to OpenCode, the SpecMgr docs and the file system; P0 version in TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d (2026-12-07), updated after the proof of concept and then reviewed with the maintainer (task 21 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9)
-- [ ] Task 6 (P0; HK a1.4): Record the goal conflicts and their resolution (scope against deadline, diagram against table, languages) as DEC artifacts
+- [x] Task 6 (P0; HK a1.4): Record the goal conflicts and their resolution (scope against deadline, diagram against table, languages) as DEC artifacts (DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9, DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b, DEC 47ea1248-18ba-4dc2-8bea-3ff50ca2addd, done 2026-12-07)
 - [ ] Task 7 (P1; HK g1.2): Write personas for the business analyst, the architect and the tester, and review them with the maintainer
 - [ ] Task 8 (P1; HK b4.1 to b4.4): Model the BA elicitation process as-is and to-be with SpecVwr in BPMN, with triggers, results, roles, tools and outputs
 - [ ] Task 39 (P1; HK a1.2, b4.1, b4.2): Observe the BA in a real SpecMgr session after an interview (shadowing) and record the observations
@@ -36,7 +36,7 @@ be normal project work, not extra scope. -->
 - [ ] Task 10 (P0; HK a1.6, g1.3, g1.7): Review the REQ and UC artifacts in a walkthrough with the maintainer and the BA, and record the findings
 - [x] Task 11 (P0; HK a2.1 to a2.3): Compare HERMES, Scrum and Kanban for this project, select a process model, tailor it and record it as a DEC (DEC d1e56d63-ef11-4b24-b226-8b2be1047175, accepted 2026-12-06)
 - [ ] Task 12 (P1; HK a3.3, a3.4, g4.1): Compare the variants for reading the docs (parse the Markdown files or call the specmgr CLI; a second SpecMgr instance is not permitted, QA 3.0060) and for the TUI table, with potentials and risks
-- [ ] Task 13 (P1; HK a3.5, g4.5): Build a proof of concept (spike): a minimal OpenCode v2 plugin that reads the docs in its server part and gives them to its TUI part through RPC, on Windows and Linux; measure both variants of task 12 and the search for UUIDs in the free text with some thousand docs (QA 1.0010, 3.0060), and check how SpecVwr reads the frontmatter of SVG docs (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3)
+- [ ] Task 13 (P1; HK a3.5, g4.5): Build a proof of concept (spike): a minimal OpenCode v2 plugin that reads the docs in its server part and gives them to its TUI part through RPC, on Windows and Linux; measure both variants of task 12 and the search for UUIDs in the free text with some thousand docs (QA 1.0010, 3.0060), and check how SpecVwr reads the frontmatter of SVG docs (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3); check how and when SpecVwr reads the docs again after a change (on open, on a key, or when files change; QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 1.0070)
 - [ ] Task 14 (P1; HK g4.2, g4.3): Make a weighted scoring (Nutzwertanalyse) of the variants with the maintainer and record the decision as a DEC (TSK 99136108 task 16)
 - [ ] Task 15 (P1; HK c1.1 to c1.4, c4.1 to c4.5): Analyse a real SpecMgr docs folder: types, references, languages, invalid artifacts and missing references
 - [ ] Task 16 (P1; HK c1.5 to c1.7, c2.1): Define the data model of the docs index (artifacts, references, language variants) and select where the index is kept
@@ -51,7 +51,7 @@ be normal project work, not extra scope. -->
 - [ ] Task 24 (P2; HK h3.1, h3.2, g5.5): Set up the CI pipeline with just recipes and the selected gates (QA 7.0010: all gates of biz.dfch.SpecMgrDemo except Java, plus the diagram check, 99 % line coverage); the gates are active from the start of P2, so prepare them at the end of P1
 - [ ] Task 25 (P2; HK g6.1 to g6.4): Write the test concept: test environment, test types, test cases from the UC artifacts with expected results
 - [ ] Task 26 (P2; HK g5.2, g5.4, g5.6): Implement the server part: read the docs, build the index, provide the RPC methods, show warnings for invalid artifacts
-- [ ] Task 27 (P2; HK g2.6, g5.3, g5.4): Implement the TUI part: table with filter, search, sort, paging, clickable references in both directions (incoming references: REQ d3310bd9-8c77-48d1-9073-6b05127dfb62), languages, artifact view and copy of the UUID, keyboard-only
+- [ ] Task 27 (P2; HK g2.6, g5.3, g5.4): Implement the TUI part: table with filter, search, sort, paging, references that the user can select, in both directions (incoming references: REQ d3310bd9-8c77-48d1-9073-6b05127dfb62), languages, artifact view and copy of the UUID, keyboard-only
 - [ ] Task 28 (P2; HK g6.5 to g6.8, c2.3 to c2.5, c4.6): Implement the automated tests, run performance tests with a generated and anonymised corpus of some thousand docs (first page within 20 s, next page within 7 s) and record the results
 - [ ] Task 29 (P2; HK a6.1 to a6.5): Hold an iteration review after each iteration and report the progress with a burndown and corrective actions
 - [ ] Task 30 (P2; HK g5.7): Record changes to the realisation concept with their reasons
@@ -67,6 +67,18 @@ be normal project work, not extra scope. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-07 14:10:00.000Z - Tasks 4 and 6 done
+
+Checked by Irene after the question of the product owner in the second
+review of PR #1. Task 4: the project charter has all parts (goals, cost,
+time, quality, scope, roles, method); Irene reviewed it in three blocks,
+the client approved the budget, the maintainer meeting of 2026-12-06
+confirmed roles, method and cost, and the product owner corrected the
+last points in PR #1 (c6d0682). Task 6: the three goal conflicts are DECs
+accepted on 2026-12-06 and reviewed twice in PR #1. Open P0 tasks: 3, 5,
+41, 9 and 10 (as in the weekly report 2026-W49). The charter and the GOLs
+keep the status `draft` until PR #1 is approved.
 
 ### 2026-12-07 12:58:00.000Z - System context, P0 version
 

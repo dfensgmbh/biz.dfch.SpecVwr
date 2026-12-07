@@ -4,13 +4,13 @@ created: '2026-12-06T13:03:22.879+01:00'
 id: 77136291-c264-4a44-9e09-e00e7d3a711f
 status: open
 type: rsk
-updated: '2026-12-07T14:14:39.693+01:00'
+updated: '2026-12-07T14:54:40.236+01:00'
 version: 1.0.0
 ---
 
 # No Scope Buffer Before the Fixed Deadline
 
-<!-- Probability and impact were proposed by the project lead and confirmed by the product owner on 2026-12-07 with one change: the residual probability is 3, not 2, because the mitigation mainly finds delays early but does not make them less probable. When the project plan has a checkpoint at the end of P1 (review of the effort estimate against the quality targets before P2, requested in the review of PR #1), the residual probability can go down to 2. -->
+<!-- Probability and impact were proposed by the project lead and confirmed by the product owner on 2026-12-07 with one change: the residual probability is 3, not 2, because the mitigation mainly finds delays early but does not make them less probable. When the project plan has a checkpoint at the end of P1 (review of the effort estimate against the quality targets before P2, requested in the review of PR #1), the residual probability can go down to 2. The checkpoint is task 42; the product owner confirmed the residual probability 2 on 2026-12-07. -->
 
 ## Cause
 
@@ -64,4 +64,4 @@ QA 850d1d09-40af-480b-b716-33295a157159, 0.0062, 0.0110 and 7.0010 (maintainer, 
 
 ## More Information
 
-2026-12-07: the product owner confirmed the residual assessment 3 x 4 and said that the residual probability can go down to 2 when the project plan has a checkpoint at the end of P1 (review of PR #1, issue #3). The checkpoint is now task 42 of the project plan, so the residual probability is 2. The product owner still has to confirm this value (asked in PR #1).
+2026-12-07: the product owner confirmed the residual assessment 3 x 4 and said that the residual probability can go down to 2 when the project plan has a checkpoint at the end of P1 (review of PR #1, issue #3). The checkpoint is now task 42 of the project plan, so the residual probability is 2. The product owner confirmed the residual probability 2 on 2026-12-07 in the second review of PR #1: task 42 reduces the probability, because he decides a change of scope before P2 and not at short notice in P3.
