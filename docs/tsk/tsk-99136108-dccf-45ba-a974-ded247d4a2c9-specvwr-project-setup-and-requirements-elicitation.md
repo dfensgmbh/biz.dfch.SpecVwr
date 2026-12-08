@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-08T11:35:54.416+01:00'
+updated: '2026-12-08T11:39:41.346+01:00'
 version: 1.0.0
 ---
 
@@ -65,8 +65,9 @@ current state and where to continue. -->
 
 ### 2026-12-08 10:55:00.000Z - Handover: CISO meeting carried over, walkthrough next
 
-State: branch `setup/specmgr`, in sync with origin after the commit of
-this change. The CISO meeting was held on 2026-12-08 in the morning
+State: branch `setup/specmgr`, last commit 37e44e2 (CISO answers), in
+sync with origin; the CI check of PR #1 passes. efz-validation-2027:
+`main`, last commit 0dd9fc4 (evidence journal), in sync. The CISO meeting was held on 2026-12-08 in the morning
 (task 3 done; QA f1070db2-2f12-4885-99ae-ad067904eb48, answers also in QA
 850d1d09-40af-480b-b716-33295a157159). The CISO overrules the
 classification column (the product owner confirmed); logs are the only
@@ -88,7 +89,26 @@ Where to continue:
    stays. Then he approves PR #1 (by 2026-12-11).
 3. Evidence journal: the CISO meeting (entry written, reason,
    alternatives and reflection open); the walkthrough.
-4. Weekly report 2026-W50; OIA II on 2026-12-10 at 08:30.
+4. Weekly report 2026-W50 (correct "all open questions answered"; new
+   effort about 286 h until the release); OIA II on 2026-12-10 at 08:30.
+
+Lessons for agents:
+
+- Before the first commit in a new clone: `uv tool install
+  pre-commit==4.7.0` and `pre-commit install` (AGENTS.md); on this
+  computer, put `~/.local/bin` on the PATH. Never use `--no-verify`.
+- Commit and push only after Irene says "commit and push"; a general
+  "do everything" is not enough. After a push, check the CI run with
+  `gh run list --repo dfensgmbh/biz.dfch.SpecVwr`.
+- PR #1 must be merged with "Squash and merge" without `Co-authored-by`
+  lines (two old commits, 6ea50b2 and db6b6a4, have such a trailer).
+- In the evidence journal (efz-validation-2027), write reasons,
+  alternatives and reflections only after Irene chose them; offer
+  suggestions, marked as suggestions.
+- Look up every full UUID before you write it; reference new REQs by
+  UUID, not by title.
+- New security REQs have priority 10, other REQs 20 (as the existing
+  REQs).
 
 ### 2026-12-07 15:30:00.000Z - Handover: second review worked in, CISO meeting prepared
 
