@@ -4,7 +4,7 @@ created: '2026-12-07T15:15:51.484+01:00'
 id: f1070db2-2f12-4885-99ae-ad067904eb48
 status: draft
 type: qa
-updated: '2026-12-07T16:32:58.453+01:00'
+updated: '2026-12-08T11:34:58.156+01:00'
 version: 1.0.0
 ---
 
@@ -17,11 +17,10 @@ version: 1.0.0
 This guide is for the meeting with the CISO on 2026-12-08 (task 3 of the
 project plan TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; competencies a1.2,
 b3.1, c3.1, g3.1). Interviewer: Irene Hofstetter. Interviewee: the CISO of
-d-fens. Time: 30 minutes after the end of the requirements walkthrough
-with the BA on the same day (QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7,
-about 100 minutes). Duration: about 60 minutes. Use the break to note the
-findings of the walkthrough that touch security (for example 3.0020, no
-clipboard over SSH, or 6.0010).
+d-fens. Planned 30 minutes after the requirements walkthrough with the BA;
+held on 2026-12-08 in the morning, before the walkthrough (QA
+a3dbc7a1-c850-44d6-b436-4a16ce7494e7). Duration: about 60 minutes. The
+answers below were written by Irene during the meeting.
 
 Goal: the CISO answers the open security questions 6.0040 to 6.0140 of
 the interview guide QA 850d1d09-40af-480b-b716-33295a157159. The answers
@@ -93,7 +92,7 @@ Current security requirements and decisions:
 > scheme, rules for software development)? Can we get them, or the parts
 > that apply?
 
-TODO: answer pending
+At d-fens we adopt the Grundschutz and Cyber Security Weisung Kanton Bern. You can find it on the internet.
 
 ## Functional Suitability
 
@@ -115,7 +114,9 @@ TODO: answer pending
 > level? Do you agree with this rule, or must SpecVwr also warn, ask for a
 > confirmation, or hide the content of some levels?
 
-TODO: answer pending
+1. We do not want the classification to show in the SpecVwr
+2. We show all documents regardless of the classification without a warning. Since the user can anyway only see the documents that are free for him to see.
+3. You can find in SpecMgr MCP what classifications are possible
 
 <!-- Audience: CISO. Block 1. Show DEC d2b567df-ca4d-499b-b1c5-b9420659df25. The answer is an input for the proof of concept (task 13). -->
 
@@ -128,7 +129,10 @@ TODO: answer pending
 > or content? If yes, which protection is necessary (location, access
 > rights, encryption, deletion)?
 
-TODO: answer pending
+1. In general, SpecVwr does not write data except for logging.
+2. SpecVwr uses OTel for its logging framework.
+3. An env var defines the log location. If no env var, logs go to CWD
+
 
 <!-- Audience: CISO. Block 1. Show REQ c4c064eb-3d97-442d-9d6a-a98790091728. -->
 
@@ -140,7 +144,7 @@ TODO: answer pending
 > classified docs in OpenCode (we will advise the users on them in task
 > 38)?
 
-TODO: answer pending
+SpecMgr and SpecVwr operate in the security context of the currently logged in user. SpecVwr does not show the classification of the document. SpecVwr handles all documents equally regardless of classification. SpecVwr cannot show more data than the currently logged on user can see anyway, this is why SpecVwr does not care about what the user pastes into the chat window.
 
 <!-- Audience: CISO. Block 1. QA 850d1d09-40af-480b-b716-33295a157159, 7.0020. -->
 
@@ -152,7 +156,7 @@ TODO: answer pending
 > apply to dependencies (pinned versions, SBOM, permitted licences,
 > vulnerability scans)?
 
-TODO: answer pending
+Scope Version 1: we only support public npm
 
 <!-- Audience: CISO. Block 2. The answer is an input for the threat model (task 17). -->
 
@@ -165,7 +169,8 @@ TODO: answer pending
 > clipboard. What is missing? Which sources do you recommend (for example
 > OWASP)?
 
-TODO: answer pending
+The risk we see is md injection in the md renderer of SpecVwr
+OWASP is not really good for a local MCP
 
 <!-- Audience: CISO. Block 2. REQ 0e5b76b5-a109-4b53-8339-e25586372c77 (copy the UUID). -->
 
@@ -175,7 +180,7 @@ TODO: answer pending
 > terminal over SSH, the copy can go through the terminal to the computer
 > of the user: is this permitted?
 
-TODO: answer pending
+The UUID is not sensitive or protectable information; on the contrary, it is an abstract reference to the artifact. We want it to be possible to copy it. The user already has access to this info, and SpecVwr runs in the security context of the currently logged on user.
 
 <!-- Audience: CISO. Block 2. -->
 
@@ -183,7 +188,7 @@ TODO: answer pending
 > interview partners)? If yes, which data protection rules (nDSG) apply to
 > SpecVwr?
 
-TODO: answer pending
+SpecVwr only SHOWS documents. It has no documents of its own.
 
 <!-- Audience: CISO. Block 3. Plan: CI gates (REQ 0eeae506-a7e9-4f41-8bf7-141aaa21c024), security review (task 32). -->
 
@@ -193,7 +198,8 @@ TODO: answer pending
 > review, SAST, a dependency scan, a penetration test), and who approves
 > the release from a security point of view?
 
-TODO: answer pending
+The checks will be analog to the checks for dfch / biz.dfch/specmgr/demo where applicable
+the product owner reviews and approves. (he will get the confirmation of the CISO for this, this is not your concern)
 
 <!-- Audience: CISO. Block 3. The repository is public (licence AGPL-3.0-only). -->
 
@@ -202,14 +208,14 @@ TODO: answer pending
 > a contact or a security policy in the repository, a reaction time,
 > update obligations for OpenCode and the dependencies)?
 
-TODO: answer pending
+We support the current and the previous version. We provide a SECURITY.md and CONTRIBUTING.md and we adapt the documents from SpecMgr demo.
 
 <!-- Audience: CISO. Block 3; acceptance criteria. Acceptance test: task 35. -->
 
 > **6.0140**: How will you know at the acceptance that SpecVwr meets your
 > security requirements? Do you want to take part in the acceptance test?
 
-TODO: answer pending
+I delegate this to the PO
 
 <!-- Audience: CISO. Agenda point 5. -->
 
@@ -217,7 +223,7 @@ TODO: answer pending
 > you want to review the updated list (for example in a pull request or a
 > short meeting)? By when?
 
-TODO: answer pending
+I delegate this to the PO and I will be in contact with him directly
 
 ## Maintainability
 
@@ -227,7 +233,66 @@ TODO: answer pending
 
 ## More Information
 
-Findings (write one line for each finding: question, requirement, what
+Clarified by Irene with the CISO and the product owner after the meeting
+(2026-12-08):
+
+- 6.0050: the CISO overrules the decision of the product owner on the
+  classification column; the product owner confirmed this. SpecVwr shows
+  all docs and does not show the classification.
+- 6.0050: SpecVwr supports any classification. In SpecMgr, the field
+  `classification` is free text without a closed list of values.
+- 6.0060: a `.gitignore` entry prevents that log files with sensitive
+  data are pushed to a repository (confirmed by the CISO).
+- 6.0060: SpecVwr supports logging to a local file and logging over the
+  network (OTel export), independently: one, the other or both
+  (confirmed by the CISO).
+
+Findings (one line for each finding: question, requirement, what
 changes):
 
-- TODO
+- 6.0050: REQ 3c3b3a6e-1b64-40d1-8651-a55c273ba772 and DEC
+  265b9a03-c075-4e66-8eef-1e55c44aaf17: remove the classification column;
+  SpecVwr still shows all docs, without a warning.
+- 6.0060: REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4 (no data leaves the
+  computer): add the exception for the logs sent over the network when
+  the user switches this on.
+- 6.0060: new REQs: logging with OTel; log location set by an
+  environment variable, else the current working directory; local file
+  and network logging independently; a `.gitignore` entry for the log
+  files.
+- 6.0070: REQ c4c064eb-3d97-442d-9d6a-a98790091728 (no doc content to
+  the AI model): the CISO does not ask for it, because SpecVwr runs with
+  the rights of the user. Open: does the product owner keep it?
+- 6.0070: task 38 (advice on classified docs in the chat) loses its
+  basis; base the advice on the Grundschutz and the Cyber Security
+  Weisung of the Kanton Bern (6.0040) instead.
+- 6.0080: new security REQ against Markdown injection in the renderer
+  (for example terminal control characters and links); the main threat
+  for the threat model (task 17); sources: the rules of 6.0040 instead of
+  OWASP.
+- 6.0100: version 1 is installed from the public npm registry only; task
+  20 no longer needs the local plugin folder for offline environments.
+- 6.0120: the security checks follow biz.dfch.SpecMgrDemo (REQ
+  0eeae506-a7e9-4f41-8bf7-141aaa21c024); the product owner approves the
+  release from a security point of view (task 32).
+- 6.0130: new REQs: support of the current and the previous version; a
+  `SECURITY.md` and a `CONTRIBUTING.md` adapted from SpecMgrDemo.
+- 6.0140 and 6.0150: delegated to the product owner (security part of
+  the acceptance, task 35; review of the updated security REQs).
+
+Carried over on 2026-12-08: answers copied to QA
+850d1d09-40af-480b-b716-33295a157159 (6.0040 to 6.0150); REQ
+3c3b3a6e-1b64-40d1-8651-a55c273ba772 and REQ
+3667bb3a-a933-4212-8e65-c47856ee4fd4 changed; new REQ
+aac19c4e-4b6b-4d52-adfd-07a739ccd5e0, REQ
+47ab37a7-dc8b-4fb9-9955-221695c08f2b, REQ
+83ba66d1-a64a-4537-96b7-93f862930d1b, REQ
+343d6750-6cfe-4491-bab9-51ffb6fa033d, REQ
+6d2bb968-598d-4418-b06c-7c617b8bbc65, REQ
+a5b71ec1-7e00-44fb-9eda-b43ddbd2c2c5 and REQ
+73056625-a01a-4e1d-ba9e-a2287bfd9480; DEC
+265b9a03-c075-4e66-8eef-1e55c44aaf17, DEC
+d2b567df-ca4d-499b-b1c5-b9420659df25, the project charter, the system
+context and tasks 3, 17, 20, 32, 35, 38 and 43 of the plan updated.
+Open: REQ c4c064eb-3d97-442d-9d6a-a98790091728 (the product owner
+decides).

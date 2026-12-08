@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-07T16:45:04.127+01:00'
+updated: '2026-12-08T11:23:54.856+01:00'
 version: 1.0.0
 ---
 
@@ -44,7 +44,7 @@ These conditions limit the solution; they are not goals.
 - SpecVwr runs on Linux and Windows (REQ 055b79d7-6787-4607-a178-c9b59f8c527d).
 - The licence is AGPL-3.0-only (REQ 3c42b28e-8e91-4235-bf4b-e5597e95108f).
 - SpecVwr does not change the docs (REQ c2f70569-d631-49ed-8d81-060b5e4334f4, DEC 55a9631b-a606-4bcb-9c98-964b47fb3053).
-- All data stays on the local computer (REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4, DEC 265b9a03-c075-4e66-8eef-1e55c44aaf17).
+- All data stays on the local computer, except the logs over the network when the user switches this on (REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4, DEC 265b9a03-c075-4e66-8eef-1e55c44aaf17; CISO, 2026-12-08).
 - The user interface is in English (REQ 884270b0-5c16-4827-acd5-2e72f3835012).
 
 ## Time
@@ -194,7 +194,7 @@ Other costs: none. The equipment (for example a Linux test computer) and the sub
 - The load-time limits (REQ 316a93c5-4a82-4ebf-8937-36d731c36924, REQ a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e).
 - All functions work with the keyboard only (REQ 9cd9aa50-cce0-443a-9399-2fbb57b739f7).
 - SpecVwr runs on Linux and Windows (REQ 055b79d7-6787-4607-a178-c9b59f8c527d).
-- No data leaves the local computer (REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4).
+- No data leaves the local computer, except the logs over the network when the user switches this on (REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4).
 
 ### Process
 
@@ -248,6 +248,10 @@ Escalation: when the deadline is at risk, the project lead informs the product o
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-08 10:30:00.000Z - CISO meeting carried over
+
+From the CISO meeting of 2026-12-08 (QA f1070db2-2f12-4885-99ae-ad067904eb48): the constraint "all data stays local" and the product quality now name the only exception, the logs over the network when the user switches this on (REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4). SpecVwr does not show the classification (REQ 3c3b3a6e-1b64-40d1-8651-a55c273ba772).
 
 ### 2026-12-07 16:45:00.000Z - Effort of the team member confirmed by the client
 

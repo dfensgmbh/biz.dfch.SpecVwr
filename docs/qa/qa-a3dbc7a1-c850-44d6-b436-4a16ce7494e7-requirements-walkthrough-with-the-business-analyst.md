@@ -4,7 +4,7 @@ created: '2026-12-07T13:56:17.812+01:00'
 id: a3dbc7a1-c850-44d6-b436-4a16ce7494e7
 status: draft
 type: qa
-updated: '2026-12-07T14:56:20.476+01:00'
+updated: '2026-12-08T11:31:11.182+01:00'
 version: 1.0.0
 ---
 
@@ -34,13 +34,13 @@ Short notes are enough, for example "OK", "change: …", "missing: …",
 "unclear: …". Findings that change a requirement go into the list under
 More Information.
 
-Agenda (about 100 minutes), in this order:
+Agenda (about 105 minutes), in this order:
 
 1. Goals (0.0010), 5 minutes.
 2. Use cases and functions (1.0010 to 1.0070), 50 minutes. This is the
    main part.
-3. Speed, keyboard, warnings and security (2.0010, 4.0010, 4.0020,
-   5.0010, 6.0010), 25 minutes.
+3. Speed, keyboard, warnings, security and logs (2.0010, 4.0010, 4.0020,
+   5.0010, 6.0010, 6.0020), 30 minutes.
 4. Installation and computer (3.0010, 3.0020, 8.0010), 10 minutes.
 5. At the end: what is missing (0.0020), 10 minutes.
 
@@ -85,14 +85,15 @@ TODO: answer pending
 
 ## Functional Suitability
 
-<!-- Audience: BA. Show UC 88392659-e2a7-4aff-9071-ebc40d7dbafb (Browse the Docs in the Table); REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd (table), REQ f37bc57a-0585-42ef-aab2-69d1e418fb58 (pages), REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3 (types), REQ 3c3b3a6e-1b64-40d1-8651-a55c273ba772 (classification column), REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9 (unknown type). -->
+<!-- Audience: BA. Show UC 88392659-e2a7-4aff-9071-ebc40d7dbafb (Browse the Docs in the Table); REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd (table), REQ f37bc57a-0585-42ef-aab2-69d1e418fb58 (pages), REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3 (types), REQ 3c3b3a6e-1b64-40d1-8651-a55c273ba772 (all docs, no classification column, decided by the CISO on 2026-12-08), REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9 (unknown type). -->
 
 > **1.0010**: The table: SpecVwr shows one row for each doc, in pages.
 > It shows these types: GOL, REQ, UC, DEC, RSK, TSK, QA, PRB, SOP, VCR,
-> TXT and SVG; not ADR, FEAT and SYSRS. The classification is a column. A
-> doc of an unknown type gets a row marked "unsupported type". Which
-> columns do you need in the table (for example type, title, status,
-> classification, priority, updated)? In which order?
+> TXT and SVG; not ADR, FEAT and SYSRS. SpecVwr shows all docs and does
+> not show the classification (decided by the CISO). A doc of an unknown
+> type gets a row marked "unsupported type". Which columns do you need in
+> the table (for example type, title, status, priority, updated)? In
+> which order?
 
 TODO: answer pending
 
@@ -248,13 +249,28 @@ TODO: answer pending
 
 ## Security
 
-<!-- Audience: BA. REQ c2f70569-d631-49ed-8d81-060b5e4334f4 (no changes), REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4 (local), REQ c4c064eb-3d97-442d-9d6a-a98790091728 (no content to the AI model), REQ 3c3b3a6e-1b64-40d1-8651-a55c273ba772 (classification column). -->
+<!-- Audience: BA. REQ c2f70569-d631-49ed-8d81-060b5e4334f4 (no changes), REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4 (local), REQ c4c064eb-3d97-442d-9d6a-a98790091728 (no content to the AI model), REQ 3c3b3a6e-1b64-40d1-8651-a55c273ba772 (all docs, no classification column). Answers of the CISO of 2026-12-08: QA f1070db2-2f12-4885-99ae-ad067904eb48. -->
 
 > **6.0010**: SpecVwr only shows docs; you cannot change a doc in
-> SpecVwr. All data stays on your computer, and SpecVwr does not give doc
-> content to the AI model. The classification column shows you how
-> confidential a doc is before you paste text into the OpenCode chat. Is
-> this OK for your work? Do you need anything else for classified docs?
+> SpecVwr. SpecVwr runs with your user rights, so it shows only the docs
+> that you may see anyway, and it does not show the classification
+> (decided by the CISO). SpecVwr does not give doc content to the AI
+> model. The only data it writes are log files (in a folder that you
+> set, or in the current folder) and, if you switch it on, logs that it
+> sends to a log server. Is this OK for your work? Do you need anything
+> else for classified docs?
+
+TODO: answer pending
+
+<!-- Audience: BA. New after the CISO meeting of 2026-12-08: REQ aac19c4e-4b6b-4d52-adfd-07a739ccd5e0 (OTel), REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b (file and network), REQ 83ba66d1-a64a-4537-96b7-93f862930d1b (log folder), REQ 343d6750-6cfe-4491-bab9-51ffb6fa033d (.gitignore). -->
+
+> **6.0020**: Logs: SpecVwr writes a log file, in a folder that you set
+> or else in the folder where you start OpenCode (often your project
+> folder; a `.gitignore` entry keeps the log files out of git). It can
+> also send the logs to a log server. Both can be switched on or off
+> independently. Which one should be on when you start SpecVwr for the
+> first time? Where do you want the log files: in the project folder or
+> in a separate folder?
 
 TODO: answer pending
 
@@ -303,7 +319,6 @@ them after the walkthrough, with the answers):
   last change (UC abfa2eb2-c1f0-4043-8edc-f91969ca891e). Add a REQ or
   remove the step.
 - REQs that no UC uses: REQ 840cc1d4-081c-48ed-92a7-0e1a77a441a8, REQ
-  3c3b3a6e-1b64-40d1-8651-a55c273ba772, REQ
   8cc825b6-57c1-4282-9f0b-fc2d6f46982f, and the incoming references of
   REQ d3310bd9-8c77-48d1-9073-6b05127dfb62. Add a UC step for each.
 - REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9 and REQ

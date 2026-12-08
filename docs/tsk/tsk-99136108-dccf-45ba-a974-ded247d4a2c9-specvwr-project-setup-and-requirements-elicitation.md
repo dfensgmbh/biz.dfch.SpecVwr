@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-07T16:44:55.286+01:00'
+updated: '2026-12-08T11:35:54.416+01:00'
 version: 1.0.0
 ---
 
@@ -62,6 +62,33 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-08 10:55:00.000Z - Handover: CISO meeting carried over, walkthrough next
+
+State: branch `setup/specmgr`, in sync with origin after the commit of
+this change. The CISO meeting was held on 2026-12-08 in the morning
+(task 3 done; QA f1070db2-2f12-4885-99ae-ad067904eb48, answers also in QA
+850d1d09-40af-480b-b716-33295a157159). The CISO overrules the
+classification column (the product owner confirmed); logs are the only
+data that SpecVwr writes or sends (file and network, independently). Seven
+new REQs, REQ 3c3b3a6e and REQ 3667bb3a changed, DEC 265b9a03 and DEC
+d2b567df, charter, system context (I8, I9; SVG rendered) and plan tasks
+17, 20, 32, 35, 38, 43 updated. The CI check of the commit messages runs
+in PR #1 and passes.
+
+Where to continue:
+
+1. Requirements walkthrough with the BA (task 10, QA
+   a3dbc7a1-c850-44d6-b436-4a16ce7494e7, about 105 minutes, new question
+   6.0020 on logs). Then make the changes listed under More Information.
+2. Tell the product owner in PR #1 which REQs the CISO meeting and the
+   walkthrough changed (including the exception for network logs in REQ
+   3667bb3a-a933-4212-8e65-c47856ee4fd4), and ask whether REQ
+   c4c064eb-3d97-442d-9d6a-a98790091728 (no doc content to the AI model)
+   stays. Then he approves PR #1 (by 2026-12-11).
+3. Evidence journal: the CISO meeting (entry written, reason,
+   alternatives and reflection open); the walkthrough.
+4. Weekly report 2026-W50; OIA II on 2026-12-10 at 08:30.
 
 ### 2026-12-07 15:30:00.000Z - Handover: second review worked in, CISO meeting prepared
 

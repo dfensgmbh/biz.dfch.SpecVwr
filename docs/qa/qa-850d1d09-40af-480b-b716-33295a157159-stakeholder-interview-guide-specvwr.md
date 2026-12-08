@@ -4,7 +4,7 @@ created: '2026-11-22T17:12:51.304+01:00'
 id: 850d1d09-40af-480b-b716-33295a157159
 status: draft
 type: qa
-updated: '2026-12-07T15:16:04.677+01:00'
+updated: '2026-12-08T11:33:30.677+01:00'
 version: 1.0.0
 ---
 
@@ -35,7 +35,7 @@ Interviewer: Irene Hofstetter. Dates:
 - Maintainer: 2026-11-22 (answers recorded); follow-up questions open.
 - Users: a business analyst on 2026-11-29 (answers recorded).
 - Maintainer: meeting on 2026-12-06 (answers recorded; agenda below).
-- CISO: meeting on 2026-12-08 (questions 6.0040 to 6.0150; guide QA
+- CISO: meeting on 2026-12-08 in the morning (answers recorded; questions 6.0040 to 6.0150; guide QA
   f1070db2-2f12-4885-99ae-ad067904eb48 with the current state of each
   question).
 
@@ -736,7 +736,7 @@ No. SpecVwr does not have to deal with this.
 > SpecVwr (for example an information security policy, a classification
 > scheme, rules for software development)?
 
-TODO: answer pending
+CISO meeting of 2026-12-08 (guide QA f1070db2-2f12-4885-99ae-ad067904eb48): At d-fens we adopt the Grundschutz and Cyber Security Weisung Kanton Bern. You can find it on the internet.
 
 <!-- Audience: C -->
 
@@ -745,7 +745,13 @@ TODO: answer pending
 > docs, regardless of the classification (6.0010). Do you agree, or must
 > SpecVwr show the classification, warn, or hide content?
 
-TODO: answer pending
+CISO meeting of 2026-12-08 (QA f1070db2-2f12-4885-99ae-ad067904eb48):
+
+1. We do not want the classification to show in the SpecVwr.
+2. We show all documents regardless of the classification without a warning. Since the user can anyway only see the documents that are free for him to see.
+3. You can find in SpecMgr MCP what classifications are possible.
+
+Clarified after the meeting: the CISO overrules the classification column of the product owner (2026-12-07); the product owner confirmed this. SpecVwr supports any classification; in SpecMgr the field is free text. REQ 3c3b3a6e-1b64-40d1-8651-a55c273ba772 changed.
 
 <!-- Audience: C -->
 
@@ -755,7 +761,13 @@ TODO: answer pending
 > If yes, which protection is necessary (location, access rights,
 > encryption, deletion)?
 
-TODO: answer pending
+CISO meeting of 2026-12-08 (QA f1070db2-2f12-4885-99ae-ad067904eb48):
+
+1. In general, SpecVwr does not write data except for logging.
+2. SpecVwr uses OTel for its logging framework.
+3. An env var defines the log location. If no env var, logs go to CWD.
+
+Clarified after the meeting with the CISO: a `.gitignore` entry prevents that log files with sensitive data are pushed to a repository; logging to a local file and over the network are supported independently (one, the other or both). New REQ aac19c4e-4b6b-4d52-adfd-07a739ccd5e0, REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b, REQ 83ba66d1-a64a-4537-96b7-93f862930d1b, REQ 343d6750-6cfe-4491-bab9-51ffb6fa033d; REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4 changed.
 
 <!-- Audience: C -->
 
@@ -764,7 +776,7 @@ TODO: answer pending
 > content out of the chat (6.0030). Do you agree? Which rules apply to the
 > users for classified docs in OpenCode?
 
-TODO: answer pending
+CISO meeting of 2026-12-08 (QA f1070db2-2f12-4885-99ae-ad067904eb48): SpecMgr and SpecVwr operate in the security context of the currently logged in user. SpecVwr does not show the classification of the document. SpecVwr handles all documents equally regardless of classification. SpecVwr cannot show more data than the currently logged on user can see anyway, this is why SpecVwr does not care about what the user pastes into the chat window.
 
 <!-- Audience: C -->
 
@@ -774,7 +786,7 @@ TODO: answer pending
 > changed or harmful package in the supply chain, and doc content in the
 > clipboard. What is missing?
 
-TODO: answer pending
+CISO meeting of 2026-12-08 (QA f1070db2-2f12-4885-99ae-ad067904eb48): The risk we see is md injection in the md renderer of SpecVwr. OWASP is not really good for a local MCP. New REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65.
 
 <!-- Audience: C -->
 
@@ -782,7 +794,7 @@ TODO: answer pending
 > (1.0050). Is this permitted? May SpecVwr copy other content (for
 > example titles) to the clipboard?
 
-TODO: answer pending
+CISO meeting of 2026-12-08 (QA f1070db2-2f12-4885-99ae-ad067904eb48): The UUID is not sensitive or protectable information; on the contrary, it is an abstract reference to the artifact. We want it to be possible to copy it. The user already has access to this info, and SpecVwr runs in the security context of the currently logged on user.
 
 <!-- Audience: C -->
 
@@ -791,7 +803,7 @@ TODO: answer pending
 > internal registry? Which rules apply to dependencies (pinned versions,
 > SBOM, permitted licences, vulnerability scans)?
 
-TODO: answer pending
+CISO meeting of 2026-12-08 (QA f1070db2-2f12-4885-99ae-ad067904eb48): Scope Version 1: we only support public npm.
 
 <!-- Audience: C -->
 
@@ -799,7 +811,7 @@ TODO: answer pending
 > names of interview partners)? If yes, which data protection rules (nDSG)
 > apply to SpecVwr?
 
-TODO: answer pending
+CISO meeting of 2026-12-08 (QA f1070db2-2f12-4885-99ae-ad067904eb48): SpecVwr only SHOWS documents. It has no documents of its own.
 
 <!-- Audience: C -->
 
@@ -807,7 +819,7 @@ TODO: answer pending
 > (for example a code review, SAST, a dependency scan, a penetration test),
 > and who approves the release from a security point of view?
 
-TODO: answer pending
+CISO meeting of 2026-12-08 (QA f1070db2-2f12-4885-99ae-ad067904eb48): The checks will be analog to the checks for dfch / biz.dfch/specmgr/demo where applicable. The product owner reviews and approves (he will get the confirmation of the CISO for this, this is not your concern).
 
 <!-- Audience: C -->
 
@@ -815,14 +827,22 @@ TODO: answer pending
 > the release (for example a contact, a reaction time, update obligations
 > for OpenCode and the dependencies)?
 
-TODO: answer pending
+CISO meeting of 2026-12-08 (QA f1070db2-2f12-4885-99ae-ad067904eb48): We support the current and the previous version. We provide a SECURITY.md and CONTRIBUTING.md and we adapt the documents from SpecMgr demo. New REQ a5b71ec1-7e00-44fb-9eda-b43ddbd2c2c5, REQ 73056625-a01a-4e1d-ba9e-a2287bfd9480.
 
 <!-- Audience: C; acceptance criteria -->
 
 > **6.0140**: CISO: How will you know at the acceptance that SpecVwr meets
 > your security requirements?
 
-TODO: answer pending
+CISO meeting of 2026-12-08 (QA f1070db2-2f12-4885-99ae-ad067904eb48): I delegate this to the PO.
+
+<!-- Audience: C; added in the guide QA f1070db2-2f12-4885-99ae-ad067904eb48 -->
+
+> **6.0150**: CISO: After this meeting we update the security
+> requirements. Do you want to review the updated list (for example in a
+> pull request or a short meeting)? By when?
+
+CISO meeting of 2026-12-08: I delegate this to the PO and I will be in contact with him directly.
 
 ## Maintainability
 
@@ -931,4 +951,4 @@ and later transferred into REQ and UC artifacts.
 
 - Acceptance criteria maintainer: TODO
 - Acceptance criteria users: TODO
-- Acceptance criteria CISO: TODO (6.0140)
+- Acceptance criteria CISO: delegated to the product owner (6.0140, 2026-12-08)

@@ -4,7 +4,7 @@ created: '2026-11-30T20:01:58.742+01:00'
 id: d2b567df-ca4d-499b-b1c5-b9420659df25
 status: draft
 type: dec
-updated: '2026-12-07T14:40:21.951+01:00'
+updated: '2026-12-08T11:23:52.384+01:00'
 version: 1.0.0
 ---
 
@@ -29,7 +29,9 @@ itself, or call the specmgr CLI?
   seconds, with some thousand docs (QA 2.0010, 2.0030).
 - Invalid docs and missing references must show a warning (QA 5.0030).
 - SpecVwr must be easy to maintain (QA 0.0030).
-- No data leaves the local computer (QA 6.0020).
+- No data leaves the local computer (QA 6.0020); the only exception are
+  the logs over the network when the user switches this on (CISO, QA
+  f1070db2-2f12-4885-99ae-ad067904eb48, 6.0060).
 - The docs path comes from `SPECMGR_DOCS_DIR` or the default `docs`
   (QA 3.0010).
 
