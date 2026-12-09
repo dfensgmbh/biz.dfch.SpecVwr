@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-09T09:35:27.992+01:00'
+updated: '2026-12-09T16:13:49.305+01:00'
 version: 1.0.0
 ---
 
@@ -62,6 +62,74 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-09 15:15:00.000Z - Handover: task 41 in PR #6, client is the Auftraggeberin
+
+State: `setup/specmgr` is at 883bfe6 (full time in December, shadowing
+notes; both from another session) plus this entry. Branch
+`docs/requirements-rules` (based on 883bfe6) has 79af4dc (DEC
+31b07d53-07e5-4054-bfcb-d7aaa1fb39c9, task 41) and 9c946a8 (task 39
+ticked in the plan); it is pushed, and PR #6 into `setup/specmgr` waits
+for the review of the product owner (`dfch`, requested). PR #1 is open,
+approval expected by 2026-12-11. efz-validation-2027: 74f2b5e (journal
+entry a1.7) is pushed; four files are changed and not committed (HK
+questionnaire 0.0020 and a2.1, a1 report draft, task list, journal entry
+"Kundin als Auftraggeberin"). The AI usage log is up to date.
+
+Done today in this session:
+
+- Task 41: Irene dropped a draft SOP because its rules had no source
+  (criticality tag, status meanings, more references). DEC 31b07d53 maps
+  each HK a1.7 property to specmgr, git, AGENTS.md or QA 0.0063 and adds
+  no rule. The product owner is accountable and approves it in PR #6; the
+  project lead is responsible. Criticality is covered by the RSKs.
+- Task 39 (shadowing) ticked in the plan (in PR #6).
+- Irene clarified: the client (key user) is the Auftraggeberin, because
+  by HERMES the Auftraggeber comes from the Stammorganisation (the client
+  side). The EFZ documents are changed to match.
+
+How to work with Irene (her request): walk her through the open points
+ONE BY ONE. For each point, give the facts, a concrete suggestion (text,
+option or command) and a recommendation, then wait for her answer before
+the next point. Never invent rules, reasons, alternatives or reflections;
+mark suggestions as suggestions and name the source of every rule.
+
+Open points for Irene, in this order:
+
+1. Commit and push the four changed files in efz-validation-2027
+   (suggestion: one commit "docs: name the client as Auftraggeberin").
+2. Evidence journal: alternatives and reflection for "Kundin als
+   Auftraggeberin" (a1.1, a2.1), for the full time in December and for
+   the CISO meeting are "offen".
+3. Project charter (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Roles):
+   should it name the client as Auftraggeberin (sponsor)? If yes: topic
+   branch, PR, review by the product owner.
+4. PR #6: after the approval, set DEC 31b07d53 to `accepted`, tick task
+   41 in the plan, merge, and update the a1.7 journal entry and row A8 /
+   section 1.3.8 of the a1 report draft (TXT d9e9c346) to DEC 31b07d53.
+5. Requirements walkthrough (task 10, QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7):
+   get the result from Irene, carry the findings over into the REQs and
+   UCs, tell the product owner in PR #1 which REQs changed.
+6. Meeting with the product owner on 2026-12-10 (changed REQs, personas,
+   task 7); OIA II on 2026-12-10 at 08:30.
+7. Weekly report W50 (TXT 42c04dbb-56e5-4275-af0e-ca6f405b75b5): fill the
+   TODO marks (walkthrough result, hours); publish with an issue at the
+   end of the week only when Irene says so.
+8. Task 8 (as-is process in BPMN) uses the shadowing observations (TXT
+   848751d0-747b-499b-be16-07df1f32af06).
+
+Lessons for agents:
+
+- Before you write a rule into a specmgr document, name its source (a
+  stakeholder answer, a DEC, specmgr, AGENTS.md). Without a source, ask
+  Irene; do not add it.
+- The older handover entries call the superior "Auftraggeber" or
+  "client"; both are wrong. The client is the key user, and she is the
+  Auftraggeberin.
+- specmgr `edit` writes CRLF line endings; git converts them to LF on
+  commit, so the diff stays clean.
+- `specmgr lint` is not on the PATH in this shell; check a doc with the
+  specmgr `get_<type>` tool (it reports parse failures).
 
 ### 2026-12-09 08:15:00.000Z - Handover: roles made clear, org chart, walkthrough next
 
