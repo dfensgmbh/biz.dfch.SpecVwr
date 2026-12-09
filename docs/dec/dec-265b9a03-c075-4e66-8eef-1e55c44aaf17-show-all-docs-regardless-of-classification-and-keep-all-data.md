@@ -4,7 +4,7 @@ created: '2026-11-30T20:01:58.532+01:00'
 id: 265b9a03-c075-4e66-8eef-1e55c44aaf17
 status: accepted
 type: dec
-updated: '2026-12-08T11:23:32.937+01:00'
+updated: '2026-12-09T08:24:24.529+01:00'
 version: 1.0.0
 ---
 
@@ -38,8 +38,7 @@ warning, and does not show the classification (decided by the CISO on
 so it shows only the docs that the user may see anyway. SpecVwr sends no data outside the local
 computer, for example to a diagram service; the only exception are its
 logs over the network when the user switches this on (REQ
-47ab37a7-dc8b-4fb9-9955-221695c08f2b). SpecVwr must not register
-tools that give doc content to the AI model. Making sure that the users do
+47ab37a7-dc8b-4fb9-9955-221695c08f2b). Making sure that the users do
 not paste doc content into the OpenCode chat is not a task of SpecVwr (QA
 6.0030).
 
@@ -103,6 +102,17 @@ SpecVwr relies on the protection of the environment.
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-09 07:30:00.000Z - No rule on tools for the AI model
+
+Decided by the product owner (review of PR #1): the rule "SpecVwr must
+not register tools that give doc content to the AI model" is removed, and
+REQ c4c064eb-3d97-442d-9d6a-a98790091728 is rejected. SpecVwr is an
+OpenCode plugin, not an MCP server, and cannot register MCP tools, so the
+rule is irrelevant. The product owner also confirmed that the CISO's
+decision applies: SpecVwr does not show the classification, also not as
+a field in the formatted frontmatter (REQ
+3c3b3a6e-1b64-40d1-8651-a55c273ba772).
 
 ### 2026-12-08 10:20:00.000Z - Logs as the only data written and sent
 

@@ -4,7 +4,7 @@ created: '2026-12-07T15:15:51.484+01:00'
 id: f1070db2-2f12-4885-99ae-ad067904eb48
 status: draft
 type: qa
-updated: '2026-12-08T11:34:58.156+01:00'
+updated: '2026-12-09T08:24:41.093+01:00'
 version: 1.0.0
 ---
 
@@ -262,7 +262,9 @@ changes):
   files.
 - 6.0070: REQ c4c064eb-3d97-442d-9d6a-a98790091728 (no doc content to
   the AI model): the CISO does not ask for it, because SpecVwr runs with
-  the rights of the user. Open: does the product owner keep it?
+  the rights of the user. Decided by the product owner on 2026-12-09:
+  rejected, because SpecVwr is an OpenCode plugin, not an MCP server, and
+  cannot register MCP tools.
 - 6.0070: task 38 (advice on classified docs in the chat) loses its
   basis; base the advice on the Grundschutz and the Cyber Security
   Weisung of the Kanton Bern (6.0040) instead.
@@ -294,5 +296,7 @@ a5b71ec1-7e00-44fb-9eda-b43ddbd2c2c5 and REQ
 265b9a03-c075-4e66-8eef-1e55c44aaf17, DEC
 d2b567df-ca4d-499b-b1c5-b9420659df25, the project charter, the system
 context and tasks 3, 17, 20, 32, 35, 38 and 43 of the plan updated.
-Open: REQ c4c064eb-3d97-442d-9d6a-a98790091728 (the product owner
-decides).
+REQ c4c064eb-3d97-442d-9d6a-a98790091728: rejected by the product owner
+on 2026-12-09 (review of PR #1). The classification is also not shown in
+the formatted frontmatter (REQ 58c1fdb8-871a-4bd7-99d3-13e95d29474a, REQ
+76b86c66-157a-49ef-be04-1c20d3cdb1d9).

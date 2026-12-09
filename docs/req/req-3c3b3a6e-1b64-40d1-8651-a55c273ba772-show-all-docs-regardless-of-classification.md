@@ -4,7 +4,7 @@ created: '2026-11-30T20:09:56.695+01:00'
 id: 3c3b3a6e-1b64-40d1-8651-a55c273ba772
 status: draft
 type: req
-updated: '2026-12-08T11:15:33.200+01:00'
+updated: '2026-12-09T08:24:25.891+01:00'
 version: 1.0.0
 ---
 
@@ -58,3 +58,9 @@ requirement.
 2026-12-08: the CISO decided that SpecVwr does not show the
 classification; this overrules the decision of 2026-12-07, and the
 product owner confirmed it. The column is removed.
+
+2026-12-09: the product owner confirmed again in the review of PR #1.
+"Does not show" applies everywhere: the formatted frontmatter of the doc
+view and of an "unsupported type" row leaves out the field classification
+(REQ 58c1fdb8-871a-4bd7-99d3-13e95d29474a, REQ
+76b86c66-157a-49ef-be04-1c20d3cdb1d9).

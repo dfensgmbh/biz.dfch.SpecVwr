@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-08T11:39:41.346+01:00'
+updated: '2026-12-09T08:24:59.788+01:00'
 version: 1.0.0
 ---
 
@@ -62,6 +62,26 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-09 07:30:00.000Z - Decisions of the product owner on the CISO results
+
+From the third review of PR #1 by the product owner (he made the changes
+himself):
+
+- Classification: the CISO's decision applies (confirmed). SpecVwr shows
+  the classification nowhere, also not in the formatted frontmatter (REQ
+  58c1fdb8-871a-4bd7-99d3-13e95d29474a, REQ
+  76b86c66-157a-49ef-be04-1c20d3cdb1d9, UC
+  a16bd780-5710-4082-b4c7-68b71c4075d0, UC
+  88392659-e2a7-4aff-9071-ebc40d7dbafb).
+- REQ c4c064eb-3d97-442d-9d6a-a98790091728 is rejected: SpecVwr is an
+  OpenCode plugin, not an MCP server, and cannot register MCP tools. The
+  references in DEC 265b9a03-c075-4e66-8eef-1e55c44aaf17, the system
+  context and both guides are removed. Do not ask about it again.
+- The logging REQs are accepted as they are.
+- Task 21 of the plan estimates also the work from the CISO meeting.
+
+Still open: the requirements walkthrough with the BA (task 10).
 
 ### 2026-12-08 10:55:00.000Z - Handover: CISO meeting carried over, walkthrough next
 

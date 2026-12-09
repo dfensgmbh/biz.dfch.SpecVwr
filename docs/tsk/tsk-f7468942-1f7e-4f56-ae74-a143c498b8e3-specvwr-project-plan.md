@@ -4,7 +4,7 @@ created: '2026-11-30T19:47:24.854+01:00'
 id: f7468942-1f7e-4f56-ae74-a143c498b8e3
 status: draft
 type: tsk
-updated: '2026-12-08T11:34:38.349+01:00'
+updated: '2026-12-09T08:24:57.326+01:00'
 version: 1.0.0
 ---
 
@@ -44,7 +44,7 @@ be normal project work, not extra scope. -->
 - [ ] Task 18 (P1; HK g2.1 to g2.5): Make UI mockups and a clickable prototype of the table and the artifact view, review them with the BA and record the changes
 - [ ] Task 19 (P1; HK g4.4, h1.2, h1.3): Write the realisation concept with the layer model (TUI part, RPC, server part, docs index, file system) and the architecture model with the seven viewpoints of Rozanski and Woods in the Structurizr DSL (REQ 37f868d0-a671-4a02-8316-0a46c52b3007)
 - [ ] Task 20 (P1; HK h1.4 to h1.6, h2.1 to h2.4): Define the platform, the integration and deployment practices and the artifact management (version 1 from the public npm registry only, QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0100), and review them in the team with the product owner (team member)
-- [ ] Task 21 (P1; HK a4.1 to a4.5, g1.6): Make the work breakdown with estimates, types, dependencies, milestones and iteration goals, and define how the priority of the requirements sets the order of the work (QA 0.0063); estimate the work packages in a team with the product owner (team member, g1.6)
+- [ ] Task 21 (P1; HK a4.1 to a4.5, g1.6): Make the work breakdown with estimates, types, dependencies, milestones and iteration goals, and define how the priority of the requirements sets the order of the work (QA 0.0063); estimate the work packages in a team with the product owner (team member, g1.6); the estimate includes the work from the CISO meeting of 2026-12-08 (logging with OpenTelemetry to a file and over the network, protection against Markdown injection, SECURITY.md and CONTRIBUTING.md, fixes for two versions), so that the checkpoint (task 42) decides with the full effort
 - [ ] Task 22 (P1; HK a5.1 to a5.4): Present the variants and the concept to the maintainer and the BA
 - [ ] Task 23 (P1; HK b1.1 to b1.6, g5.1): Set up the development workstation (including an ergonomic desk and chair) and a Linux test machine, and record the setup
 - [ ] Task 42 (P1; HK a4, a6): Checkpoint at the end of P1, after the proof of concept and the work breakdown (task 21): review the effort estimate against the quality targets with the product owner (99 % line coverage, seven viewpoints, all gates from iteration 1); the product owner decides before P2 whether a target changes (RSK 77136291-c264-4a44-9e09-e00e7d3a711f)
@@ -68,6 +68,12 @@ be normal project work, not extra scope. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-09 07:30:00.000Z - Estimate includes the CISO work
+
+From the review of PR #1 by the product owner: task 21 estimates also the
+work that the CISO meeting of 2026-12-08 added, so that the checkpoint
+(task 42) decides with the full effort.
 
 ### 2026-12-08 10:50:00.000Z - Task 3 done: CISO meeting carried over
 

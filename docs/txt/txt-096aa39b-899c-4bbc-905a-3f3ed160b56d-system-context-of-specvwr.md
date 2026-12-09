@@ -4,7 +4,7 @@ created: '2026-11-30T20:11:13.954+01:00'
 id: 096aa39b-899c-4bbc-905a-3f3ed160b56d
 status: draft
 type: txt
-updated: '2026-12-08T11:24:23.083+01:00'
+updated: '2026-12-09T08:24:38.342+01:00'
 version: 1.0.0
 ---
 
@@ -77,7 +77,7 @@ Rendered image (generated from the block above with `scripts/render-diagrams.sh`
 | I8 | SpecVwr | log files | the logs (OpenTelemetry) in the folder from an environment variable, else in the current working directory; one `.gitignore` entry keeps them out of a repository | QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0060; REQ aac19c4e-4b6b-4d52-adfd-07a739ccd5e0, REQ 83ba66d1-a64a-4537-96b7-93f862930d1b, REQ 343d6750-6cfe-4491-bab9-51ffb6fa033d |
 | I9 | SpecVwr | log server | the logs over the network (OTel export), only when the user switches this on; independent of I8 | QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0060; REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b |
 
-There is no interface from SpecVwr to the AI model. The only interface to a system outside the local computer is I9, the optional log server (REQ c4c064eb-3d97-442d-9d6a-a98790091728, REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4).
+There is no interface from SpecVwr to the AI model. The only interface to a system outside the local computer is I9, the optional log server (REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4).
 
 ## System Boundary
 
@@ -92,7 +92,7 @@ Inside the boundary (SpecVwr is responsible):
 Outside the boundary (other systems are responsible):
 
 - create, change and validate docs: SpecMgr MCP server (DEC 55a9631b-a606-4bcb-9c98-964b47fb3053, REQ c2f70569-d631-49ed-8d81-060b5e4334f4);
-- the chat and the AI model: OpenCode and the AI model provider. SpecVwr sends no data to them and registers no tools that give doc content to the AI model (REQ c4c064eb-3d97-442d-9d6a-a98790091728, QA 6.0030);
+- the chat and the AI model: OpenCode and the AI model provider. SpecVwr sends no data to them; it is an OpenCode plugin, not an MCP server, and has no tools for the AI model (REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4, QA 6.0030);
 - the doc format: specmgr maintainer (QA 3.0020);
 - the log server and who may read the logs;
 - which docs a user may see: the rights of the logged-in user (QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0070);
@@ -108,6 +108,10 @@ Outside the boundary (other systems are responsible):
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-09 07:30:00.000Z - REQ c4c064eb rejected
+
+The product owner rejected REQ c4c064eb-3d97-442d-9d6a-a98790091728 (no tools for the AI model) in the review of PR #1: SpecVwr is an OpenCode plugin, not an MCP server. The text no longer refers to it; the diagram does not change.
 
 ### 2026-12-08 10:40:00.000Z - Interfaces from the CISO meeting
 

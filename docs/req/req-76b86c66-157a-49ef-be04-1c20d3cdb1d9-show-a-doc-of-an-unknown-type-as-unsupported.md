@@ -4,13 +4,13 @@ created: '2026-12-07T13:37:24.366+01:00'
 id: 76b86c66-157a-49ef-be04-1c20d3cdb1d9
 status: draft
 type: req
-updated: '2026-12-07T13:37:24.366+01:00'
+updated: '2026-12-09T08:24:24.921+01:00'
 version: 1.0.0
 ---
 
 # Show a Doc of an Unknown Type as Unsupported
 
-When SpecVwr finds a doc of a type that it does not support, it MUST show the doc in a row with its frontmatter and its raw Markdown, marked "unsupported type".
+When SpecVwr finds a doc of a type that it does not support, it MUST show the doc in a row with its frontmatter (without the field classification) and its raw Markdown, marked "unsupported type".
 
 ## Description
 

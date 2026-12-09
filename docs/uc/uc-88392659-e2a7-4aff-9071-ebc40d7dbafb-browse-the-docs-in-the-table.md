@@ -4,7 +4,7 @@ created: '2026-11-30T20:10:13.773+01:00'
 id: 88392659-e2a7-4aff-9071-ebc40d7dbafb
 status: draft
 type: uc
-updated: '2026-12-07T14:41:24.806+01:00'
+updated: '2026-12-09T08:24:25.677+01:00'
 version: 1.0.0
 ---
 
@@ -101,7 +101,7 @@ First page within 20 seconds, each next page within 7 seconds.
 
 ### Extension 3c. A doc has a type that SpecVwr does not know
 
-1. SpecVwr shows the row of the doc with its frontmatter and its raw Markdown, marked "unsupported type".
+1. SpecVwr shows the row of the doc with its frontmatter (without the field classification) and its raw Markdown, marked "unsupported type".
 2. Continue with step 4.
 
 ### Extension 3d. The docs have a format version that SpecVwr does not support

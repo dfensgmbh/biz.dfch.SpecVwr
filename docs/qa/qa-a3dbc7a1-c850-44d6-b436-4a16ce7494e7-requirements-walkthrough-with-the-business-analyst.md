@@ -4,7 +4,7 @@ created: '2026-12-07T13:56:17.812+01:00'
 id: a3dbc7a1-c850-44d6-b436-4a16ce7494e7
 status: draft
 type: qa
-updated: '2026-12-08T11:31:11.182+01:00'
+updated: '2026-12-09T08:24:41.715+01:00'
 version: 1.0.0
 ---
 
@@ -249,7 +249,7 @@ TODO: answer pending
 
 ## Security
 
-<!-- Audience: BA. REQ c2f70569-d631-49ed-8d81-060b5e4334f4 (no changes), REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4 (local), REQ c4c064eb-3d97-442d-9d6a-a98790091728 (no content to the AI model), REQ 3c3b3a6e-1b64-40d1-8651-a55c273ba772 (all docs, no classification column). Answers of the CISO of 2026-12-08: QA f1070db2-2f12-4885-99ae-ad067904eb48. -->
+<!-- Audience: BA. REQ c2f70569-d631-49ed-8d81-060b5e4334f4 (no changes), REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4 (local), REQ 3c3b3a6e-1b64-40d1-8651-a55c273ba772 (all docs, no classification column). Answers of the CISO of 2026-12-08: QA f1070db2-2f12-4885-99ae-ad067904eb48. -->
 
 > **6.0010**: SpecVwr only shows docs; you cannot change a doc in
 > SpecVwr. SpecVwr runs with your user rights, so it shows only the docs
