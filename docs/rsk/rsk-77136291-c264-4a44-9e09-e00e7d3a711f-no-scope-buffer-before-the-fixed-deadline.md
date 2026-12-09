@@ -4,7 +4,7 @@ created: '2026-12-06T13:03:22.879+01:00'
 id: 77136291-c264-4a44-9e09-e00e7d3a711f
 status: open
 type: rsk
-updated: '2026-12-07T14:54:40.236+01:00'
+updated: '2026-12-09T13:30:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -65,3 +65,5 @@ QA 850d1d09-40af-480b-b716-33295a157159, 0.0062, 0.0110 and 7.0010 (maintainer, 
 ## More Information
 
 2026-12-07: the product owner confirmed the residual assessment 3 x 4 and said that the residual probability can go down to 2 when the project plan has a checkpoint at the end of P1 (review of PR #1, issue #3). The checkpoint is now task 42 of the project plan, so the residual probability is 2. The product owner confirmed the residual probability 2 on 2026-12-07 in the second review of PR #1: task 42 reduces the probability, because he decides a change of scope before P2 and not at short notice in P3.
+
+2026-12-09: the superior of the project lead approved full time for the project lead from 2026-12-10 to 2026-12-31 (about 43 h more until the release, project charter TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Cost). This gives P1 time for the proof of concept and the estimates before the checkpoint (task 42), and with it some of the buffer that this risk is about. The project lead told the product owner, and he agrees. The assessment stays as it is until the checkpoint.

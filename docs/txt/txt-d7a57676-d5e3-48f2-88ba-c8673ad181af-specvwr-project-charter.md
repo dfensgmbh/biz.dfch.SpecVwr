@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-09T09:11:45.552+01:00'
+updated: '2026-12-09T13:30:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -163,23 +163,24 @@ Effort of the project lead, business analyst and requirements engineer, and deve
 
 | Period | Days per week | Days | Hours |
 |---|---|---|---|
-| 2026-11-30 to 2026-12-31 (about 4.5 weeks) | 3 | about 13 | about 105 |
+| 2026-11-30 to 2026-12-09 (about 1.5 weeks) | 3 | about 4.5 | about 36 |
+| 2026-12-10 to 2026-12-31 (full time; 24 and 31 December half days, 25 December free) | 5 | 14 | 112 |
 | 2027-01-01 to 2027-02-20 (about 7 weeks) | 2 | about 14 | about 115 |
-| Until the release (P0 to P3) | | about 27 | about 220 |
+| Until the release (P0 to P3) | | about 32.5 | about 263 |
 | 2027-02-22 to 2027-06-11, P4 (16 weeks) | 2 | 32 | 256 |
-| Total | | about 59 | about 475 |
+| Total | | about 64.5 | about 519 |
 
-The superior of the project lead approved this budget on 2026-12-05.
+The superior of the project lead approved this budget on 2026-12-05. On 2026-12-09 the superior approved full time for the project lead from 2026-12-10 to 2026-12-31 (before: 3 days per week in December); from 2027-01-01 the project lead works 2 days per week again. This adds about 43 h until the release.
 
 Effort of all roles (estimate from the tasks of the project plan, reviewed by the project lead; confirmed by the superior of the project lead on 2026-12-06, QA 0.0080):
 
 | Role | Until the release (P0 to P3) | P4 | Total |
 |---|---|---|---|
-| Project lead, business analyst and requirements engineer, developer | about 220 h | 256 h | about 475 h |
+| Project lead, business analyst and requirements engineer, developer | about 263 h | 256 h | about 519 h |
 | Maintainer (product owner, reviewer, code owner, team member) | about 48 h | about 16 h | about 64 h |
 | Client (key user) | about 14 h | about 8 h | about 22 h |
 | CISO (security advisor) | about 3.5 h | none | about 3.5 h |
-| Total | about 286 h | about 280 h | about 565 h |
+| Total | about 329 h | about 280 h | about 608 h |
 
 2026-12-07: the hours of the maintainer until the release include about 8 h as team member in P1 (personas about 2 h, security measures about 1 h, platform check about 1 h, estimates about 3 h, preparation about 1 h). The superior of the project lead confirmed this change of the effort on 2026-12-07.
 
@@ -292,6 +293,10 @@ Escalation: when the deadline is at risk, the project lead informs the product o
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-09 12:30:00.000Z - Full time in December
+
+On request of Irene Hofstetter: the superior of the project lead approved full time from 2026-12-10 to 2026-12-31 (before: 3 days per week in December). Cost: the effort of the project lead until the release goes up from about 220 h to about 263 h, the total from about 475 h to about 519 h; the effort of all roles until the release from about 286 h to about 329 h, the total from about 565 h to about 608 h. The product owner knows of the change and agrees (effect on RSK 77136291-c264-4a44-9e09-e00e7d3a711f and the checkpoint, task 42).
 
 ### 2026-12-09 08:05:00.000Z - Org chart added
 

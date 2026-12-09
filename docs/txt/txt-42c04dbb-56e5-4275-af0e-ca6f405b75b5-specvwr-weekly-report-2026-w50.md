@@ -4,7 +4,7 @@ created: '2026-12-09T09:28:17.994+01:00'
 id: 42c04dbb-56e5-4275-af0e-ca6f405b75b5
 status: draft
 type: txt
-updated: '2026-12-09T09:28:17.994+01:00'
+updated: '2026-12-09T13:30:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -16,7 +16,7 @@ Report for the week from 2026-12-07 to 2026-12-13, phase P0 (initiation and elic
 
 ## Summary
 
-Overall status: on track, with more effort than planned. The CISO meeting took place, the product owner decided on its results, and the roles of the project are now clear. The requirements walkthrough with the client took place on 2026-12-09 (TODO: result). P0 has four open tasks before the milestone of 2026-12-18. The effort of all roles until the release went up from about 278 h to about 286 h.
+Overall status: on track, with more effort than planned. The CISO meeting took place, the product owner decided on its results, and the roles of the project are now clear. The requirements walkthrough with the client took place on 2026-12-09 (TODO: result). P0 has four open tasks before the milestone of 2026-12-18. The effort of all roles until the release went up from about 278 h to about 329 h: about 8 h for the product owner as team member, and about 43 h because the project lead works full time from 2026-12-10 to 2026-12-31 (approved by her superior).
 
 Correction to W49 (TXT 60951a8f-b40d-4bd5-b84b-7d57ca92eb8c): W49 said that the maintainer meeting answered all open questions; the CISO questions (QA 6.0040 to 6.0150) were open until 2026-12-08. W49 also called the superior of the project lead "the client"; the client is the key user at the customer of d-fens (see Done This Week).
 
@@ -35,6 +35,7 @@ Correction to W49 (TXT 60951a8f-b40d-4bd5-b84b-7d57ca92eb8c): W49 said that the 
 
 - The docs index is kept in memory only and never written to the disk (product owner, 2026-12-07).
 - The product owner is the team member for tasks 7, 17, 20 and 21 (about 8 h in P1); the superior of the project lead confirmed the effort.
+- The project lead works full time from 2026-12-10 to 2026-12-31, approved by her superior on 2026-12-09 (project charter, Cost); the product owner agrees (RSK 77136291-c264-4a44-9e09-e00e7d3a711f, task 42).
 - Classification: the decision of the CISO applies; SpecVwr shows the classification nowhere (product owner, 2026-12-09).
 - REQ c4c064eb-3d97-442d-9d6a-a98790091728 rejected: SpecVwr is an OpenCode plugin and cannot register MCP tools.
 - The logging REQs are accepted; task 21 also estimates the work from the CISO meeting.
@@ -54,8 +55,8 @@ Open P0 tasks of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): ta
 
 | | Hours this week | Hours since the start | Budget until the release |
 |---|---|---|---|
-| Project lead | TODO | TODO (8 h in W49 plus this week) | about 220 h |
-| All roles | | | about 286 h (was about 278 h) |
+| Project lead | TODO | TODO (8 h in W49 plus this week) | about 263 h (was about 220 h) |
+| All roles | | | about 329 h (was about 278 h) |
 
 ## Risks and Issues
 
@@ -78,6 +79,10 @@ Open P0 tasks of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): ta
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-09 12:30:00.000Z - Full time in December
+
+Effort updated: full time of the project lead from 2026-12-10 to 2026-12-31 (about 43 h more until the release).
 
 ### 2026-12-09 08:30:00.000Z - Draft created
 
