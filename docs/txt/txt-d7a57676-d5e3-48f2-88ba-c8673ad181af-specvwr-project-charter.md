@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-09T08:30:42.737+01:00'
+updated: '2026-12-09T09:11:45.552+01:00'
 version: 1.0.0
 ---
 
@@ -155,7 +155,7 @@ today is 2026-12-07 and is colored in Orange
 
 Rendered image (generated from the block above with `scripts/render-diagrams.sh`; do not edit it by hand, render it again after each change of the block):
 
-![Gantt chart of the SpecVwr project plan](../img/txt-d7a57676-d5e3-48f2-88ba-c8673ad181af-specvwr-project-charter.svg)
+![Gantt chart of the SpecVwr project plan](../img/txt-d7a57676-d5e3-48f2-88ba-c8673ad181af-specvwr-project-charter-1.svg)
 
 ## Cost
 
@@ -212,21 +212,66 @@ The maintainer confirmed these quality goals on 2026-12-06 (QA 0.0110).
 
 | Role | Person | Responsibilities |
 |---|---|---|
-| Client (key user) | a d-fens employee who will use SpecVwr; her job is business analyst | gives requirements, reviews prototypes and requirements, takes part in the acceptance |
+| Client (key user) | an employee of a customer of d-fens who will use SpecVwr; her job is business analyst | gives requirements, reviews prototypes and requirements, takes part in the acceptance |
 | Product owner | specmgr maintainer (architect) | sets the goals and priorities, decides on the scope within the available time, accepts the release |
 | Project lead, business analyst and requirements engineer, developer | Irene Hofstetter | plans and leads the project; elicits, analyses, documents and validates the requirements; designs, builds, tests and delivers SpecVwr; reports the progress |
-| Users | business analysts, architects, testers | give feedback, use SpecVwr after the delivery |
+| Users | business analysts, architects, testers at the customer of d-fens | give feedback, use SpecVwr after the delivery |
 | Security advisor | CISO | gives the security requirements, reviews the security concept |
 | Reviewer | specmgr maintainer | approves each pull request (AGENTS.md); agreed to review PR #1 |
 | Code owner | specmgr maintainer | reviews changes to CI, justfile, gate scripts and decisions |
 | Team member | specmgr maintainer | works with the project lead on the tasks that need a team: personas (task 7), the explanation of the security measures (task 17), the check of the platform (task 20) and the estimates (task 21) |
 | Maintainers after the project | d-fens employees | maintain SpecVwr after the handover (QA 7.0010) |
+| Superior of the project lead | line manager of the project lead (d-fens); not a project role | approves the working time of the project lead, decides on changes to the effort or the deadline, is informed at each milestone |
 
-The client is the person who will use SpecVwr (key user). Her job at d-fens is business analyst, but she is not the business analyst of this project: the project lead does the business analysis and the requirements engineering for SpecVwr. The product owner is not the client. The superior of the project lead is not a project role: as line manager, the superior approves the working time of the project lead and decides on changes to the effort or the deadline (decided by Irene Hofstetter on 2026-12-09).
+The client is the person who will use SpecVwr (key user). She and the other users work for a customer of d-fens, not for d-fens. Her job at the customer is business analyst, but she is not the business analyst of this project: the project lead does the business analysis and the requirements engineering for SpecVwr. The product owner is not the client. The superior of the project lead is not a project role: as line manager, the superior approves the working time of the project lead and decides on changes to the effort or the deadline (decided by Irene Hofstetter on 2026-12-09).
 
 The maintainer confirmed the role of product owner on 2026-12-06 (QA 0.0070). There is no backup reviewer (QA 0.0090): each pull request waits for the maintainer. The product owner accepts this risk (RSK 4d714447-4ab2-484f-9d81-995a01ad2046, strategy accept).
 
 There is no second developer. On 2026-12-07 the product owner decided that he takes the role of the team member for the tasks that need a team, instead of a second team mate.
+
+Org chart: the roles, their tasks and what goes between them (decided by Irene Hofstetter on 2026-12-09).
+
+```plantuml
+@startuml
+title Roles in the SpecVwr Project (2026-12-09)
+top to bottom direction
+skinparam defaultTextAlignment left
+skinparam rectangle {
+  RoundCorner 10
+}
+
+rectangle "d-fens" {
+  rectangle "**Superior of the project lead**\nline manager, not a project role\n- approves the working time of the project lead\n- decides on changes to the effort or the deadline\n- is informed at each milestone" as SUP
+
+  rectangle "SpecVwr project" {
+    rectangle "**Product owner**\nspecmgr maintainer (architect)\n- sets the goals and priorities\n- decides on the scope within the available time\n- accepts the release\n**also reviewer:** approves each pull request\n**also code owner:** reviews CI, justfile, gate scripts, decisions\n**also team member:** tasks 7, 17, 20 and 21 of the plan" as PO
+    rectangle "**Project lead, business analyst and**\n**requirements engineer, developer**\nIrene Hofstetter\n- plans and leads the project, reports the progress\n- elicits, analyses, documents and validates the requirements\n- designs, builds, tests and delivers SpecVwr" as PL
+    rectangle "**Security advisor**\nCISO of d-fens\n- gives the security requirements\n- reviews the security concept" as CISO
+  }
+
+  rectangle "**Maintainers after the project**\nd-fens employees\n- maintain SpecVwr after the handover" as MA
+}
+
+rectangle "Customer of d-fens" {
+  rectangle "**Client (key user)**\nemployee of the customer who will use SpecVwr\njob: business analyst (not the business analyst of this project)\n- gives requirements\n- reviews prototypes and requirements\n- takes part in the acceptance" as CL
+  rectangle "**Users**\nbusiness analysts, architects, testers\n- give feedback\n- use SpecVwr after the delivery" as US
+}
+
+SUP --> PL : line manager:\nworking time, effort, deadline
+SUP <-- PL : progress, used effort,\nrisks (each milestone)
+PO --> PL : goals, priorities, scope;\nreviews and approves pull requests
+PL --> PO : weekly report, pull requests,\ndecisions for review
+PL --> CL : walkthrough, prototypes,\nacceptance test
+CL --> PL : requirements, feedback
+CISO --> PL : security requirements,\nreview of the security concept
+PL --> US : release notes, user guide
+PL --> MA : handover
+@enduml
+```
+
+Rendered image (generated from the block above with `scripts/render-diagrams.sh`; do not edit it by hand, render it again after each change of the block):
+
+![Org chart of the SpecVwr project](../img/txt-d7a57676-d5e3-48f2-88ba-c8673ad181af-specvwr-project-charter-2.svg)
 
 ## Method
 
@@ -247,6 +292,10 @@ Escalation: when the deadline is at risk, the project lead informs the product o
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-09 08:05:00.000Z - Org chart added
+
+On request of Irene Hofstetter: Roles has an org chart (PlantUML) with every role, its tasks and what goes between the roles, and the roles table has a row for the superior of the project lead. The Gantt chart is now the first image of the charter (`-1.svg`), the org chart the second (`-2.svg`). Corrected by Irene Hofstetter: the client and the users work for a customer of d-fens, not for d-fens; the CISO and the maintainers after the project are at d-fens.
 
 ### 2026-12-09 07:45:00.000Z - Roles made clear
 

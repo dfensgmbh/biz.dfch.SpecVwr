@@ -4,7 +4,7 @@ created: '2026-12-07T13:56:17.812+01:00'
 id: a3dbc7a1-c850-44d6-b436-4a16ce7494e7
 status: draft
 type: qa
-updated: '2026-12-09T08:35:19.239+01:00'
+updated: '2026-12-09T09:11:46.554+01:00'
 version: 1.0.0
 ---
 
@@ -19,8 +19,8 @@ on 2026-12-08 (task 10 of the project plan TSK
 f7468942-1f7e-4f56-ae74-a143c498b8e3; competencies a1.6, g1.3, g1.7).
 Interviewer: Irene Hofstetter. Interviewee: the client.
 
-Roles: the client is the person who will use SpecVwr. Her job at d-fens is
-business analyst, but she is not the business analyst of this project.
+Roles: the client is the person who will use SpecVwr. She works for a
+customer of d-fens, not for d-fens; her job there is business analyst, but she is not the business analyst of this project.
 Irene Hofstetter, the project lead, does the business analysis and the
 requirements engineering for SpecVwr; this is not part of the work of the
 client (project charter TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Roles).
