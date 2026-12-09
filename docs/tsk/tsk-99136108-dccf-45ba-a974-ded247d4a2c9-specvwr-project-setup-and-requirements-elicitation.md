@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-09T09:28:31.548+01:00'
+updated: '2026-12-09T09:35:27.992+01:00'
 version: 1.0.0
 ---
 
@@ -65,12 +65,15 @@ current state and where to continue. -->
 
 ### 2026-12-09 08:15:00.000Z - Handover: roles made clear, org chart, walkthrough next
 
-State: branch `setup/specmgr`, last commit eb76305 (org chart), in sync
-with origin; the CI check of PR #1 passes. Today: 3fd4f8f (decisions of
+State: branch `setup/specmgr`, in sync with origin after the commit of
+this entry; the CI check of PR #1 passes. Today: 3fd4f8f (decisions of
 the product owner on the CISO results, by the product owner), 5fffd5a
-(roles made clear), eb76305 (org chart). efz-validation-2027: `main`, last
-commit 0dd9fc4, in sync; one uncommitted change: the new evidence journal
-entry of 2026-12-09 (a1.1, roles made clear). No new activity in PR #1
+(roles made clear), eb76305 (org chart), a4d5cb7 (handover), 80aa704
+(correction entry in the W49 report TXT
+60951a8f-b40d-4bd5-b84b-7d57ca92eb8c, draft of the W50 report). Nothing
+else is uncommitted (the AI usage log is ignored by git).
+efz-validation-2027: `main`, last commit fe5efa3 (evidence journal entry
+of 2026-12-09, a1.1, roles made clear), in sync. No new activity in PR #1
 since the comment of the product owner of 2026-12-09 07:27 UTC.
 
 Roles (project charter TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Roles,
@@ -95,14 +98,17 @@ Where to continue:
    then he approves (by 2026-12-11). REQ c4c064eb is rejected; do not ask
    about it again. Merge with "Squash and merge" and delete the
    `Co-authored-by` lines from the squash message.
-3. Evidence journal: commit the entry of 2026-12-09 when Irene asks; the
-   reason, the alternatives and the reflection are open (also for the CISO
-   entry of 2026-12-08). Older entries still call the superior
+3. Evidence journal: the entry of 2026-12-09 is committed; the reason,
+   the alternatives and the reflection are open (also for the CISO entry
+   of 2026-12-08). After the walkthrough, add an entry for it (task 10). Older entries still call the superior
    "Auftraggeber"; Irene decides whether to correct them.
 4. Weekly report 2026-W50: draft TXT
    42c04dbb-56e5-4275-af0e-ca6f405b75b5 (TODO marks: walkthrough result,
    hours of the project lead). Publish at the end of the week (TXT and
-   issue like #3, assigned to `dfch`). The W49 hours (8 h) are correct.
+   issue like #3, assigned to `dfch`; create the issue only when Irene
+   says so). The W49 hours (8 h) are correct; W49 has a correction entry
+   (all open questions answered, "client", role of the author); its body
+   stays as sent.
    OIA II on 2026-12-10 at 08:30.
 5. Possible question for a later walkthrough: is the CISO of the customer
    involved, for example when SpecVwr is installed at the customer?
