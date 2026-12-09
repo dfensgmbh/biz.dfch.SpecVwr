@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-09T08:36:50.719+01:00'
+updated: '2026-12-09T09:15:45.151+01:00'
 version: 1.0.0
 ---
 
@@ -62,6 +62,61 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-09 08:15:00.000Z - Handover: roles made clear, org chart, walkthrough next
+
+State: branch `setup/specmgr`, last commit eb76305 (org chart), in sync
+with origin; the CI check of PR #1 passes. Today: 3fd4f8f (decisions of
+the product owner on the CISO results, by the product owner), 5fffd5a
+(roles made clear), eb76305 (org chart). efz-validation-2027: `main`, last
+commit 0dd9fc4, in sync; one uncommitted change: the new evidence journal
+entry of 2026-12-09 (a1.1, roles made clear). No new activity in PR #1
+since the comment of the product owner of 2026-12-09 07:27 UTC.
+
+Roles (project charter TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Roles,
+with the org chart `-2.svg`): the client (key user) and the users
+(business analysts, architects, testers) work for a customer of d-fens,
+not for d-fens. Irene is project lead, business analyst and requirements
+engineer, and developer. Her superior is the line manager (not a project
+role) and decides on changes to the effort or the deadline. The product
+owner (maintainer) is also reviewer, code owner and team member. The CISO
+and the maintainers after the project are at d-fens. The Gantt chart of
+the charter is now `-1.svg`.
+
+Where to continue:
+
+1. Requirements walkthrough with the client (task 10, QA
+   a3dbc7a1-c850-44d6-b436-4a16ce7494e7): 0.0010 is answered in part
+   (a table belongs in a REQ or UC, not in the goal; the 20 seconds are a
+   performance REQ, REQ 316a93c5-4a82-4ebf-8937-36d731c36924, and should
+   leave GOL b81c9c0c-8f80-4265-b117-971533c5abb0); 18 questions are
+   open. Then make the changes listed under More Information.
+2. Tell the product owner in PR #1 which REQs the walkthrough changed;
+   then he approves (by 2026-12-11). REQ c4c064eb is rejected; do not ask
+   about it again. Merge with "Squash and merge" and delete the
+   `Co-authored-by` lines from the squash message.
+3. Evidence journal: commit the entry of 2026-12-09 when Irene asks; the
+   reason, the alternatives and the reflection are open (also for the CISO
+   entry of 2026-12-08). Older entries still call the superior
+   "Auftraggeber"; Irene decides whether to correct them.
+4. Weekly report 2026-W50 (correct "all open questions answered"; effort
+   about 286 h until the release; Irene gives her hours; mention the role
+   clarification). OIA II on 2026-12-10 at 08:30.
+5. Possible question for a later walkthrough: is the CISO of the customer
+   involved, for example when SpecVwr is installed at the customer?
+
+Lessons for agents:
+
+- "Client" or "key user" is the person at the customer who will use
+  SpecVwr; "business analysts" (plural) is the user group. Never call the
+  superior the client.
+- A text before the first `###` heading of a QA section breaks the QA
+  structure; the specmgr tools then cannot read the doc. Fix it with a
+  direct file edit, then go on with the tools.
+- A second PlantUML block in a doc renames the SVGs to `-1.svg`, `-2.svg`;
+  update the existing image link.
+- Fetch before you change files: the product owner pushes to this branch
+  himself.
 
 ### 2026-12-09 07:50:00.000Z - Roles made clear
 
