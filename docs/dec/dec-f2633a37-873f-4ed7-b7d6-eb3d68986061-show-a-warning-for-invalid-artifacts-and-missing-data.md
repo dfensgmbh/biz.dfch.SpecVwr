@@ -4,7 +4,7 @@ created: '2026-11-30T20:01:58.310+01:00'
 id: f2633a37-873f-4ed7-b7d6-eb3d68986061
 status: accepted
 type: dec
-updated: '2026-12-07T13:36:48.875+01:00'
+updated: '2026-12-09T08:31:29.739+01:00'
 version: 1.0.0
 ---
 
@@ -18,8 +18,8 @@ exist. The first answers were not consistent: 5.0010 asks for a warning,
 
 ## Decision Drivers
 
-- The maintainer and the BA want a warning (QA 5.0010, 5.0011, 9.0011).
-- The BA wants the warning highlighted in colour (QA 5.0011).
+- The maintainer and the client want a warning (QA 5.0010, 5.0011, 9.0011).
+- The client wants the warning highlighted in colour (QA 5.0011).
 - An incomplete view can cause wrong decisions (QA 9.0010).
 
 ## Considered Options
@@ -62,7 +62,7 @@ The specmgr maintainer (architect).
 
 ### Consulted
 
-- A business analyst (user)
+- The client (key user)
 
 ### Informed
 

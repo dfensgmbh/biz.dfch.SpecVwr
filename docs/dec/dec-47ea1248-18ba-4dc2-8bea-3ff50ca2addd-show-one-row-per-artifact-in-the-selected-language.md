@@ -4,7 +4,7 @@ created: '2026-11-30T20:01:58.089+01:00'
 id: 47ea1248-18ba-4dc2-8bea-3ff50ca2addd
 status: accepted
 type: dec
-updated: '2026-12-07T14:55:09.434+01:00'
+updated: '2026-12-09T08:31:11.341+01:00'
 version: 1.0.0
 ---
 
@@ -14,7 +14,7 @@ version: 1.0.0
 
 specmgr docs can have translations (for example `docs/req/de/`). The
 maintainer wants the user to see only the docs of one selected language
-(QA 3.0040). The BA wants a list of the artifacts in all languages
+(QA 3.0040). The client wants a list of the artifacts in all languages
 (QA 3.0041). How must the table show the language variants?
 
 ## Decision Drivers
@@ -65,7 +65,7 @@ The specmgr maintainer (architect).
 
 ### Consulted
 
-- A business analyst (user)
+- The client (key user)
 
 ### Informed
 

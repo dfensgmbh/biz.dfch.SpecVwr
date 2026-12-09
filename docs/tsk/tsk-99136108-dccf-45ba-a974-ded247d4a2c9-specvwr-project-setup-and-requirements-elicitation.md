@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-09T08:24:59.788+01:00'
+updated: '2026-12-09T08:36:50.719+01:00'
 version: 1.0.0
 ---
 
@@ -62,6 +62,34 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-09 07:50:00.000Z - Roles made clear
+
+Decided by Irene Hofstetter (the product owner knows of it and does not
+need to review it): the client is the person who will use SpecVwr (key
+user). Her job is business analyst, but Irene is the business analyst and
+requirements engineer of this project, and also the project lead and the
+developer. Irene's superior is not the client: as line manager, the
+superior approves the working time and decides on changes to the effort
+or the deadline. The product owner (maintainer) is not the client.
+
+Changed: the charter (Roles, Cost, Communication,
+escalation, Gantt labels, SVG rendered again), DEC d1e56d63 and five other
+DECs, two GOLs, eleven REQs, UC abfa2eb2, the plan (TSK
+f7468942-1f7e-4f56-ae74-a143c498b8e3), QA 850d1d09 (with a correction
+note under 0.0070), QA f1070db2, QA a3356be2 and the walkthrough guide QA
+a3dbc7a1 (title, Introduction with a role note, "Audience: client"; the
+file is renamed to "…-with-the-client.md").
+
+Rule for agents: "client" or "key user" means the person who will use
+SpecVwr; "business analysts" (plural, or "a business analyst (user)") is
+the user group (with architects and testers) and stays as it is.
+"Superior of the project lead" is the line manager. Older update entries,
+verbatim answers and the weekly report 2026-W49 keep their original words.
+
+Where to continue: the walkthrough with the client (QA a3dbc7a1, 0.0010
+answered in part); then tell the product owner in PR #1 which REQs it
+changed, so that he approves by 2026-12-11.
 
 ### 2026-12-09 07:30:00.000Z - Decisions of the product owner on the CISO results
 

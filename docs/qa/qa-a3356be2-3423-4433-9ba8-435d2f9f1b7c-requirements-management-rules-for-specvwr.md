@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:13.690+01:00'
 id: a3356be2-3423-4433-9ba8-435d2f9f1b7c
 status: cancelled
 type: qa
-updated: '2026-12-05T18:29:48.437+01:00'
+updated: '2026-12-09T08:34:38.267+01:00'
 version: 1.0.0
 ---
 
@@ -84,7 +84,7 @@ TODO: answer pending
 
 > **0.0040**: Is this format for Source correct:
 > `QA uuid, question numbers (role)`, for example "QA 850d1d09-…, 1.0020
-> (business analyst)"? Suggestion: yes; roles instead of names.
+> (client)"? Suggestion: yes; roles instead of names.
 
 TODO: answer pending
 

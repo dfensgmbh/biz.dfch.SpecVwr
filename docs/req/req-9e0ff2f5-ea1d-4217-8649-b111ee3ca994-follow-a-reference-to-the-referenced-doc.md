@@ -4,7 +4,7 @@ created: '2026-11-30T20:09:55.215+01:00'
 id: 9e0ff2f5-ea1d-4217-8649-b111ee3ca994
 status: draft
 type: req
-updated: '2026-12-07T13:29:13.000+01:00'
+updated: '2026-12-09T08:32:00.376+01:00'
 version: 1.0.0
 ---
 
@@ -41,7 +41,7 @@ MUST
 
 ## Source
 
-QA 850d1d09-40af-480b-b716-33295a157159, 0.0020 and 1.0070 (maintainer), 0.0021 (business analyst)
+QA 850d1d09-40af-480b-b716-33295a157159, 0.0020 and 1.0070 (maintainer), 0.0021 (client)
 
 ## Related Artifacts
 

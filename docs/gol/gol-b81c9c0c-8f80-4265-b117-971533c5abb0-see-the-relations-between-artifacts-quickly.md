@@ -4,7 +4,7 @@ created: '2026-11-30T20:08:29.263+01:00'
 id: b81c9c0c-8f80-4265-b117-971533c5abb0
 status: draft
 type: gol
-updated: '2026-12-06T13:03:02.438+01:00'
+updated: '2026-12-09T08:32:02.237+01:00'
 version: 1.0.0
 ---
 
@@ -14,7 +14,7 @@ The users get a quick overview of the SpecMgr artifacts and see how they relate 
 
 ## Description
 
-During and after an interview, the business analyst creates SpecMgr
+During and after an interview, a business analyst (user) creates SpecMgr
 artifacts and wants to see how the new artifacts relate to the existing
 ones. When the relations are visible, contradictions in the specification
 are easier to find; this is a reason for the goal, not a criterion. The
@@ -43,7 +43,7 @@ The goal is met when, at the acceptance:
 
 ## Source
 
-QA 850d1d09-40af-480b-b716-33295a157159, 0.0011, 0.0021 and 0.0050 (business analyst)
+QA 850d1d09-40af-480b-b716-33295a157159, 0.0011, 0.0021 and 0.0050 (client)
 
 ## Related Artifacts
 

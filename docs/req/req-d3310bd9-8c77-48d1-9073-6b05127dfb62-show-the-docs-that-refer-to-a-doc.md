@@ -4,7 +4,7 @@ created: '2026-11-30T22:00:24.000+01:00'
 id: d3310bd9-8c77-48d1-9073-6b05127dfb62
 status: draft
 type: req
-updated: '2026-12-06T13:01:25.501+01:00'
+updated: '2026-12-09T08:32:01.200+01:00'
 version: 1.0.0
 ---
 
@@ -14,7 +14,7 @@ For a selected doc, SpecVwr MUST show the docs that refer to it (incoming refere
 
 ## Description
 
-The business analyst creates new artifacts after an interview and wants to
+A business analyst (user) creates new artifacts after an interview and wants to
 see how they relate to the existing ones. The outgoing references of a doc
 are shown by REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994; this requirement
 adds the other direction, for example all decisions and requirements that
@@ -48,7 +48,7 @@ MUST
 
 ## Source
 
-Review of the project charter by Irene Hofstetter on 2026-11-30, from GOL b81c9c0c-8f80-4265-b117-971533c5abb0 and QA 850d1d09-40af-480b-b716-33295a157159, 0.0021 and 0.0050 (business analyst)
+Review of the project charter by Irene Hofstetter on 2026-11-30, from GOL b81c9c0c-8f80-4265-b117-971533c5abb0 and QA 850d1d09-40af-480b-b716-33295a157159, 0.0021 and 0.0050 (client)
 
 ## Related Artifacts
 

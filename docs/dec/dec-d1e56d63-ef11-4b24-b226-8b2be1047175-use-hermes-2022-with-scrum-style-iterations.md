@@ -4,7 +4,7 @@ created: '2026-12-06T12:15:00.000+01:00'
 id: d1e56d63-ef11-4b24-b226-8b2be1047175
 status: accepted
 type: dec
-updated: '2026-12-07T13:29:13.000+01:00'
+updated: '2026-12-09T08:31:01.535+01:00'
 version: 1.0.0
 ---
 
@@ -19,8 +19,9 @@ the project can choose its own (QA 0.0120). The conditions are:
 - One developer works on the project, 2 days per week (3 days per week in
   December 2026) (project charter TXT d7a57676-d5e3-48f2-88ba-c8673ad181af,
   section Cost).
-- The superior of the developer is the client and approves the working
-  time. The maintainer is the product owner, reviewer and code owner, with
+- The superior of the developer approves the working time; the superior
+  is not the client (the client is the key user, project charter, section
+  Roles). The maintainer is the product owner, reviewer and code owner, with
   no backup reviewer (QA 0.0070, 0.0090).
 - The deadline 2027-02-20 is fixed and has priority over the scope (DEC
   59fa2ac3-762a-45df-844f-a211fde6a2c9).
@@ -33,7 +34,8 @@ Which process model fits these conditions, and how must it be tailored?
 
 ## Decision Drivers
 
-- A fixed deadline with milestones that the client can follow.
+- A fixed deadline with milestones that the superior of the developer can
+  follow.
 - Requirements that change during the project.
 - A team of one developer.
 - A clear start (goals, variants, decisions) and a clear end (acceptance,
@@ -55,7 +57,7 @@ Information.
 ### Consequences
 
 - The milestones of the charter stay valid; the plan for the full project
-  and the deadline are visible to the client.
+  and the deadline are visible to the superior of the developer.
 - Requirements can change between the iterations without a change of the
   project plan.
 - The product owner must have time for the planning and the review of each
@@ -77,15 +79,16 @@ The specmgr maintainer (product owner).
 
 ### Responsible
 
-- Irene Hofstetter (developer, project lead)
+- Irene Hofstetter (project lead, business analyst and requirements
+  engineer, developer)
 
 ### Consulted
 
-- The superior of the developer (client)
+- The superior of the developer
 
 ### Informed
 
-- A business analyst (user)
+- The client (key user)
 
 ## Tags
 
@@ -110,7 +113,8 @@ Cost, Method); task 11 of TSK f7468942-1f7e-4f56-ae74-a143c498b8e3.
 
 Pro: short feedback cycles; changing requirements are normal. Con: Scrum
 needs a team and three roles; one person cannot fill them in a useful way.
-No clear project start and handover, and no milestones for the client.
+No clear project start and handover, and no milestones for the superior
+of the developer.
 
 ### Option 2: Kanban
 
@@ -138,7 +142,8 @@ Tailoring (accepted by the product owner on 2026-12-06, QA 0.0130):
 - Phases and milestones as in the project charter (section Time): P0
   initiation and elicitation, P1 research and concept, P2 realization, P3
   delivery and acceptance, P4 operation and support. Each phase ends with
-  a milestone; the client is informed at each milestone.
+  a milestone; the superior of the developer is informed at each
+  milestone.
 - P2 has three iterations of two weeks (2027-01-04 to 2027-02-12). Each
   iteration starts with a planning with the product owner and ends with a
   review of the tested increment with the product owner and the business

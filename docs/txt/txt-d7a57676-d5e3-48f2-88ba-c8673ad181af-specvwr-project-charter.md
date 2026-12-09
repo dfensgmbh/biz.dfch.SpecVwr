@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-08T11:23:54.856+01:00'
+updated: '2026-12-09T08:30:42.737+01:00'
 version: 1.0.0
 ---
 
@@ -12,7 +12,7 @@ version: 1.0.0
 
 <!-- Project charter (competency a1.1: goals, cost, time, quality, scope, responsibilities and method). The roles and the effort were confirmed in the meeting of 2026-12-06 (QA 850d1d09-40af-480b-b716-33295a157159, 0.0070 to 0.0120 and 1.0080). -->
 
-This charter states the goals, the scope, the time, the cost, the quality, the roles and the method of the SpecVwr project. It is made from the interviews. In the meeting of 2026-12-06, the maintainer confirmed the roles (QA 0.0070, 0.0090), and the client confirmed the effort of all roles (QA 0.0080).
+This charter states the goals, the scope, the time, the cost, the quality, the roles and the method of the SpecVwr project. It is made from the interviews. In the meeting of 2026-12-06, the maintainer confirmed the roles (QA 0.0070, 0.0090), and the superior of the project lead confirmed the effort of all roles (QA 0.0080). On 2026-12-09 the roles were made clear: the client is the key user, the project lead is also the business analyst and requirements engineer of the project, and the superior of the project lead is not the client (see Roles).
 
 ## Goals
 
@@ -59,7 +59,7 @@ These conditions limit the solution; they are not goals.
 
 P0 ends on 2026-12-18 only with the work that the concept needs: the CISO interview, the charter, the system context, the goal conflicts, the requirements management rules, the REQ and UC artifacts, their review and the process model (tasks 3, 4, 5, 6, 41, 9, 10 and 11). The personas, the BPMN model, the shadowing and the time jump (tasks 7, 8, 39 and 40) run in P1 together with the concept. Reason: twelve P0 tasks were open on 2026-11-30, several need appointments with other people, and the deadline has priority over the scope (DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9). The end of P0 on 2026-12-18 stays realistic because the project lead and the stakeholders have much time for the project in December 2026.
 
-P4 lasts until 2027-06-11 because the business analyst needs SpecVwr in early June 2027 (QA 0.0061).
+P4 lasts until 2027-06-11 because the client needs SpecVwr in early June 2027 (QA 0.0061).
 
 Project plan: TSK f7468942-1f7e-4f56-ae74-a143c498b8e3.
 
@@ -78,7 +78,7 @@ today is 2026-12-07 and is colored in Orange
 -- P0 Initiation and elicitation --
 [P0 Initiation and elicitation] as [P0] starts 2026-11-22 and ends 2026-12-18
 [P0] is colored in SteelBlue
-[T1 Interviews: maintainer and BA] as [T1] starts 2026-11-22 and ends 2026-11-29
+[T1 Interviews: maintainer and client] as [T1] starts 2026-11-22 and ends 2026-11-29
 [T1] is 100% completed
 [T3 CISO interview] as [T3] starts 2026-11-22 and ends 2026-12-18
 [T4 Project charter] as [T4] starts 2026-11-22 and ends 2026-12-18
@@ -98,7 +98,7 @@ today is 2026-12-07 and is colored in Orange
 [T2] is 100% completed
 [T7 Personas] as [T7] starts 2026-12-14 and ends 2027-01-01
 [T8 BPMN as-is and to-be] as [T8] starts 2026-12-14 and ends 2027-01-01
-[T39 Shadowing of the BA] as [T39] starts 2026-12-14 and ends 2027-01-01
+[T39 Shadowing of the client] as [T39] starts 2026-12-14 and ends 2027-01-01
 [T40 Time jump with mockup] as [T40] starts 2026-12-14 and ends 2027-01-01
 [T12 Variants: reading the docs, TUI table] as [T12] starts 2026-12-14 and ends 2027-01-01
 [T13 Proof of concept] as [T13] starts 2026-12-14 and ends 2027-01-01
@@ -139,7 +139,7 @@ today is 2026-12-07 and is colored in Orange
 [P3] is colored in SteelBlue
 [T32 Security review] as [T32] starts 2027-02-15 and ends 2027-02-20
 [T33 Deliver release 1.0.0] as [T33] starts 2027-02-15 and ends 2027-02-20
-[T34 Training for the BA] as [T34] starts 2027-02-15 and ends 2027-02-20
+[T34 Training for the client] as [T34] starts 2027-02-15 and ends 2027-02-20
 [T38 Advice on classified docs] as [T38] starts 2027-02-15 and ends 2027-02-20
 [T35 Acceptance test] as [T35] starts 2027-02-15 and ends 2027-02-20
 [Release 1.0.0 accepted (fixed)] happens 2027-02-20
@@ -159,7 +159,7 @@ Rendered image (generated from the block above with `scripts/render-diagrams.sh`
 
 ## Cost
 
-Effort of the project lead and developer (estimate by Irene Hofstetter, 8 hours per day, no holidays planned):
+Effort of the project lead, business analyst and requirements engineer, and developer (estimate by Irene Hofstetter, 8 hours per day, no holidays planned):
 
 | Period | Days per week | Days | Hours |
 |---|---|---|---|
@@ -169,19 +169,19 @@ Effort of the project lead and developer (estimate by Irene Hofstetter, 8 hours 
 | 2027-02-22 to 2027-06-11, P4 (16 weeks) | 2 | 32 | 256 |
 | Total | | about 59 | about 475 |
 
-The client (the superior of the project lead) approved this budget on 2026-12-05.
+The superior of the project lead approved this budget on 2026-12-05.
 
-Effort of all roles (estimate from the tasks of the project plan, reviewed by the project lead; confirmed by the client on 2026-12-06, QA 0.0080):
+Effort of all roles (estimate from the tasks of the project plan, reviewed by the project lead; confirmed by the superior of the project lead on 2026-12-06, QA 0.0080):
 
 | Role | Until the release (P0 to P3) | P4 | Total |
 |---|---|---|---|
-| Project lead and developer | about 220 h | 256 h | about 475 h |
+| Project lead, business analyst and requirements engineer, developer | about 220 h | 256 h | about 475 h |
 | Maintainer (product owner, reviewer, code owner, team member) | about 48 h | about 16 h | about 64 h |
-| Business analyst (key user) | about 14 h | about 8 h | about 22 h |
+| Client (key user) | about 14 h | about 8 h | about 22 h |
 | CISO (security advisor) | about 3.5 h | none | about 3.5 h |
 | Total | about 286 h | about 280 h | about 565 h |
 
-2026-12-07: the hours of the maintainer until the release include about 8 h as team member in P1 (personas about 2 h, security measures about 1 h, platform check about 1 h, estimates about 3 h, preparation about 1 h). The client confirmed this change of the effort on 2026-12-07.
+2026-12-07: the hours of the maintainer until the release include about 8 h as team member in P1 (personas about 2 h, security measures about 1 h, platform check about 1 h, estimates about 3 h, preparation about 1 h). The superior of the project lead confirmed this change of the effort on 2026-12-07.
 
 Other costs: none. The equipment (for example a Linux test computer) and the subscriptions are available (QA 0.0080).
 
@@ -212,18 +212,17 @@ The maintainer confirmed these quality goals on 2026-12-06 (QA 0.0110).
 
 | Role | Person | Responsibilities |
 |---|---|---|
-| Client | superior of the project lead (d-fens) | approves the working time of the project lead, decides on changes to the deadline or the effort |
+| Client (key user) | a d-fens employee who will use SpecVwr; her job is business analyst | gives requirements, reviews prototypes and requirements, takes part in the acceptance |
 | Product owner | specmgr maintainer (architect) | sets the goals and priorities, decides on the scope within the available time, accepts the release |
-| Project lead and developer | Irene Hofstetter | plans, elicits and documents the requirements, designs, builds, tests and delivers SpecVwr, reports the progress |
-| Key user | business analyst | gives requirements, reviews prototypes and requirements, takes part in the acceptance |
-| Users | architects, testers | give feedback, use SpecVwr after the delivery |
+| Project lead, business analyst and requirements engineer, developer | Irene Hofstetter | plans and leads the project; elicits, analyses, documents and validates the requirements; designs, builds, tests and delivers SpecVwr; reports the progress |
+| Users | business analysts, architects, testers | give feedback, use SpecVwr after the delivery |
 | Security advisor | CISO | gives the security requirements, reviews the security concept |
 | Reviewer | specmgr maintainer | approves each pull request (AGENTS.md); agreed to review PR #1 |
 | Code owner | specmgr maintainer | reviews changes to CI, justfile, gate scripts and decisions |
 | Team member | specmgr maintainer | works with the project lead on the tasks that need a team: personas (task 7), the explanation of the security measures (task 17), the check of the platform (task 20) and the estimates (task 21) |
 | Maintainers after the project | d-fens employees | maintain SpecVwr after the handover (QA 7.0010) |
 
-The client is the superior of the project lead because the superior approves the working time for SpecVwr. The maintainer is therefore the product owner, not the client.
+The client is the person who will use SpecVwr (key user). Her job at d-fens is business analyst, but she is not the business analyst of this project: the project lead does the business analysis and the requirements engineering for SpecVwr. The product owner is not the client. The superior of the project lead is not a project role: as line manager, the superior approves the working time of the project lead and decides on changes to the effort or the deadline (decided by Irene Hofstetter on 2026-12-09).
 
 The maintainer confirmed the role of product owner on 2026-12-06 (QA 0.0070). There is no backup reviewer (QA 0.0090): each pull request waits for the maintainer. The product owner accepts this risk (RSK 4d714447-4ab2-484f-9d81-995a01ad2046, strategy accept).
 
@@ -237,17 +236,21 @@ HERMES 2022 as the frame (phases P0 to P4 with milestones, see Time) with three 
 
 | Receiver | What | Channel | When |
 |---|---|---|---|
-| Client (superior) | progress, used effort, risks for the deadline | short meeting or mail | at each milestone (see Time) |
+| Superior of the project lead | progress, used effort, risks for the deadline | short meeting or mail | at each milestone (see Time) |
 | Product owner (maintainer) | progress, open questions, decisions for review | weekly report as a SpecMgr TXT document, with a GitHub issue that links to the TXT and is assigned to the product owner; pull requests; DEC artifacts | every week (QA 0.0100) |
-| Key user (business analyst) | requirements and prototypes for review, acceptance test | meeting or mail | requirements walkthrough in P0, end of each iteration, acceptance |
+| Client (key user) | requirements and prototypes for review, acceptance test | meeting or mail | requirements walkthrough in P0, end of each iteration, acceptance |
 | Security advisor (CISO) | security requirements, security concept | meeting or mail | interview in P0, review of the security concept, security review before the release |
-| Users (architects, testers) | release notes, user documentation | mail | at the release |
+| Users (business analysts, architects, testers) | release notes, user documentation | mail | at the release |
 
-Escalation: when the deadline is at risk, the project lead informs the product owner at once, with a proposal for the scope that is dropped (the deadline has priority over the scope, DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9). All requirements are MUST (QA 0.0062), so no scope is dropped in advance; the product owner decides at that time what is dropped or whether the deadline moves. When the effort must change, the client decides.
+Escalation: when the deadline is at risk, the project lead informs the product owner at once, with a proposal for the scope that is dropped (the deadline has priority over the scope, DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9). All requirements are MUST (QA 0.0062), so no scope is dropped in advance; the product owner decides at that time what is dropped or whether the deadline moves. When the effort must change, the superior of the project lead decides.
 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-09 07:45:00.000Z - Roles made clear
+
+Decided by Irene Hofstetter (the product owner knows of the change): the client is the person who will use SpecVwr (key user). Her job is business analyst, but the project lead is the business analyst and requirements engineer of this project. The superior of the project lead is not the client: as line manager, the superior approves the working time and decides on changes to the effort or the deadline. The project lead stays the developer. Changed: Roles, Cost, Communication, the escalation and the Gantt labels; the other documents now say "client" where they meant this person. The entries below keep their original words: there, "client" means the superior of the project lead and "business analyst" means the client.
 
 ### 2026-12-08 10:30:00.000Z - CISO meeting carried over
 

@@ -4,7 +4,7 @@ created: '2026-11-22T17:12:51.304+01:00'
 id: 850d1d09-40af-480b-b716-33295a157159
 status: draft
 type: qa
-updated: '2026-12-08T11:33:30.677+01:00'
+updated: '2026-12-09T08:34:34.702+01:00'
 version: 1.0.0
 ---
 
@@ -33,7 +33,7 @@ the maintainer answers.
 Interviewer: Irene Hofstetter. Dates:
 
 - Maintainer: 2026-11-22 (answers recorded); follow-up questions open.
-- Users: a business analyst on 2026-11-29 (answers recorded).
+- Users: the client (key user; her job is business analyst) on 2026-11-29 (answers recorded).
 - Maintainer: meeting on 2026-12-06 (answers recorded; agenda below).
 - CISO: meeting on 2026-12-08 in the morning (answers recorded; questions 6.0040 to 6.0150; guide QA
   f1070db2-2f12-4885-99ae-ad067904eb48 with the current state of each
@@ -174,7 +174,7 @@ I, the BA, am only interested in the functionality of the app. It just has
 to work when I need it, and that is in 6 months (early June 2027).
 
 Decision 2026-11-29: the deadline stays 2027-02-20 (see 0.0030 and 0.0060).
-The BA does not need SpecVwr that early; the BA needs it in early June
+The client does not need SpecVwr that early; the client needs it in early June
 2027\.
 
 <!-- Audience: M; goal conflicts, minimum scope (GOL d637f63d-b85e-4898-845c-578a38e19c1b) -->
@@ -218,31 +218,37 @@ project plan (task 21 of TSK f7468942-1f7e-4f56-ae74-a143c498b8e3).
 Answer of the maintainer (meeting of 2026-12-06): yes, the maintainer is
 the product owner.
 
+Correction of 2026-12-09 (Irene Hofstetter): the superior of the developer
+is not the client. The client is the key user, who was interviewed on
+2026-11-29; the superior approves the working time as line manager
+(project charter TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Roles). The
+answer of the maintainer does not change.
+
 <!-- Audience: M; project charter -->
 
-> **0.0080**: Maintainer: How much time do you and the business analyst
+> **0.0080**: Maintainer: How much time do you and the client
 > plan for interviews, reviews and the acceptance? Are there other costs,
 > for example licences, an AI model subscription or a Linux test computer,
 > and who pays them? For information (project charter TXT
 > d7a57676-d5e3-48f2-88ba-c8673ad181af, section Cost): the developer works
 > 2 days per week, 3 days per week in December 2026; about 220 hours until
-> 2027-02-20 and 256 hours until 2027-06-11. The client (the superior of
-> the developer) approves this effort.
+> 2027-02-20 and 256 hours until 2027-06-11. The superior of the
+> developer approves this effort.
 
 Answer of the maintainer (meeting of 2026-12-06): the equipment (for
 example a Linux test computer) and the subscriptions are available; there
 are no other costs.
 
 Effort of the stakeholders: estimate from the tasks of the project plan,
-reviewed by the developer (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3). The client
-(the superior of the developer) confirmed these hours for all roles on
+reviewed by the developer (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3). The superior
+of the developer confirmed these hours for all roles on
 2026-12-06.
 
 | Role | Until the release (P0 to P3) | P4 | Total |
 |---|---|---|---|
 | Developer and project lead | about 220 h | 256 h | about 475 h |
 | Maintainer (product owner, reviewer, code owner) | about 40 h | about 16 h | about 56 h |
-| Business analyst (key user) | about 14 h | about 8 h | about 22 h |
+| Client (key user) | about 14 h | about 8 h | about 22 h |
 | CISO (security advisor) | about 3.5 h | none | about 3.5 h |
 | Total | about 278 h | about 280 h | about 557 h |
 
@@ -254,7 +260,7 @@ acceptance criteria and acceptance test (4 h). In P4: weekly reports
 (4 h), pull request reviews (8 h), test change with only the
 documentation (4 h, GOL fcb3a8e1-db52-455e-94c1-33b4c359c0a9).
 
-Business analyst until the release: walkthrough, shadowing, time jump and
+Client until the release: walkthrough, shadowing, time jump and
 prototype review (6.5 h), three iteration reviews (3 h), training and
 acceptance test (4.5 h). In P4: feedback and support requests (8 h).
 
@@ -495,7 +501,7 @@ Yes, these are the acceptance criteria for the first version.
 
 <!-- Audience: M; follow-up from the review of the project charter -->
 
-> **1.0080**: Maintainer: The business analyst wants to see how new
+> **1.0080**: Maintainer: The client wants to see how new
 > artifacts relate to the existing ones (0.0021, 0.0050). SpecVwr follows
 > the references of a doc (REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994), but
 > does not show which docs refer to it. These incoming references show

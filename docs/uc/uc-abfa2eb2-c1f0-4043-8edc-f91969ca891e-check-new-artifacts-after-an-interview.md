@@ -4,7 +4,7 @@ created: '2026-11-30T20:10:44.555+01:00'
 id: abfa2eb2-c1f0-4043-8edc-f91969ca891e
 status: draft
 type: uc
-updated: '2026-11-30T20:10:44.555+01:00'
+updated: '2026-12-09T08:32:08.089+01:00'
 version: 1.0.0
 ---
 
@@ -88,7 +88,7 @@ High
 ### Notes
 
 - Goal: GOL b81c9c0c-8f80-4265-b117-971533c5abb0.
-- Source: QA 850d1d09-40af-480b-b716-33295a157159, 0.0011, 0.0050 (business analyst).
+- Source: QA 850d1d09-40af-480b-b716-33295a157159, 0.0011, 0.0050 (client).
 
 ### Assumptions
 

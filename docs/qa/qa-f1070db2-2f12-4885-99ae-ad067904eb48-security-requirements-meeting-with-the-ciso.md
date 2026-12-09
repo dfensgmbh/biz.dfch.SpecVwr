@@ -4,7 +4,7 @@ created: '2026-12-07T15:15:51.484+01:00'
 id: f1070db2-2f12-4885-99ae-ad067904eb48
 status: draft
 type: qa
-updated: '2026-12-09T08:24:41.093+01:00'
+updated: '2026-12-09T08:34:40.185+01:00'
 version: 1.0.0
 ---
 
@@ -17,7 +17,7 @@ version: 1.0.0
 This guide is for the meeting with the CISO on 2026-12-08 (task 3 of the
 project plan TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; competencies a1.2,
 b3.1, c3.1, g3.1). Interviewer: Irene Hofstetter. Interviewee: the CISO of
-d-fens. Planned 30 minutes after the requirements walkthrough with the BA;
+d-fens. Planned 30 minutes after the requirements walkthrough with the client;
 held on 2026-12-08 in the morning, before the walkthrough (QA
 a3dbc7a1-c850-44d6-b436-4a16ce7494e7). Duration: about 60 minutes. The
 answers below were written by Irene during the meeting.

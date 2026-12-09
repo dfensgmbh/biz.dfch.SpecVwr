@@ -4,7 +4,7 @@ created: '2026-11-30T20:01:56.835+01:00'
 id: 6aebed76-8d20-4fe1-be22-f5f36eec0e0b
 status: accepted
 type: dec
-updated: '2026-12-07T10:52:17.338+01:00'
+updated: '2026-12-09T08:31:29.389+01:00'
 version: 1.0.0
 ---
 
@@ -21,9 +21,9 @@ How must SpecVwr show the artifacts and their references?
 
 - The project is a success when the users can search, filter, sort and
   follow the references in the docs (QA 0.0020, 1.0070).
-- The BA wants a quick and thorough overview and an easy way to see the
+- The client wants a quick and thorough overview and an easy way to see the
   relations between artifacts (QA 0.0021).
-- The BA wants filter and sort functions as in common spreadsheet apps
+- The client wants filter and sort functions as in common spreadsheet apps
   (QA 1.0020).
 - Large repositories need paging (QA 2.0010).
 
@@ -50,7 +50,7 @@ this works with the keyboard only (REQ 9cd9aa50-cce0-443a-9399-2fbb57b739f7).
 ### Confirmation
 
 Confirmed by the maintainer on 2026-11-22 (QA 0.0020) and supported by the
-BA answers of 2026-11-29 (QA 0.0021, 1.0020, 1.0030).
+client answers of 2026-11-29 (QA 0.0021, 1.0020, 1.0030).
 
 ## Roles and Responsibilities
 
@@ -64,7 +64,7 @@ The specmgr maintainer (architect).
 
 ### Consulted
 
-- A business analyst (user)
+- The client (key user)
 
 ### Informed
 
@@ -77,7 +77,7 @@ The specmgr maintainer (architect).
 
 ## Source
 
-Maintainer interview of 2026-11-22 and BA interview of 2026-11-29, QA 850d1d09-40af-480b-b716-33295a157159 (0.0020, 0.0021, 1.0020, 1.0030, 2.0010).
+Maintainer interview of 2026-11-22 and client interview of 2026-11-29, QA 850d1d09-40af-480b-b716-33295a157159 (0.0020, 0.0021, 1.0020, 1.0030, 2.0010).
 
 ## Pros and Cons
 

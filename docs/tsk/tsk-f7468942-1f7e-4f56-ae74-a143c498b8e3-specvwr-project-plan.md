@@ -4,7 +4,7 @@ created: '2026-11-30T19:47:24.854+01:00'
 id: f7468942-1f7e-4f56-ae74-a143c498b8e3
 status: draft
 type: tsk
-updated: '2026-12-09T08:24:57.326+01:00'
+updated: '2026-12-09T08:33:18.690+01:00'
 version: 1.0.0
 ---
 
@@ -21,19 +21,19 @@ gives evidence. Task list for the setup and the interviews: TSK
 99136108-dccf-45ba-a974-ded247d4a2c9. Keep the dossier work small: it must
 be normal project work, not extra scope. -->
 
-- [x] Task 1 (P0; HK a1.2, g1.1): Interview the specmgr maintainer and a business analyst (QA 850d1d09-40af-480b-b716-33295a157159)
+- [x] Task 1 (P0; HK a1.2, g1.1): Interview the specmgr maintainer and the client (key user) (QA 850d1d09-40af-480b-b716-33295a157159)
 - [x] Task 2 (P1; HK a3.1, a3.2): Research the OpenCode v2 plugin API: MCP calls and RPC between the server part and the TUI part (notes in QA 1.0040 and 3.0060)
 - [x] Task 3 (P0; HK a1.2, b3.1, c3.1, g3.1): Interview the CISO about the classified docs, the local-only rule and the security requirements (meeting held on 2026-12-08, answers in QA f1070db2-2f12-4885-99ae-ad067904eb48 and QA 850d1d09-40af-480b-b716-33295a157159, done 2026-12-08)
 - [x] Task 4 (P0; HK a1.1): Write the project charter as GOL artifacts: goals, cost, time, quality, scope, roles and method (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, done 2026-12-07)
 - [ ] Task 5 (P0; HK a1.3, h1.1): Draw the system context diagram with the interfaces to OpenCode, the SpecMgr docs and the file system; P0 version in TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d (2026-12-07), updated after the proof of concept and then reviewed with the maintainer (task 21 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9)
 - [x] Task 6 (P0; HK a1.4): Record the goal conflicts and their resolution (scope against deadline, diagram against table, languages) as DEC artifacts (DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9, DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b, DEC 47ea1248-18ba-4dc2-8bea-3ff50ca2addd, done 2026-12-07)
 - [ ] Task 7 (P1; HK g1.2): Develop personas for the business analyst, the architect and the tester in a team with the product owner (team member, see the Roles of the project charter)
-- [ ] Task 8 (P1; HK b4.1 to b4.4): Model the BA elicitation process as-is and to-be with SpecVwr in BPMN, with triggers, results, roles, tools and outputs
-- [ ] Task 39 (P1; HK a1.2, b4.1, b4.2): Observe the BA in a real SpecMgr session after an interview (shadowing) and record the observations
-- [ ] Task 40 (P1; HK a1.2, g2.5): Walk the BA and the maintainer through a screen mockup with a time jump ("imagine it is June 2027 …") and record the answers
+- [ ] Task 8 (P1; HK b4.1 to b4.4): Model the elicitation process of the business analysts (users) as-is and to-be with SpecVwr in BPMN, with triggers, results, roles, tools and outputs
+- [ ] Task 39 (P1; HK a1.2, b4.1, b4.2): Observe the client in a real SpecMgr session after an interview (shadowing) and record the observations
+- [ ] Task 40 (P1; HK a1.2, g2.5): Walk the client and the maintainer through a screen mockup with a time jump ("imagine it is June 2027 …") and record the answers
 - [ ] Task 41 (P0; HK a1.7): Define the requirements management rules on the basis of the specmgr templates, record them as a DEC or SOP (the level decides whether a requirement is in the first version, the priority does not; QA 850d1d09-40af-480b-b716-33295a157159, 0.0063) and update the GOL, REQ and UC artifacts to match
 - [ ] Task 9 (P0; HK a1.5, a1.7, g1.1, g1.4, g1.5): Turn the answered QA questions into REQ and UC artifacts with id, source, priority and criticality
-- [ ] Task 10 (P0; HK a1.6, g1.3, g1.7, g1.8): Review the REQ and UC artifacts in a walkthrough with the maintainer and the BA, and record the findings
+- [ ] Task 10 (P0; HK a1.6, g1.3, g1.7, g1.8): Review the REQ and UC artifacts in a walkthrough with the maintainer and the client, and record the findings
 - [x] Task 11 (P0; HK a2.1 to a2.3): Compare HERMES, Scrum and Kanban for this project, select a process model, tailor it and record it as a DEC (DEC d1e56d63-ef11-4b24-b226-8b2be1047175, accepted 2026-12-06)
 - [ ] Task 12 (P1; HK a3.3, a3.4, g4.1): Compare the variants for reading the docs (parse the Markdown files or call the specmgr CLI; a second SpecMgr instance is not permitted, QA 3.0060), for the docs index (own data structures in memory, or SQLite in memory with full-text search; the index is in memory only and is never written to the disk, decided by the product owner on 2026-12-07; the proof of concept of task 13 measures both) and for the TUI table, with potentials and risks
 - [ ] Task 13 (P1; HK a3.5, g4.5): Build a proof of concept (spike): a minimal OpenCode v2 plugin that reads the docs in its server part and gives them to its TUI part through RPC, on Windows and Linux; measure both variants of task 12 and the search for UUIDs in the free text with some thousand docs (QA 1.0010, 3.0060), and check how SpecVwr reads the frontmatter of SVG docs (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3); check how and when SpecVwr reads the docs again after a change (on open, on a key, or when files change; QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 1.0070)
@@ -41,11 +41,11 @@ be normal project work, not extra scope. -->
 - [ ] Task 15 (P1; HK c1.1 to c1.4, c4.1 to c4.5): Analyse a real SpecMgr docs folder: types, references, languages, invalid artifacts and missing references
 - [ ] Task 16 (P1; HK c1.5 to c1.7, c2.1): Define the data model of the docs index (artifacts, references, language variants) and select how the index is kept in memory; for SQLite in memory, a normalised schema with referential integrity and a plan for the import of the docs at each start (no schema changes between versions are necessary, because the index is built again at each start)
 - [ ] Task 17 (P1; HK g3.1 to g3.5, c3.2 to c3.4): Make a threat model with the sources that the CISO named (Grundschutz and Cyber Security Weisung of the Kanton Bern, QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0040) and further community sources (the CISO finds OWASP not a good fit, 6.0080); the main threat is Markdown injection in the renderer (REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65); record the risks as RSK artifacts, update the REQ artifacts, explain the security measures to the product owner as team member (g3.4) and review them with him
-- [ ] Task 18 (P1; HK g2.1 to g2.5): Make UI mockups and a clickable prototype of the table and the artifact view, review them with the BA and record the changes
+- [ ] Task 18 (P1; HK g2.1 to g2.5): Make UI mockups and a clickable prototype of the table and the artifact view, review them with the client and record the changes
 - [ ] Task 19 (P1; HK g4.4, h1.2, h1.3): Write the realisation concept with the layer model (TUI part, RPC, server part, docs index, file system) and the architecture model with the seven viewpoints of Rozanski and Woods in the Structurizr DSL (REQ 37f868d0-a671-4a02-8316-0a46c52b3007)
 - [ ] Task 20 (P1; HK h1.4 to h1.6, h2.1 to h2.4): Define the platform, the integration and deployment practices and the artifact management (version 1 from the public npm registry only, QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0100), and review them in the team with the product owner (team member)
 - [ ] Task 21 (P1; HK a4.1 to a4.5, g1.6): Make the work breakdown with estimates, types, dependencies, milestones and iteration goals, and define how the priority of the requirements sets the order of the work (QA 0.0063); estimate the work packages in a team with the product owner (team member, g1.6); the estimate includes the work from the CISO meeting of 2026-12-08 (logging with OpenTelemetry to a file and over the network, protection against Markdown injection, SECURITY.md and CONTRIBUTING.md, fixes for two versions), so that the checkpoint (task 42) decides with the full effort
-- [ ] Task 22 (P1; HK a5.1 to a5.4): Present the variants and the concept to the maintainer and the BA
+- [ ] Task 22 (P1; HK a5.1 to a5.4): Present the variants and the concept to the maintainer and the client
 - [ ] Task 23 (P1; HK b1.1 to b1.6, g5.1): Set up the development workstation (including an ergonomic desk and chair) and a Linux test machine, and record the setup
 - [ ] Task 42 (P1; HK a4, a6): Checkpoint at the end of P1, after the proof of concept and the work breakdown (task 21): review the effort estimate against the quality targets with the product owner (99 % line coverage, seven viewpoints, all gates from iteration 1); the product owner decides before P2 whether a target changes (RSK 77136291-c264-4a44-9e09-e00e7d3a711f)
 - [ ] Task 24 (P2; HK h3.1, h3.2, g5.5): Set up the CI pipeline with just recipes and the selected gates (QA 7.0010: all gates of biz.dfch.SpecMgrDemo except Java, plus the diagram check, 99 % line coverage); the gates are active from the start of P2, so prepare them at the end of P1
@@ -59,15 +59,24 @@ be normal project work, not extra scope. -->
 - [ ] Task 43 (P2; HK c3.4 to c3.7): Write and apply the data security and roles concept: who may merge and publish (CODEOWNERS, branch protection, 2FA for npm), protection of the CI secrets and signed packages (npm provenance), a backup of the project results (repository, issues, release artifacts) with a restore test, the protection of the logs (the only data that SpecVwr writes; the docs index is in memory only): the `.gitignore` entry for the log files (REQ 343d6750-6cfe-4491-bab9-51ffb6fa033d) and the protection of the logs sent to a log server, for example encrypted transport, as the concept decides (REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b; QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0060); the SECURITY.md and CONTRIBUTING.md adapted from biz.dfch.SpecMgrDemo, with security fixes for the current and the previous version (REQ 73056625-a01a-4e1d-ba9e-a2287bfd9480, REQ a5b71ec1-7e00-44fb-9eda-b43ddbd2c2c5); task 32 checks it (c3.8)
 - [ ] Task 32 (P3; HK g6.9, c3.8): Review the implementation against the security concept and fix the findings; the security checks follow biz.dfch.SpecMgrDemo, and the product owner approves the release from a security point of view (QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0120)
 - [ ] Task 33 (P3; HK a7.1 to a7.3, h3.6, h3.7): Agree on the acceptance criteria and procedure with the maintainer, deliver release 1.0.0 and the documentation
-- [ ] Task 34 (P3; HK a7.4, a7.5): Plan and give a short training for the BA with a user guide
+- [ ] Task 34 (P3; HK a7.4, a7.5): Plan and give a short training for the client with a user guide
 - [ ] Task 38 (P3; HK b3.2 to b3.4): Advise the users on the handling of classified docs in OpenCode (chat content goes to the AI model provider; SpecVwr runs with their rights and does not show the classification) and on the log files and the log server, on the basis of the Grundschutz and the Cyber Security Weisung of the Kanton Bern that d-fens follows (QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0040, 6.0070), together with the training of task 34
 - [ ] Task 35 (P3; HK a7.6, a7.7): Run the acceptance test, record the protocol and archive the project results; the product owner also accepts the security requirements (delegated by the CISO, QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0140)
 - [ ] Task 36 (P4; HK h4.1, h4.2, h4.4): Monitor the dependencies and OpenCode releases regularly (npm audit, Dependabot, changelogs) and record the checks
-- [ ] Task 37 (P3 to P4; HK b2.1 to b2.4, h4.3, h4.5, h4.6): Take support requests from the BA, architects and testers from the acceptance in P3 on, analyse problems in a structured way and record the solutions in a support log
+- [ ] Task 37 (P3 to P4; HK b2.1 to b2.4, h4.3, h4.5, h4.6): Take support requests from the users (business analysts, architects, testers) from the acceptance in P3 on, analyse problems in a structured way and record the solutions in a support log
 
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-09 07:45:00.000Z - Roles made clear
+
+Decided by Irene Hofstetter: the client is the key user (her job is
+business analyst); the project lead is the business analyst and
+requirements engineer of the project; the superior of the project lead is
+not the client (project charter, Roles). Tasks 1, 8, 10, 18, 22, 34, 37,
+39 and 40 now say "client" or "users" instead of "BA". Task 7 (personas)
+and task 8 still mean the business analysts as a user group.
 
 ### 2026-12-09 07:30:00.000Z - Estimate includes the CISO work
 

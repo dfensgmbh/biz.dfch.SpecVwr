@@ -4,7 +4,7 @@ created: '2026-11-30T20:01:57.061+01:00'
 id: 59fa2ac3-762a-45df-844f-a211fde6a2c9
 status: accepted
 type: dec
-updated: '2026-12-07T14:40:06.909+01:00'
+updated: '2026-12-09T08:31:28.245+01:00'
 version: 1.0.0
 ---
 
@@ -12,7 +12,7 @@ version: 1.0.0
 
 ## Context and Problem Statement
 
-The maintainer set the deadline 2027-02-20 (QA 0.0030). The BA needs
+The maintainer set the deadline 2027-02-20 (QA 0.0030). The client needs
 SpecVwr only in early June 2027 (QA 0.0061). The requested functions (table,
 search, filter, sort, paging, references, languages, warnings) are a large
 scope for one developer in 90 days. What has priority when scope and
@@ -22,7 +22,7 @@ deadline are in conflict?
 
 - The maintainer named scope against deadline as the main goal conflict
   (QA 0.0060).
-- The BA is only interested in the functions and needs them in early June
+- The client is only interested in the functions and needs them in early June
   2027 (QA 0.0061).
 
 ## Considered Options
@@ -33,7 +33,7 @@ deadline to early June 2027.
 ## Decision Outcome
 
 The deadline 2027-02-20 has priority 1. Reduced functionality is
-acceptable. The deadline is not moved to the date of the BA in advance.
+acceptable. The deadline is not moved to the date of the client in advance.
 All requirements stay MUST (QA 0.0062), so no scope is dropped in advance.
 When the deadline is at risk, the project lead informs the product owner at
 once, and the product owner decides at that time what is dropped or whether
@@ -67,7 +67,7 @@ The specmgr maintainer (architect).
 
 ### Consulted
 
-- A business analyst (user)
+- The client (key user)
 
 ### Informed
 

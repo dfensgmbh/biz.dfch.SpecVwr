@@ -4,7 +4,7 @@ created: '2026-11-30T20:08:29.345+01:00'
 id: d637f63d-b85e-4898-845c-578a38e19c1b
 status: draft
 type: gol
-updated: '2026-12-06T13:03:30.434+01:00'
+updated: '2026-12-09T08:32:02.592+01:00'
 version: 1.0.0
 ---
 
@@ -26,7 +26,7 @@ product owner decides at that time what is dropped or whether the
 deadline moves (DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9). The risk is
 RSK 77136291-c264-4a44-9e09-e00e7d3a711f.
 
-The business analyst needs SpecVwr in early June 2027; the time after the
+The client needs SpecVwr in early June 2027; the time after the
 deadline is available for corrections and support.
 
 ## Priority
@@ -40,7 +40,7 @@ deadline is available for corrections and support.
 
 ## Source
 
-QA 850d1d09-40af-480b-b716-33295a157159, 0.0030, 0.0060 and 0.0061 (maintainer, business analyst)
+QA 850d1d09-40af-480b-b716-33295a157159, 0.0030, 0.0060 and 0.0061 (maintainer, client)
 
 ## Related Artifacts
 

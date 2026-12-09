@@ -4,7 +4,7 @@ created: '2026-11-30T20:01:56.601+01:00'
 id: 1c383064-b767-4329-b02b-6ce2159da815
 status: accepted
 type: dec
-updated: '2026-12-07T14:39:59.268+01:00'
+updated: '2026-12-09T08:31:10.506+01:00'
 version: 1.0.0
 ---
 
@@ -65,7 +65,7 @@ The specmgr maintainer (architect).
 
 ### Consulted
 
-- A business analyst (user)
+- The client (key user)
 
 ### Informed
 
