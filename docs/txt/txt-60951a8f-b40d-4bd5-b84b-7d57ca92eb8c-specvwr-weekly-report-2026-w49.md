@@ -4,7 +4,7 @@ created: '2026-12-06T13:14:03.331+01:00'
 id: 60951a8f-b40d-4bd5-b84b-7d57ca92eb8c
 status: draft
 type: txt
-updated: '2026-12-06T13:24:25.743+01:00'
+updated: '2026-12-09T09:33:03.856+01:00'
 version: 1.0.0
 ---
 
@@ -77,6 +77,16 @@ From this report on, the hours are recorded every week, so that the estimate and
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-09 08:35:00.000Z - Correction
+
+Corrected by Irene Hofstetter; the text above stays as it was sent to the product owner:
+
+- Summary and Done This Week: the maintainer meeting of 2026-12-06 did not answer all open questions. The CISO questions (QA 850d1d09-40af-480b-b716-33295a157159, 6.0040 to 6.0150) were open until the CISO meeting of 2026-12-08 (QA f1070db2-2f12-4885-99ae-ad067904eb48).
+- Done This Week: "the client" who approved the budget (2026-12-05) and confirmed the effort of all roles (2026-12-06) is the superior of the project lead. The client is the key user at the customer of d-fens (project charter TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Roles, made clear on 2026-12-09).
+- Header: the role of the author is project lead, business analyst and requirements engineer, and developer.
+
+The weekly report 2026-W50 (TXT 42c04dbb-56e5-4275-af0e-ca6f405b75b5) also names these corrections.
 
 ### 2026-12-06 12:25:00.000Z - Created
 

@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-09T09:15:45.151+01:00'
+updated: '2026-12-09T09:28:31.548+01:00'
 version: 1.0.0
 ---
 
@@ -99,9 +99,11 @@ Where to continue:
    reason, the alternatives and the reflection are open (also for the CISO
    entry of 2026-12-08). Older entries still call the superior
    "Auftraggeber"; Irene decides whether to correct them.
-4. Weekly report 2026-W50 (correct "all open questions answered"; effort
-   about 286 h until the release; Irene gives her hours; mention the role
-   clarification). OIA II on 2026-12-10 at 08:30.
+4. Weekly report 2026-W50: draft TXT
+   42c04dbb-56e5-4275-af0e-ca6f405b75b5 (TODO marks: walkthrough result,
+   hours of the project lead). Publish at the end of the week (TXT and
+   issue like #3, assigned to `dfch`). The W49 hours (8 h) are correct.
+   OIA II on 2026-12-10 at 08:30.
 5. Possible question for a later walkthrough: is the CISO of the customer
    involved, for example when SpecVwr is installed at the customer?
 
