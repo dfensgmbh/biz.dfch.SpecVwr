@@ -4,7 +4,7 @@ created: '2026-11-30T19:47:24.854+01:00'
 id: f7468942-1f7e-4f56-ae74-a143c498b8e3
 status: draft
 type: tsk
-updated: '2026-12-10T07:44:30.872+01:00'
+updated: '2026-12-10T08:10:00.209+01:00'
 version: 1.0.0
 ---
 
@@ -29,9 +29,9 @@ be normal project work, not extra scope. -->
 - [x] Task 6 (P0; HK a1.4): Record the goal conflicts and their resolution (scope against deadline, diagram against table, languages) as DEC artifacts (DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9, DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b, DEC 47ea1248-18ba-4dc2-8bea-3ff50ca2addd, done 2026-12-07)
 - [ ] Task 7 (P1; HK g1.2): Develop personas for the business analyst, the architect and the tester in a team with the product owner (team member, see the Roles of the project charter)
 - [ ] Task 8 (P1; HK b4.1 to b4.4): Model the elicitation process of the business analysts (users) as-is and to-be with SpecVwr in BPMN, with triggers, results, roles, tools and outputs
-- [ ] Task 39 (P1; HK a1.2, b4.1, b4.2): Observe the client in a real SpecMgr session after an interview (shadowing) and record the observations
+- [x] Task 39 (P1; HK a1.2, b4.1, b4.2): Observe the client in a real SpecMgr session after an interview (shadowing) and record the observations (TXT 848751d0-747b-499b-be16-07df1f32af06, done 2026-12-09)
 - [ ] Task 40 (P1; HK a1.2, g2.5): Walk the client and the maintainer through a screen mockup with a time jump ("imagine it is June 2027 …") and record the answers
-- [ ] Task 41 (P0; HK a1.7): Define the requirements management rules on the basis of the specmgr templates, record them as a DEC or SOP (the RFC 2119 keyword in the statement, for example MUST or SHOULD, decides whether a requirement is in the first version, the priority does not; QA 850d1d09-40af-480b-b716-33295a157159, 0.0063; since specmgr 0.39.0 the section Level holds the ISO 29148 kind SRS or StRS, not the keyword) and update the GOL, REQ and UC artifacts to match
+- [x] Task 41 (P0; HK a1.7): Define the requirements management rules on the basis of the specmgr templates, record them as a DEC or SOP (the RFC 2119 keyword in the statement, for example MUST or SHOULD, decides whether a requirement is in the first version, the priority does not; QA 850d1d09-40af-480b-b716-33295a157159, 0.0063; since specmgr 0.39.0 the section Level holds the ISO 29148 kind SRS or StRS, not the keyword) and update the GOL, REQ and UC artifacts to match
 - [ ] Task 9 (P0; HK a1.5, a1.7, g1.1, g1.4, g1.5): Turn the answered QA questions into REQ and UC artifacts with id, source, priority and criticality
 - [ ] Task 10 (P0; HK a1.6, g1.3, g1.7, g1.8): Review the REQ and UC artifacts in a walkthrough with the maintainer and the client, and record the findings
 - [x] Task 11 (P0; HK a2.1 to a2.3): Compare HERMES, Scrum and Kanban for this project, select a process model, tailor it and record it as a DEC (DEC d1e56d63-ef11-4b24-b226-8b2be1047175, accepted 2026-12-06)
@@ -69,6 +69,12 @@ be normal project work, not extra scope. -->
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
 
+### 2026-12-10 08:30:00.000Z - Task 41 done
+
+The product owner accepted DEC 31b07d53-07e5-4054-bfcb-d7aaa1fb39c9 (the
+properties of the goals and requirements) in the review of PR #6. Task 41
+is done.
+
 ### 2026-12-10 07:00:00.000Z - specmgr 0.39.0
 
 specmgr 0.39.0 has breaking changes. All docs moved to the sharded layout
@@ -78,6 +84,16 @@ the 8 project and process requirements (decided by the product owner).
 The obligation (MUST, MUST NOT) stays in the statement of each REQ; task
 41 now says this. The new type SET is supported in the first version (REQ
 12682c70-07ab-4469-ad29-2d5c115e2ed3).
+
+### 2026-12-09 14:26:00.000Z - Task 39 done: shadowing of the client
+
+Irene observed the client in her daily work with SpecMgr docs on
+2026-12-09, 08:00 to 10:00, online; the observations are in TXT
+848751d0-747b-499b-be16-07df1f32af06 (commit 883bfe6). The client finds
+docs in the file tree of VS Code, and the UUID at the start of the file
+names hides the readable name. This confirms the table (DEC
+6aebed76-8d20-4fe1-be22-f5f36eec0e0b) and is input for the as-is process
+(task 8). Task 39 was planned for P1 and is done early, in P0.
 
 ### 2026-12-09 07:45:00.000Z - Roles made clear
 
