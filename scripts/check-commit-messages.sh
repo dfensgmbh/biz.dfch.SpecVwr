@@ -35,6 +35,12 @@ range="${1:?usage: $0 [--allow-known] <revision range>}"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
+# Resolve the range first, so that an invalid range (for example an
+# unknown commit after a force push) fails the script. A process
+# substitution (`done < <(git rev-list ...)`) hides the exit code of git
+# from `set -e`, and the script then checked nothing and passed.
+git rev-list "$range" > "$tmp/commits"
+
 checked=0
 skipped=0
 failed=0
@@ -54,7 +60,7 @@ while read -r sha; do
     sed 's/^/  /' "$tmp/output"
     failed=$((failed + 1))
   fi
-done < <(git rev-list "$range")
+done < "$tmp/commits"
 
 echo "checked: $checked, skipped: $skipped, failed: $failed"
 (( failed == 0 ))
