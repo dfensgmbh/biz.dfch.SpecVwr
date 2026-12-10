@@ -4,7 +4,7 @@ created: '2026-12-07T13:56:17.812+01:00'
 id: a3dbc7a1-c850-44d6-b436-4a16ce7494e7
 status: draft
 type: qa
-updated: '2026-12-09T09:11:46.554+01:00'
+updated: '2026-12-10T17:24:44.560+01:00'
 version: 1.0.0
 ---
 
@@ -84,6 +84,13 @@ What is missing in the first goal is that we want the info to appear in a table.
 
 the 20sec is a performance requieremnt and not a goal. the rest is ok of the second goal.
 
+The client agrees: the table is a solution, not a goal; it stays out of
+GOL 7ce2584e-06f3-48de-8d7e-100c04963d54 (covered by REQ
+67443692-c8cf-4827-93e2-c9ada1ecabdd and DEC
+6aebed76-8d20-4fe1-be22-f5f36eec0e0b). The 20 seconds go out of GOL
+b81c9c0c-8f80-4265-b117-971533c5abb0 (covered by REQ
+316a93c5-4a82-4ebf-8937-36d731c36924).
+
 <!-- Audience: client. Agenda point 5: ask this question at the end. -->
 
 > **0.0020**: We went through all requirements. Is something missing that
@@ -103,7 +110,18 @@ TODO: answer pending
 > the table (for example type, title, status, priority, updated)? In
 > which order?
 
-TODO: answer pending
+Columns, in this order: type, title, status, updated, language, link, references.
+
+- link: the link to the doc itself.
+- references: outgoing and incoming, as a list; each reference can be
+  selected to open the doc (the client said "clickable").
+- Added after suggestions: a warning marker and the UUID. The UUID is the
+  last column, because it is the longest; the warning marker is just
+  before it.
+- Not selected: priority.
+
+Full order: type, title, status, updated, language, link, references,
+warning, UUID.
 
 <!-- Audience: client. Show UC 54fc7288-f870-4b0d-93dc-a4c200f35429 (Find Docs With Search, Filter and Sort); REQ 80be3836-6781-4659-b3c1-d66bb3f51cad (search), REQ 472493f8-07c9-43b9-8dba-c187a2362bf1 (filter), REQ 15c537b0-6922-4690-9eb8-0af7ce4b037c (sort). -->
 
@@ -118,7 +136,12 @@ TODO: answer pending
 > Excel": which kinds of filter do you need, for example select values
 > from a list, "contains a text", or a date range?
 
-TODO: answer pending
+- The use case matches how she looks for a doc.
+- Search: in all columns, and also in one column at a time.
+- The search finds a part of a word ("conf" finds "configuration").
+- The search ignores upper and lower case.
+- Filter kinds: select values from a list, "contains a text", and a date
+  range.
 
 <!-- Audience: client. Show UC a16bd780-5710-4082-b4c7-68b71c4075d0 (Read a Doc); REQ 58c1fdb8-871a-4bd7-99d3-13e95d29474a (content), REQ 0e5b76b5-a109-4b53-8339-e25586372c77 (copy the UUID). -->
 
@@ -341,4 +364,15 @@ them after the walkthrough, with the answers):
 Findings (write one line for each finding: question, requirement, what
 changes):
 
-- TODO
+- 0.0010, GOL b81c9c0c-8f80-4265-b117-971533c5abb0: remove "first page
+  within 20 seconds" (a performance requirement, REQ
+  316a93c5-4a82-4ebf-8937-36d731c36924).
+- 1.0010, REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd: the columns in the
+  order type, title, status, updated, language, link, references
+  (outgoing and incoming, each can be selected), warning, UUID; no
+  priority column.
+- 1.0020, REQ 80be3836-6781-4659-b3c1-d66bb3f51cad: search in all
+  columns and in one column; part of a word; ignores upper and lower
+  case. REQ 472493f8-07c9-43b9-8dba-c187a2362bf1: filter kinds "select
+  values from a list", "contains a text", "date range".
+- TODO: findings from 1.0030 onwards (the walkthrough continues later).

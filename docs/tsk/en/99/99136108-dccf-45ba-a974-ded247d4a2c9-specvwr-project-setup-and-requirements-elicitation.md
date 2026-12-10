@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-10T07:44:47.309+01:00'
+updated: '2026-12-10T17:29:37.375+01:00'
 version: 1.0.0
 ---
 
@@ -62,6 +62,53 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-10 16:40:00.000Z - Handover: walkthrough with the client, part 1
+
+State: `setup/specmgr` has the commit with this entry and the first
+answers of the requirements walkthrough (task 10 of the plan, QA
+a3dbc7a1-c850-44d6-b436-4a16ce7494e7). PR #6 and PR #7 are merged; the
+branch `docs/requirements-rules` is deleted. PR #1 is open (approval
+expected by 2026-12-11). The local AI usage log is at the new place
+(`docs/txt/en/3b/`) and parses again. efz-validation-2027 is at c00c1a5
+(journal entry a1.7 and section 1.3.8 and A8 of the a1 draft updated
+after the review of DEC 31b07d53), pushed.
+
+Walkthrough with the client (2026-12-10), part 1: 0.0010, 1.0010 and
+1.0020 are answered; the findings are in the QA under More Information.
+The walkthrough stopped before 1.0030 and continues later.
+
+How to continue the walkthrough: Irene sits with the client and types
+the answers. Go through the QA in the order of its agenda, ONE question
+at a time: show the question (with the artifacts in its comment),
+suggest at most a few points with their source, write Irene's answer
+into the QA in place of `TODO: answer pending`, add a finding line,
+then show the next question. Order: 1.0030, 1.0040, 1.0050, 1.0070,
+1.0060, 2.0010, 4.0010, 4.0020, 5.0010, 6.0010, 6.0020, 3.0010, 3.0020,
+8.0010, and 0.0020 at the end. In the questions, SET is a supported type
+since specmgr 0.39.0 (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3) and ADR
+no longer exists. Write "can be selected", not "clickable" (keyboard
+only, REQ 9cd9aa50-cce0-443a-9399-2fbb57b739f7).
+
+After the walkthrough, in this order:
+
+1. Carry the findings over into the REQs, the UCs and GOL
+   b81c9c0c-8f80-4265-b117-971533c5abb0 (also the open changes from the
+   second review of PR #1 listed in the QA); tell the product owner in
+   PR #1 which REQs changed.
+2. Tick task 10 in the plan; journal entry for the walkthrough (HK a1.6,
+   g1.3, g1.7, g1.8; reason, alternatives, reflection from Irene); a1
+   draft 1.3.7, 3.1 and the number of REQs.
+3. Irene's own review of all GOL, RSK, REQ and UC (journal entry a1.5,
+   a1 draft 1.3.4).
+4. Weekly report W50 (TXT 42c04dbb-56e5-4275-af0e-ca6f405b75b5).
+
+Lessons for agents:
+
+- specmgr `edit` writes CRLF line endings. A second `edit` on the same
+  doc with `\n` in `old_str` then fails; use the file Edit tool for it.
+- The PR #7 merge without a second approval is the maintainer's matter;
+  Irene decided not to comment on it.
 
 ### 2026-12-10 07:00:00.000Z - specmgr 0.39.0: docs moved, pull first
 
