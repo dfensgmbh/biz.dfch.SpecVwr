@@ -1,0 +1,51 @@
+---
+classification: null
+created: '2026-11-30T20:09:55.538+01:00'
+id: f37bc57a-0585-42ef-aab2-69d1e418fb58
+status: draft
+type: req
+updated: '2026-12-10T07:45:00.000+01:00'
+version: 1.0.0
+---
+
+# Show the Table in Pages
+
+SpecVwr MUST show the table in pages.
+
+## Description
+
+A large SpecMgr repository has several hundred to some thousand docs, and
+each doc has about 20 references on average.
+
+## Characteristics
+
+1. Performance Efficiency
+2. Interaction Capability
+
+## Level
+
+SRS
+
+## Priority
+
+15
+
+## Tags
+
+- table
+- paging
+
+## Source
+
+QA 850d1d09-40af-480b-b716-33295a157159, 2.0010 (maintainer)
+
+## Related Artifacts
+
+### Goals
+
+- GOL 7ce2584e-06f3-48de-8d7e-100c04963d54: Find SpecMgr Docs in OpenCode
+
+## Notes
+
+Open: how many rows a page has, or whether the page size follows the size
+of the terminal.
