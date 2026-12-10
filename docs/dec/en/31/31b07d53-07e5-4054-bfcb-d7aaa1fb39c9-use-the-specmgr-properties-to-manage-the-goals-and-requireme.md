@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-09T13:50:14.068+01:00'
 id: 31b07d53-07e5-4054-bfcb-d7aaa1fb39c9
-status: draft
+status: accepted
 type: dec
-updated: '2026-12-10T08:05:10.170+01:00'
+updated: '2026-12-10T08:09:58.462+01:00'
 version: 1.0.0
 ---
 
@@ -106,6 +106,11 @@ Where each property is defined:
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-10 08:30:00.000Z - Accepted
+
+Accepted by the product owner in the review of PR #6, with his changes of
+2026-12-10.
 
 ### 2026-12-10 08:00:00.000Z - Review of the product owner
 
