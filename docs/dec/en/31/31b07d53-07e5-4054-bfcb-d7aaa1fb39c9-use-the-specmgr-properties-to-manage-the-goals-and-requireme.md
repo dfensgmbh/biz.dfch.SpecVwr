@@ -4,7 +4,7 @@ created: '2026-12-09T13:50:14.068+01:00'
 id: 31b07d53-07e5-4054-bfcb-d7aaa1fb39c9
 status: draft
 type: dec
-updated: '2026-12-10T07:46:19.736+01:00'
+updated: '2026-12-10T08:05:10.170+01:00'
 version: 1.0.0
 ---
 
@@ -29,13 +29,13 @@ The goals (GOL), requirements (REQ) and use cases (UC) of SpecVwr need defined p
 
 ## Decision Outcome
 
-Option 2: the project uses the properties of specmgr and the existing project rules (see the table in More Information), and adds only the meaning of the obligation and the priority that the maintainer gave: the obligation of a requirement (the RFC 2119 keyword in its statement, for example MUST) decides whether it is in the first version; the priority does not (QA 850d1d09-40af-480b-b716-33295a157159, 0.0063).
+Option 2: the project uses the properties of specmgr and the existing project rules (see the table in More Information), and adds only the meaning of the priority that the maintainer gave: a MUST requirement is a MUST regardless of its priority, and the priority does not decide whether a requirement is in the first version (QA 850d1d09-40af-480b-b716-33295a157159, 0.0063).
 
 ### Consequences
 
 - The project has no requirements management rules outside specmgr, AGENTS.md and this decision.
 - The GOL, REQ and UC artifacts need no change because of this decision.
-- Which requirements are dropped when the deadline is at risk is decided by the obligation and DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9, not by priority ranges.
+- When the deadline is at risk, the product owner decides at that time what is dropped or whether the deadline moves (DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9); neither the obligation nor the priority decides this in advance.
 
 ### Confirmation
 
@@ -45,7 +45,7 @@ The product owner approves this decision in the review of the pull request.
 
 ### Accountable
 
-The product owner (maintainer). He decided the meaning of the obligation and the priority (QA 850d1d09-40af-480b-b716-33295a157159, 0.0063) and approves this decision in the pull request.
+The product owner (maintainer). He decided the meaning of the priority (QA 850d1d09-40af-480b-b716-33295a157159, 0.0063) and approves this decision in the pull request.
 
 ### Responsible
 
@@ -53,7 +53,7 @@ The product owner (maintainer). He decided the meaning of the obligation and the
 
 ### Consulted
 
-- The product owner (maintainer): meaning of the priority (QA 850d1d09-40af-480b-b716-33295a157159, 0.0063).
+- The business analyst (key user): sees the properties and the priorities in the requirements walkthrough (task 10 of TSK f7468942-1f7e-4f56-ae74-a143c498b8e3).
 
 ## Tags
 
@@ -93,9 +93,11 @@ Where each property is defined:
 | Description | specmgr: the statement below the title and the section Description |
 | Source | specmgr: the mandatory section Source of GOL and REQ |
 | Obligation | the RFC 2119 keyword in the statement of a REQ (MUST, MUST NOT, SHOULD, ...) |
-| Level | specmgr 0.39.0: the ISO 29148 kind in the mandatory section Level of a REQ; SRS for product requirements, StRS for project and process requirements |
-| Priority | specmgr: 0 to 99, a lower number is more important (GOL, REQ) |
-| Meaning of obligation and priority | QA 850d1d09-40af-480b-b716-33295a157159, 0.0063: a MUST requirement is a MUST regardless of its priority, and the priority does not decide whether a requirement is in the first version. How the priority orders the work is decided in task 21 of TSK f7468942-1f7e-4f56-ae74-a143c498b8e3 |
+| Level | specmgr 0.39.0: the ISO 29148 kind in the mandatory section Level of a REQ; SRS for product requirements, StRS for project and process requirements. In a UC, the section Level is the goal level of the use case (for example User Goal or Summary), not the ISO 29148 kind |
+| Priority | specmgr: 0 to 99, a lower number is more important (GOL, REQ); a UC has its own priority in words (for example Top or High) |
+| Relations (traceability) | specmgr: the section Related Artifacts of a REQ and a GOL (requirements, decisions, goals, risks), and the list of requirements in the Notes of a UC; the specmgr tools `list_references` and `find_related` show them |
+| Classification | specmgr: the frontmatter field `classification`, set with the tool `set_classification`; SpecVwr does not show it (REQ 3c3b3a6e-1b64-40d1-8651-a55c273ba772) |
+| Meaning of the priority | QA 850d1d09-40af-480b-b716-33295a157159, 0.0063: a MUST requirement is a MUST regardless of its priority, and the priority does not decide whether a requirement is in the first version. How the priority orders the work is decided in task 21 of TSK f7468942-1f7e-4f56-ae74-a143c498b8e3 |
 | Criticality | specmgr: the probability and the impact of a risk (RSK); a REQ or GOL refers to its risks in Related Artifacts, Risks |
 | Status | specmgr: the allowed status values in the frontmatter |
 | Version and author | git: the history and the author of each commit; the frontmatter field `updated` gives the date of the last change. The frontmatter field `version` is the specmgr schema version, not the version of the requirement |
@@ -104,6 +106,19 @@ Where each property is defined:
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-10 08:00:00.000Z - Review of the product owner
+
+Changed by the product owner in the review of PR #6. The Decision Outcome
+gives the answer to QA 850d1d09-40af-480b-b716-33295a157159, 0.0063 as it
+was given (a MUST is a MUST regardless of its priority; the priority does
+not decide about the first version); it no longer says that the
+obligation decides. The consequence on a deadline at risk now agrees with
+DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9: the product owner decides at
+that time. The table has new rows for the relations (traceability) and
+the classification, and it names the level and the priority of a UC. The
+business analyst is consulted instead of the product owner, who is
+accountable.
 
 ### 2026-12-10 07:00:00.000Z - specmgr 0.39.0
 
