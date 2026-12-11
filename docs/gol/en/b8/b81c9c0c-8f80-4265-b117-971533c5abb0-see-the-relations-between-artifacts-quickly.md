@@ -4,7 +4,7 @@ created: '2026-11-30T20:08:29.263+01:00'
 id: b81c9c0c-8f80-4265-b117-971533c5abb0
 status: draft
 type: gol
-updated: '2026-12-09T08:32:02.237+01:00'
+updated: '2026-12-11T17:04:34.855+01:00'
 version: 1.0.0
 ---
 
@@ -29,7 +29,8 @@ The goal is met when, at the acceptance:
    confirmed by the maintainer in QA
    850d1d09-40af-480b-b716-33295a157159, 1.0080).
 3. SpecVwr shows the first page within 20 seconds and each next page within
-   7 seconds (REQ 316a93c5-4a82-4ebf-8937-36d731c36924, REQ
+   7 seconds, with the reference set of up to 3,000 docs (REQ
+   316a93c5-4a82-4ebf-8937-36d731c36924, REQ
    a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e).
 
 ## Priority

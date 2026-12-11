@@ -4,7 +4,7 @@ created: '2026-11-30T20:10:13.773+01:00'
 id: 88392659-e2a7-4aff-9071-ebc40d7dbafb
 status: draft
 type: uc
-updated: '2026-12-09T08:24:25.677+01:00'
+updated: '2026-12-11T17:02:42.739+01:00'
 version: 1.0.0
 ---
 
@@ -26,7 +26,7 @@ User Goal
 
 ### Preconditions
 
-- OpenCode v2 runs in the terminal with the SpecVwr plugin installed.
+- OpenCode 2.0 or later runs in a terminal of at least 113 columns and 19 rows, with the SpecVwr plugin installed (REQ c61eb452-905b-4133-87f2-ce2aca714e52, REQ a01a22dc-2a00-4301-b8ce-287302ffc76a).
 - The project has a SpecMgr docs folder (SPECMGR_DOCS_DIR or docs).
 
 ### Success End Condition
@@ -78,7 +78,7 @@ First page within 20 seconds, each next page within 7 seconds.
 1. The user opens SpecVwr in OpenCode.
 2. SpecVwr gets the docs folder from SPECMGR_DOCS_DIR in the .env file, or uses docs.
 3. SpecVwr reads the docs in the docs folder, except ADR, FEAT and SYSRS.
-4. SpecVwr shows the first page of the table: one row per doc in the selected language (default English), with a language cell for the additional languages.
+4. SpecVwr shows the first page of the table: one row per doc in the selected language (default English). Each row has two lines and a language cell with the languages of the doc (REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd, REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0).
 5. The user goes to the next page.
 6. SpecVwr shows the next page.
 
@@ -109,10 +109,14 @@ First page within 20 seconds, each next page within 7 seconds.
 1. SpecVwr shows an error with the format version that it found.
 2. The use case ends.
 
+### Extension 4a. A doc does not exist in the selected language
+
+1. SpecVwr shows the row in the language of the doc with a warning that the selected language is missing, and does not hide the row.
+2. Continue with step 5.
+
 ## Open Issues
 
-- Which columns the table shows.
-- How many rows a page has.
+- How many rows a page has, or whether the page size follows the size of the terminal (REQ f37bc57a-0585-42ef-aab2-69d1e418fb58; about 7 docs at the minimum terminal size).
 - How the user opens SpecVwr in OpenCode (command, key, panel).
 - What SpecVwr shows when the docs folder exists but is empty: an error, or an empty table with a note (no REQ yet).
 
@@ -120,8 +124,9 @@ First page within 20 seconds, each next page within 7 seconds.
 
 ### Notes
 
-- Requirements: REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd, REQ f37bc57a-0585-42ef-aab2-69d1e418fb58, REQ 316a93c5-4a82-4ebf-8937-36d731c36924, REQ a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e, REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f, REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3, REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0, REQ e5afbfa8-8c8b-4a58-a047-e17275703744, REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd, REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9.
+- Requirements: REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd, REQ f37bc57a-0585-42ef-aab2-69d1e418fb58, REQ 316a93c5-4a82-4ebf-8937-36d731c36924, REQ a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e, REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f, REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3, REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0, REQ e5afbfa8-8c8b-4a58-a047-e17275703744, REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd, REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9, REQ c61eb452-905b-4133-87f2-ce2aca714e52, REQ a01a22dc-2a00-4301-b8ce-287302ffc76a.
 - 2026-12-07 (review of PR #1): problems with the whole setup are errors (REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd); a doc of an unknown type gets a row marked "unsupported type" (REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9).
+- 2026-12-11: the columns and the layout of a row are decided (QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 1.0010 and 1.0060; REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd).
 - Source: QA 850d1d09-40af-480b-b716-33295a157159, 0.0020, 0.0021, 2.0010 to 2.0030, 3.0010.
 
 ### Assumptions

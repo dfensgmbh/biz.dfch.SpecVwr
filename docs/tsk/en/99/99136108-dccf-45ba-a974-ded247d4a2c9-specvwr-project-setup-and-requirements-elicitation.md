@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-10T17:29:37.375+01:00'
+updated: '2026-12-11T17:05:20.610+01:00'
 version: 1.0.0
 ---
 
@@ -62,6 +62,41 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-11 16:05:00.000Z - Handover: decisions of the product owner in the REQs, UCs and GOL
+
+The product owner answered all open points of the walkthrough, also
+1.0060 (languages), and worked the decisions into the REQs (commits
+e2b1cca to d6140ed; new REQ a01a22dc for the minimum terminal size of
+113 columns and 19 rows). The QA has no open points for the product
+owner left. Because the product owner made these changes, no note to
+the product owner in PR #1 is necessary.
+
+Irene carried the decisions over into the UCs and the GOL:
+
+- UC 88392659-e2a7-4aff-9071-ebc40d7dbafb: step 4 with two lines for
+  each row and the language cell; new extension 4a (warning for a
+  missing language); precondition with OpenCode 2.0 and the minimum
+  terminal size; REQ c61eb452 and REQ a01a22dc in the list; open issue
+  about the columns closed, open issue about the page size aligned with
+  REQ f37bc57a-0585-42ef-aab2-69d1e418fb58.
+- UC a16bd780-5710-4082-b4c7-68b71c4075d0: extension 2b uses the terms
+  of REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0.
+- GOL b81c9c0c-8f80-4265-b117-971533c5abb0: criterion 3 names the
+  reference set of up to 3,000 docs.
+- UC 54fc7288, UC a788d4f7 and UC abfa2eb2: no change necessary.
+
+Steps 1 and 2 of the previous handover are done. Next steps, in this
+order (walk Irene through them one at a time):
+
+1. Commit and push these changes on `setup/specmgr` (when Irene asks).
+2. Tick task 10 (the maintainer part of 1.0060 is no longer necessary,
+   because the product owner decided it; Irene confirms); journal entry
+   for the walkthrough (HK a1.6, g1.3, g1.7, g1.8; reason, alternatives,
+   reflection from Irene); a1 draft 1.3.7, 3.1 and the number of REQs.
+3. Irene's own review of all GOL, RSK, REQ and UC (journal entry a1.5,
+   a1 draft 1.3.4).
+4. Weekly report W50 (TXT 42c04dbb-56e5-4275-af0e-ca6f405b75b5).
 
 ### 2026-12-11 07:30:00.000Z - Handover: walkthrough with the client completed
 
