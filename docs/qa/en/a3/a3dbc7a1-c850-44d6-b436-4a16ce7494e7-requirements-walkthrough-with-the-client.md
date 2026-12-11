@@ -4,7 +4,7 @@ created: '2026-12-07T13:56:17.812+01:00'
 id: a3dbc7a1-c850-44d6-b436-4a16ce7494e7
 status: draft
 type: qa
-updated: '2026-12-10T17:24:44.560+01:00'
+updated: '2026-12-11T08:26:10.000+01:00'
 version: 1.0.0
 ---
 
@@ -96,7 +96,8 @@ b81c9c0c-8f80-4265-b117-971533c5abb0 (covered by REQ
 > **0.0020**: We went through all requirements. Is something missing that
 > you need in early June 2027? Is there a requirement that you do not need?
 
-TODO: answer pending
+Asked at the end, on 2026-12-11, after a summary of the changes. Nothing
+is missing and no requirement is unnecessary: "that is ok like that".
 
 ## Functional Suitability
 
@@ -154,7 +155,14 @@ warning, UUID.
 > SpecVwr confirms the copy of the UUID. Do you need both? What if the
 > copy is not possible (for example in a terminal over SSH)?
 
-TODO: answer pending
+Answered on 2026-12-11.
+
+- After reading a doc, she closes it again or starts to work on it.
+- She needs both: the table again at the same position, and the
+  confirmation of the copy of the UUID.
+- When the copy is not possible, SpecVwr shows the UUID so that she can
+  select and copy it herself (suggestion of the interviewer, accepted by
+  the client).
 
 <!-- Audience: client. Show UC a788d4f7-6040-496b-a85d-9b9b0df076b6 (Follow a Reference to a Related Doc); REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994 (follow a reference), REQ d3310bd9-8c77-48d1-9073-6b05127dfb62 (incoming references), REQ 8cc825b6-57c1-4282-9f0b-fc2d6f46982f (unsupported types). -->
 
@@ -170,7 +178,17 @@ TODO: answer pending
 > docs you opened (back several steps)? When do you use the list of docs
 > that refer to a doc: in which step of your work?
 
-TODO: answer pending
+- Where to see the incoming references: only in the table (1.0010); the
+  open doc does not need to show them.
+- Way back: she wants to go back to the table.
+- She uses the references when she is not sure in which docs something
+  was written: she may know only one doc and searches from there through
+  the references.
+- History: first she said that going back to the table is enough. When
+  asked whether "back" to the table would lose the trail of her search
+  from doc to doc, she said that she needs the trail of the search.
+  Confirmed: she goes back step by step along the trail, and she can
+  also go straight back to the table.
 
 <!-- Audience: client. Show UC abfa2eb2-c1f0-4043-8edc-f91969ca891e (Check New Artifacts After an Interview); REQ 840cc1d4-081c-48ed-92a7-0e1a77a441a8 (warning filter and count). This is the main use case of the BA (QA 850d1d09, 0.0050). -->
 
@@ -185,7 +203,15 @@ TODO: answer pending
 > in the use case? Must a row of an "unsupported type" count as a warning
 > (in the filter and in the number of warnings)?
 
-TODO: answer pending
+The interviewer read the steps of the use case aloud.
+
+- The use case is "probably" how she works after an interview.
+- She finds the new artifacts normally with a filter on the date, but
+  also by name or in another way.
+- She would maybe use the filter "only rows with warnings" when she has
+  the feeling that something is amiss.
+- A row of an "unsupported type" counts as a warning (in the filter and
+  in the number of warnings).
 
 <!-- Audience: client. Added after the second review of PR #1: no REQ says when SpecVwr reads the docs again. Also part of the proof of concept (task 13 of TSK f7468942-1f7e-4f56-ae74-a143c498b8e3). -->
 
@@ -194,7 +220,17 @@ TODO: answer pending
 > SpecVwr again, when you press a key to reload, or at once when a file
 > changes?
 
-TODO: answer pending
+- A new or changed doc shows up after a refresh (b).
+- The row is marked as new or changed, for example with a different
+  colour.
+- She needs a filter for this mark (only the new or changed rows).
+- The mark is also clear without colour, for example with a symbol or a
+  short word such as `NEW` or `CHG` (suggestion of the interviewer,
+  accepted by the client).
+- "New or changed" means since she opened SpecVwr: after a second
+  refresh she still sees the docs from the first refresh.
+- The refresh is a key (keyboard only, REQ
+  9cd9aa50-cce0-443a-9399-2fbb57b739f7); which key is part of 4.0010.
 
 <!-- Audience: client. Show REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0 (languages); DEC 47ea1248-18ba-4dc2-8bea-3ff50ca2addd. -->
 
@@ -204,7 +240,8 @@ TODO: answer pending
 > exist in the selected language, the row shows it in its own language
 > with a marker. Is this what you need?
 
-TODO: answer pending
+Not asked of the client: Irene decided on 2026-12-11 to ask the
+maintainer (product owner) this question.
 
 ## Performance Efficiency
 
@@ -219,7 +256,15 @@ TODO: answer pending
 > can you give us a real folder (or its size: number of docs per type, and
 > the largest doc) that we can use or copy for the tests?
 
-TODO: answer pending
+- She does not know how many docs a folder can have.
+- The speed sounds OK for her.
+- Reference set: she asked whether the project can test with its own
+  repository. The project repository has about 78 docs, too few for a
+  test of "several hundred to some thousand docs". Suggestion of the
+  interviewer, accepted by the client: a reference set in two parts,
+  the real docs of the project repository and docs generated from them
+  (new UUIDs and titles) up to an upper limit, for example 3,000 docs; no
+  data of a customer. The product owner decides the upper limit.
 
 ## Compatibility
 
@@ -229,7 +274,8 @@ TODO: answer pending
 > Windows, and reads the docs folder that SpecMgr uses. Which operating
 > system do you use, and do you already use OpenCode in the terminal?
 
-TODO: answer pending
+- She normally uses Windows, and she also has a machine with Linux.
+- She already uses OpenCode in the terminal.
 
 <!-- Audience: client. Added after the second review of PR #1: no REQ yet for the lowest OpenCode version, the minimum terminal size, how the user opens SpecVwr, and a terminal without clipboard. -->
 
@@ -240,7 +286,10 @@ TODO: answer pending
 > with a key? Do you sometimes work in a terminal over SSH (where copy to
 > the clipboard may not work)?
 
-TODO: answer pending
+- OpenCode version: 1.19.4 at the moment; this can change.
+- Terminal window: normally full screen; this can change.
+- She opens SpecVwr with a command.
+- She sometimes works in a terminal over SSH.
 
 ## Interaction Capability
 
@@ -252,14 +301,19 @@ TODO: answer pending
 > SpecVwr should use too? (review) Which OpenCode keys do you use often?
 > SpecVwr must not take them away.
 
-TODO: answer pending
+- Keys she uses: the arrow keys, Enter, Esc, F5 to refresh,
+  Ctrl+Shift+C and Ctrl+Shift+V, Alt+Shift+Enter, Ctrl+A, Ctrl+E and
+  Ctrl+L; maybe others that she cannot think of now.
+- Keys from other tools: none right now.
+- OpenCode keys that SpecVwr must not take away: the keys above.
+- Refresh (1.0070): F5.
 
 <!-- Audience: client. REQ 884270b0-5c16-4827-acd5-2e72f3835012 (English user interface). -->
 
 > **4.0020**: The user interface of SpecVwr is in English only. Is this
 > OK for you and for the other users (architects, testers)?
 
-TODO: answer pending
+OK.
 
 ## Reliability
 
@@ -276,7 +330,11 @@ TODO: answer pending
 > must also be clear without colour (some terminals show no colour, and
 > some users are colour-blind), for example with a symbol: is this OK?
 
-TODO: answer pending
+- The warning tells what the problem is.
+- Where: in the warning column (1.0010), and the cell with the problem
+  is marked too.
+- Empty docs folder: an empty table with a note, not an error.
+- Clear without colour, with a symbol: yes.
 
 ## Security
 
@@ -291,7 +349,8 @@ TODO: answer pending
 > sends to a log server. Is this OK for your work? Do you need anything
 > else for classified docs?
 
-TODO: answer pending
+- OK for her work.
+- She needs nothing else for classified docs.
 
 <!-- Audience: client. New after the CISO meeting of 2026-12-08: REQ aac19c4e-4b6b-4d52-adfd-07a739ccd5e0 (OTel), REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b (file and network), REQ 83ba66d1-a64a-4537-96b7-93f862930d1b (log folder), REQ 343d6750-6cfe-4491-bab9-51ffb6fa033d (.gitignore). -->
 
@@ -303,7 +362,14 @@ TODO: answer pending
 > first time? Where do you want the log files: in the project folder or
 > in a separate folder?
 
-TODO: answer pending
+- The client: "whatever the CISO said".
+- Default at the first start: the CISO did not decide it (QA
+  f1070db2-2f12-4885-99ae-ad067904eb48, 6.0060: the file and the network
+  can be switched on and off independently). The client has no
+  preference; the product owner decides, with the CISO if necessary.
+- Location of the log files: as the CISO decided (6.0060): an
+  environment variable sets the folder, else the current working
+  directory; a `.gitignore` entry keeps the log files out of git.
 
 ## Maintainability
 
@@ -315,7 +381,9 @@ TODO: answer pending
 > OpenCode plugins on your computer: you, or the IT department? Does your
 > computer have access to the internet for this?
 
-TODO: answer pending
+- She installs OpenCode plugins herself, with help from the IT
+  department.
+- Her computer has access to the internet for this.
 
 ## Safety
 
@@ -375,4 +443,78 @@ changes):
   columns and in one column; part of a word; ignores upper and lower
   case. REQ 472493f8-07c9-43b9-8dba-c187a2362bf1: filter kinds "select
   values from a list", "contains a text", "date range".
-- TODO: findings from 1.0030 onwards (the walkthrough continues later).
+- 1.0030, UC a16bd780-5710-4082-b4c7-68b71c4075d0: keep both steps (the
+  table again at the same position; the confirmation of the copy) and
+  add a REQ for each. REQ 0e5b76b5-a109-4b53-8339-e25586372c77: when the
+  copy is not possible, SpecVwr shows the UUID so that the user can
+  select and copy it.
+- 1.0040, UC a788d4f7-6040-496b-a85d-9b9b0df076b6: keep the step "go
+  back with a history" (the trail of the search from doc to doc) and add
+  a REQ for it, together with a way back to the table. REQ
+  d3310bd9-8c77-48d1-9073-6b05127dfb62: the incoming references are
+  shown in the table, not in the open doc. Add a UC step for the search
+  through the references when the user knows only one doc.
+- 1.0050, UC abfa2eb2-c1f0-4043-8edc-f91969ca891e: step 2 finds the new
+  artifacts with the date filter (1.0020) or by name or in another way;
+  add a step or extension for the filter "only rows with warnings" when
+  the user has the feeling that something is amiss (REQ
+  840cc1d4-081c-48ed-92a7-0e1a77a441a8). REQ
+  76b86c66-157a-49ef-be04-1c20d3cdb1d9 and REQ 840cc1d4: a row of an
+  "unsupported type" counts as a warning.
+- 1.0070, new REQs: SpecVwr reads the docs again when the user presses
+  the refresh key; rows of docs that are new or changed since SpecVwr was
+  opened are marked (colour and a symbol or word); a filter shows only
+  these rows. UC abfa2eb2-c1f0-4043-8edc-f91969ca891e: answers its open
+  issue "new docs without a restart"; add the refresh and the filter as
+  steps.
+- 1.0060, REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0: open; ask the
+  maintainer (product owner).
+- 2.0010, REQ 316a93c5-4a82-4ebf-8937-36d731c36924, REQ
+  f37bc57a-0585-42ef-aab2-69d1e418fb58, GOL
+  b81c9c0c-8f80-4265-b117-971533c5abb0: the speed is OK for the client.
+  Reference set: the real docs of the project repository plus generated
+  docs up to an upper limit (for example 3,000); the product owner
+  decides the upper limit.
+- 4.0010, REQ 9cd9aa50-cce0-443a-9399-2fbb57b739f7: arrow keys to move,
+  Enter to open, Esc to go back, F5 to refresh. New REQ: SpecVwr does
+  not take away Ctrl+Shift+C, Ctrl+Shift+V, Alt+Shift+Enter, Ctrl+A,
+  Ctrl+E and Ctrl+L (the list may grow; check the OpenCode key bindings).
+- 4.0020, REQ 884270b0-5c16-4827-acd5-2e72f3835012: confirmed, no change.
+- 5.0010, REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937 and REQ
+  e5afbfa8-8c8b-4a58-a047-e17275703744: the warning tells what the
+  problem is; it is shown in the warning column and the cell with the
+  problem is marked; "also clear without colour" (with a symbol) goes
+  into the statement. UC 88392659-e2a7-4aff-9071-ebc40d7dbafb: an empty
+  docs folder shows an empty table with a note, not an error.
+- 6.0010, REQ c2f70569-d631-49ed-8d81-060b5e4334f4, REQ
+  3667bb3a-a933-4212-8e65-c47856ee4fd4, REQ
+  3c3b3a6e-1b64-40d1-8651-a55c273ba772: confirmed, no change.
+- 6.0020, REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b: open; the product
+  owner decides which logging is on at the first start. REQ
+  83ba66d1-a64a-4537-96b7-93f862930d1b and REQ
+  343d6750-6cfe-4491-bab9-51ffb6fa033d: confirmed, no change.
+- 3.0010, REQ c61eb452-905b-4133-87f2-ce2aca714e52, REQ
+  e445fab2-3e58-43f6-84dd-165b3c17cf3f, REQ
+  055b79d7-6787-4607-a178-c9b59f8c527d: confirmed, no change (Windows
+  and Linux are both used).
+- 3.0020, new REQs: the lowest OpenCode version (the client uses
+  1.19.4; the product owner decides the lowest supported version); a
+  minimum terminal size (the client uses full screen, which can change;
+  the number of columns and rows is open); SpecVwr opens with a command;
+  no clipboard over SSH (the client uses SSH sometimes; see 1.0030).
+- 8.0010, REQ 4234b4d7-8b63-487e-ade3-4afab3e52b82: confirmed, no change
+  (she installs with help from the IT department; internet access is
+  available). The installation guide (training, task 34 of TSK
+  f7468942-1f7e-4f56-ae74-a143c498b8e3) should also suit the IT
+  department.
+- 0.0020: nothing missing, nothing to remove.
+
+Open points for the product owner (from the walkthrough):
+
+- 1.0060: the languages (REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0), not
+  asked of the client.
+- 2.0010: the upper limit of the reference set of docs (for example
+  3,000).
+- 6.0020: which logging is on at the first start.
+- 3.0020: the lowest supported OpenCode version (the client uses
+  1.19.4) and the minimum terminal size.

@@ -63,6 +63,31 @@ current state and where to continue. -->
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
 
+### 2026-12-11 07:30:00.000Z - Handover: walkthrough with the client completed
+
+The walkthrough with the client is complete (2026-12-11): all questions
+in QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7 are answered, except 1.0060,
+which Irene asks the maintainer. The findings and the open points for
+the product owner (1.0060 languages, 2.0010 upper limit of the reference
+set, 6.0020 logging default, 3.0020 lowest OpenCode version and minimum
+terminal size) are under More Information in the QA. The result is
+reported to the product owner in PR #1. Task 10 stays open until the
+maintainer part (1.0060) is done.
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. Carry the findings over into the REQs, the UCs and GOL
+   b81c9c0c-8f80-4265-b117-971533c5abb0, one artifact at a time; Irene
+   decides each change. Then tell the product owner in PR #1 which REQs
+   changed.
+2. The answers of the product owner to the open points.
+3. Tick task 10; journal entry for the walkthrough (HK a1.6, g1.3, g1.7,
+   g1.8; reason, alternatives, reflection from Irene); a1 draft 1.3.7,
+   3.1 and the number of REQs.
+4. Irene's own review of all GOL, RSK, REQ and UC (journal entry a1.5,
+   a1 draft 1.3.4).
+5. Weekly report W50 (TXT 42c04dbb-56e5-4275-af0e-ca6f405b75b5).
+
 ### 2026-12-10 16:40:00.000Z - Handover: walkthrough with the client, part 1
 
 State: `setup/specmgr` has the commit with this entry and the first
