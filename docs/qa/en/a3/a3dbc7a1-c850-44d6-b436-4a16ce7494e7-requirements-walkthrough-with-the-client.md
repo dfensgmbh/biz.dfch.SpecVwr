@@ -243,6 +243,35 @@ The interviewer read the steps of the use case aloud.
 Not asked of the client: Irene decided on 2026-12-11 to ask the
 maintainer (product owner) this question.
 
+- The product owner asked on 2026-12-11 for a mockup of the language
+  behaviour before the decision. The mockup below shows the table with
+  the selected language DE; the decision is still open.
+
+```plantuml
+@startsalt
+title Languages in the table (REQ 7dceb03d): mockup, selected language DE
+{+
+  {Docs folder: docs | . | Language: | ^DE^ | . | Search: | "            " }
+  ==
+  {#
+  Type | Title | Status | Updated | Language | Link | References | Warning | UUID
+  REQ | Tabelle zeigt eine Zeile je Dokument | draft | 2026-12-10 | <b>DE</b> EN FR | open | 2 out, 1 in | . | 12682c70...
+  UC | Ein Dokument öffnen | review | 2026-12-09 | <b>DE</b> EN | open | 3 out, 0 in | . | a16bd780...
+  GOL | Find a doc quickly | accepted | 2026-12-08 | <b>EN</b> (no DE) | open | 0 out, 4 in | . | b81c9c0c...
+  RSK | Docs folder too large | draft | 2026-12-07 | <b>FR</b> (no DE) | open | 1 out, 0 in | . | 9f3a1c22...
+  }
+  ==
+  {
+  <b>DE</b> = the variant shown in the row; EN, FR = the other variants, select one to open it
+  <b>(no DE)</b> = marker: the doc has no DE variant; the row shows it in its own language
+  A reference opens the DE variant, else EN, else the doc in its own language (DEC 47ea1248).
+  }
+}
+@endsalt
+```
+
+![Mockup: languages in the table](../../../img/a3dbc7a1-c850-44d6-b436-4a16ce7494e7-requirements-walkthrough-with-the-client.svg)
+
 ## Performance Efficiency
 
 <!-- Audience: client. Show REQ 316a93c5-4a82-4ebf-8937-36d731c36924, REQ a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e, REQ 10e41b79-c642-4adf-8fec-9f2060315680. -->
@@ -265,6 +294,14 @@ maintainer (product owner) this question.
   the real docs of the project repository and docs generated from them
   (new UUIDs and titles) up to an upper limit, for example 3,000 docs; no
   data of a customer. The product owner decides the upper limit.
+- Decision of the product owner (2026-12-11): the upper limit is 3,000
+  docs. The generated docs are synthetic and cover all doc types that
+  SpecVwr supports (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3), with
+  references between them. A script makes them: Python with typer, run
+  with uv; it takes the total number of docs and a ratio (0.00 to 1.00)
+  for each doc type, uses lorem ipsum text with tech tags chosen at
+  random, and adds the references between the docs automatically
+  (feat-8, GitHub issue #8).
 
 ## Compatibility
 
@@ -290,6 +327,9 @@ maintainer (product owner) this question.
 - Terminal window: normally full screen; this can change.
 - She opens SpecVwr with a command.
 - She sometimes works in a terminal over SSH.
+- Decision of the product owner (2026-12-11): the lowest supported
+  OpenCode version is 2.0; SpecVwr does not support OpenCode 1.x (also
+  not 1.19). The minimum terminal size is still open.
 
 ## Interaction Capability
 
@@ -367,6 +407,9 @@ OK.
   f1070db2-2f12-4885-99ae-ad067904eb48, 6.0060: the file and the network
   can be switched on and off independently). The client has no
   preference; the product owner decides, with the CISO if necessary.
+- Decision of the product owner (2026-12-11): at the first start, the
+  log file is on and the logging over the network is off. The logging
+  over the network is opt-in (REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4).
 - Location of the log files: as the CISO decided (6.0060): an
   environment variable sets the folder, else the current working
   directory; a `.gitignore` entry keeps the log files out of git.
@@ -468,13 +511,17 @@ changes):
   issue "new docs without a restart"; add the refresh and the filter as
   steps.
 - 1.0060, REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0: open; ask the
-  maintainer (product owner).
+  maintainer (product owner). Mockup made for the product owner
+  (2026-12-11); the decision is open.
 - 2.0010, REQ 316a93c5-4a82-4ebf-8937-36d731c36924, REQ
   f37bc57a-0585-42ef-aab2-69d1e418fb58, GOL
   b81c9c0c-8f80-4265-b117-971533c5abb0: the speed is OK for the client.
   Reference set: the real docs of the project repository plus generated
-  docs up to an upper limit (for example 3,000); the product owner
-  decides the upper limit.
+  docs up to an upper limit of 3,000 docs (product owner, 2026-12-11).
+  The generated docs are synthetic, cover all supported doc types with
+  references between them, and are made by the script of feat-8
+  (GitHub issue #8; Python, typer, uv; total number of docs and a ratio
+  for each type).
 - 4.0010, REQ 9cd9aa50-cce0-443a-9399-2fbb57b739f7: arrow keys to move,
   Enter to open, Esc to go back, F5 to refresh. New REQ: SpecVwr does
   not take away Ctrl+Shift+C, Ctrl+Shift+V, Alt+Shift+Enter, Ctrl+A,
@@ -489,16 +536,17 @@ changes):
 - 6.0010, REQ c2f70569-d631-49ed-8d81-060b5e4334f4, REQ
   3667bb3a-a933-4212-8e65-c47856ee4fd4, REQ
   3c3b3a6e-1b64-40d1-8651-a55c273ba772: confirmed, no change.
-- 6.0020, REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b: open; the product
-  owner decides which logging is on at the first start. REQ
+- 6.0020, REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b: at the first start
+  the log file is on and the logging over the network is off; the
+  logging over the network is opt-in (product owner, 2026-12-11). REQ
   83ba66d1-a64a-4537-96b7-93f862930d1b and REQ
   343d6750-6cfe-4491-bab9-51ffb6fa033d: confirmed, no change.
 - 3.0010, REQ c61eb452-905b-4133-87f2-ce2aca714e52, REQ
   e445fab2-3e58-43f6-84dd-165b3c17cf3f, REQ
   055b79d7-6787-4607-a178-c9b59f8c527d: confirmed, no change (Windows
   and Linux are both used).
-- 3.0020, new REQs: the lowest OpenCode version (the client uses
-  1.19.4; the product owner decides the lowest supported version); a
+- 3.0020, new REQs: the lowest OpenCode version is 2.0, no support for
+  OpenCode 1.x (the client uses 1.19.4; product owner, 2026-12-11); a
   minimum terminal size (the client uses full screen, which can change;
   the number of columns and rows is open); SpecVwr opens with a command;
   no clipboard over SSH (the client uses SSH sometimes; see 1.0030).
@@ -513,8 +561,9 @@ Open points for the product owner (from the walkthrough):
 
 - 1.0060: the languages (REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0), not
   asked of the client.
-- 2.0010: the upper limit of the reference set of docs (for example
-  3,000).
-- 6.0020: which logging is on at the first start.
-- 3.0020: the lowest supported OpenCode version (the client uses
-  1.19.4) and the minimum terminal size.
+- 3.0020: the minimum terminal size.
+
+Decided by the product owner on 2026-12-11: 2.0010 (upper limit 3,000
+docs, synthetic docs made by a script), 6.0020 (log file on, logging
+over the network off by default) and 3.0020 (lowest OpenCode version
+2.0). For 1.0060, the product owner asked for a mockup first.
