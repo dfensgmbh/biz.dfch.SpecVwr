@@ -4,7 +4,7 @@ created: '2026-11-30T20:09:54.773+01:00'
 id: 67443692-c8cf-4827-93e2-c9ada1ecabdd
 status: draft
 type: req
-updated: '2026-12-10T07:45:00.000+01:00'
+updated: '2026-12-11T12:19:31.215+01:00'
 version: 1.0.0
 ---
 
@@ -48,6 +48,12 @@ QA 850d1d09-40af-480b-b716-33295a157159, 0.0020 (maintainer)
 
 - GOL 7ce2584e-06f3-48de-8d7e-100c04963d54: Find SpecMgr Docs in OpenCode
 - GOL b81c9c0c-8f80-4265-b117-971533c5abb0: See the Relations Between Artifacts Quickly
+
+## More Information
+
+A possible implementation of the table is shown in the mockup of QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7 (1.0060, decision of the product owner on 2026-12-11): two lines for each doc, colour coded type and status, arrows for the incoming and outgoing references, and a language cell that opens the variants.
+
+![Mockup: possible implementation of the table](../../../img/a3dbc7a1-c850-44d6-b436-4a16ce7494e7-requirements-walkthrough-with-the-client.svg)
 
 ## Notes
 
