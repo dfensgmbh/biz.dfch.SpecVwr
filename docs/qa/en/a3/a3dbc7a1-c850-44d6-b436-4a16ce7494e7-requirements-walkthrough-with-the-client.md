@@ -4,7 +4,7 @@ created: '2026-12-07T13:56:17.812+01:00'
 id: a3dbc7a1-c850-44d6-b436-4a16ce7494e7
 status: draft
 type: qa
-updated: '2026-12-11T08:26:10.000+01:00'
+updated: '2026-12-11T12:31:03.480+01:00'
 version: 1.0.0
 ---
 
@@ -349,7 +349,10 @@ title Languages in the table (REQ 7dceb03d): mockup, selected language DE, two l
 - She sometimes works in a terminal over SSH.
 - Decision of the product owner (2026-12-11): the lowest supported
   OpenCode version is 2.0; SpecVwr does not support OpenCode 1.x (also
-  not 1.19). The minimum terminal size is still open.
+  not 1.19).
+- Decision of the product owner (2026-12-11): the minimum terminal size
+  is 113 columns and 19 rows (the terminal window of the product owner).
+  With two lines for each doc (1.0060), a page then shows about 7 docs.
 
 ## Interaction Capability
 
@@ -572,8 +575,9 @@ changes):
   and Linux are both used).
 - 3.0020, new REQs: the lowest OpenCode version is 2.0, no support for
   OpenCode 1.x (the client uses 1.19.4; product owner, 2026-12-11); a
-  minimum terminal size (the client uses full screen, which can change;
-  the number of columns and rows is open); SpecVwr opens with a command;
+  minimum terminal size of 113 columns and 19 rows (the client uses full
+  screen, which can change; product owner, 2026-12-11); SpecVwr opens
+  with a command;
   no clipboard over SSH (the client uses SSH sometimes; see 1.0030).
 - 8.0010, REQ 4234b4d7-8b63-487e-ade3-4afab3e52b82: confirmed, no change
   (she installs with help from the IT department; internet access is
@@ -582,12 +586,10 @@ changes):
   department.
 - 0.0020: nothing missing, nothing to remove.
 
-Open points for the product owner (from the walkthrough):
-
-- 3.0020: the minimum terminal size.
+Open points for the product owner (from the walkthrough): none.
 
 Decided by the product owner on 2026-12-11: 2.0010 (upper limit 3,000
 docs, synthetic docs made by a script), 6.0020 (log file on, logging
 over the network off by default), 3.0020 (lowest OpenCode version
-2.0) and, after a mockup, 1.0060 (languages and the two-line layout of
-the table).
+2.0; minimum terminal size 113 columns and 19 rows) and, after a
+mockup, 1.0060 (languages and the two-line layout of the table).
