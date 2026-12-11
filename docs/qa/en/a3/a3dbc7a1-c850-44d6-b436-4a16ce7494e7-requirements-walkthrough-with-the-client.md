@@ -244,27 +244,47 @@ Not asked of the client: Irene decided on 2026-12-11 to ask the
 maintainer (product owner) this question.
 
 - The product owner asked on 2026-12-11 for a mockup of the language
-  behaviour before the decision. The mockup below shows the table with
-  the selected language DE; the decision is still open.
+  behaviour before the decision.
+- Decision of the product owner (2026-12-11), after the mockup:
+  - The terminal cannot show all columns in one line. Each doc uses two
+    lines: line 1 shows the type and the title (the title can wrap),
+    line 2 shows the other columns.
+  - The type and the status are colour coded.
+  - The references are shown with arrows: left (←) for the incoming
+    references, right (→) for the outgoing references.
+  - The language cell shows only the languages that exist. When the
+    doc does not exist in the selected language, SpecVwr shows a
+    warning, not a marker.
+  - There is no link column: the user selects a language in the
+    language cell to open that variant of the doc.
+- The mockup below shows the table with the selected language DE.
 
 ```plantuml
 @startsalt
-title Languages in the table (REQ 7dceb03d): mockup, selected language DE
+title Languages in the table (REQ 7dceb03d): mockup, selected language DE, two lines for each doc
 {+
   {Docs folder: docs | . | Language: | ^DE^ | . | Search: | "            " }
   ==
   {#
-  Type | Title | Status | Updated | Language | Link | References | Warning | UUID
-  REQ | Tabelle zeigt eine Zeile je Dokument | draft | 2026-12-10 | <b>DE</b> EN FR | open | 2 out, 1 in | . | 12682c70...
-  UC | Ein Dokument öffnen | review | 2026-12-09 | <b>DE</b> EN | open | 3 out, 0 in | . | a16bd780...
-  GOL | Find a doc quickly | accepted | 2026-12-08 | <b>EN</b> (no DE) | open | 0 out, 4 in | . | b81c9c0c...
-  RSK | Docs folder too large | draft | 2026-12-07 | <b>FR</b> (no DE) | open | 1 out, 0 in | . | 9f3a1c22...
+  <b>Type | <b>Title | * | * | * | *
+  <b>Status | <b>Updated | <b>Language | <b>References | <b>Warning | <b>UUID
+  <back:#1E88E5><color:#FFFFFF> REQ </color></back> | Tabelle zeigt eine Zeile je Dokument, mit den Sprachen der Varianten und | * | * | * | *
+  . | einer Warnung, wenn die gewählte Sprache fehlt | * | * | * | *
+  <back:#FFB300> draft </back> | 2026-12-10 | <b>DE</b> EN FR | ← 1  → 2 | . | 12682c70-07ab-4469-ad29-2d5c115e2ed3
+  <back:#8E24AA><color:#FFFFFF> UC </color></back> | Ein Dokument öffnen | * | * | * | *
+  <back:#43A047><color:#FFFFFF> accepted </color></back> | 2026-12-09 | <b>DE</b> EN | ← 0  → 3 | . | a16bd780-5710-4082-b4c7-68b71c4075d0
+  <back:#00897B><color:#FFFFFF> GOL </color></back> | Find a doc quickly | * | * | * | *
+  <back:#1E88E5><color:#FFFFFF> review </color></back> | 2026-12-08 | <b>EN</b> | ← 4  → 0 | <color:#C62828><b>! no DE</b></color> | b81c9c0c-8f80-4265-b117-971533c5abb0
+  <back:#E53935><color:#FFFFFF> RSK </color></back> | Docs folder too large | * | * | * | *
+  <back:#FFB300> draft </back> | 2026-12-07 | <b>FR</b> | ← 0  → 1 | <color:#C62828><b>! no DE</b></color> | 9f3a1c22-4b7e-4d0a-9a51-0c2f5d8e7a10
   }
   ==
   {
-  <b>DE</b> = the variant shown in the row; EN, FR = the other variants, select one to open it
-  <b>(no DE)</b> = marker: the doc has no DE variant; the row shows it in its own language
-  A reference opens the DE variant, else EN, else the doc in its own language (DEC 47ea1248).
+  Each doc uses two lines: line 1 = type and title (the title wraps), line 2 = the other columns.
+  Type and status are colour coded. <b>DE</b> = the variant shown; EN, FR = the other variants.
+  Select a language to open that variant; there is no separate link column.
+  ← n = n incoming references, → n = n outgoing references; select them to see the list.
+  When the doc has no variant in the selected language, the row shows the variant that exists and a warning.
   }
 }
 @endsalt
@@ -510,9 +530,14 @@ changes):
   these rows. UC abfa2eb2-c1f0-4043-8edc-f91969ca891e: answers its open
   issue "new docs without a restart"; add the refresh and the filter as
   steps.
-- 1.0060, REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0: open; ask the
-  maintainer (product owner). Mockup made for the product owner
-  (2026-12-11); the decision is open.
+- 1.0060, REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0 and DEC
+  47ea1248-18ba-4dc2-8bea-3ff50ca2addd: no marker; a missing selected
+  language is a warning (REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937); the
+  language cell shows only the existing languages and opens a variant;
+  no link column (REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd, 1.0010). REQ
+  67443692: two lines for each doc (type and title; the other columns);
+  type and status colour coded; references as arrows (← in, → out)
+  (product owner, 2026-12-11).
 - 2.0010, REQ 316a93c5-4a82-4ebf-8937-36d731c36924, REQ
   f37bc57a-0585-42ef-aab2-69d1e418fb58, GOL
   b81c9c0c-8f80-4265-b117-971533c5abb0: the speed is OK for the client.
@@ -559,11 +584,10 @@ changes):
 
 Open points for the product owner (from the walkthrough):
 
-- 1.0060: the languages (REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0), not
-  asked of the client.
 - 3.0020: the minimum terminal size.
 
 Decided by the product owner on 2026-12-11: 2.0010 (upper limit 3,000
 docs, synthetic docs made by a script), 6.0020 (log file on, logging
-over the network off by default) and 3.0020 (lowest OpenCode version
-2.0). For 1.0060, the product owner asked for a mockup first.
+over the network off by default), 3.0020 (lowest OpenCode version
+2.0) and, after a mockup, 1.0060 (languages and the two-line layout of
+the table).
