@@ -4,7 +4,7 @@ created: '2026-11-30T20:09:54.773+01:00'
 id: 67443692-c8cf-4827-93e2-c9ada1ecabdd
 status: draft
 type: req
-updated: '2026-12-11T12:19:31.215+01:00'
+updated: '2026-12-11T12:33:02.396+01:00'
 version: 1.0.0
 ---
 
@@ -16,6 +16,19 @@ SpecVwr MUST show the SpecMgr docs in a table with one row for each doc.
 
 The table is similar to a spreadsheet. It replaces the diagram of the first
 project idea.
+
+A terminal cannot show all columns in one line, so each row uses two
+lines:
+
+- Line 1: the type and the title. The title can wrap.
+- Line 2: the status, the date of the last change, the language, the
+  references (← with the number of incoming references, → with the
+  number of outgoing references), the warning and the UUID.
+
+The type and the status are colour coded; their text stays visible, so
+the table is also clear without colour. There is no link column: the
+language cell opens the language variants of the doc (REQ
+7dceb03d-f390-46a9-afa5-a1fcf76236c0).
 
 ## Characteristics
 
@@ -57,5 +70,7 @@ A possible implementation of the table is shown in the mockup of QA a3dbc7a1-c85
 
 ## Notes
 
-Open: which columns the table shows (for example type, title, status, id,
-classification, updated, references, languages).
+2026-12-11: the columns come from the walkthrough with the client (QA
+a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 1.0010); the two lines for each
+row, the colour codes, the arrows and no link column were decided by
+the product owner (1.0060).

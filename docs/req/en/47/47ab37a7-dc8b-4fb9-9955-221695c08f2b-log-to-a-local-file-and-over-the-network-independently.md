@@ -4,7 +4,7 @@ created: '2026-12-08T11:22:43.017+01:00'
 id: 47ab37a7-dc8b-4fb9-9955-221695c08f2b
 status: draft
 type: req
-updated: '2026-12-10T07:45:00.000+01:00'
+updated: '2026-12-11T12:33:09.753+01:00'
 version: 1.0.0
 ---
 
@@ -15,6 +15,8 @@ SpecVwr MUST support logging to a local file and logging over the network (OTel 
 ## Description
 
 Confirmed by the CISO after the meeting of 2026-12-08 (QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0060). Logging over the network is the only data that SpecVwr sends outside the local computer, and only when the user switches it on (REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4). The logs are written with OpenTelemetry (REQ aac19c4e-4b6b-4d52-adfd-07a739ccd5e0).
+
+At the first start, logging to the local file is on and logging over the network is off. Logging over the network is opt-in (product owner, 2026-12-11, QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 6.0020).
 
 ## Characteristics
 

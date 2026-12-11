@@ -4,7 +4,7 @@ created: '2026-11-30T20:01:58.089+01:00'
 id: 47ea1248-18ba-4dc2-8bea-3ff50ca2addd
 status: accepted
 type: dec
-updated: '2026-12-10T07:44:18.186+01:00'
+updated: '2026-12-11T12:32:55.506+01:00'
 version: 1.0.0
 ---
 
@@ -45,7 +45,10 @@ shows all additional languages, and each one opens that language variant.
   for example `docs/req/en/12/` and `docs/req/de/12/`).
 - When an artifact does not exist in the selected language (for example
   only in DE), the row shows the artifact in its own language with a
-  marker; the row is not hidden.
+  warning that the selected language is missing; the row is not hidden.
+- The language cell shows only the languages in which the artifact
+  exists; selecting a language opens that variant, so the table has no
+  separate link column.
 - A reference cell opens the variant in the selected language; when that
   variant does not exist, it opens the EN variant. When the referenced
   doc exists in neither language (for example only in DE), it opens the
@@ -99,6 +102,15 @@ each language; the same artifact appears several times.
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-11 11:40:00.000Z - Warning instead of a marker
+
+The product owner decided after the mockup in QA
+a3dbc7a1-c850-44d6-b436-4a16ce7494e7 (1.0060): a missing selected
+language is shown as a warning, not as a marker; the language cell shows
+only the existing languages and opens the variants; there is no link
+column. The decision itself (one row per artifact in the selected
+language) is unchanged.
 
 ### 2026-12-10 07:00:00.000Z - Folder layout of specmgr 0.39.0
 

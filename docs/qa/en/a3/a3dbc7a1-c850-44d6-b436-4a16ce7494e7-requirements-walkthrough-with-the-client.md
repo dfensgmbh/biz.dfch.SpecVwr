@@ -4,7 +4,7 @@ created: '2026-12-07T13:56:17.812+01:00'
 id: a3dbc7a1-c850-44d6-b436-4a16ce7494e7
 status: draft
 type: qa
-updated: '2026-12-11T12:31:03.480+01:00'
+updated: '2026-12-11T12:33:30.279+01:00'
 version: 1.0.0
 ---
 
@@ -535,8 +535,7 @@ changes):
   steps.
 - 1.0060, REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0 and DEC
   47ea1248-18ba-4dc2-8bea-3ff50ca2addd: no marker; a missing selected
-  language is a warning (REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937); the
-  language cell shows only the existing languages and opens a variant;
+  language is a warning; the language cell shows only the existing languages and opens a variant;
   no link column (REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd, 1.0010). REQ
   67443692: two lines for each doc (type and title; the other columns);
   type and status colour coded; references as arrows (← in, → out)
@@ -576,7 +575,9 @@ changes):
 - 3.0020, new REQs: the lowest OpenCode version is 2.0, no support for
   OpenCode 1.x (the client uses 1.19.4; product owner, 2026-12-11); a
   minimum terminal size of 113 columns and 19 rows (the client uses full
-  screen, which can change; product owner, 2026-12-11); SpecVwr opens
+  screen, which can change; product owner, 2026-12-11; REQ
+  a01a22dc-2a00-4301-b8ce-287302ffc76a; the OpenCode version is in REQ
+  c61eb452-905b-4133-87f2-ce2aca714e52); SpecVwr opens
   with a command;
   no clipboard over SSH (the client uses SSH sometimes; see 1.0030).
 - 8.0010, REQ 4234b4d7-8b63-487e-ade3-4afab3e52b82: confirmed, no change

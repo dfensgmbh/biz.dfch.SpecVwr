@@ -4,7 +4,7 @@ created: '2026-11-30T20:09:55.538+01:00'
 id: f37bc57a-0585-42ef-aab2-69d1e418fb58
 status: draft
 type: req
-updated: '2026-12-10T07:45:00.000+01:00'
+updated: '2026-12-11T12:33:15.596+01:00'
 version: 1.0.0
 ---
 
@@ -15,7 +15,13 @@ SpecVwr MUST show the table in pages.
 ## Description
 
 A large SpecMgr repository has several hundred to some thousand docs, and
-each doc has about 20 references on average.
+each doc has about 20 references on average. The reference set for the
+speed tests has up to 3,000 docs (REQ
+316a93c5-4a82-4ebf-8937-36d731c36924).
+
+With two lines for each row (REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd)
+and the minimum terminal size of 113 columns and 19 rows, a page shows
+about 7 docs.
 
 ## Characteristics
 
