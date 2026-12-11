@@ -1,0 +1,27 @@
+# pre-commit configuration (https://pre-commit.com).
+#
+# Set up once per clone (see AGENTS.md):
+#   uv tool install pre-commit==4.7.0
+#   pre-commit install
+#
+# `pre-commit install` installs the hook types in
+# `default_install_hook_types`, so the commit-msg hook is active after it.
+
+minimum_pre_commit_version: "4.7.0"
+default_install_hook_types: [commit-msg]
+
+repos:
+  - repo: local
+    hooks:
+      # Block a Co-authored-by trailer for Claude in the commit message.
+      # Git and GitHub read trailer names without regard to case
+      # ("Co-Authored-By", "Co-authored-by"), so the check ignores case.
+      # It checks only trailer lines: a line that starts with
+      # "co-authored-by:" followed by "claude". Other co-authors and
+      # other mentions (for example CLAUDE.md) are not blocked.
+      - id: no-claude-co-author
+        name: no Co-authored-by trailer for Claude
+        language: pygrep
+        entry: '^\s*co-authored-by:\s*claude'
+        args: [--ignore-case]
+        stages: [commit-msg]

@@ -1,0 +1,48 @@
+# Server-side check of the commit messages: the same commit-msg hooks as
+# the local pre-commit hook (.pre-commit-config.yaml), run on every commit
+# of a pull request and of each push to dev and main.
+name: Commit messages
+
+on:
+  pull_request:
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+jobs:
+  commit-messages:
+    name: No Co-authored-by trailer for Claude
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.5"
+
+      - name: Install pre-commit
+        run: |
+          uv tool install pre-commit==4.7.0
+          uv tool dir --bin >> "$GITHUB_PATH"
+
+      - name: Check the commit messages
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            scripts/check-commit-messages.sh --allow-known "$PR_BASE..$PR_HEAD"
+          elif [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            # A new branch: check only the pushed commit.
+            scripts/check-commit-messages.sh "$AFTER^!"
+          else
+            scripts/check-commit-messages.sh "$BEFORE..$AFTER"
+          fi

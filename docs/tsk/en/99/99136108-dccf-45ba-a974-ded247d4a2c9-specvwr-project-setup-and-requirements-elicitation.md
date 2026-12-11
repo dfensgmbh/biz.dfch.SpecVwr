@@ -1,0 +1,860 @@
+---
+classification: null
+created: '2026-11-22T18:45:17.755+01:00'
+id: 99136108-dccf-45ba-a974-ded247d4a2c9
+status: draft
+type: tsk
+updated: '2026-12-11T17:05:20.610+01:00'
+version: 1.0.0
+---
+
+# SpecVwr Project Setup and Requirements Elicitation
+
+<!-- Open and done tasks from the repository setup and the stakeholder
+interviews (QA 850d1d09-40af-480b-b716-33295a157159). Numbered so that they
+are easier to track. The newest entry under "Recent Updates" describes the
+current state and where to continue. -->
+
+- [x] Task 1: Interview the specmgr maintainer and record the answers in the QA
+
+- [x] Task 2: Delete the old GitHub token with organisation admin rights
+
+- [x] Task 3: Turn off AI attribution in commits and pull requests
+
+- [ ] Task 4: Get approval from a second person and merge PR #1 (setup/specmgr into dev)
+
+- [x] Task 5: Add the follow-up questions from the QA review to the QA (contradictions, technical risks, open points)
+
+- [x] Task 6: Set the interview date and update the introduction of the QA
+
+- [x] Task 7: Name the users to interview (business analysts, architects, testers; QA 0.0040)
+
+- [ ] Task 8: Interview the users and record the answers in the QA
+
+- [x] Task 9: Add the commit and review rules from QA 7.0010 to AGENTS.md
+
+- [x] Task 10: Add the missing entries to the local AI usage log
+
+- [x] Task 11: Get the maintainer's answers to the follow-up questions in the QA (1.0060, 1.0070, 1.0080, 2.0030, 3.0050, 3.0060, 4.0030, 5.0020, 5.0030, 6.0030)
+
+- [x] Task 12: Confirm whether an OpenCode plugin can call MCP tools, in the OpenCode source code or with the OpenCode maintainers (TODO in QA 1.0040)
+
+- [x] Task 13: Select the SpecMgrDemo CI gates that apply to SpecVwr (TODO in QA 7.0010)
+
+- [x] Task 14: Confirm the delivery as an npm package built with the OpenCode plugin API (TODO in QA 7.0020)
+
+- [x] Task 15: Confirm with the maintainer the commit scope for commits that belong to no feature (AGENTS.md uses no scope until then)
+
+- [ ] Task 16: Record how SpecVwr reads the docs (Markdown files or specmgr CLI) as a decision (DEC d2b567df-ca4d-499b-b1c5-b9420659df25), after the proof of concept (tasks 12 to 14 of the project plan)
+
+- [ ] Task 17: Turn the answered QA questions into goals, requirements and use cases (GOL, REQ, UC)
+
+- [x] Task 18: Request the code owner as reviewer of PR #1 in GitHub (`gh pr edit 1 --add-reviewer <login>`), so that the review shows in the reviewer's queue
+
+- [ ] Task 19: Add `scripts/render-diagrams.sh --check` as a CI gate (a `just` recipe and a CI job), so that a pull request with a missing or out-of-date diagram SVG fails; together with task 13 and task 24 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3)
+
+- [x] Task 20: Make a template for the weekly report (specmgr TXT) and write the first report with a GitHub issue assigned to the product owner (QA 0.0100, AGENTS.md); the first report, TXT 60951a8f-b40d-4bd5-b84b-7d57ca92eb8c with issue #3, is the template for the next ones
+
+- [ ] Task 21: Update the system context (TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d) after the proof of concept and review it with the maintainer (decided on 2026-12-06)
+
+- [x] Task 22: The product owner confirms the probability and impact of RSK 4d714447-4ab2-484f-9d81-995a01ad2046 and RSK 77136291-c264-4a44-9e09-e00e7d3a711f
+
+## Recent Updates
+
+<!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-11 16:05:00.000Z - Handover: decisions of the product owner in the REQs, UCs and GOL
+
+The product owner answered all open points of the walkthrough, also
+1.0060 (languages), and worked the decisions into the REQs (commits
+e2b1cca to d6140ed; new REQ a01a22dc for the minimum terminal size of
+113 columns and 19 rows). The QA has no open points for the product
+owner left. Because the product owner made these changes, no note to
+the product owner in PR #1 is necessary.
+
+Irene carried the decisions over into the UCs and the GOL:
+
+- UC 88392659-e2a7-4aff-9071-ebc40d7dbafb: step 4 with two lines for
+  each row and the language cell; new extension 4a (warning for a
+  missing language); precondition with OpenCode 2.0 and the minimum
+  terminal size; REQ c61eb452 and REQ a01a22dc in the list; open issue
+  about the columns closed, open issue about the page size aligned with
+  REQ f37bc57a-0585-42ef-aab2-69d1e418fb58.
+- UC a16bd780-5710-4082-b4c7-68b71c4075d0: extension 2b uses the terms
+  of REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0.
+- GOL b81c9c0c-8f80-4265-b117-971533c5abb0: criterion 3 names the
+  reference set of up to 3,000 docs.
+- UC 54fc7288, UC a788d4f7 and UC abfa2eb2: no change necessary.
+
+Steps 1 and 2 of the previous handover are done. Next steps, in this
+order (walk Irene through them one at a time):
+
+1. Commit and push these changes on `setup/specmgr` (when Irene asks).
+2. Tick task 10 (the maintainer part of 1.0060 is no longer necessary,
+   because the product owner decided it; Irene confirms); journal entry
+   for the walkthrough (HK a1.6, g1.3, g1.7, g1.8; reason, alternatives,
+   reflection from Irene); a1 draft 1.3.7, 3.1 and the number of REQs.
+3. Irene's own review of all GOL, RSK, REQ and UC (journal entry a1.5,
+   a1 draft 1.3.4).
+4. Weekly report W50 (TXT 42c04dbb-56e5-4275-af0e-ca6f405b75b5).
+
+### 2026-12-11 07:30:00.000Z - Handover: walkthrough with the client completed
+
+The walkthrough with the client is complete (2026-12-11): all questions
+in QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7 are answered, except 1.0060,
+which Irene asks the maintainer. The findings and the open points for
+the product owner (1.0060 languages, 2.0010 upper limit of the reference
+set, 6.0020 logging default, 3.0020 lowest OpenCode version and minimum
+terminal size) are under More Information in the QA. The result is
+reported to the product owner in PR #1. Task 10 stays open until the
+maintainer part (1.0060) is done.
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. Carry the findings over into the REQs, the UCs and GOL
+   b81c9c0c-8f80-4265-b117-971533c5abb0, one artifact at a time; Irene
+   decides each change. Then tell the product owner in PR #1 which REQs
+   changed.
+2. The answers of the product owner to the open points.
+3. Tick task 10; journal entry for the walkthrough (HK a1.6, g1.3, g1.7,
+   g1.8; reason, alternatives, reflection from Irene); a1 draft 1.3.7,
+   3.1 and the number of REQs.
+4. Irene's own review of all GOL, RSK, REQ and UC (journal entry a1.5,
+   a1 draft 1.3.4).
+5. Weekly report W50 (TXT 42c04dbb-56e5-4275-af0e-ca6f405b75b5).
+
+### 2026-12-10 16:40:00.000Z - Handover: walkthrough with the client, part 1
+
+State: `setup/specmgr` has the commit with this entry and the first
+answers of the requirements walkthrough (task 10 of the plan, QA
+a3dbc7a1-c850-44d6-b436-4a16ce7494e7). PR #6 and PR #7 are merged; the
+branch `docs/requirements-rules` is deleted. PR #1 is open (approval
+expected by 2026-12-11). The local AI usage log is at the new place
+(`docs/txt/en/3b/`) and parses again. efz-validation-2027 is at c00c1a5
+(journal entry a1.7 and section 1.3.8 and A8 of the a1 draft updated
+after the review of DEC 31b07d53), pushed.
+
+Walkthrough with the client (2026-12-10), part 1: 0.0010, 1.0010 and
+1.0020 are answered; the findings are in the QA under More Information.
+The walkthrough stopped before 1.0030 and continues later.
+
+How to continue the walkthrough: Irene sits with the client and types
+the answers. Go through the QA in the order of its agenda, ONE question
+at a time: show the question (with the artifacts in its comment),
+suggest at most a few points with their source, write Irene's answer
+into the QA in place of `TODO: answer pending`, add a finding line,
+then show the next question. Order: 1.0030, 1.0040, 1.0050, 1.0070,
+1.0060, 2.0010, 4.0010, 4.0020, 5.0010, 6.0010, 6.0020, 3.0010, 3.0020,
+8.0010, and 0.0020 at the end. In the questions, SET is a supported type
+since specmgr 0.39.0 (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3) and ADR
+no longer exists. Write "can be selected", not "clickable" (keyboard
+only, REQ 9cd9aa50-cce0-443a-9399-2fbb57b739f7).
+
+After the walkthrough, in this order:
+
+1. Carry the findings over into the REQs, the UCs and GOL
+   b81c9c0c-8f80-4265-b117-971533c5abb0 (also the open changes from the
+   second review of PR #1 listed in the QA); tell the product owner in
+   PR #1 which REQs changed.
+2. Tick task 10 in the plan; journal entry for the walkthrough (HK a1.6,
+   g1.3, g1.7, g1.8; reason, alternatives, reflection from Irene); a1
+   draft 1.3.7, 3.1 and the number of REQs.
+3. Irene's own review of all GOL, RSK, REQ and UC (journal entry a1.5,
+   a1 draft 1.3.4).
+4. Weekly report W50 (TXT 42c04dbb-56e5-4275-af0e-ca6f405b75b5).
+
+Lessons for agents:
+
+- specmgr `edit` writes CRLF line endings. A second `edit` on the same
+  doc with `\n` in `old_str` then fails; use the file Edit tool for it.
+- The PR #7 merge without a second approval is the maintainer's matter;
+  Irene decided not to comment on it.
+
+### 2026-12-10 07:00:00.000Z - specmgr 0.39.0: docs moved, pull first
+
+The product owner converted the docs to specmgr 0.39.0 (breaking
+changes) on `setup/specmgr` and merged the result into
+`docs/requirements-rules` (PR #6). Before you continue, pull both
+branches; work that is based on the old layout is invisible to the
+specmgr tools.
+
+- Layout: every doc is in `docs/{type}/en/{id[:2]}/{id}-{slug}.md` (no
+  `req-`/`dec-` prefix in the file name); a translation is in
+  `docs/{type}/{language}/{id[:2]}/`. A flat file is invisible to every
+  specmgr tool. `specmgr lint --all` reports a wrong place (`layout=N`).
+- REQ: the section Level holds the ISO 29148 kind (SRS for product
+  requirements, StRS for project and process requirements). The
+  obligation (MUST, MUST NOT, SHOULD) is only the RFC 2119 keyword in the
+  statement.
+- New type SET (bundles references to artifacts), supported in the first
+  version (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3). The type ADR no
+  longer exists.
+- The rendered diagrams in `docs/img/` are named after the doc without
+  the type prefix (for example `d7a57676-...-specvwr-project-charter-1.svg`);
+  the links in the docs are `../../../img/...`.
+- The local AI usage log must move to
+  `docs/txt/en/3b/3b1b136f-b508-4eac-814e-87f7a7f25397-ai-usage-in-the-specvwr-project.md`;
+  `.gitignore` ignores it in the old and in the new place.
+
+### 2026-12-09 15:15:00.000Z - Handover: task 41 in PR #6, client is the Auftraggeberin
+
+State: `setup/specmgr` is at 883bfe6 (full time in December, shadowing
+notes; both from another session) plus this entry. Branch
+`docs/requirements-rules` (based on 883bfe6) has 79af4dc (DEC
+31b07d53-07e5-4054-bfcb-d7aaa1fb39c9, task 41) and 9c946a8 (task 39
+ticked in the plan); it is pushed, and PR #6 into `setup/specmgr` waits
+for the review of the product owner (`dfch`, requested). PR #1 is open,
+approval expected by 2026-12-11. efz-validation-2027: 74f2b5e (journal
+entry a1.7) is pushed; four files are changed and not committed (HK
+questionnaire 0.0020 and a2.1, a1 report draft, task list, journal entry
+"Kundin als Auftraggeberin"). The AI usage log is up to date.
+
+Done today in this session:
+
+- Task 41: Irene dropped a draft SOP because its rules had no source
+  (criticality tag, status meanings, more references). DEC 31b07d53 maps
+  each HK a1.7 property to specmgr, git, AGENTS.md or QA 0.0063 and adds
+  no rule. The product owner is accountable and approves it in PR #6; the
+  project lead is responsible. Criticality is covered by the RSKs.
+- Task 39 (shadowing) ticked in the plan (in PR #6).
+- Irene clarified: the client (key user) is the Auftraggeberin, because
+  by HERMES the Auftraggeber comes from the Stammorganisation (the client
+  side). The EFZ documents are changed to match.
+
+How to work with Irene (her request): walk her through the open points
+ONE BY ONE. For each point, give the facts, a concrete suggestion (text,
+option or command) and a recommendation, then wait for her answer before
+the next point. Never invent rules, reasons, alternatives or reflections;
+mark suggestions as suggestions and name the source of every rule.
+
+Open points for Irene, in this order:
+
+1. Commit and push the four changed files in efz-validation-2027
+   (suggestion: one commit "docs: name the client as Auftraggeberin").
+2. Evidence journal: alternatives and reflection for "Kundin als
+   Auftraggeberin" (a1.1, a2.1), for the full time in December and for
+   the CISO meeting are "offen".
+3. Project charter (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Roles):
+   should it name the client as Auftraggeberin (sponsor)? If yes: topic
+   branch, PR, review by the product owner.
+4. PR #6: after the approval, set DEC 31b07d53 to `accepted`, tick task
+   41 in the plan, merge, and update the a1.7 journal entry and row A8 /
+   section 1.3.8 of the a1 report draft (TXT d9e9c346) to DEC 31b07d53.
+5. Requirements walkthrough (task 10, QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7):
+   get the result from Irene, carry the findings over into the REQs and
+   UCs, tell the product owner in PR #1 which REQs changed.
+6. Meeting with the product owner on 2026-12-10 (changed REQs, personas,
+   task 7); OIA II on 2026-12-10 at 08:30.
+7. Weekly report W50 (TXT 42c04dbb-56e5-4275-af0e-ca6f405b75b5): fill the
+   TODO marks (walkthrough result, hours); publish with an issue at the
+   end of the week only when Irene says so.
+8. Task 8 (as-is process in BPMN) uses the shadowing observations (TXT
+   848751d0-747b-499b-be16-07df1f32af06).
+
+Lessons for agents:
+
+- Before you write a rule into a specmgr document, name its source (a
+  stakeholder answer, a DEC, specmgr, AGENTS.md). Without a source, ask
+  Irene; do not add it.
+- The older handover entries call the superior "Auftraggeber" or
+  "client"; both are wrong. The client is the key user, and she is the
+  Auftraggeberin.
+- specmgr `edit` writes CRLF line endings; git converts them to LF on
+  commit, so the diff stays clean.
+- `specmgr lint` is not on the PATH in this shell; check a doc with the
+  specmgr `get_<type>` tool (it reports parse failures).
+
+### 2026-12-09 08:15:00.000Z - Handover: roles made clear, org chart, walkthrough next
+
+State: branch `setup/specmgr`, in sync with origin after the commit of
+this entry; the CI check of PR #1 passes. Today: 3fd4f8f (decisions of
+the product owner on the CISO results, by the product owner), 5fffd5a
+(roles made clear), eb76305 (org chart), a4d5cb7 (handover), 80aa704
+(correction entry in the W49 report TXT
+60951a8f-b40d-4bd5-b84b-7d57ca92eb8c, draft of the W50 report). Nothing
+else is uncommitted (the AI usage log is ignored by git).
+efz-validation-2027: `main`, last commit fe5efa3 (evidence journal entry
+of 2026-12-09, a1.1, roles made clear), in sync. No new activity in PR #1
+since the comment of the product owner of 2026-12-09 07:27 UTC.
+
+Roles (project charter TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Roles,
+with the org chart `-2.svg`): the client (key user) and the users
+(business analysts, architects, testers) work for a customer of d-fens,
+not for d-fens. Irene is project lead, business analyst and requirements
+engineer, and developer. Her superior is the line manager (not a project
+role) and decides on changes to the effort or the deadline. The product
+owner (maintainer) is also reviewer, code owner and team member. The CISO
+and the maintainers after the project are at d-fens. The Gantt chart of
+the charter is now `-1.svg`.
+
+Where to continue:
+
+1. Requirements walkthrough with the client (task 10, QA
+   a3dbc7a1-c850-44d6-b436-4a16ce7494e7): 0.0010 is answered in part
+   (a table belongs in a REQ or UC, not in the goal; the 20 seconds are a
+   performance REQ, REQ 316a93c5-4a82-4ebf-8937-36d731c36924, and should
+   leave GOL b81c9c0c-8f80-4265-b117-971533c5abb0); 18 questions are
+   open. Then make the changes listed under More Information.
+2. Tell the product owner in PR #1 which REQs the walkthrough changed;
+   then he approves (by 2026-12-11). REQ c4c064eb is rejected; do not ask
+   about it again. Merge with "Squash and merge" and delete the
+   `Co-authored-by` lines from the squash message.
+3. Evidence journal: the entry of 2026-12-09 is committed; the reason,
+   the alternatives and the reflection are open (also for the CISO entry
+   of 2026-12-08). After the walkthrough, add an entry for it (task 10). Older entries still call the superior
+   "Auftraggeber"; Irene decides whether to correct them.
+4. Weekly report 2026-W50: draft TXT
+   42c04dbb-56e5-4275-af0e-ca6f405b75b5 (TODO marks: walkthrough result,
+   hours of the project lead). Publish at the end of the week (TXT and
+   issue like #3, assigned to `dfch`; create the issue only when Irene
+   says so). The W49 hours (8 h) are correct; W49 has a correction entry
+   (all open questions answered, "client", role of the author); its body
+   stays as sent.
+   OIA II on 2026-12-10 at 08:30.
+5. Possible question for a later walkthrough: is the CISO of the customer
+   involved, for example when SpecVwr is installed at the customer?
+
+Lessons for agents:
+
+- "Client" or "key user" is the person at the customer who will use
+  SpecVwr; "business analysts" (plural) is the user group. Never call the
+  superior the client.
+- A text before the first `###` heading of a QA section breaks the QA
+  structure; the specmgr tools then cannot read the doc. Fix it with a
+  direct file edit, then go on with the tools.
+- A second PlantUML block in a doc renames the SVGs to `-1.svg`, `-2.svg`;
+  update the existing image link.
+- Fetch before you change files: the product owner pushes to this branch
+  himself.
+
+### 2026-12-09 07:50:00.000Z - Roles made clear
+
+Decided by Irene Hofstetter (the product owner knows of it and does not
+need to review it): the client is the person who will use SpecVwr (key
+user). Her job is business analyst, but Irene is the business analyst and
+requirements engineer of this project, and also the project lead and the
+developer. Irene's superior is not the client: as line manager, the
+superior approves the working time and decides on changes to the effort
+or the deadline. The product owner (maintainer) is not the client.
+
+Changed: the charter (Roles, Cost, Communication,
+escalation, Gantt labels, SVG rendered again), DEC d1e56d63 and five other
+DECs, two GOLs, eleven REQs, UC abfa2eb2, the plan (TSK
+f7468942-1f7e-4f56-ae74-a143c498b8e3), QA 850d1d09 (with a correction
+note under 0.0070), QA f1070db2, QA a3356be2 and the walkthrough guide QA
+a3dbc7a1 (title, Introduction with a role note, "Audience: client"; the
+file is renamed to "…-with-the-client.md").
+
+Rule for agents: "client" or "key user" means the person who will use
+SpecVwr; "business analysts" (plural, or "a business analyst (user)") is
+the user group (with architects and testers) and stays as it is.
+"Superior of the project lead" is the line manager. Older update entries,
+verbatim answers and the weekly report 2026-W49 keep their original words.
+
+Where to continue: the walkthrough with the client (QA a3dbc7a1, 0.0010
+answered in part); then tell the product owner in PR #1 which REQs it
+changed, so that he approves by 2026-12-11.
+
+### 2026-12-09 07:30:00.000Z - Decisions of the product owner on the CISO results
+
+From the third review of PR #1 by the product owner (he made the changes
+himself):
+
+- Classification: the CISO's decision applies (confirmed). SpecVwr shows
+  the classification nowhere, also not in the formatted frontmatter (REQ
+  58c1fdb8-871a-4bd7-99d3-13e95d29474a, REQ
+  76b86c66-157a-49ef-be04-1c20d3cdb1d9, UC
+  a16bd780-5710-4082-b4c7-68b71c4075d0, UC
+  88392659-e2a7-4aff-9071-ebc40d7dbafb).
+- REQ c4c064eb-3d97-442d-9d6a-a98790091728 is rejected: SpecVwr is an
+  OpenCode plugin, not an MCP server, and cannot register MCP tools. The
+  references in DEC 265b9a03-c075-4e66-8eef-1e55c44aaf17, the system
+  context and both guides are removed. Do not ask about it again.
+- The logging REQs are accepted as they are.
+- Task 21 of the plan estimates also the work from the CISO meeting.
+
+Still open: the requirements walkthrough with the BA (task 10).
+
+### 2026-12-08 10:55:00.000Z - Handover: CISO meeting carried over, walkthrough next
+
+State: branch `setup/specmgr`, last commit 37e44e2 (CISO answers), in
+sync with origin; the CI check of PR #1 passes. efz-validation-2027:
+`main`, last commit 0dd9fc4 (evidence journal), in sync. The CISO meeting was held on 2026-12-08 in the morning
+(task 3 done; QA f1070db2-2f12-4885-99ae-ad067904eb48, answers also in QA
+850d1d09-40af-480b-b716-33295a157159). The CISO overrules the
+classification column (the product owner confirmed); logs are the only
+data that SpecVwr writes or sends (file and network, independently). Seven
+new REQs, REQ 3c3b3a6e and REQ 3667bb3a changed, DEC 265b9a03 and DEC
+d2b567df, charter, system context (I8, I9; SVG rendered) and plan tasks
+17, 20, 32, 35, 38, 43 updated. The CI check of the commit messages runs
+in PR #1 and passes.
+
+Where to continue:
+
+1. Requirements walkthrough with the BA (task 10, QA
+   a3dbc7a1-c850-44d6-b436-4a16ce7494e7, about 105 minutes, new question
+   6.0020 on logs). Then make the changes listed under More Information.
+2. Tell the product owner in PR #1 which REQs the CISO meeting and the
+   walkthrough changed (including the exception for network logs in REQ
+   3667bb3a-a933-4212-8e65-c47856ee4fd4), and ask whether REQ
+   c4c064eb-3d97-442d-9d6a-a98790091728 (no doc content to the AI model)
+   stays. Then he approves PR #1 (by 2026-12-11).
+3. Evidence journal: the CISO meeting (entry written, reason,
+   alternatives and reflection open); the walkthrough.
+4. Weekly report 2026-W50 (correct "all open questions answered"; new
+   effort about 286 h until the release); OIA II on 2026-12-10 at 08:30.
+
+Lessons for agents:
+
+- Before the first commit in a new clone: `uv tool install
+  pre-commit==4.7.0` and `pre-commit install` (AGENTS.md); on this
+  computer, put `~/.local/bin` on the PATH. Never use `--no-verify`.
+- Commit and push only after Irene says "commit and push"; a general
+  "do everything" is not enough. After a push, check the CI run with
+  `gh run list --repo dfensgmbh/biz.dfch.SpecVwr`.
+- PR #1 must be merged with "Squash and merge" without `Co-authored-by`
+  lines (two old commits, 6ea50b2 and db6b6a4, have such a trailer).
+- In the evidence journal (efz-validation-2027), write reasons,
+  alternatives and reflections only after Irene chose them; offer
+  suggestions, marked as suggestions.
+- Look up every full UUID before you write it; reference new REQs by
+  UUID, not by title.
+- New security REQs have priority 10, other REQs 20 (as the existing
+  REQs).
+
+### 2026-12-07 15:30:00.000Z - Handover: second review worked in, CISO meeting prepared
+
+State: branch `setup/specmgr`, last commit dd12f4d (by the product
+owner), in sync with origin. PR #1 has the second review of the product
+owner (c6d0682 by the product owner; inline points done in 775a1a0). All
+12 review threads are resolved; the PR description and a PR comment
+answer the questions of the product owner. The product owner approves after the walkthrough and the CISO
+meeting, by 2026-12-11. Merge only with "Squash and merge" and delete
+every `Co-authored-by` line from the squash message (note in the PR
+description). Issues #2, #3 and #4 are open; issue #4 is done on a topic
+branch from `dev` after the merge.
+
+Done today: residual probability 2 of RSK
+77136291-c264-4a44-9e09-e00e7d3a711f confirmed; tasks 4 and 6 of the plan
+done; QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7 has the review points;
+new QA f1070db2-2f12-4885-99ae-ad067904eb48 (CISO meeting guide); plan
+(TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): task 38 in P3, task 37 from
+P3 on, b1.6 in task 23, g1.8 in task 10, new task 43 (data security and
+roles concept); Gantt chart in the charter rendered again. The docs
+index is in memory only (decided by the product owner in dd12f4d): task
+12 compares own data structures with SQLite in memory; the index is
+never written to the disk. The product owner is the team member for the
+team tasks (about 8 h in P1, charter and RSK
+4d714447-4ab2-484f-9d81-995a01ad2046).
+
+Where to continue:
+
+1. 2026-12-08: requirements walkthrough with the BA (task 10, QA
+   a3dbc7a1, about 100 minutes); 30 minutes later the meeting with the
+   CISO (task 3, QA f1070db2, about 60 minutes). Irene writes the
+   answers into both guides.
+2. Then: copy the CISO answers to QA
+   850d1d09-40af-480b-b716-33295a157159 (6.0040 to 6.0150); make the
+   changes listed under More Information in both guides (REQs, UCs, new
+   REQs); tell the product owner in PR #1 which REQs changed; add entries
+   to the evidence journal (a1.6, g1.3, g1.7, g1.8; a1.2, b3.1, c3.1,
+   g3.1).
+3. Weekly report 2026-W50 (TXT and issue, like TXT 60951a8f and issue
+   #3): correct "all open questions answered" (the CISO questions were
+   open until 2026-12-08); Irene gives her hours (more than 8 h).
+4. No second developer: the product owner is the team member for the
+   tasks that need a team (tasks 7, 17, 20, 21; role in the charter).
+   Plan these sessions early in P1, because he is also the only reviewer
+   (RSK 4d714447-4ab2-484f-9d81-995a01ad2046).
+5. Done on 2026-12-07: the client confirmed the about 8 h of the product
+   owner as team member (charter, Cost). Name the new effort (about 286 h
+   until the release, about 565 h in total) in the weekly report 2026-W50.
+6. OIA II on 2026-12-10 at 08:30 (efz-validation-2027).
+
+Lessons for agents: look up every full UUID before you write it (a typed
+UUID was wrong once today); change specmgr documents, also PlantUML
+blocks, with the specmgr tools; the CISO interview is task 3, not task 8;
+texts on GitHub (PR descriptions, comments) must not mention AI tools,
+also not in a note about the merge; run `gh` with `--repo` from a
+temporary folder outside the repository.
+
+### 2026-12-07 13:05:00.000Z - Handover: walkthrough prepared
+
+State: branch `setup/specmgr`, last commit fc4c4eb. PR #1 has the review
+of the product owner (comments worked in, dc02053) but no approval yet;
+it must not be merged without his approval. Issue #2 (open items) and
+issue #3 (weekly report 2026-W49) are open. The walkthrough guide is QA
+a3dbc7a1-c850-44d6-b436-4a16ce7494e7 (agenda, 15 questions, check
+criteria of a1.6).
+
+A second agent session (started in efz-validation-2027) works on the same
+documents: at handover it had uncommitted changes to the system context
+(TXT 096aa39b and its SVG) and the project plan (TSK f7468942). Do not
+commit files of another session; stage only your own files.
+
+Where to continue:
+
+1. 2026-12-08: requirements walkthrough with the BA (task 10 of the
+   plan). Irene writes the answers into QA a3dbc7a1; then carry the
+   findings over into the REQs and UCs, and add an entry to the evidence
+   journal (a1.6, g1.3).
+2. The product owner confirms the residual probability 2 of RSK
+   77136291 (asked in PR #1) and approves PR #1 (by 2026-12-11).
+3. Weekly report 2026-W50 (TXT and issue, like TXT 60951a8f and issue
+   #3) at the end of the week; Irene gives her hours.
+4. Then the CISO interview (task 3), the requirements management rules
+   (task 41 of the plan), and the proof of concept in P1.
+
+Lessons for agents: look up the full UUID before each reference; check
+the result of `specmgr lint` (run it with `PYTHONIOENCODING=utf-8`)
+before each commit; never merge without the approval of the reviewer.
+
+### 2026-12-07 10:30:00.000Z - Review of PR #1 worked in
+
+The product owner reviewed PR #1 on 2026-12-07, fixed the read-only reason
+and the keyboard wording himself (commit 6f80d36) and confirmed both risks
+(commit 7c22480; RSK 77136291 with residual 3 x 4). The other review
+comments are worked in; Irene decided that the new functions are MUST:
+
+- DECs 29aeb2a0 (neutral marker for unsupported types), d3449452
+  (fallback for unknown types, CI type check), 47ea1248 (missing language,
+  matching, reference target), f2633a37 (errors for setup problems,
+  warning filter and count), 265b9a03 (classification column, no tools
+  for the AI model).
+- REQs 12682c70 (explicit type list with SVG), 7dceb03d, 3c3b3a6e,
+  19241fc9, 0eeae506; new REQ 8cc825b6, 76b86c66, 31d2ae86, 840cc1d4,
+  c4c064eb.
+- Checkpoint at the end of P1 (task 42 of the plan, milestone in the
+  Gantt chart); RSK 77136291 residual probability 2, the product owner
+  confirms.
+
+Where to continue: the requirements walkthrough with the business analyst
+on 2026-12-08 (task 10 of the plan), including the new REQs; the product
+owner approves PR #1.
+
+### 2026-12-07 09:50:00.000Z - Task 22 done: risks confirmed by the product owner
+
+The product owner confirmed both risks on 2026-12-07:
+
+- RSK 4d714447-4ab2-484f-9d81-995a01ad2046 (only one reviewer): confirmed
+  without changes; initial and residual 3 x 3, strategy accept.
+- RSK 77136291-c264-4a44-9e09-e00e7d3a711f (no scope buffer): confirmed
+  with one change; initial 3 x 4, residual 3 x 4 (not 2 x 4), because the
+  mitigation mainly finds delays early. The residual probability can go
+  down to 2 when the project plan has the checkpoint at the end of P1 that
+  the product owner requested in the review of PR #1.
+
+### 2026-12-06 12:05:00.000Z - Maintainer meeting held and carried over
+
+Irene held the meeting with the maintainer on 2026-12-06; the answers are
+in QA 850d1d09-40af-480b-b716-33295a157159 (commit 6d45078). Carried over:
+
+- DECs: eleven decisions accepted (including DEC
+  d1e56d63-ef11-4b24-b226-8b2be1047175, the process model, and DEC
+  29aeb2a0-ddf1-4011-a7d2-ff08f049259a with SYSRS); DEC
+  d2b567df-ca4d-499b-b1c5-b9420659df25 stays draft until the proof of
+  concept (no second SpecMgr instance; specmgr CLI calls are acceptable).
+- REQs: types without ADR, FEAT and SYSRS (REQ 12682c70, title and file
+  renamed); references are structured references and UUIDs in the free
+  text (REQ 9e0ff2f5, d3310bd9); public npm package (REQ 4234b4d7); the
+  CI gates (REQ 0eeae506); new REQ 5d94e14a (99 % line coverage) and REQ
+  37f868d0 (architecture model, Rozanski and Woods, Structurizr). All
+  requirements stay MUST (0.0062).
+- Charter: effort of all roles (confirmed by the client), no other costs,
+  quality goals, product owner, no backup reviewer, method final, weekly
+  report, escalation.
+- GOL d637f63d, b81c9c0c, fcb3a8e1 updated. New RSK 4d714447 (only one
+  reviewer, accepted) and RSK 77136291 (no scope buffer).
+- AGENTS.md: commit scope, weekly report, Structurizr exception.
+- Tasks 11, 13, 14 and 15 are done; new tasks 20 to 22.
+
+Where to continue: the weekly report (task 20, the first one this week);
+the maintainer reviews PR #1 until 2026-12-11 (task 4); review the REQs
+and UCs with Irene (task 17), then the requirements walkthrough (task 10
+of the plan) and the CISO interview (task 8). P0 ends on 2026-12-18. P1
+starts with the proof of concept (tasks 12 and 13 of the plan).
+
+### 2026-12-05 18:05:00.000Z - Handover: state and where to continue
+
+State: all work is on the branch `setup/specmgr` (last commit 9f43cfb),
+pushed and clean. PR #1 (setup/specmgr into dev) waits for the review of
+the maintainer (GitHub `dfch`, requested). GitHub issue #2 lists all open
+items for the maintainer, assigned to `dfch`. No code exists yet.
+
+Done on 2026-12-05: the project charter is reviewed (all three blocks;
+client: Irene's superior; product owner, reviewer and code owner: the
+maintainer); the four GOL are reviewed (HK a1.6); QA a3356be2 is cancelled
+and task 41 of the plan changed; the QA 850d1d09 has the meeting agenda
+and new questions 0.0062, 0.0063, 0.0130, 0.0140, 0.0150; the charter has a
+Gantt chart of the plan; P2 starts on 2027-01-04, P1 ends on 2027-01-01.
+AGENTS.md: every chart and diagram is PlantUML, the repository has SVG
+only.
+
+Where to continue:
+
+1. The maintainer meeting of 2026-12-05: Irene writes the answers into QA
+   850d1d09 (agenda in its introduction). Then write the answers in full
+   sentences (Irene checks them) and carry them over: DECs to `accepted`
+   (only after the go of the maintainer, which Irene reports), REQ levels
+   after 0.0062 (also DEC 47ea1248), priority ranges after 0.0063 (task 41),
+   DEC d2b567df after 3.0060 (task 16), charter and GOL open points, close
+   the items in issue #2.
+2. Done: Irene got the approval of the budget (charter section Cost) from
+   her superior on 2026-12-05.
+3. Review the drafts with Irene: DECs, then REQs in groups, UCs, the system
+   context. Write the requirements management rules as a DEC or SOP (task
+   41).
+4. Then the CISO interview (task 8 here, task 3 of the plan), the
+   requirements walkthrough (task 10 of the plan) and the process model
+   (task 11 of the plan). P0 ends on 2026-12-18.
+
+### 2026-12-05 17:30:00.000Z - Meeting with the maintainer prepared
+
+The maintainer meeting is on 2026-12-05. QA
+850d1d09-40af-480b-b716-33295a157159 has the agenda in its introduction
+and new questions 0.0063 (meaning of the priority), 0.0130 (accept the ten
+proposed DECs), 0.0140 (commit scope, task 15) and 0.0150 (review of PR
+#1). QA a3356be2-3423-4433-9ba8-435d2f9f1b7c is cancelled (see TSK
+f7468942-1f7e-4f56-ae74-a143c498b8e3, task 41). The maintainer gives the
+go for the status `accepted`; Irene reports it.
+
+All open items for the maintainer are also in GitHub issue #2 (assigned
+to the maintainer), with links to the questions, the DECs and PR #1.
+
+Where to continue: Irene writes the answers into QA 850d1d09 during the
+meeting. After the meeting: write the answers in full sentences, set the
+accepted DECs to `accepted`, change the REQ levels after 0.0062, update
+the charter, the GOL and the task lists.
+
+### 2026-12-05 13:20:00.000Z - GOL reviewed
+
+Irene reviewed the four GOL against the criteria of HK a1.6. GOL 7ce2584e
+is renamed to "Find SpecMgr Docs in OpenCode" and has measurable criteria
+(search, filter, sort, open a doc); following references is only in GOL
+b81c9c0c. GOL d637f63d names the product owner as the one who accepts and
+has an open point: the minimum scope. New QA 850d1d09 0.0062 asks the
+maintainer to change three REQs (or parts) to SHOULD: 0e5b76b5, 472493f8,
+7dceb03d. The REQ levels change only after the answer. GOL fcb3a8e1: the
+maintainer agreed to make the test change in P4. The meaning of the
+priority score is still open (QA a3356be2, 0.0050).
+
+Where to continue: review the DECs, then the REQs in groups, the UCs and
+the system context.
+
+### 2026-12-05 12:40:43.000Z - Charter block 3 reviewed, task 18 done
+
+Irene reviewed block 3 of the project charter (TXT
+d7a57676-d5e3-48f2-88ba-c8673ad181af). Roles: her superior approves her
+working time and is the client; the maintainer is the product owner, the
+reviewer and the code owner. Method: provisional phase model (P0 to P4)
+with three iterations of two weeks in P2; the final choice stays task 11
+of the project plan. Communication: receivers, channels, frequency and the
+escalation path. QA 0.0070 and 0.0090 now ask the maintainer to confirm the
+product owner role and to name a backup reviewer.
+
+Task 18 done: the maintainer (GitHub `dfch`) is requested as reviewer of
+PR #1. Task 4 stays open until the approval and the merge.
+
+Where to continue: the charter is reviewed (all three blocks). Next, review
+the drafts with Irene: GOL, DEC, REQ (in groups), UC and the system
+context. Then prepare the meeting with the maintainer (QA 0.0070 to 0.0120,
+1.0080, QA a3356be2, the review of the DECs, QA 3.0060 and 1.0010). Irene
+gets the approval of the budget (charter section Cost) from her superior,
+the client. P0 ends on 2026-12-18.
+
+### 2026-11-30 21:25:00.000Z - Project charter: block 2 reviewed, handover
+
+Irene reviewed block 2 of the project charter (TXT
+d7a57676-d5e3-48f2-88ba-c8673ad181af): Cost has her effort estimate (2
+days per week, 3 in December 2026; about 220 hours until 2027-02-20, 256
+hours in P4), offered to the maintainer as a suggestion in QA 0.0080.
+Quality is split into Product and Process.
+
+Where to continue: block 3 of the charter (roles: who approves Irene's
+working time and is therefore the client, a backup reviewer; method:
+provisional phase model with iterations until task 11; communication:
+receivers, channels, escalation). The suggestions are in TSK
+867208c3-9706-4985-a7c2-d0498b8c26de in the efz-validation-2027
+repository. Then prepare the meeting with the maintainer (QA 0.0070 to
+0.0120, 1.0080).
+
+### 2026-11-30 21:15:00.000Z - Project charter: block 1 reviewed
+
+Irene reviewed block 1 of the project charter (TXT
+d7a57676-d5e3-48f2-88ba-c8673ad181af: goals, scope, time). Changes: Out of
+Scope as a list, new section Constraints, measurable
+criteria in GOL b81c9c0c and GOL fcb3a8e1, new REQ
+d3310bd9-8c77-48d1-9073-6b05127dfb62 (incoming references, MUST), QA
+1.0080 for the maintainer (added to task 11), P4 ends on 2027-06-11, plan
+tasks 7, 8, 39 and 40 moved to P1 (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3).
+
+This changes "Where to continue" of the handover below: step 2 continues
+with block 2 (cost, quality) and block 3 (roles, method, communication) of
+the charter; step 3 also includes QA 1.0080; in step 4, shadowing and the
+time jump (plan tasks 39 and 40) are now in P1, not before the end of P0.
+
+### 2026-11-30 20:40:00.000Z - Handover: state and where to continue
+
+State: all work is on the branch `setup/specmgr`. PR #1 (setup/specmgr into
+dev) has an updated description and waits for the review of the owner, who
+agreed to review it (task 4; task 18: request him as reviewer in GitHub).
+The specification is drafted: 11 DEC (10 proposed, 1 draft), 4 GOL, 27 REQ,
+5 UC, the project charter (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af), the
+system context (TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d), the questions
+for the maintainer (QA 850d1d09-40af-480b-b716-33295a157159, 0.0070 to
+0.0120; QA a3356be2-3423-4433-9ba8-435d2f9f1b7c) and for the CISO (6.0040
+to 6.0140). The project plan is TSK f7468942-1f7e-4f56-ae74-a143c498b8e3.
+No code exists yet.
+
+PlantUML: a local renderer is being installed (script in
+biz.dfch.LlmOps, feat-57, PR #58; local copy
+`%USERPROFILE%\tools\staging\install-plantuml-windows.ps1`). After the
+install and a restart of the tools, `SPECMGR_PLANTUML_JAR` is set and
+specmgr `validate_plantuml` can render diagrams.
+
+Where to continue:
+
+1. Check the PlantUML install (feat-57 ACC-001 to ACC-005 in LlmOps) and
+   render the context diagram of TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d.
+2. Review the drafts with Irene, in this order: project charter and roles,
+   GOL, DEC, REQ (in groups), UC and the system context.
+3. Prepare the meeting with the maintainer: QA 0.0070 to 0.0120, QA
+   a3356be2, the review of the DECs (status accepted), QA 3.0060 and
+   1.0010, the system context.
+4. Then the CISO interview, shadowing and time jump (plan tasks 39 and 40)
+   and the requirements walkthrough (plan task 10). P0 ends on 2026-12-18.
+
+### 2026-11-30 19:50:00.000Z - PR #1 description updated, review agreed
+
+The description of PR #1 now covers all 13 commits (elicitation,
+specification, planning) and has review notes: `docs/dec/` needs the review
+of the code owner, and all specification artifacts are drafts. The owner
+agreed to review PR #1. Task 18 added: request the owner as reviewer in
+GitHub. Task 4 stays open until the approval and the merge.
+
+### 2026-11-30 19:30:00.000Z - Task 17 drafted
+
+The answered QA questions are now 4 GOL, 27 REQ and 5 UC artifacts with
+status draft (see the newest entry of TSK
+f7468942-1f7e-4f56-ae74-a143c498b8e3). Task 17 stays open until the review
+with the maintainer and the BA. New open questions are in QA
+850d1d09-40af-480b-b716-33295a157159 (0.0070 to 0.0120 for the
+maintainer, 6.0040 to 6.0140 for the CISO) and in QA
+a3356be2-3423-4433-9ba8-435d2f9f1b7c (requirements management rules).
+QA 1.0010 (artifact and reference types) still has no answer; several
+REQs depend on it.
+
+### 2026-11-30 19:15:00.000Z - Decisions recorded as DEC artifacts
+
+The decisions from the interviews are now DEC artifacts in `docs/dec/`:
+ten with status `proposed` (OpenCode v2 plugin, table instead of diagram,
+deadline before scope, read-only, TUI only, no ADRs and FEATs, new types
+through a code change, one row per artifact with a language cell, warnings
+for invalid artifacts and missing data, all docs shown and all data kept
+local) and one with status `draft`: DEC
+d2b567df-ca4d-499b-b1c5-b9420659df25 ("How SpecVwr Reads the SpecMgr
+Docs"), the DEC of task 16. Its outcome stays open until the answer to
+3.0060.
+
+Next steps: the maintainer reviews the ten `proposed` DECs and sets them to
+`accepted`. Changes to `docs/dec/` need the review of the code owner
+(AGENTS.md).
+
+### 2026-11-30 18:50:00.000Z - Project plan created
+
+The project plan from initiation to operation is in TSK
+f7468942-1f7e-4f56-ae74-a143c498b8e3 ("SpecVwr Project Plan"). It has five
+phases (P0 to P4, deadline 2027-02-20, operation until June 2027) and maps
+each task to the competencies of the Informatiker/-in EFZ 2021 validation.
+This task list stays the place for the setup and the interviews; tasks 13,
+16 and 17 here are also tasks 24, 14 and 9 in the plan.
+
+Where to continue: the P0 tasks of the plan (CISO interview, charter,
+context diagram, personas, process model, REQ and UC), and here tasks 4,
+8 and 11.
+
+### 2026-11-29 16:57:30.000Z - BA interview recorded, 3.0060 researched
+
+A business analyst was interviewed; the answers are in the QA. The only
+other interview will be with the CISO (task 7 done; task 8 stays open until
+then). Decisions: the first page loads within 20 seconds, each next page
+within 7 seconds; search, filter and sort are best effort within these
+limits. Missing data and invalid artifacts show a warning.
+
+Research for 3.0060 (OpenCode commit f04bba6, note in the QA): a plugin can
+give data to its TUI part through its own RPC methods; no OpenCode API calls
+MCP tools, but a plugin can probably talk to the SpecMgr MCP server itself.
+3.0060 waits for the maintainer.
+
+The language answers 3.0040 and 3.0041 are merged in a decision in the QA.
+The deadline stays 2027-02-20; the BA needs SpecVwr in early June 2027
+(0.0061). Question 4.0020 was dropped.
+
+State (checked 2026-11-30): all work is on the branch `setup/specmgr`, which
+is pushed. PR #1 (setup/specmgr into dev) is open, has no merge conflicts
+and waits for the approval of a second person (task 4). No code exists yet.
+
+Still open: 3.0060 (task 11); the CISO interview (task 8). Where to
+continue: the answer to 3.0060, then task 16 (decision on how SpecVwr reads
+the docs). Conventions are in AGENTS.md.
+
+### 2026-11-29 16:10:00.000Z - Task 11: eight of nine answers recorded
+
+The maintainer answered 1.0060 (TUI), 1.0070, 2.0030, 3.0050, 4.0030,
+5.0020, 5.0030 and 6.0030; the answers are in the QA. Main results: the
+first version supports the TUI only, and not ADRs (deprecated) or FEATs.
+Each page must load within 7 seconds. Keyboard-only use must be possible.
+Invalid artifacts and missing references show a warning.
+
+Still open: 3.0060 (may SpecVwr start the SpecMgr MCP server itself?).
+Task 11 stays open until it has an answer.
+
+Where to continue: get the answer to 3.0060, then task 16 (decision on how
+SpecVwr reads the docs). Tasks 7 and 8 can run in parallel. The answered
+questions can already go into task 17.
+
+### 2026-11-22 17:55:42.322Z - Task 12 done: plugins cannot call MCP tools
+
+Checked in the OpenCode source code (branch `dev`, commit 6d978e2): the
+plugin API has no function that calls an MCP tool. The result is in the note
+of QA 1.0040. Not tested: whether a plugin can start the SpecMgr MCP server
+itself; follow-up question 3.0060 now asks the maintainer about this.
+
+State: all work is on the branch `setup/specmgr`, which is pushed. PR #1
+(setup/specmgr into dev) is open, has no merge conflicts and waits for the
+approval of a second person (task 4). No code exists yet; the project is in
+requirements elicitation.
+
+Where to continue: task 11 (maintainer answers, now including the changed
+3.0060), then task 16 (decision on how SpecVwr reads the docs). Tasks 7 and
+8 can run in parallel. Conventions are in AGENTS.md.
+
+### 2026-11-22 17:50:58.910Z - Handover: current state and where to continue
+
+State: the repository setup is done. All work is on the branch
+`setup/specmgr`, which is pushed; PR #1 (setup/specmgr into dev) is open and
+waits for the approval of a second person. No code exists yet; the project
+is in requirements elicitation.
+
+Done so far: the maintainer interview (2026-11-22) and its review; nine
+follow-up questions are in the QA. The user interviews have not started.
+
+Where to continue: first get the maintainer's answers to the follow-up
+questions (task 11) and confirm the OpenCode MCP question (task 12),
+because the decision about how SpecVwr reads the docs (task 16) depends on
+both. In parallel, name the users and interview them (tasks 7 and 8). Then
+turn the answers into GOL, REQ and UC artifacts (task 17).
+
+Conventions for the next agent are in AGENTS.md (branches, pull requests,
+commit messages, English only, no AI attribution, the local AI usage log).
+
+### 2026-11-22 17:47:20.724Z - Tasks 5, 6, 9 and 10 done
+
+Added nine follow-up questions to the QA, set the maintainer interview date,
+added the commit and review rules to AGENTS.md, and updated the local AI
+usage log. Added task 11 for the answers to the follow-up questions.
+
+### 2026-11-22 17:45:12.672Z - Task list created
+
+Created from the open items after the maintainer interview and the review of
+its answers. Tasks 1 to 3 are already done.
