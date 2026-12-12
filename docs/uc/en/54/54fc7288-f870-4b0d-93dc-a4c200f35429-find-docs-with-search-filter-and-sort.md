@@ -4,7 +4,7 @@ created: '2026-11-30T20:10:43.475+01:00'
 id: 54fc7288-f870-4b0d-93dc-a4c200f35429
 status: draft
 type: uc
-updated: '2026-12-12T21:22:41.629+01:00'
+updated: '2026-12-12T21:34:39.511+01:00'
 version: 1.0.0
 ---
 
@@ -38,11 +38,11 @@ User Goal
 
 ### Primary Actor
 
-User (business analyst, architect or tester)
+The user (business analyst, architect or tester)
 
 ### Trigger
 
-The user wants to find specific docs.
+The user wants to find the docs for a task.
 
 ### Frequency
 

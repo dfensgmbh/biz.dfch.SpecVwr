@@ -4,7 +4,7 @@ created: '2026-11-30T20:10:44.555+01:00'
 id: abfa2eb2-c1f0-4043-8edc-f91969ca891e
 status: draft
 type: uc
-updated: '2026-12-12T21:22:42.439+01:00'
+updated: '2026-12-12T21:34:30.122+01:00'
 version: 1.0.0
 ---
 
@@ -34,7 +34,7 @@ Summary
 
 ### Primary Actor
 
-Business analyst
+The business analyst
 
 ### Secondary Actors
 

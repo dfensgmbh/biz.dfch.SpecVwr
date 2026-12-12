@@ -4,7 +4,7 @@ created: '2026-11-30T20:10:44.188+01:00'
 id: a788d4f7-6040-496b-a85d-9b9b0df076b6
 status: draft
 type: uc
-updated: '2026-12-12T21:22:42.232+01:00'
+updated: '2026-12-12T21:34:39.992+01:00'
 version: 1.0.0
 ---
 
@@ -38,11 +38,11 @@ User Goal
 
 ### Primary Actor
 
-User (business analyst, architect or tester)
+The user (business analyst, architect or tester)
 
 ### Trigger
 
-The user selects a reference cell.
+The user wants to see a doc that is related to the doc that SpecVwr shows.
 
 ### Frequency
 
@@ -103,6 +103,7 @@ Top
 
 - Sequence diagram: TXT 8271c906-b305-45b9-b7a2-2447efb8f8d5 (Sequence Diagrams of the SpecVwr Use Cases).
 - Requirements: REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994, REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937, REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3, REQ d3310bd9-8c77-48d1-9073-6b05127dfb62, REQ 8cc825b6-57c1-4282-9f0b-fc2d6f46982f, REQ dc61158b-38ce-4236-8be3-4a4e5613fe38, REQ 068f7348-209a-469c-a024-8f6a97aa33df.
+- 2026-12-12 (review of PR #1 by the developer): the trigger is the wish of the user, not a copy of step 1; the primary actor is "The user", so that the specmgr sequence skeleton attributes the steps (ASD-STE100: articles kept).
 - 2026-12-12 (QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 1.0040, client): the user goes back step by step along the trail of opened docs, up to the table (REQ dc61158b-38ce-4236-8be3-4a4e5613fe38), or straight back to the table (REQ 068f7348-209a-469c-a024-8f6a97aa33df, extension 5a).
 - 2026-12-07 (review of PR #1): a reference to an ADR, a FEAT or a SYSRS shows a neutral marker, not a warning (REQ 8cc825b6-57c1-4282-9f0b-fc2d6f46982f).
 - 2026-12-06 (QA 1.0010, 1.0080): a reference is a structured reference or the UUID of another doc in the free text; SpecVwr also shows the incoming references (MUST).
