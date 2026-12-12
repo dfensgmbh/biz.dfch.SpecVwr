@@ -4,7 +4,7 @@ created: '2026-12-13T00:02:02.767+01:00'
 id: feat-12-product-owner-answers
 status: planning
 type: feat
-updated: '2026-12-13T00:32:14.853+01:00'
+updated: '2026-12-13T00:34:52.691+01:00'
 version: 1.0.0
 ---
 
@@ -27,10 +27,10 @@ The product owner approved PR #1 on 2026-12-12 and answered the five open questi
 
 ### Acceptance Criteria
 
-- [ ] ACC-001: Each of the five answers is in the affected docs, with the review of the product owner as the source.
-- [ ] ACC-002: The sequence diagrams of the changed UCs (TXT 8271c906-b305-45b9-b7a2-2447efb8f8d5) match the UCs, and `scripts/render-diagrams.sh --check` passes.
+- [x] ACC-001: Each of the five answers is in the affected docs, with the review of the product owner as the source.
+- [x] ACC-002: The sequence diagrams of the changed UCs (TXT 8271c906-b305-45b9-b7a2-2447efb8f8d5) match the UCs, and `scripts/render-diagrams.sh --check` passes.
 - [ ] ACC-003: `specmgr lint` reports no failure for the changed docs.
-- [ ] ACC-004: AGENTS.md has the weekly workflow (REQ-006) with its source.
+- [x] ACC-004: AGENTS.md has the weekly workflow (REQ-006) with its source.
 - [ ] ACC-005: The product owner approves the pull request of this feature.
 
 ### Scope
@@ -68,7 +68,7 @@ The product owner approved PR #1 on 2026-12-12 and answered the five open questi
 - [x] Task 100.120: Answer 3: change REQ 0890636c ("the same position").
 - [x] Task 100.130: Answer 4: change UC 54fc7288 (search in the column values only, sort by one column); also REQ 80be3836 and REQ 15c537b0.
 - [x] Task 100.140: Answer 5: change UC abfa2eb2 (contradictions only with references and warnings).
-- [ ] Task 100.150: Make the sequence skeletons of the changed UCs again, update TXT 8271c906 and run `scripts/render-diagrams.sh`.
+- [x] Task 100.150: Make the sequence skeletons of the changed UCs again, update TXT 8271c906 and run `scripts/render-diagrams.sh`.
 
 #### Phase 110: Weekly Workflow
 
@@ -82,11 +82,15 @@ The product owner approved PR #1 on 2026-12-12 and answered the five open questi
 
 ### Current Status
 
-**As of 2026-12-13**: The issue, the feature and the branch `feat-12-product-owner-answers` exist. The weekly workflow is in AGENTS.md (task 110.100, commit 518c14a). Answer 1 is in the docs (task 100.100, commit a812516). Answer 2 is in the docs (task 100.110, commit ad3b27a). Answer 3 is in the docs (task 100.120, commit 9b60760). Answer 4 is in the docs (task 100.130, commit 4598de5). Answer 5 is in the docs (task 100.140). Next: the sequence diagrams of UC 88392659 and UC 54fc7288 (task 100.150).
+**As of 2026-12-13**: The issue, the feature and the branch `feat-12-product-owner-answers` exist. The weekly workflow is in AGENTS.md (task 110.100, commit 518c14a). Answer 1 is in the docs (task 100.100, commit a812516). Answer 2 is in the docs (task 100.110, commit ad3b27a). Answer 3 is in the docs (task 100.120, commit 9b60760). Answer 4 is in the docs (task 100.130, commit 4598de5). Answer 5 is in the docs (task 100.140, commit a9d0710). The sequence diagrams are made again and rendered (task 100.150). Phases 100 and 110 are done. Next: the pull request to the product owner (task 120.100).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-12 23:40:00.000Z - Sequence diagrams
+
+TXT 8271c906: the diagrams of UC 88392659 and UC 54fc7288 are made again from the skeletons and rendered with `scripts/render-diagrams.sh` (SVGs 1 and 2 changed; `--check` passes). The diagram of UC abfa2eb2 matches its skeleton. ACC-001, ACC-002 and ACC-004 are met.
 
 #### 2026-12-12 23:33:00.000Z - Answer 5: contradictions
 

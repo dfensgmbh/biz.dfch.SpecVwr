@@ -4,7 +4,7 @@ created: '2026-12-12T21:18:43.321+01:00'
 id: 8271c906-b305-45b9-b7a2-2447efb8f8d5
 status: draft
 type: txt
-updated: '2026-12-12T21:35:59.075+01:00'
+updated: '2026-12-13T00:33:01.993+01:00'
 version: 1.0.0
 ---
 
@@ -70,7 +70,7 @@ note right
   The use case ends.
 end note
 end
-SpecVwr -> SpecVwr: SpecVwr shows the first page of the table: one row per doc in the selected language (default English). Each row has two lines and a language cell with the languages of the doc (REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd, REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0).
+SpecVwr -> SpecVwr: SpecVwr shows the first page of the table: one row per doc in the selected language (default English). Each row has two lines and a language cell with the languages of the doc (REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd, REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0). SpecVwr shows the page number with the number of pages (for example “page 1 of 12”) and the number of docs in the table (for example “1,250 of 1,250 docs”; after a search or a filter, “42 of 1,250 docs”) (REQ f37bc57a-0585-42ef-aab2-69d1e418fb58, REQ 303c5812-5deb-487f-8a98-6f8bbbab7694).
 alt A doc does not exist in the selected language
 SpecVwr -> SpecVwr: SpecVwr shows the row in the language of the doc with a warning that the selected language is missing, and does not hide the row.
 note right
@@ -78,11 +78,18 @@ note right
 end note
 end
 p1 -> SpecVwr: The user goes to the next page.
+alt The user goes back to the previous page
+SpecVwr -> SpecVwr: SpecVwr shows the previous page with the page number.
+note right
+  Continue with step 6.
+end note
+end
 SpecVwr -> SpecVwr: SpecVwr shows the next page.
 
 note left of p1
   SpecVwr shows the first page of the table with one row per doc in the selected language.
-  The user can go to each next page.
+  The user can go to each next page and back to the previous page.
+  SpecVwr shows the page number with the number of pages and the number of docs in the table.
 end note
 note left of p1
   SpecVwr shows an error that explains why it cannot show the docs (for example, no docs folder).
@@ -111,8 +118,8 @@ p1 -> SpecVwr: The user sets a filter on a column: select values from a list, �
 SpecVwr -> SpecVwr: SpecVwr shows the first page of the docs that match the filter.
 p1 -> SpecVwr: The user sets a filter on a second column.
 SpecVwr -> SpecVwr: SpecVwr shows the first page of the docs that match both filters.
-p1 -> SpecVwr: The user searches for a text, or a part of a word, in all columns or in one column; upper and lower case do not matter.
-SpecVwr -> SpecVwr: SpecVwr shows the matching docs and highlights the hits.
+p1 -> SpecVwr: The user searches for a text, or a part of a word, in the values of all columns or of one column (not in the body of a doc); upper and lower case do not matter.
+SpecVwr -> SpecVwr: SpecVwr shows the matching docs with the number of docs (for example “42 of 1,250 docs”) and highlights the hits.
 alt No doc matches
 SpecVwr -> SpecVwr: SpecVwr shows that no doc matches.
 p1 -> SpecVwr: The user removes or changes a filter or the search.
@@ -120,7 +127,7 @@ note right
   Continue with step 2.
 end note
 end
-p1 -> SpecVwr: The user sorts the table by a column.
+p1 -> SpecVwr: The user sorts the table by one column.
 SpecVwr -> SpecVwr: SpecVwr shows the first page in the new order.
 
 note left of p1
@@ -313,6 +320,16 @@ end note
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-12 23:40:00.000Z - Answers of the product owner
+
+Made again from the skeletons after the changes of UC 88392659 (step 5
+with the page number and the number of docs, extension 6a for the
+previous page, success end condition) and UC 54fc7288 (steps 5, 6 and 7:
+search in the column values, number of docs, sort by one column), from
+the answers of the product owner in the review of PR #1 (2026-12-12;
+feat-12-product-owner-answers). The diagram of UC abfa2eb2 matches its
+new skeleton and stays unchanged.
 
 ### 2026-12-12 20:40:00.000Z - Made again after the UC changes
 
