@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-11T17:05:20.610+01:00'
+updated: '2026-12-12T21:46:08.242+01:00'
 version: 1.0.0
 ---
 
@@ -62,6 +62,48 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-12 20:50:00.000Z - Handover: own review of PR #1, walkthrough carry-over, sequence diagrams
+
+Irene reviewed all 67 docs of PR #1 on GitHub (13 DEC, 4 GOL, 43 REQ, 2
+RSK, 5 UC) and wrote 10 findings. The review is submitted with a result
+for each finding; the 59 comments that only said "reviewed" are deleted.
+
+- Commit 934ba92: REQ 10e41b79 (title "Within 7 Seconds"), REQ 316a93c5
+  (open note: only the reference computer), REQ 884270b0 (Level SRS).
+- Commit 62ea06b: all walkthrough findings of QA
+  a3dbc7a1-c850-44d6-b436-4a16ce7494e7 are in the docs: 10 new REQs
+  (dc61158b, 068f7348, 7a88b78e, 21b5b56d, c8844346, 0890636c, 7a9e0259,
+  8533534e, f01dad12, fba74ea5), 11 more changed REQs, 5 UCs, GOL
+  7ce2584e.
+- Commit 9434ce8: new TXT 8271c906-b305-45b9-b7a2-2447efb8f8d5 with one
+  sequence diagram per UC (from `get_uc_sequence_skeleton`; the UC format
+  has no place for a PlantUML block).
+- Commit bdf4421: the UCs fit the skeleton and ASD-STE100: primary actor
+  "The user" / "The business analyst" (keeps the article, STE R4.2 and
+  R4.5), triggers are the wish of the actor, UC 88392659 has the new step
+  2 "OpenCode v2 starts SpecVwr" (extensions renumbered). When a UC
+  changes, make its skeleton again and update the TXT; message text uses
+  typographic quotes, because the local PlantUML shows `#quot;` literally.
+- PR comments: issuecomment-7659031782 (all changes, five questions for
+  the product owner) and issuecomment-7659538879 (the diagrams).
+
+Open questions for the product owner (PR #1): (1) an own Unicode symbol
+for errors and warnings (DEC f2633a37, REQ 31d2ae86); (2) previous page,
+"page n of m", number of docs (UC 88392659); (3) what "the same position"
+means (REQ 0890636c); (4) search in the body, sort by more than one
+column (UC 54fc7288); (5) other ways to find contradictions (UC
+abfa2eb2).
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. Wait for the answers of the product owner and work them in (DEC
+   f2633a37 and REQ 31d2ae86 only after a yes).
+2. Journal entry of the review (efz-validation-2027, 2026-12-12): it uses
+   HK g1.7, g1.8, but the previous handover named a1.5 and a1 draft
+   1.3.4; Irene checks which HK apply.
+3. Weekly report W50 (TXT 42c04dbb-56e5-4275-af0e-ca6f405b75b5; it has
+   uncommitted changes from before this session).
 
 ### 2026-12-11 16:05:00.000Z - Handover: decisions of the product owner in the REQs, UCs and GOL
 
