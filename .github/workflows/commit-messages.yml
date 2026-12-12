@@ -39,7 +39,7 @@ jobs:
           AFTER: ${{ github.event.after }}
         run: |
           if [ "$EVENT" = "pull_request" ]; then
-            scripts/check-commit-messages.sh --allow-known "$PR_BASE..$PR_HEAD"
+            scripts/check-commit-messages.sh "$PR_BASE..$PR_HEAD"
           elif [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
             # A new branch: check only the pushed commit.
             scripts/check-commit-messages.sh "$AFTER^!"
