@@ -4,7 +4,7 @@ created: '2026-12-13T00:02:02.767+01:00'
 id: feat-12-product-owner-answers
 status: planning
 type: feat
-updated: '2026-12-13T00:29:44.740+01:00'
+updated: '2026-12-13T00:32:14.853+01:00'
 version: 1.0.0
 ---
 
@@ -67,7 +67,7 @@ The product owner approved PR #1 on 2026-12-12 and answered the five open questi
 - [x] Task 100.110: Answer 2: change UC 88392659 (previous page, "page n of m", number of docs); extend REQ f37bc57a and REQ a3ad3ca0; new REQ 303c5812 for the number of docs.
 - [x] Task 100.120: Answer 3: change REQ 0890636c ("the same position").
 - [x] Task 100.130: Answer 4: change UC 54fc7288 (search in the column values only, sort by one column); also REQ 80be3836 and REQ 15c537b0.
-- [ ] Task 100.140: Answer 5: change UC abfa2eb2 (contradictions only with references and warnings).
+- [x] Task 100.140: Answer 5: change UC abfa2eb2 (contradictions only with references and warnings).
 - [ ] Task 100.150: Make the sequence skeletons of the changed UCs again, update TXT 8271c906 and run `scripts/render-diagrams.sh`.
 
 #### Phase 110: Weekly Workflow
@@ -82,11 +82,15 @@ The product owner approved PR #1 on 2026-12-12 and answered the five open questi
 
 ### Current Status
 
-**As of 2026-12-13**: The issue, the feature and the branch `feat-12-product-owner-answers` exist. The weekly workflow is in AGENTS.md (task 110.100, commit 518c14a). Answer 1 is in the docs (task 100.100, commit a812516). Answer 2 is in the docs (task 100.110, commit ad3b27a). Answer 3 is in the docs (task 100.120, commit 9b60760). Answer 4 is in the docs (task 100.130). Next: answer 5 (task 100.140).
+**As of 2026-12-13**: The issue, the feature and the branch `feat-12-product-owner-answers` exist. The weekly workflow is in AGENTS.md (task 110.100, commit 518c14a). Answer 1 is in the docs (task 100.100, commit a812516). Answer 2 is in the docs (task 100.110, commit ad3b27a). Answer 3 is in the docs (task 100.120, commit 9b60760). Answer 4 is in the docs (task 100.130, commit 4598de5). Answer 5 is in the docs (task 100.140). Next: the sequence diagrams of UC 88392659 and UC 54fc7288 (task 100.150).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-12 23:33:00.000Z - Answer 5: contradictions
+
+UC abfa2eb2: the section "Open Issues" is removed (its only question is answered), a note with the answer and a new assumption ("SpecVwr does not find contradictions itself; the business analyst finds them") are added. The steps already match the answer, so the sequence diagram of this UC stays unchanged.
 
 #### 2026-12-12 23:29:31.000Z - Answer 4: search and sort
 

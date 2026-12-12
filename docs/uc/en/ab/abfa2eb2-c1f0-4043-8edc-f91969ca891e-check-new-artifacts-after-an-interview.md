@@ -4,7 +4,7 @@ created: '2026-11-30T20:10:44.555+01:00'
 id: abfa2eb2-c1f0-4043-8edc-f91969ca891e
 status: draft
 type: uc
-updated: '2026-12-12T21:34:30.122+01:00'
+updated: '2026-12-13T00:32:14.416+01:00'
 version: 1.0.0
 ---
 
@@ -91,10 +91,6 @@ High
 2. SpecVwr shows only the rows with warnings, including the rows of an "unsupported type", and the number of warnings.
 3. Continue with step 5.
 
-## Open Issues
-
-- Must SpecVwr help to find contradictions in other ways than the references and the warnings? (asked to the product owner, 2026-12-12)
-
 ## Related Information
 
 ### Notes
@@ -102,9 +98,11 @@ High
 - Sequence diagram: TXT 8271c906-b305-45b9-b7a2-2447efb8f8d5 (Sequence Diagrams of the SpecVwr Use Cases).
 - Goal: GOL b81c9c0c-8f80-4265-b117-971533c5abb0.
 - Requirements: REQ 7a88b78e-a8f4-401a-bde3-1b4413540f61, REQ 21b5b56d-04bb-4a39-b468-e4cb5933cd02, REQ c8844346-90d4-4dd7-a1bb-ee6b0c509b73, REQ 472493f8-07c9-43b9-8dba-c187a2362bf1, REQ 80be3836-6781-4659-b3c1-d66bb3f51cad, REQ 840cc1d4-081c-48ed-92a7-0e1a77a441a8, REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937, REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994.
+- 2026-12-12 (review of PR #1 by the product owner, answer 5): in the first version, SpecVwr helps to find contradictions only with the references (step 6) and the warnings (extensions 6a and 7a); the business analyst compares the artifacts (step 7).
 - 2026-12-12 (QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 1.0050 and 1.0070, client): the business analyst refreshes with a key and finds the new artifacts with the filter for new and changed rows, a date filter or by name; the filter "only rows with warnings" when something seems amiss; a row of an "unsupported type" counts as a warning.
 - Source: QA 850d1d09-40af-480b-b716-33295a157159, 0.0011, 0.0050 (client).
 
 ### Assumptions
 
 - The business analyst changes the artifacts with the SpecMgr MCP server, not with SpecVwr.
+- SpecVwr does not find contradictions itself; the business analyst finds them.
