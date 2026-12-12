@@ -4,7 +4,7 @@ created: '2026-11-30T20:10:13.773+01:00'
 id: 88392659-e2a7-4aff-9071-ebc40d7dbafb
 status: draft
 type: uc
-updated: '2026-12-12T21:04:49.512+01:00'
+updated: '2026-12-12T21:22:41.357+01:00'
 version: 1.0.0
 ---
 
@@ -131,6 +131,7 @@ First page within 20 seconds, each next page within 7 seconds.
 
 ### Notes
 
+- Sequence diagram: TXT 8271c906-b305-45b9-b7a2-2447efb8f8d5 (Sequence Diagrams of the SpecVwr Use Cases).
 - Requirements: REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd, REQ f37bc57a-0585-42ef-aab2-69d1e418fb58, REQ 316a93c5-4a82-4ebf-8937-36d731c36924, REQ a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e, REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f, REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3, REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0, REQ e5afbfa8-8c8b-4a58-a047-e17275703744, REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd, REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9, REQ c61eb452-905b-4133-87f2-ce2aca714e52, REQ a01a22dc-2a00-4301-b8ce-287302ffc76a, REQ f01dad12-61b1-4ffd-a50f-c6f511188409, REQ fba74ea5-eef9-402d-a90c-8f6be85a1e90.
 - 2026-12-12 (QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 3.0020 and 5.0010, client): the user opens SpecVwr with a command; an empty docs folder shows an empty table with a note, not an error (extension 3e).
 - 2026-12-07 (review of PR #1): problems with the whole setup are errors (REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd); a doc of an unknown type gets a row marked "unsupported type" (REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9).
