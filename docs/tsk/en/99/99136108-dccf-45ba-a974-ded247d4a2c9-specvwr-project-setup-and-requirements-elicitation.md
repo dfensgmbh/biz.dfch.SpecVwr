@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-12T22:26:33.218+01:00'
+updated: '2026-12-12T22:31:31.101+01:00'
 version: 1.0.0
 ---
 
@@ -62,6 +62,43 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-12 21:45:00.000Z - Handover: W50 published, report template, W51 draft
+
+- Weekly report 2026-W50 (TXT 42c04dbb-56e5-4275-af0e-ca6f405b75b5) is
+  published (commit 3101edb) with issue #10 for the product owner. The
+  report suggests that the product owner approves PR #1 now and that the
+  answers to the five questions go into a new pull request; the product
+  owner decides. The summary states the budget change neutrally (approved
+  changes, not an overrun).
+- Issue #3 (W49): the link to the TXT points to the new layout
+  (`docs/txt/en/60/...`).
+- The counts in the review text of PR #1 are corrected: 13 DEC, 4 GOL,
+  43 REQ, 2 RSK, 5 UC; 14 changed REQs, 10 new REQs.
+- New report template TXT 1711a38c-507d-471f-94be-2d97d58aa70d (task 20)
+  with the rules from Irene's reflection on W50: a source for every
+  statement; before publishing, a comparison with the open tasks in TSK
+  f7468942-1f7e-4f56-ae74-a143c498b8e3 and the open questions in the
+  interview guides; an entry each day; a checklist before publishing.
+- Draft of the weekly report 2026-W51 (TXT
+  f33003f1-3db4-4511-9ff6-5620922810a1), made from the template (commit
+  49f0432).
+- EFZ evidence journal: the HK of the review entry of 2026-12-12 (add
+  a1.6; the a1 table and two dates in the questionnaire) is changed by
+  Irene herself; do not edit the efz-validation-2027 files from a SpecVwr
+  session while an efz session works on them.
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. From 2026-12-14: add to the W51 draft each day; tick the checklist
+   before publishing.
+2. Wait for the product owner (PR #1, issue #10): the decision on PR #1
+   and the answers to the five questions; work them in (DEC f2633a37 and
+   REQ 31d2ae86 only after a yes).
+3. After the merge of PR #1: issue #4 on a topic branch from `dev` (the
+   product owner asked for this order).
+4. Issue #2: its links still point to the old flat layout; fix them when
+   Irene agrees.
 
 ### 2026-12-12 20:50:00.000Z - Handover: own review of PR #1, walkthrough carry-over, sequence diagrams
 
