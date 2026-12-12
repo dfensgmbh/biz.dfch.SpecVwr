@@ -1,0 +1,86 @@
+# AGENTS.md
+
+Instructions for AI coding agents working in this repository.
+
+## Git workflow
+
+- `dev` is the integration branch. Never commit or push directly to `dev`
+  (and never to `main`).
+- Do all work on a topic branch created from `dev`, for example
+  `feature/<topic>`, `fix/<topic>` or `docs/<topic>`.
+- Commit and push only when the user asks for it.
+- Changes reach `dev` and `main` only through a pull request.
+- A person other than the developer must approve each pull request.
+- Commit messages follow Conventional Commits
+  (<https://www.conventionalcommits.org/>). The scope is the specmgr feature
+  number, for example `feat(feat-001): add the artifact table`.
+- A change to the CI configuration, the `justfile`, the gate scripts or the
+  decisions (`docs/dec/`) needs the review of the code owner.
+- Do not add AI attribution to commit messages or pull requests: no
+  `Co-Authored-By` trailer for an AI tool, no "Generated with" line.
+- Install the pre-commit hooks once per clone (`.pre-commit-config.yaml`,
+  pre-commit 4.7.0): `uv tool install pre-commit==4.7.0`, then
+  `pre-commit install`. The commit-msg hook blocks a commit whose message
+  has a `Co-authored-by` trailer for Claude (any upper and lower case).
+  Never bypass the hooks with `git commit --no-verify`.
+- The CI workflow `.github/workflows/commit-messages.yml` runs the same
+  commit-msg hooks on every commit of a pull request and of each push to
+  `dev` and `main` (`scripts/check-commit-messages.sh`). Run it locally
+  with `scripts/check-commit-messages.sh origin/dev..HEAD` (on
+  `setup/specmgr`, add `--allow-known` until PR #1 is merged).
+
+The rules for pull requests, reviews and commit messages come from answer
+7.0010 in the stakeholder interview guide
+(QA 850d1d09-40af-480b-b716-33295a157159).
+
+A commit that belongs to no feature (setup, documentation, configuration)
+has no scope, for example `docs: add the task list` (decided by the
+maintainer, QA 0.0140).
+
+## Weekly report
+
+Every week, the project lead writes a progress report as a specmgr TXT
+document and creates a GitHub issue that links to the TXT and is assigned
+to the product owner (GitHub `dfch`) (QA 0.0100).
+
+## Project conventions
+
+- Write everything in the repository in English: code, comments,
+  documentation, specmgr documents and commit messages.
+- Manage requirements, decisions and tasks with the specmgr MCP server
+  (`.mcp.json`). Do not edit specmgr documents by hand when a specmgr tool
+  can do the change.
+- Record every AI contribution in the local AI usage log, a specmgr TXT
+  document in `docs/txt/` ("AI Usage in the SpecVwr Project"). The log is
+  ignored by git and must never be committed. Add new entries at the top of
+  its `## Updates` section: state what the AI did, what the user did or
+  decided, and which files or artifacts are affected.
+- Exception for the architecture model: it is a C4 model in the
+  Structurizr DSL with all seven viewpoints of Rozanski and Woods (REQ
+  37f868d0-a671-4a02-8316-0a46c52b3007). Its views are exported to SVG
+  with the Structurizr CLI, which runs locally in a container (directly
+  to SVG, or to C4-PlantUML and then with the local PlantUML). Never use
+  a Structurizr cloud service or another public server.
+- Make every other chart and diagram with PlantUML (for example the system
+  context, sequence diagrams, BPMN-like process models and Gantt charts).
+  Do not use other tools or formats (no Mermaid, no hand-made images).
+  Images in the repository are SVG only; never commit PNG or other raster
+  images. An agent may render a temporary PNG preview to check a diagram,
+  but only in a temporary folder outside the repository, and must delete
+  it afterwards.
+- Diagrams are PlantUML blocks (` ```plantuml `) in the specmgr documents.
+  Each block has a rendered SVG in `docs/img/`, made by
+  `scripts/render-diagrams.sh` and linked below the block. Whenever you add,
+  change or remove a PlantUML block, run `scripts/render-diagrams.sh` and
+  commit the SVG in the same commit. Never edit an SVG by hand.
+  `scripts/render-diagrams.sh --check` fails when an SVG is missing or out
+  of date. Rendering is local only (Java and `SPECMGR_PLANTUML_JAR`, see
+  biz.dfch.LlmOps feat-57); never send a diagram to a public PlantUML
+  server.
+
+## Where to continue
+
+Read the task list first: TSK 99136108-dccf-45ba-a974-ded247d4a2c9
+("SpecVwr Project Setup and Requirements Elicitation", `docs/tsk/`). Its
+newest update entry describes the current state, the open branch and pull
+request, and the next steps.

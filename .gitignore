@@ -155,3 +155,8 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# AI usage log (specmgr TXT), kept local only
+# old flat place and the sharded place of specmgr 0.39.0 (docs/txt/en/3b/),
+# matched by the UUID, so a new title (slug) does not un-ignore it
+docs/txt/**/*3b1b136f-b508-4eac-814e-87f7a7f25397*
