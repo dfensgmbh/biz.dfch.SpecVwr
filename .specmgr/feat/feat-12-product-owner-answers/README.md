@@ -4,7 +4,7 @@ created: '2026-12-13T00:02:02.767+01:00'
 id: feat-12-product-owner-answers
 status: planning
 type: feat
-updated: '2026-12-13T00:34:52.691+01:00'
+updated: '2026-12-13T00:37:41.893+01:00'
 version: 1.0.0
 ---
 
@@ -76,13 +76,13 @@ The product owner approved PR #1 on 2026-12-12 and answered the five open questi
 
 #### Phase 120: Review
 
-- [ ] Task 120.100: Open the pull request and request the review of the product owner.
+- [x] Task 120.100: Open the pull request and request the review of the product owner.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-13**: The issue, the feature and the branch `feat-12-product-owner-answers` exist. The weekly workflow is in AGENTS.md (task 110.100, commit 518c14a). Answer 1 is in the docs (task 100.100, commit a812516). Answer 2 is in the docs (task 100.110, commit ad3b27a). Answer 3 is in the docs (task 100.120, commit 9b60760). Answer 4 is in the docs (task 100.130, commit 4598de5). Answer 5 is in the docs (task 100.140, commit a9d0710). The sequence diagrams are made again and rendered (task 100.150). Phases 100 and 110 are done. Next: the pull request to the product owner (task 120.100).
+**As of 2026-12-13**: The issue, the feature and the branch `feat-12-product-owner-answers` exist. The weekly workflow is in AGENTS.md (task 110.100, commit 518c14a). Answer 1 is in the docs (task 100.100, commit a812516). Answer 2 is in the docs (task 100.110, commit ad3b27a). Answer 3 is in the docs (task 100.120, commit 9b60760). Answer 4 is in the docs (task 100.130, commit 4598de5). Answer 5 is in the docs (task 100.140, commit a9d0710). The sequence diagrams are made again and rendered (task 100.150). Phases 100 and 110 are done. PR #13 is open with the product owner as reviewer (task 120.100). Next: the review of the product owner (ACC-005).
 
 ### Updates
 
@@ -135,4 +135,6 @@ Irene decided that each weekly report gets a GitHub issue and a feature with a b
 ### Related PRs / Commits
 
 - GitHub issue #12
+- PR #13: https://github.com/dfensgmbh/biz.dfch.SpecVwr/pull/13
+- Commits 518c14a, a812516, ad3b27a, 9b60760, 4598de5, a9d0710, bada37b
 - Review of PR #1: https://github.com/dfensgmbh/biz.dfch.SpecVwr/pull/1#pullrequestreview-6315793352
