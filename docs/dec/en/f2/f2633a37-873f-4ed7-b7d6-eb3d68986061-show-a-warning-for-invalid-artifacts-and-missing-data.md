@@ -4,7 +4,7 @@ created: '2026-11-30T20:01:58.310+01:00'
 id: f2633a37-873f-4ed7-b7d6-eb3d68986061
 status: accepted
 type: dec
-updated: '2026-12-09T08:31:29.739+01:00'
+updated: '2026-12-13T00:19:06.572+01:00'
 version: 1.0.0
 ---
 
@@ -33,15 +33,18 @@ reference points to a missing doc, or data is missing. It does not show an
 error for these cases. Problems with the whole setup are errors, because
 SpecVwr cannot show anything useful then: the docs folder is not found,
 the `.env` file cannot be read, or the format `version` of the docs is
-unknown. A filter shows only the rows with warnings, and SpecVwr shows the
+unknown. Each warning and each error also has its own Unicode symbol, so
+that it is clear without colour: ⚠ for a warning, ✖ for an error. A
+filter shows only the rows with warnings, and SpecVwr shows the
 number of warnings, so that the business analyst finds contradictions
 quickly (QA 850d1d09-40af-480b-b716-33295a157159, 0.0050).
 
 ### Consequences
 
 - An invalid doc does not stop SpecVwr from showing the other docs.
-- The warning must also be visible without colour, because keyboard-only
-  use is required and not all terminals show colour (QA 4.0030).
+- The warning and the error are also visible without colour, through
+  their symbol (⚠, ✖), because keyboard-only use is required and not all
+  terminals show colour (QA 4.0030).
 - If SpecVwr reads the docs through SpecMgr and SpecMgr gives an error,
   SpecVwr shows that error (QA 5.0020).
 
@@ -76,6 +79,7 @@ The specmgr maintainer (architect).
 ## Source
 
 QA 850d1d09-40af-480b-b716-33295a157159 (5.0010, 5.0011, 5.0020, 5.0030, 9.0010, 9.0011).
+Review of PR #1 by the product owner, 2026-12-12 (answer 1: the symbols).
 
 ## Pros and Cons
 
@@ -95,6 +99,13 @@ Pro: none. Con: an incomplete view can cause wrong decisions.
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-12 23:18:44.000Z - Own symbols for warnings and errors
+
+Changed after the answer of the product owner in the review of PR #1
+(2026-12-12, answer 1): each warning and each error has its own Unicode
+symbol (⚠ for a warning, ✖ for an error), so that it is clear without
+colour (feat-12-product-owner-answers).
 
 ### 2026-12-07 10:30:00.000Z - Errors for setup problems, warning filter
 

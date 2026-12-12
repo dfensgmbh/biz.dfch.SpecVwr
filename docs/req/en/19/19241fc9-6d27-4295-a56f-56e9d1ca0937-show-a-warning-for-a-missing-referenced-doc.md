@@ -4,13 +4,13 @@ created: '2026-11-30T20:09:56.395+01:00'
 id: 19241fc9-6d27-4295-a56f-56e9d1ca0937
 status: draft
 type: req
-updated: '2026-12-12T21:02:55.237+01:00'
+updated: '2026-12-13T00:19:07.183+01:00'
 version: 1.0.0
 ---
 
 # Show a Warning for a Missing Referenced Doc
 
-When a reference points to a doc that does not exist, SpecVwr MUST show a warning in the warning column that names the missing reference, MUST mark the cell of the reference, and MUST make the warning clear with colour and with a symbol.
+When a reference points to a doc that does not exist, SpecVwr MUST show a warning in the warning column that names the missing reference, MUST mark the cell of the reference, and MUST make the warning clear with colour and with the symbol ⚠ (DEC f2633a37-873f-4ed7-b7d6-eb3d68986061).
 
 ## Description
 
@@ -40,7 +40,7 @@ SRS
 
 ## Source
 
-QA 850d1d09-40af-480b-b716-33295a157159, 5.0010 and 9.0010 (maintainer), 5.0011 and 9.0011 (client)
+QA 850d1d09-40af-480b-b716-33295a157159, 5.0010 and 9.0010 (maintainer), 5.0011 and 9.0011 (client); the symbol ⚠ from the review of PR #1 by the product owner, 2026-12-12 (answer 1)
 
 ## Related Artifacts
 

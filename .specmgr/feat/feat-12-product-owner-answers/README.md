@@ -4,7 +4,7 @@ created: '2026-12-13T00:02:02.767+01:00'
 id: feat-12-product-owner-answers
 status: planning
 type: feat
-updated: '2026-12-13T00:02:37.429+01:00'
+updated: '2026-12-13T00:19:24.064+01:00'
 version: 1.0.0
 ---
 
@@ -38,6 +38,7 @@ The product owner approved PR #1 on 2026-12-12 and answered the five open questi
 #### Included
 
 - DEC f2633a37, REQ 31d2ae86, REQ 0890636c, UC 88392659, UC 54fc7288, UC abfa2eb2.
+- REQ e5afbfa8 and REQ 19241fc9: they name the symbol ⚠, so that they match DEC f2633a37 (decided by Irene on 2026-12-13; the product owner named only the DEC and REQ 31d2ae86).
 - The sequence diagrams in TXT 8271c906 and their SVGs.
 - The weekly workflow in AGENTS.md.
 
@@ -60,7 +61,7 @@ The product owner approved PR #1 on 2026-12-12 and answered the five open questi
 
 #### Phase 100: Answers of the Product Owner
 
-- [ ] Task 100.100: Answer 1: change DEC f2633a37 and REQ 31d2ae86 (own Unicode symbol for warnings and errors).
+- [x] Task 100.100: Answer 1: change DEC f2633a37 and REQ 31d2ae86 (own Unicode symbol for warnings and errors); also name ⚠ in REQ e5afbfa8 and REQ 19241fc9.
 - [ ] Task 100.110: Answer 2: change UC 88392659 (previous page, "page n of m", number of docs).
 - [ ] Task 100.120: Answer 3: change REQ 0890636c ("the same position").
 - [ ] Task 100.130: Answer 4: change UC 54fc7288 (search in the column values only, sort by one column).
@@ -79,11 +80,15 @@ The product owner approved PR #1 on 2026-12-12 and answered the five open questi
 
 ### Current Status
 
-**As of 2026-12-13**: The issue, the feature and the branch `feat-12-product-owner-answers` exist. The weekly workflow is in AGENTS.md (task 110.100, not committed yet). Next: answer 1 (task 100.100).
+**As of 2026-12-13**: The issue, the feature and the branch `feat-12-product-owner-answers` exist. The weekly workflow is in AGENTS.md (task 110.100, commit 518c14a). Answer 1 is in the docs (task 100.100). Next: answer 2 (task 100.110).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-12 23:18:44.000Z - Answer 1: symbols for warnings and errors
+
+DEC f2633a37 (decision outcome, consequence, source, update entry) and REQ 31d2ae86 (statement, description, source) have the symbols ⚠ for a warning and ✖ for an error. REQ e5afbfa8 and REQ 19241fc9 name ⚠ in the statement and the review in the source. The DEC is in `docs/dec/` and needs the review of the code owner (AGENTS.md).
 
 #### 2026-12-12 23:02:02.767Z - Created
 
@@ -92,6 +97,10 @@ Created from GitHub issue #12 after the review of the product owner of PR #1 (20
 ### Decisions Made
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-12 23:18:44.000Z - The symbol ⚠ also in the two warning REQs
+
+Irene decided to name the symbol ⚠ also in REQ e5afbfa8 and REQ 19241fc9, so that all warning REQs match DEC f2633a37. The product owner named only the DEC and REQ 31d2ae86; the pull request description says this.
 
 #### 2026-12-12 23:02:02.767Z - One issue, one feature and one pull request each week
 
