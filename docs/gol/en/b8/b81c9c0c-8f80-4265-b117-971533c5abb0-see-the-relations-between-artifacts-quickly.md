@@ -4,7 +4,7 @@ created: '2026-11-30T20:08:29.263+01:00'
 id: b81c9c0c-8f80-4265-b117-971533c5abb0
 status: draft
 type: gol
-updated: '2026-12-11T17:04:34.855+01:00'
+updated: '2026-12-13T00:24:00.754+01:00'
 version: 1.0.0
 ---
 
@@ -53,7 +53,7 @@ QA 850d1d09-40af-480b-b716-33295a157159, 0.0011, 0.0021 and 0.0050 (client)
 - REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994: Follow a Reference to the Referenced Doc
 - REQ d3310bd9-8c77-48d1-9073-6b05127dfb62: Show the Docs That Refer to a Doc
 - REQ 316a93c5-4a82-4ebf-8937-36d731c36924: Show the First Page Within 20 Seconds
-- REQ a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e: Show Each Next Page Within 7 Seconds
+- REQ a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e: Show Each Next and Previous Page Within 7 Seconds
 
 ### Decisions
 

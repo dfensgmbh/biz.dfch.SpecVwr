@@ -4,13 +4,13 @@ created: '2026-11-30T20:09:55.744+01:00'
 id: a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e
 status: draft
 type: req
-updated: '2026-12-10T07:45:00.000+01:00'
+updated: '2026-12-13T00:23:55.464+01:00'
 version: 1.0.0
 ---
 
-# Show Each Next Page Within 7 Seconds
+# Show Each Next and Previous Page Within 7 Seconds
 
-SpecVwr MUST show each next page of the table within 7 seconds.
+SpecVwr MUST show each next page and each previous page of the table within 7 seconds.
 
 ## Description
 
@@ -35,7 +35,7 @@ SRS
 
 ## Source
 
-QA 850d1d09-40af-480b-b716-33295a157159, 2.0030 (maintainer)
+QA 850d1d09-40af-480b-b716-33295a157159, 2.0030 (maintainer); the previous page decided by Irene (project lead), 2026-12-13, after answer 2 of the product owner in the review of PR #1
 
 ## Related Artifacts
 
