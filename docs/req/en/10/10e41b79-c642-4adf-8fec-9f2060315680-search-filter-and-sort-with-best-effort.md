@@ -4,11 +4,11 @@ created: '2026-11-30T20:09:55.843+01:00'
 id: 10e41b79-c642-4adf-8fec-9f2060315680
 status: draft
 type: req
-updated: '2026-12-10T07:45:00.000+01:00'
+updated: '2026-12-12T20:39:31.415+01:00'
 version: 1.0.0
 ---
 
-# Search, Filter and Sort With Best Effort
+# Show the Result of a Search, Filter or Sort Within 7 Seconds
 
 SpecVwr MUST show the first page of the result of a search, a filter or a sort over all docs within 7 seconds.
 
@@ -61,3 +61,7 @@ QA 850d1d09-40af-480b-b716-33295a157159, 2.0030 (maintainer)
 product owner, because all requirements stay MUST (QA 0.0062). The
 statement now has a measurable limit: 7 seconds, the limit for a next
 page.
+
+2026-12-12: title changed from "Search, Filter and Sort With Best Effort"
+to match the statement (a fixed limit, not best effort), in the review of
+PR #1 by the developer.

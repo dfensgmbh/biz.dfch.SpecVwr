@@ -4,7 +4,7 @@ created: '2026-11-30T20:09:55.641+01:00'
 id: 316a93c5-4a82-4ebf-8937-36d731c36924
 status: draft
 type: req
-updated: '2026-12-11T12:33:15.513+01:00'
+updated: '2026-12-12T20:39:27.671+01:00'
 version: 1.0.0
 ---
 
@@ -50,5 +50,5 @@ QA 850d1d09-40af-480b-b716-33295a157159, 2.0020 (client), 2.0030 (maintainer)
 
 ## Notes
 
-Open, needed to make the limit measurable: the reference repository for
-the test (number of docs and references) and the reference computer.
+Open, needed to make the limit measurable: the reference computer. The
+reference set is decided (see the Description).
