@@ -4,7 +4,7 @@ created: '2026-11-30T20:10:43.475+01:00'
 id: 54fc7288-f870-4b0d-93dc-a4c200f35429
 status: draft
 type: uc
-updated: '2026-11-30T20:10:43.475+01:00'
+updated: '2026-12-12T21:04:42.227+01:00'
 version: 1.0.0
 ---
 
@@ -54,7 +54,7 @@ Top
 
 ### Performance Target
 
-Best effort within 20 seconds for the first page and 7 seconds for each next page.
+First page of the result within 7 seconds, each next page within 7 seconds (REQ 10e41b79-c642-4adf-8fec-9f2060315680, REQ a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e).
 
 ### Channels to Primary Actor
 
@@ -67,11 +67,11 @@ Best effort within 20 seconds for the first page and 7 seconds for each next pag
 
 ## Main Success Scenario
 
-1. The user sets a filter on a column.
+1. The user sets a filter on a column: select values from a list, "contains a text", or a date range.
 2. SpecVwr shows the first page of the docs that match the filter.
 3. The user sets a filter on a second column.
 4. SpecVwr shows the first page of the docs that match both filters.
-5. The user searches for a text in one column.
+5. The user searches for a text, or a part of a word, in all columns or in one column; upper and lower case do not matter.
 6. SpecVwr shows the matching docs and highlights the hits.
 7. The user sorts the table by a column.
 8. SpecVwr shows the first page in the new order.
@@ -85,14 +85,15 @@ Best effort within 20 seconds for the first page and 7 seconds for each next pag
 
 ## Open Issues
 
-- Does the search look in the body of a doc too, or only in the column values?
-- Is a sort by more than one column necessary?
+- Does the search look in the body of a doc too, or only in the column values? (asked to the product owner in PR #1, 2026-12-12)
+- Is a sort by more than one column necessary? (asked to the product owner in PR #1, 2026-12-12)
 
 ## Related Information
 
 ### Notes
 
 - Requirements: REQ 472493f8-07c9-43b9-8dba-c187a2362bf1, REQ 80be3836-6781-4659-b3c1-d66bb3f51cad, REQ 15c537b0-6922-4690-9eb8-0af7ce4b037c, REQ 10e41b79-c642-4adf-8fec-9f2060315680, REQ 9cd9aa50-cce0-443a-9399-2fbb57b739f7.
+- 2026-12-12 (QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 1.0020, client): the use case matches how the client looks for a doc; search in all columns or in one column, part of a word, ignores upper and lower case; filter kinds: select values from a list, "contains a text", date range.
 - Source: QA 850d1d09-40af-480b-b716-33295a157159, 0.0020, 1.0020, 1.0070, 2.0030.
 
 ### Assumptions

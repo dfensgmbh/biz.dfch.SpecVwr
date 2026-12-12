@@ -4,7 +4,7 @@ created: '2026-12-08T11:22:43.017+01:00'
 id: 47ab37a7-dc8b-4fb9-9955-221695c08f2b
 status: draft
 type: req
-updated: '2026-12-11T12:33:09.753+01:00'
+updated: '2026-12-12T21:03:12.771+01:00'
 version: 1.0.0
 ---
 
@@ -53,4 +53,6 @@ QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0060 (CISO, 2026-12-08; clarified by 
 
 ## Notes
 
-Open: which of the two is switched on by default, and how the user sets the log server (for example the standard OTel environment variables). To be decided in the concept (task 19 of TSK f7468942-1f7e-4f56-ae74-a143c498b8e3); the BA is asked in the walkthrough (QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 6.0020).
+Open: how the user sets the log server (for example the standard OTel environment variables). To be decided in the concept (task 19 of TSK f7468942-1f7e-4f56-ae74-a143c498b8e3).
+
+2026-12-12: the default is decided (product owner, 2026-12-11, QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 6.0020; see the Description); removed from the open points.

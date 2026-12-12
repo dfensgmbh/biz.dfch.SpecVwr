@@ -4,18 +4,20 @@ created: '2026-11-30T20:09:56.288+01:00'
 id: e5afbfa8-8c8b-4a58-a047-e17275703744
 status: draft
 type: req
-updated: '2026-12-10T07:45:00.000+01:00'
+updated: '2026-12-12T21:02:55.402+01:00'
 version: 1.0.0
 ---
 
 # Show a Warning for an Invalid Doc
 
-When a doc is not valid, SpecVwr MUST show a warning that is highlighted in colour and MUST continue to show the other docs.
+When a doc is not valid, SpecVwr MUST show a warning in the warning column that says what the problem is, MUST mark the cell with the problem, MUST make the warning clear with colour and with a symbol, and MUST continue to show the other docs.
 
 ## Description
 
-An invalid doc must not block the view. The warning must also be clear
-without colour.
+An invalid doc must not block the view. The warning is in the warning
+column of the row, and the cell with the problem is marked. The warning
+is also clear without colour, because not all terminals show colour (QA
+a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 5.0010, client).
 
 ## Characteristics
 

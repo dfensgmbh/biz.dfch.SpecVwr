@@ -4,7 +4,7 @@ created: '2026-12-07T13:37:24.366+01:00'
 id: 76b86c66-157a-49ef-be04-1c20d3cdb1d9
 status: draft
 type: req
-updated: '2026-12-10T07:45:00.000+01:00'
+updated: '2026-12-12T21:03:12.312+01:00'
 version: 1.0.0
 ---
 
@@ -15,6 +15,8 @@ When SpecVwr finds a doc of a type that it does not support, it MUST show the do
 ## Description
 
 A new SpecMgr type is then visible before the next SpecVwr release, and the view stays complete (DEC d3449452-ae91-4f67-b9c8-821a92985add, DEC f2633a37-873f-4ed7-b7d6-eb3d68986061). This does not apply to ADR, FEAT and SYSRS, which SpecVwr does not show on purpose.
+
+A row of an "unsupported type" counts as a warning, in the filter "only rows with warnings" and in the number of warnings (REQ 840cc1d4-081c-48ed-92a7-0e1a77a441a8; QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 1.0050, client).
 
 ## Characteristics
 

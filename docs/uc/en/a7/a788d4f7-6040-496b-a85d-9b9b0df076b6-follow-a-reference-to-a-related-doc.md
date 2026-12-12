@@ -4,7 +4,7 @@ created: '2026-11-30T20:10:44.188+01:00'
 id: a788d4f7-6040-496b-a85d-9b9b0df076b6
 status: draft
 type: uc
-updated: '2026-12-07T14:41:13.742+01:00'
+updated: '2026-12-12T21:04:15.988+01:00'
 version: 1.0.0
 ---
 
@@ -72,6 +72,12 @@ Top
 
 ## Extensions
 
+### Extension 1a. The user knows only one doc and looks for the docs that refer to it
+
+1. The user selects the incoming references cell (←) of the row of the doc in the table.
+2. SpecVwr shows the docs that refer to this doc.
+3. The user selects one of them. Continue with step 2.
+
 ### Extension 2a. The referenced doc does not exist
 
 1. SpecVwr shows a warning, highlighted in colour, with the reference that it could not find.
@@ -82,15 +88,21 @@ Top
 1. The reference cell shows a neutral marker, for example "FEAT - not shown", not a warning. SpecVwr does not open the referenced doc.
 2. The use case ends.
 
+### Extension 5a. The user goes straight back to the table
+
+1. SpecVwr shows the table.
+2. The use case ends.
+
 ## Open Issues
 
-- How far back can the user go (a history of the navigation)?
+- Which key takes the user straight back to the table (REQ 068f7348-209a-469c-a024-8f6a97aa33df)?
 
 ## Related Information
 
 ### Notes
 
-- Requirements: REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994, REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937, REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3, REQ d3310bd9-8c77-48d1-9073-6b05127dfb62, REQ 8cc825b6-57c1-4282-9f0b-fc2d6f46982f.
+- Requirements: REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994, REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937, REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3, REQ d3310bd9-8c77-48d1-9073-6b05127dfb62, REQ 8cc825b6-57c1-4282-9f0b-fc2d6f46982f, REQ dc61158b-38ce-4236-8be3-4a4e5613fe38, REQ 068f7348-209a-469c-a024-8f6a97aa33df.
+- 2026-12-12 (QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 1.0040, client): the user goes back step by step along the trail of opened docs, up to the table (REQ dc61158b-38ce-4236-8be3-4a4e5613fe38), or straight back to the table (REQ 068f7348-209a-469c-a024-8f6a97aa33df, extension 5a).
 - 2026-12-07 (review of PR #1): a reference to an ADR, a FEAT or a SYSRS shows a neutral marker, not a warning (REQ 8cc825b6-57c1-4282-9f0b-fc2d6f46982f).
 - 2026-12-06 (QA 1.0010, 1.0080): a reference is a structured reference or the UUID of another doc in the free text; SpecVwr also shows the incoming references (MUST).
 - Source: QA 850d1d09-40af-480b-b716-33295a157159, 0.0020, 0.0021, 1.0070, 5.0010, 5.0011.

@@ -4,7 +4,7 @@ created: '2026-11-30T20:08:29.170+01:00'
 id: 7ce2584e-06f3-48de-8d7e-100c04963d54
 status: draft
 type: gol
-updated: '2026-12-05T14:01:15.026+01:00'
+updated: '2026-12-12T21:03:12.162+01:00'
 version: 1.0.0
 ---
 
@@ -50,7 +50,7 @@ QA 850d1d09-40af-480b-b716-33295a157159, 0.0020 and 1.0070 (maintainer)
 
 ### Requirements
 
-- REQ 80be3836-6781-4659-b3c1-d66bb3f51cad: Search in a Column and Highlight the Hits
+- REQ 80be3836-6781-4659-b3c1-d66bb3f51cad: Search in the Columns and Highlight the Hits
 - REQ 472493f8-07c9-43b9-8dba-c187a2362bf1: Filter the Table on More Than One Column
 - REQ 15c537b0-6922-4690-9eb8-0af7ce4b037c: Sort the Table by a Column
 - REQ 58c1fdb8-871a-4bd7-99d3-13e95d29474a: Show the Content of a Doc

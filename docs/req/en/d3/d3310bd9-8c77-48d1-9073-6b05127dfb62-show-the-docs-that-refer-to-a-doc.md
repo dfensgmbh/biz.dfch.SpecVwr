@@ -4,13 +4,13 @@ created: '2026-11-30T22:00:24.000+01:00'
 id: d3310bd9-8c77-48d1-9073-6b05127dfb62
 status: draft
 type: req
-updated: '2026-12-10T07:45:00.000+01:00'
+updated: '2026-12-12T21:04:05.423+01:00'
 version: 1.0.0
 ---
 
 # Show the Docs That Refer to a Doc
 
-For a selected doc, SpecVwr MUST show the docs that refer to it (incoming references), and the user MUST be able to open each of them.
+For each doc, SpecVwr MUST show in the table the docs that refer to it (incoming references), and the user MUST be able to open each of them.
 
 ## Description
 
@@ -68,3 +68,9 @@ the first version (review of the project charter TXT
 d7a57676-d5e3-48f2-88ba-c8673ad181af). 2026-12-06: the maintainer
 confirmed it; the incoming references are part of the acceptance criteria
 (QA 850d1d09-40af-480b-b716-33295a157159, 1.0080).
+
+2026-12-12: the incoming references are shown only in the table (the
+references cell of the row, REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd);
+the open doc does not need to show them. The user uses them when they
+know only one doc and search from there through the references (QA
+a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 1.0040, client).
