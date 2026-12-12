@@ -1,0 +1,103 @@
+---
+classification: null
+created: '2026-12-13T00:02:02.767+01:00'
+id: feat-12-product-owner-answers
+status: planning
+type: feat
+updated: '2026-12-13T00:02:37.429+01:00'
+version: 1.0.0
+---
+
+# Feature: Answers of the Product Owner to the Five Questions of PR #1
+
+## Plan
+
+### Overview
+
+The product owner approved PR #1 on 2026-12-12 and answered the five open questions in the review (https://github.com/dfensgmbh/biz.dfch.SpecVwr/pull/1#pullrequestreview-6315793352). This feature works the answers into the DEC, REQ and UC docs. It also adds to AGENTS.md the weekly workflow that Irene decided on 2026-12-12 and 2026-12-13: one GitHub issue, one feature and one pull request for each weekly report. GitHub issue #12.
+
+### Requirements
+
+- REQ-001: DEC f2633a37-873f-4ed7-b7d6-eb3d68986061 and REQ 31d2ae86 say that each warning and error has its own Unicode symbol (⚠ for a warning, ✖ for an error), so that they are clear without colour (answer 1).
+- REQ-002: UC 88392659 has the previous page, the page number with the number of pages ("page 3 of 12") and the number of docs in the table, also after a search or a filter ("42 of 1,250 docs") (answer 2).
+- REQ-003: REQ 0890636c defines "the same position" as the same page and the same selected row, with the search, the filters and the sort unchanged (answer 3).
+- REQ-004: UC 54fc7288 says that the search looks only in the column values, not in the body of a doc (first version), and that the user sorts by one column only (answer 4).
+- REQ-005: UC abfa2eb2 says that in the first version SpecVwr helps to find contradictions only with the references and the warnings (answer 5).
+- REQ-006: AGENTS.md has the weekly workflow: for each weekly report, a GitHub issue and a feature (feat-NNN-slug, NNN is the issue number) with a branch of the same name; all changes of the week go on that branch; the product owner reviews one pull request each week, together with the report. The issue and the feature for the next weekly report are opened as soon as the current report is committed. The feature plan is the source of truth, not the issue.
+
+### Acceptance Criteria
+
+- [ ] ACC-001: Each of the five answers is in the affected docs, with the review of the product owner as the source.
+- [ ] ACC-002: The sequence diagrams of the changed UCs (TXT 8271c906-b305-45b9-b7a2-2447efb8f8d5) match the UCs, and `scripts/render-diagrams.sh --check` passes.
+- [ ] ACC-003: `specmgr lint` reports no failure for the changed docs.
+- [ ] ACC-004: AGENTS.md has the weekly workflow (REQ-006) with its source.
+- [ ] ACC-005: The product owner approves the pull request of this feature.
+
+### Scope
+
+#### Included
+
+- DEC f2633a37, REQ 31d2ae86, REQ 0890636c, UC 88392659, UC 54fc7288, UC abfa2eb2.
+- The sequence diagrams in TXT 8271c906 and their SVGs.
+- The weekly workflow in AGENTS.md.
+
+#### Explicitly Out Of Scope
+
+- Other changes to the requirements.
+- The planning of the team sessions in P1 (tasks 7, 17, 20 and 21 of the project plan); the product owner said OK, the planning is separate work.
+
+### Dependencies
+
+#### Depends On
+
+- PR #1 merged into `dev` (done).
+
+### Related Decisions
+
+- DEC f2633a37 (warnings for invalid artifacts and missing data).
+
+### Task List
+
+#### Phase 100: Answers of the Product Owner
+
+- [ ] Task 100.100: Answer 1: change DEC f2633a37 and REQ 31d2ae86 (own Unicode symbol for warnings and errors).
+- [ ] Task 100.110: Answer 2: change UC 88392659 (previous page, "page n of m", number of docs).
+- [ ] Task 100.120: Answer 3: change REQ 0890636c ("the same position").
+- [ ] Task 100.130: Answer 4: change UC 54fc7288 (search in the column values only, sort by one column).
+- [ ] Task 100.140: Answer 5: change UC abfa2eb2 (contradictions only with references and warnings).
+- [ ] Task 100.150: Make the sequence skeletons of the changed UCs again, update TXT 8271c906 and run `scripts/render-diagrams.sh`.
+
+#### Phase 110: Weekly Workflow
+
+- [x] Task 110.100: Add the weekly workflow (REQ-006) to AGENTS.md.
+
+#### Phase 120: Review
+
+- [ ] Task 120.100: Open the pull request and request the review of the product owner.
+
+## Progress
+
+### Current Status
+
+**As of 2026-12-13**: The issue, the feature and the branch `feat-12-product-owner-answers` exist. The weekly workflow is in AGENTS.md (task 110.100, not committed yet). Next: answer 1 (task 100.100).
+
+### Updates
+
+<!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-12 23:02:02.767Z - Created
+
+Created from GitHub issue #12 after the review of the product owner of PR #1 (2026-12-12).
+
+### Decisions Made
+
+<!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-12 23:02:02.767Z - One issue, one feature and one pull request each week
+
+Irene decided that each weekly report gets a GitHub issue and a feature with a branch of the same name; all changes of the week go on that branch, so that the product owner reviews one pull request each week together with the report. The issue and the feature for the next report are opened as soon as the current report is committed. The feature plan is the source of truth, not the issue.
+
+### Related PRs / Commits
+
+- GitHub issue #12
+- Review of PR #1: https://github.com/dfensgmbh/biz.dfch.SpecVwr/pull/1#pullrequestreview-6315793352

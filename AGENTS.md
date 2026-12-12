@@ -6,8 +6,10 @@ Instructions for AI coding agents working in this repository.
 
 - `dev` is the integration branch. Never commit or push directly to `dev`
   (and never to `main`).
-- Do all work on a topic branch created from `dev`, for example
-  `feature/<topic>`, `fix/<topic>` or `docs/<topic>`.
+- Do all work on a topic branch created from `dev`. Work that belongs to a
+  specmgr feature goes on a branch with the name of the feature id
+  (`feat-<NNN>-<slug>`, see "Weekly report"). Other work uses, for example,
+  `fix/<topic>` or `docs/<topic>`.
 - Commit and push only when the user asks for it.
 - Changes reach `dev` and `main` only through a pull request.
 - A person other than the developer must approve each pull request.
@@ -41,6 +43,24 @@ maintainer, QA 0.0140).
 Every week, the project lead writes a progress report as a specmgr TXT
 document and creates a GitHub issue that links to the TXT and is assigned
 to the product owner (GitHub `dfch`) (QA 0.0100).
+
+Each week has one GitHub issue, one specmgr feature and one pull request
+(decided by Irene, the project lead, on 2026-12-12 and 2026-12-13; feature
+feat-12-product-owner-answers):
+
+- As soon as the report of a week is committed, open the GitHub issue for
+  the next weekly report. Then create the feature for it with the specmgr
+  tool `create_feat`. The feature id is `feat-<NNN>-<slug>`, where `<NNN>`
+  is the issue number (as in `feat-8-reference-doc-generator` for issue
+  #8). Then create a branch from `dev` with the name of the feature id.
+  Work on the next week starts directly on that branch.
+- All changes of the week go on that branch. Commits use the feature id
+  as the scope, for example `docs(feat-12): change the paging in the UC`.
+- At the end of the week, the report is committed on that branch, and the
+  product owner reviews one pull request together with the report.
+- The feature plan (`.specmgr/feat/<id>/README.md`) is the source of
+  truth for the scope and the state of the work. The issue only points to
+  the feature; do not keep the state in the issue.
 
 ## Project conventions
 
