@@ -4,7 +4,7 @@ created: '2026-11-30T19:47:24.854+01:00'
 id: f7468942-1f7e-4f56-ae74-a143c498b8e3
 status: draft
 type: tsk
-updated: '2026-12-11T17:16:12.390+01:00'
+updated: '2026-12-12T22:52:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -28,7 +28,7 @@ be normal project work, not extra scope. -->
 - [ ] Task 5 (P0; HK a1.3, h1.1): Draw the system context diagram with the interfaces to OpenCode, the SpecMgr docs and the file system; P0 version in TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d (2026-12-07), updated after the proof of concept and then reviewed with the maintainer (task 21 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9)
 - [x] Task 6 (P0; HK a1.4): Record the goal conflicts and their resolution (scope against deadline, diagram against table, languages) as DEC artifacts (DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9, DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b, DEC 47ea1248-18ba-4dc2-8bea-3ff50ca2addd, done 2026-12-07)
 - [ ] Task 7 (P1; HK g1.2): Develop personas for the business analyst, the architect and the tester in a team with the product owner (team member, see the Roles of the project charter)
-- [ ] Task 8 (P1; HK b4.1 to b4.4): Model the elicitation process of the business analysts (users) as-is and to-be with SpecVwr in BPMN, with triggers, results, roles, tools and outputs
+- [ ] Task 8 (P1; HK b4.1 to b4.4): Model the elicitation process of the business analysts (users) as-is and to-be with SpecVwr as UML activity diagrams in PlantUML (SVG), with triggers, results, roles as swimlanes, tools and outputs; give the diagrams to the client when she checks the as-is process
 - [x] Task 39 (P1; HK a1.2, b4.1, b4.2): Observe the client in a real SpecMgr session after an interview (shadowing) and record the observations (TXT 848751d0-747b-499b-be16-07df1f32af06, done 2026-12-09)
 - [ ] Task 40 (P1; HK a1.2, g2.5): Walk the client and the maintainer through a screen mockup with a time jump ("imagine it is June 2027 …") and record the answers
 - [x] Task 41 (P0; HK a1.7): Define the requirements management rules on the basis of the specmgr templates, record them as a DEC or SOP (the RFC 2119 keyword in the statement, for example MUST or SHOULD, decides whether a requirement is in the first version, the priority does not; QA 850d1d09-40af-480b-b716-33295a157159, 0.0063; since specmgr 0.39.0 the section Level holds the ISO 29148 kind SRS or StRS, not the keyword) and update the GOL, REQ and UC artifacts to match
@@ -68,6 +68,17 @@ be normal project work, not extra scope. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-12 21:52:00.000Z - Task 8: UML activity diagrams instead of BPMN
+
+The project lead decided that task 8 models the as-is and to-be process
+as UML activity diagrams in PlantUML instead of BPMN, like all other
+diagrams of the project (PlantUML and SVG, decided on 2026-12-05).
+PlantUML has no BPMN notation. Roles are swimlanes; tools and outputs are
+notes. The diagrams go to the client when she checks the as-is process.
+Agreed with the product owner on 2026-12-12. The project charter (TXT
+d7a57676-d5e3-48f2-88ba-c8673ad181af) is updated too: the text in Time
+and the label of T8 in the Gantt chart, with the SVG rendered again.
 
 ### 2026-12-11 16:20:00.000Z - Task 10 done: walkthrough with the client
 

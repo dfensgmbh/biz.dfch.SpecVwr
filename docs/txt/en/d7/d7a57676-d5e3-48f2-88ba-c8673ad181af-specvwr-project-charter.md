@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-10T07:34:02.957+01:00'
+updated: '2026-12-12T22:56:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -57,7 +57,7 @@ These conditions limit the solution; they are not goals.
 | Release 1.0.0 accepted (P3) | 2027-02-20 (fixed) |
 | Operation and support (P4) | 2027-02-22 to 2027-06-11 |
 
-P0 ends on 2026-12-18 only with the work that the concept needs: the CISO interview, the charter, the system context, the goal conflicts, the requirements management rules, the REQ and UC artifacts, their review and the process model (tasks 3, 4, 5, 6, 41, 9, 10 and 11). The personas, the BPMN model, the shadowing and the time jump (tasks 7, 8, 39 and 40) run in P1 together with the concept. Reason: twelve P0 tasks were open on 2026-11-30, several need appointments with other people, and the deadline has priority over the scope (DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9). The end of P0 on 2026-12-18 stays realistic because the project lead and the stakeholders have much time for the project in December 2026.
+P0 ends on 2026-12-18 only with the work that the concept needs: the CISO interview, the charter, the system context, the goal conflicts, the requirements management rules, the REQ and UC artifacts, their review and the process model (tasks 3, 4, 5, 6, 41, 9, 10 and 11). The personas, the process model as UML activity diagrams, the shadowing and the time jump (tasks 7, 8, 39 and 40) run in P1 together with the concept. Reason: twelve P0 tasks were open on 2026-11-30, several need appointments with other people, and the deadline has priority over the scope (DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9). The end of P0 on 2026-12-18 stays realistic because the project lead and the stakeholders have much time for the project in December 2026.
 
 P4 lasts until 2027-06-11 because the client needs SpecVwr in early June 2027 (QA 0.0061).
 
@@ -97,7 +97,7 @@ today is 2026-12-07 and is colored in Orange
 [T2 Research OpenCode plugin API] as [T2] starts 2026-11-22 and ends 2026-11-29
 [T2] is 100% completed
 [T7 Personas] as [T7] starts 2026-12-14 and ends 2027-01-01
-[T8 BPMN as-is and to-be] as [T8] starts 2026-12-14 and ends 2027-01-01
+[T8 Activity diagrams as-is and to-be] as [T8] starts 2026-12-14 and ends 2027-01-01
 [T39 Shadowing of the client] as [T39] starts 2026-12-14 and ends 2027-01-01
 [T40 Time jump with mockup] as [T40] starts 2026-12-14 and ends 2027-01-01
 [T12 Variants: reading the docs, TUI table] as [T12] starts 2026-12-14 and ends 2027-01-01
@@ -293,6 +293,10 @@ Escalation: when the deadline is at risk, the project lead informs the product o
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-12 21:56:00.000Z - Task 8 as UML activity diagrams
+
+Decided by Irene Hofstetter and agreed with the product owner on 2026-12-12: task 8 models the as-is and to-be process as UML activity diagrams in PlantUML instead of BPMN (PlantUML has no BPMN notation; all diagrams of the project are PlantUML and SVG). Time: the text and the label of T8 in the Gantt chart changed; the SVG is rendered again. Dates are unchanged.
 
 ### 2026-12-09 12:30:00.000Z - Full time in December
 
