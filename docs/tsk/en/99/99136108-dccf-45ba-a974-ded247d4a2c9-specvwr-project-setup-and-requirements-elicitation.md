@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-13T00:39:15.904+01:00'
+updated: '2026-12-13T00:49:02.328+01:00'
 version: 1.0.0
 ---
 
@@ -62,6 +62,38 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-13 00:00:00.000Z - Handover: PR #13 in review, W51 branch ready
+
+- PR #13 (feat-12-product-owner-answers, issue #12) has all five answers
+  of the product owner and the weekly workflow in AGENTS.md; reviewer:
+  product owner; DEC f2633a37 needs the review of the code owner. The
+  state is in the feature plan.
+- First weekly feature of the new workflow: issue #14 (assigned to the
+  product owner) and feat-14-weekly-report-2026-w51 (branch with the same
+  name, not pushed). The branch is based on
+  `feat-12-product-owner-answers` (decided by Irene, 2026-12-13), so that
+  it has the weekly workflow and no conflict in this task list; until PR
+  #13 is merged, the pull request of feat-14 also shows the commits of
+  feat-12. All changes of the week go on the feat-14 branch; the product
+  owner reviews one pull request with the report.
+- EFZ evidence journal: two new entries of 2026-12-13 (a6.5 weekly
+  workflow; g1.7, g1.8 answers of the product owner; reason,
+  alternatives and reflection of the second entry are "offen"); not
+  committed in efz-validation-2027.
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. From 2026-12-14: an entry each day in the W51 report (TXT
+   f33003f1-3db4-4511-9ff6-5620922810a1) on the feat-14 branch; also
+   link issue #14 in its header comment.
+2. Wait for the review of PR #13 and work it in (feat-14, task 110.100).
+   After the merge of PR #13, rebase feat-14 onto `dev`.
+3. Ask Irene for the reason, alternatives and reflection of the g1.7,
+   g1.8 journal entry; commit the journal when she asks.
+4. Issue #4, then issue #2 (links), on the feat-14 branch.
+5. When the W51 report is committed: the pull request of feat-14 and the
+   issue and feature for 2026-W52.
 
 ### 2026-12-12 23:50:00.000Z - Handover: answers of the product owner in PR #13, weekly workflow
 
