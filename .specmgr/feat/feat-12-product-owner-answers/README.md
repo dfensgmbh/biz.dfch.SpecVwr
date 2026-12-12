@@ -4,7 +4,7 @@ created: '2026-12-13T00:02:02.767+01:00'
 id: feat-12-product-owner-answers
 status: planning
 type: feat
-updated: '2026-12-13T00:25:28.984+01:00'
+updated: '2026-12-13T00:29:44.740+01:00'
 version: 1.0.0
 ---
 
@@ -39,6 +39,7 @@ The product owner approved PR #1 on 2026-12-12 and answered the five open questi
 
 - DEC f2633a37, REQ 31d2ae86, REQ 0890636c, UC 88392659, UC 54fc7288, UC abfa2eb2.
 - REQ e5afbfa8 and REQ 19241fc9: they name the symbol ⚠, so that they match DEC f2633a37 (decided by Irene on 2026-12-13; the product owner named only the DEC and REQ 31d2ae86).
+- REQ 80be3836 (search) and REQ 15c537b0 (sort), for answer 4.
 - REQ f37bc57a (previous page, page number), REQ a3ad3ca0 (previous page within 7 seconds) and the new REQ 303c5812-5deb-487f-8a98-6f8bbbab7694 (number of docs), for answer 2.
 - The sequence diagrams in TXT 8271c906 and their SVGs.
 - The weekly workflow in AGENTS.md.
@@ -65,7 +66,7 @@ The product owner approved PR #1 on 2026-12-12 and answered the five open questi
 - [x] Task 100.100: Answer 1: change DEC f2633a37 and REQ 31d2ae86 (own Unicode symbol for warnings and errors); also name ⚠ in REQ e5afbfa8 and REQ 19241fc9.
 - [x] Task 100.110: Answer 2: change UC 88392659 (previous page, "page n of m", number of docs); extend REQ f37bc57a and REQ a3ad3ca0; new REQ 303c5812 for the number of docs.
 - [x] Task 100.120: Answer 3: change REQ 0890636c ("the same position").
-- [ ] Task 100.130: Answer 4: change UC 54fc7288 (search in the column values only, sort by one column).
+- [x] Task 100.130: Answer 4: change UC 54fc7288 (search in the column values only, sort by one column); also REQ 80be3836 and REQ 15c537b0.
 - [ ] Task 100.140: Answer 5: change UC abfa2eb2 (contradictions only with references and warnings).
 - [ ] Task 100.150: Make the sequence skeletons of the changed UCs again, update TXT 8271c906 and run `scripts/render-diagrams.sh`.
 
@@ -81,11 +82,15 @@ The product owner approved PR #1 on 2026-12-12 and answered the five open questi
 
 ### Current Status
 
-**As of 2026-12-13**: The issue, the feature and the branch `feat-12-product-owner-answers` exist. The weekly workflow is in AGENTS.md (task 110.100, commit 518c14a). Answer 1 is in the docs (task 100.100, commit a812516). Answer 2 is in the docs (task 100.110, commit ad3b27a). Answer 3 is in the docs (task 100.120). Next: answer 4 (task 100.130).
+**As of 2026-12-13**: The issue, the feature and the branch `feat-12-product-owner-answers` exist. The weekly workflow is in AGENTS.md (task 110.100, commit 518c14a). Answer 1 is in the docs (task 100.100, commit a812516). Answer 2 is in the docs (task 100.110, commit ad3b27a). Answer 3 is in the docs (task 100.120, commit 9b60760). Answer 4 is in the docs (task 100.130). Next: answer 5 (task 100.140).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-12 23:29:31.000Z - Answer 4: search and sort
+
+UC 54fc7288: step 5 (search in the column values, not in the body), step 6 (number of docs, from answer 2), step 7 (one column), performance target with the previous page, note with the sources, REQ 303c5812 in the list of requirements; the section "Open Issues" is removed because both questions are answered (specmgr does not accept an empty section). REQ 80be3836 and REQ 15c537b0: statement, description, source; the open notes are replaced by the answers.
 
 #### 2026-12-12 23:27:00.000Z - Answer 3: the same position
 
