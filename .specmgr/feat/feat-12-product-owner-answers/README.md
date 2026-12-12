@@ -4,7 +4,7 @@ created: '2026-12-13T00:02:02.767+01:00'
 id: feat-12-product-owner-answers
 status: planning
 type: feat
-updated: '2026-12-13T00:24:12.914+01:00'
+updated: '2026-12-13T00:25:28.984+01:00'
 version: 1.0.0
 ---
 
@@ -64,7 +64,7 @@ The product owner approved PR #1 on 2026-12-12 and answered the five open questi
 
 - [x] Task 100.100: Answer 1: change DEC f2633a37 and REQ 31d2ae86 (own Unicode symbol for warnings and errors); also name ⚠ in REQ e5afbfa8 and REQ 19241fc9.
 - [x] Task 100.110: Answer 2: change UC 88392659 (previous page, "page n of m", number of docs); extend REQ f37bc57a and REQ a3ad3ca0; new REQ 303c5812 for the number of docs.
-- [ ] Task 100.120: Answer 3: change REQ 0890636c ("the same position").
+- [x] Task 100.120: Answer 3: change REQ 0890636c ("the same position").
 - [ ] Task 100.130: Answer 4: change UC 54fc7288 (search in the column values only, sort by one column).
 - [ ] Task 100.140: Answer 5: change UC abfa2eb2 (contradictions only with references and warnings).
 - [ ] Task 100.150: Make the sequence skeletons of the changed UCs again, update TXT 8271c906 and run `scripts/render-diagrams.sh`.
@@ -81,11 +81,15 @@ The product owner approved PR #1 on 2026-12-12 and answered the five open questi
 
 ### Current Status
 
-**As of 2026-12-13**: The issue, the feature and the branch `feat-12-product-owner-answers` exist. The weekly workflow is in AGENTS.md (task 110.100, commit 518c14a). Answer 1 is in the docs (task 100.100, commit a812516). Answer 2 is in the docs (task 100.110). Next: answer 3 (task 100.120).
+**As of 2026-12-13**: The issue, the feature and the branch `feat-12-product-owner-answers` exist. The weekly workflow is in AGENTS.md (task 110.100, commit 518c14a). Answer 1 is in the docs (task 100.100, commit a812516). Answer 2 is in the docs (task 100.110, commit ad3b27a). Answer 3 is in the docs (task 100.120). Next: answer 4 (task 100.130).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-12 23:27:00.000Z - Answer 3: the same position
+
+REQ 0890636c: the meaning of "the same position" (same page, same selected row, search, filters and sort unchanged) is in the statement; the proposal paragraph in the description is replaced by the confirmation; source and note added. UC a16bd780 and its sequence diagram point to the REQ and stay unchanged.
 
 #### 2026-12-12 23:22:45.000Z - Answer 2: paging
 
