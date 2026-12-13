@@ -25,3 +25,16 @@ repos:
         entry: '^\s*co-authored-by:\s*claude'
         args: [--ignore-case]
         stages: [commit-msg]
+
+      # Conventional Commits (https://www.conventionalcommits.org/): the
+      # subject starts with a type, an optional scope and ": ". The scope
+      # is the specmgr feature id without the slug (`feat-<NNN>`), or
+      # there is no scope for work that belongs to no feature (AGENTS.md,
+      # QA 7.0010 and 0.0140). `!` marks a breaking change. --negate
+      # fails when the first line does not match.
+      - id: conventional-commit
+        name: Conventional Commits with the feature id as scope
+        language: pygrep
+        entry: '\A(feat|fix|docs|chore|ci|build|refactor|test|perf|style|revert)(\(feat-[0-9]+\))?!?: \S'
+        args: [--multiline, --negate]
+        stages: [commit-msg]

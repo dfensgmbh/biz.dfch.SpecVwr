@@ -4,11 +4,11 @@
 # for the server side (CI) and for commits made without the hook.
 #
 # Usage:
-#   scripts/check-commit-messages.sh <revision range>
+#   scripts/gates/check-commit-messages.sh <revision range>
 #
 # Examples:
-#   scripts/check-commit-messages.sh origin/dev..HEAD
-#   scripts/check-commit-messages.sh "$BASE..$HEAD"
+#   scripts/gates/check-commit-messages.sh origin/dev..HEAD
+#   scripts/gates/check-commit-messages.sh "$BASE..$HEAD"
 #
 # Needs git and pre-commit (4.7.0, see AGENTS.md) on the PATH.
 set -euo pipefail

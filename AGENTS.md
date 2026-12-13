@@ -23,13 +23,15 @@ Instructions for AI coding agents working in this repository.
   `Co-Authored-By` trailer for an AI tool, no "Generated with" line.
 - Install the pre-commit hooks once per clone (`.pre-commit-config.yaml`,
   pre-commit 4.7.0): `uv tool install pre-commit==4.7.0`, then
-  `pre-commit install`. The commit-msg hook blocks a commit whose message
-  has a `Co-authored-by` trailer for Claude (any upper and lower case).
-  Never bypass the hooks with `git commit --no-verify`.
+  `pre-commit install`. The commit-msg hooks block a commit whose subject
+  does not follow Conventional Commits with the feature id as scope (see
+  above), and a commit whose message has a `Co-authored-by` trailer for
+  Claude (any upper and lower case). Never bypass the hooks with
+  `git commit --no-verify`.
 - The CI workflow `.github/workflows/commit-messages.yml` runs the same
   commit-msg hooks on every commit of a pull request and of each push to
-  `dev` and `main` (`scripts/check-commit-messages.sh`). Run it locally
-  with `scripts/check-commit-messages.sh origin/dev..HEAD`.
+  `dev` and `main` (`scripts/gates/check-commit-messages.sh`). Run it
+  locally with `just commit-check`.
 
 The rules for pull requests, reviews and commit messages come from answer
 7.0010 in the stakeholder interview guide

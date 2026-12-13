@@ -13,3 +13,9 @@ default:
 # Gate: every tracked specmgr document is valid (specmgr lint).
 validate:
     scripts/gates/validate.sh
+
+# Gate: each commit in the range follows Conventional Commits with the
+# feature id as scope and has no Co-authored-by trailer for Claude (the
+# commit-msg hooks of .pre-commit-config.yaml).
+commit-check range="origin/dev..HEAD":
+    scripts/gates/check-commit-messages.sh "{{ range }}"
