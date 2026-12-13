@@ -4,7 +4,7 @@ created: '2026-12-13T00:44:37.515+01:00'
 id: feat-14-weekly-report-2026-w51
 status: planning
 type: feat
-updated: '2026-12-13T00:49:07.774+01:00'
+updated: '2026-12-13T11:41:22.284+01:00'
 version: 1.0.0
 ---
 
@@ -50,7 +50,7 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 
 #### Phase 100: Weekly Report
 
-- [ ] Task 100.100: Add an entry to the report each day from 2026-12-14.
+- [ ] Task 100.100: Add an entry to the report each day from 2026-12-14. The work of 2026-12-13 counts as work of 2026-12-14 (decided by Irene, 2026-12-13).
 - [ ] Task 100.110: Tick the checklist of the report and complete it.
 - [ ] Task 100.120: Commit the report and update issue #14 (summary, requests to the product owner).
 
@@ -69,7 +69,7 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 
 ### Current Status
 
-**As of 2026-12-13**: Issue #14, this feature and the branch `feat-14-weekly-report-2026-w51` exist. The branch is based on `feat-12-product-owner-answers`; the handover of 2026-12-13 is in TSK 99136108. The daily entries in the report draft (TXT f33003f1) start on 2026-12-14.
+**As of 2026-12-13**: Issue #14, this feature and the branch `feat-14-weekly-report-2026-w51` exist. The branch is based on `feat-12-product-owner-answers`; the handover of 2026-12-13 is in TSK 99136108. The daily entries in the report draft (TXT f33003f1) start on 2026-12-14; the work of 2026-12-13 (issues #3 and #10 closed, report header linked to issue #14) goes into that entry.
 
 ### Updates
 
