@@ -4,8 +4,9 @@
 # in CI.
 #
 # Checks the tracked files in scripts/, .github/, the feature scripts in
-# .specmgr/feat/*/bin/ and the justfile. Comment lines are skipped; this
-# file is skipped, because it names the command.
+# .specmgr/feat/*/bin/ and the justfile, but not the examples in
+# scripts/gates/fixtures/. Comment lines are skipped; this file is
+# skipped, because it names the command.
 #
 # Usage: scripts/gates/check-sudo.sh [file ...]
 #   Without files: the tracked files named above.
@@ -15,7 +16,10 @@ cd "$(git rev-parse --show-toplevel)"
 
 self=scripts/gates/check-sudo.sh
 if [ "$#" -eq 0 ]; then
-  mapfile -t files < <(git ls-files -- scripts .github '.specmgr/feat/*/bin/*' justfile)
+  # The examples of test-gates (scripts/gates/fixtures/) are not checked;
+  # one of them uses sudo on purpose.
+  mapfile -t files < <(git ls-files -- scripts .github '.specmgr/feat/*/bin/*' justfile \
+    ':!:scripts/gates/fixtures/*')
 else
   files=("$@")
 fi

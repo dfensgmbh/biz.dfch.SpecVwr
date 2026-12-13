@@ -67,3 +67,10 @@ workflow-scan:
 # Gate: no secret in the git history.
 secret-scan:
     scripts/gates/secret-scan.sh
+
+# Runs the own gates (check-pins, check-sudo, commit-check) on the good
+# and bad examples in scripts/gates/fixtures/.
+
+# Test: each own gate passes on good and fails on bad examples.
+test-gates:
+    scripts/gates/test-gates.sh
