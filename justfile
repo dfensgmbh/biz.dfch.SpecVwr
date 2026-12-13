@@ -10,12 +10,28 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 default:
     @just --list
 
+# Lints the tracked Markdown files under docs/ and the feature plans with
+# the specmgr version that .mcp.json pins.
+
 # Gate: every tracked specmgr document is valid (specmgr lint).
 validate:
     scripts/gates/validate.sh
 
-# Gate: each commit in the range follows Conventional Commits with the
-# feature id as scope and has no Co-authored-by trailer for Claude (the
-# commit-msg hooks of .pre-commit-config.yaml).
+# Runs the commit-msg hooks of .pre-commit-config.yaml on each commit of
+# the range: Conventional Commits with the feature id as scope, and no
+# Co-authored-by trailer for Claude.
+
+# Gate: the commit messages in the range follow the rules of AGENTS.md.
 commit-check range="origin/dev..HEAD":
     scripts/gates/check-commit-messages.sh "{{ range }}"
+
+# Renders each PlantUML block in the pinned container and compares the
+# result with the SVG in docs/img/; also fails on an orphaned SVG.
+
+# Gate: the diagram SVGs are complete and up to date.
+diagrams:
+    scripts/render-diagrams.sh --check
+
+# Render the diagrams again and remove orphaned SVGs (not a gate).
+render-diagrams:
+    scripts/render-diagrams.sh
