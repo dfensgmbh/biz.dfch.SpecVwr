@@ -4,7 +4,7 @@ created: '2026-11-30T20:01:58.310+01:00'
 id: f2633a37-873f-4ed7-b7d6-eb3d68986061
 status: accepted
 type: dec
-updated: '2026-12-13T00:19:06.572+01:00'
+updated: '2026-12-13T14:28:00.642+01:00'
 version: 1.0.0
 ---
 
@@ -43,8 +43,8 @@ quickly (QA 850d1d09-40af-480b-b716-33295a157159, 0.0050).
 
 - An invalid doc does not stop SpecVwr from showing the other docs.
 - The warning and the error are also visible without colour, through
-  their symbol (⚠, ✖), because keyboard-only use is required and not all
-  terminals show colour (QA 4.0030).
+  their symbol (⚠, ✖), because not all terminals show colour, and some
+  users are colour-blind (QA 4.0030).
 - If SpecVwr reads the docs through SpecMgr and SpecMgr gives an error,
   SpecVwr shows that error (QA 5.0020).
 
@@ -99,6 +99,13 @@ Pro: none. Con: an incomplete view can cause wrong decisions.
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-13 14:00:00.000Z - Reason for the symbols corrected
+
+Changed after the review of PR #13 by the product owner (issue #4): the
+symbols are necessary because not all terminals show colour and some
+users are colour-blind. Keyboard-only use is not a reason, because it is
+not related to colour.
 
 ### 2026-12-12 23:18:44.000Z - Own symbols for warnings and errors
 

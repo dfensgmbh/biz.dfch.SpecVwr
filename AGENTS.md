@@ -15,7 +15,8 @@ Instructions for AI coding agents working in this repository.
 - A person other than the developer must approve each pull request.
 - Commit messages follow Conventional Commits
   (<https://www.conventionalcommits.org/>). The scope is the specmgr feature
-  number, for example `feat(feat-001): add the artifact table`.
+  id without the slug (`feat-<NNN>`), for example
+  `feat(feat-12): add the artifact table`.
 - A change to the CI configuration, the `justfile`, the gate scripts or the
   decisions (`docs/dec/`) needs the review of the code owner.
 - Do not add AI attribution to commit messages or pull requests: no
@@ -45,7 +46,7 @@ document and creates a GitHub issue that links to the TXT and is assigned
 to the product owner (GitHub `dfch`) (QA 0.0100).
 
 Each week has one GitHub issue, one specmgr feature and one pull request
-(decided by Irene, the project lead, on 2026-12-12 and 2026-12-13; feature
+(decided by the project lead on 2026-12-12 and 2026-12-13; feature
 feat-12-product-owner-answers):
 
 - As soon as the report of a week is committed, open the GitHub issue for
@@ -54,7 +55,7 @@ feat-12-product-owner-answers):
   is the issue number (as in `feat-8-reference-doc-generator` for issue
   #8). Then create a branch from `dev` with the name of the feature id.
   Work on the next week starts directly on that branch.
-- All changes of the week go on that branch. Commits use the feature id
+- All changes of the week go on that branch. Commits use `feat-<NNN>`
   as the scope, for example `docs(feat-12): change the paging in the UC`.
 - At the end of the week, the report is committed on that branch, and the
   product owner reviews one pull request together with the report.
