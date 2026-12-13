@@ -5,7 +5,7 @@
 # audits that need no GitHub API.
 #
 # Usage: scripts/gates/workflow-scan.sh [path ...]
-#   Without paths: .github/workflows/.
+#   Without paths: the workflows and the local actions in .github/.
 # Needs uv (uvx) on the PATH.
 set -euo pipefail
 
@@ -13,7 +13,7 @@ cd "$(git rev-parse --show-toplevel)"
 version=1.33.1
 
 if [ "$#" -eq 0 ]; then
-  set -- .github/workflows
+  set -- .github/workflows .github/actions
 fi
 
 # zizmor prints symbols that the Windows console code page cannot show.

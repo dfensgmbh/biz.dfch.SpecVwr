@@ -28,10 +28,12 @@ Instructions for AI coding agents working in this repository.
   above), and a commit whose message has a `Co-authored-by` trailer for
   Claude (any upper and lower case). Never bypass the hooks with
   `git commit --no-verify`.
-- The CI workflow `.github/workflows/commit-messages.yml` runs the same
-  commit-msg hooks on every commit of a pull request and of each push to
-  `dev` and `main` (`scripts/gates/check-commit-messages.sh`). Run it
-  locally with `just commit-check`.
+- The CI workflow `.github/workflows/ci.yml` runs the gates on every pull
+  request and on each push to `dev` and `main`; each job runs one recipe
+  of the `justfile` (`just` lists them). The job `commit-check` runs the
+  same commit-msg hooks on every commit
+  (`scripts/gates/check-commit-messages.sh`). Before you push, run the
+  gates locally, for example `just commit-check` and `just validate`.
 
 The rules for pull requests, reviews and commit messages come from answer
 7.0010 in the stakeholder interview guide

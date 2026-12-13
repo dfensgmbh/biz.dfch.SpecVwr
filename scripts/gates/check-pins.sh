@@ -9,13 +9,14 @@
 # action (uses: docker://image) needs a digest (@sha256:...).
 #
 # Usage: scripts/gates/check-pins.sh [file ...]
-#   Without files: all workflow files in .github/workflows/.
+#   Without files: all workflow files in .github/workflows/ and the
+#   local actions in .github/actions/*/action.yml.
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
 
 if [ "$#" -eq 0 ]; then
-  set -- .github/workflows/*.yml .github/workflows/*.yaml
+  set -- .github/workflows/*.yml .github/workflows/*.yaml \n    .github/actions/*/action.yml .github/actions/*/action.yaml
 fi
 
 checked=0
