@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-13T22:15:18.134+01:00'
+updated: '2026-12-13T22:32:17.827+01:00'
 version: 1.0.0
 ---
 
@@ -51,7 +51,7 @@ current state and where to continue. -->
 
 - [x] Task 18: Request the code owner as reviewer of PR #1 in GitHub (`gh pr edit 1 --add-reviewer <login>`), so that the review shows in the reviewer's queue
 
-- [ ] Task 19: Add `scripts/render-diagrams.sh --check` as a CI gate (a `just` recipe and a CI job), so that a pull request with a missing or out-of-date diagram SVG fails; together with task 13 and task 24 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3)
+- [ ] Task 19: Add `scripts/render-diagrams.sh --check` as a CI gate (a `just` recipe and a CI job), so that a pull request with a missing or out-of-date diagram SVG fails; together with task 13 and task 24 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3); the script renders in a pinned container since 2026-12-13 (a338eba); the CI job and the just recipe come with the first part of task 24 (doc and process gates) on feat-14 (decided by Irene, 2026-12-13)
 
 - [x] Task 20: Make a template for the weekly report (specmgr TXT) and write the first report with a GitHub issue assigned to the product owner (QA 0.0100, AGENTS.md); the first report, TXT 60951a8f-b40d-4bd5-b84b-7d57ca92eb8c with issue #3, is the template for the next ones; from 2026-W51, the template is TXT 1711a38c-507d-471f-94be-2d97d58aa70d (with the rules and the checklist before publishing)
 
@@ -92,8 +92,11 @@ Next steps, in this order (walk Irene through them one at a time):
    specmgr version.
 2. Done on 2026-12-13 evening: Irene installed Docker Engine with
    Compose in WSL 2; `scripts/render-diagrams.sh` renders in the pinned
-   PlantUML container (a338eba). Still open: the CI job for `--check`
-   (task 19).
+   PlantUML container (a338eba). The CI job for `--check` (task 19)
+   comes with the first part of task 24 on feat-14 (decided by Irene):
+   the gates for the docs, the commits and the workflows, a first
+   `justfile` and `CODEOWNERS`; the gates for the code follow after the
+   proof of concept.
 3. `CODEOWNERS` together with task 24 of the project plan (TSK
    f7468942-1f7e-4f56-ae74-a143c498b8e3).
 4. At the end of the week: tick the checklist of the W51 report, commit

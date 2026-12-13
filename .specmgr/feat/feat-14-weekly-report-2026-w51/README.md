@@ -4,7 +4,7 @@ created: '2026-12-13T00:44:37.515+01:00'
 id: feat-14-weekly-report-2026-w51
 status: planning
 type: feat
-updated: '2026-12-13T22:15:01.319+01:00'
+updated: '2026-12-13T22:42:01.535+01:00'
 version: 1.0.0
 ---
 
@@ -35,10 +35,13 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 
 - The weekly report 2026-W51.
 - The work of the week from the handover in TSK 99136108-dccf-45ba-a974-ded247d4a2c9 (entry of 2026-12-12 23:50): the review of PR #13, issue #4 and the links in issue #2; more work is added to the task list when it starts.
+- Phase 130: the first part of task 24 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) and task 19 of TSK 99136108: the gates for the docs, the commits and the workflows, a first `justfile`, the CI workflow and `CODEOWNERS` (decided by Irene on 2026-12-13, rows 1 to 15 of the gate design). Gate scripts in `scripts/gates/`; each recipe calls its script directly; `just` is `rust-just` 1.59.0 (uv tool); each CI job runs one recipe; each tool is pinned.
 
 #### Explicitly Out Of Scope
 
 - The answers of the product owner to the five questions of PR #1 (feat-12-product-owner-answers, PR #13).
+- The gates for the code (lint, tests, coverage, mutation, architecture, SBOM, licences, vulnerabilities, traceability); they follow after the proof of concept (task 13 of the project plan).
+- Branch protection and the required checks; after the merge, with the agreement of the product owner.
 
 ### Dependencies
 
@@ -57,8 +60,21 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 #### Phase 110: Work of the Week
 
 - [x] Task 110.100: Work in the review of the product owner of PR #13. Done on 2026-12-13: the product owner approved PR #13 without review comments and merged it (ae598ca); before the merge, the product owner changed AGENTS.md (scope `feat-<NNN>`) and DEC f2633a37 (reason for the symbols) directly. No more changes needed.
-- [ ] Task 110.110: Issue #4 (follow-up to PR #1). Done on 2026-12-13: related artifacts (03fa67a), README (cb6e725), `.mcp.json` pinned (b4b673d), five points of `scripts/render-diagrams.sh` and AGENTS.md (8c4a765); DEC f2633a37 corrected by the product owner in PR #13 (ae598ca); rendering in the pinned container `plantuml/plantuml:1.2026.10` with Docker Engine in WSL 2 through `wsl.exe`, all SVGs rendered again (a338eba). Open: `CODEOWNERS` (with task 24 of the project plan). The CI job for `--check` stays task 19 of TSK 99136108.
+- [ ] Task 110.110: Issue #4 (follow-up to PR #1). Done on 2026-12-13: related artifacts (03fa67a), README (cb6e725), `.mcp.json` pinned (b4b673d), five points of `scripts/render-diagrams.sh` and AGENTS.md (8c4a765); DEC f2633a37 corrected by the product owner in PR #13 (ae598ca); rendering in the pinned container `plantuml/plantuml:1.2026.10` with Docker Engine in WSL 2 through `wsl.exe`, all SVGs rendered again (a338eba). Open: `CODEOWNERS` (with task 24 of the project plan). The CI job for `--check` (task 19 of TSK 99136108) comes with phase 130 of this feature.
 - [x] Task 110.120: Issue #2: change its links to the folder layout of specmgr 0.39.0, when Irene agrees. Done on 2026-12-13: the links already used the 0.39.0 layout, but pointed to the deleted branch `setup/specmgr`; all 35 links now point to commit 03498c5 on `dev` (decided by Irene); the 16 line numbers are checked.
+
+#### Phase 130: Gates for the Docs, the Commits and the Workflows
+
+- [ ] Task 130.100: `justfile` and the gate `validate` (`specmgr lint` 0.40.0 over the tracked docs in `docs/` and `.specmgr/`).
+- [ ] Task 130.110: The gate `commit-check`: a commit-msg hook for Conventional Commits (scope `feat-<NNN>` or no scope) in `.pre-commit-config.yaml`, checked with `scripts/check-commit-messages.sh`.
+- [ ] Task 130.120: The gate `diagrams` (`scripts/render-diagrams.sh --check`).
+- [ ] Task 130.130: The gates `check-pins` and `check-sudo`.
+- [ ] Task 130.140: The gates `check-workflows` (actionlint v1.7.12, container pinned by digest) and `workflow-scan` (zizmor 1.33.1, offline).
+- [ ] Task 130.150: The gate `secret-scan` (gitleaks v8.30.1, container pinned by digest).
+- [ ] Task 130.160: The recipe `test-gates`: each own gate (`commit-check`, `check-pins`, `check-sudo`) fails on a bad example.
+- [ ] Task 130.170: `.github/workflows/ci.yml` with one job per recipe; it replaces `commit-messages.yml`.
+- [ ] Task 130.180: `.github/CODEOWNERS` with the product owner for `.github/`, `justfile`, `scripts/`, `.pre-commit-config.yaml` and `docs/dec/` (issue #4).
+- [ ] Task 130.190: Irene runs `just` locally, checks the first CI run in the pull request and assesses the results (HK h3.1, h3.2).
 
 #### Phase 120: Review and Next Week
 
