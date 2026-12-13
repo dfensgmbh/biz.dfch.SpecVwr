@@ -11,8 +11,14 @@
 #   scripts/render-diagrams.sh --check  change nothing; exit 1 when an SVG
 #                                       is missing, out of date or orphaned
 #
+# A block starts at a line that is exactly ```plantuml (spaces at the end
+# are allowed) and ends at the next line that is exactly ```. Other forms,
+# for example ```puml or an indented block, are not found.
+#
 # Needs Java and the variable SPECMGR_PLANTUML_JAR (path to plantuml.jar).
-# Rendering is local only; no diagram is sent to a PlantUML server.
+# Rendering is local only; no diagram is sent to a PlantUML server. The
+# SANDBOX security profile blocks !include and !includeurl from the
+# network. The script stops when PlantUML reports an error.
 # Git-ignored files (for example the local AI usage log) are skipped.
 
 set -euo pipefail
@@ -41,8 +47,15 @@ git ls-files -z --cached --others --exclude-standard -- 'docs/*.md' | sort -z |
 while IFS= read -r -d '' md; do
   [ -f "$md" ] || continue
   stem=$(basename "$md" .md)
-  work="$tmp/$stem"
-  mkdir -p "$work"
+  # The SVG name comes from the file name only; two files with the same
+  # name in different folders would write the same SVG.
+  if [ -e "$tmp/names/$stem" ]; then
+    echo "same file name twice: $md and $(cat "$tmp/names/$stem")" >&2
+    exit 1
+  fi
+  mkdir -p "$tmp/names"
+  echo "$md" > "$tmp/names/$stem"
+  work=$(mktemp -d "$tmp/work.XXXXXX")
   # Extract the blocks as 1.puml, 2.puml, ... (line endings normalised to LF).
   awk -v dir="$work" '
     { sub(/\r$/, "") }
@@ -56,7 +69,12 @@ while IFS= read -r -d '' md; do
     [ "$count" -gt 1 ] && name="$stem-$i"
     svg="$out/$name.svg"
     echo "$svg" >> "$expected"
-    java -jar "$jar" -tsvg -pipe < "$work/$i.puml" | tr -d '\r' > "$work/$i.svg"
+    if ! java -DPLANTUML_SECURITY_PROFILE=SANDBOX -jar "$jar" \
+        -tsvg -failfast2 -pipe < "$work/$i.puml" > "$work/$i.raw"; then
+      echo "render failed: $md (block $i)" >&2
+      exit 1
+    fi
+    tr -d '\r' < "$work/$i.raw" > "$work/$i.svg"
     if [ ! -s "$work/$i.svg" ]; then
       echo "render failed: $md (block $i)" >&2
       exit 1
