@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-13T23:06:25.779+01:00'
+updated: '2026-12-13T23:15:16.768+01:00'
 version: 1.0.0
 ---
 
@@ -78,7 +78,9 @@ current state and where to continue. -->
   (task 130.190). All points of issue #4 are done.
 - Tools on this computer: just 1.59.0 (`uv tool install
   rust-just==1.59.0`), Docker Engine with Compose in WSL 2 (rootful).
-- EFZ: journal entry h2.2, h3.1, h3.6 (not committed yet).
+- EFZ: journal entry h2.2, h3.1, h3.6, committed and pushed in
+  efz-validation-2027 (7b830a4); its handover is TSK
+  867208c3-9706-4985-a7c2-d0498b8c26de.
 
 Next steps, in this order (walk Irene through them one at a time):
 
