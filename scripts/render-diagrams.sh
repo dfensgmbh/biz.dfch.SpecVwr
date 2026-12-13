@@ -39,19 +39,16 @@ esac
 
 cd "$(git rev-parse --show-toplevel)"
 image="${SPECMGR_PLANTUML_IMAGE:-plantuml/plantuml:1.2026.10@sha256:2cf2f097652701319e29b9e6a809e68d4ddb06fbeeb696705c097da8fa6d0507}"
-# Git Bash must not change the arguments for wsl.exe into Windows paths.
-export MSYS_NO_PATHCONV=1
-docker=()
-if command -v docker >/dev/null && docker info >/dev/null 2>&1; then
-  docker=(docker)
-elif command -v wsl.exe >/dev/null && wsl.exe -- docker info >/dev/null 2>&1; then
-  docker=(wsl.exe -- docker)
-elif [ -n "${SPECMGR_PLANTUML_JAR:-}" ] && command -v java >/dev/null; then
-  echo "warning: Docker not found; rendering with $SPECMGR_PLANTUML_JAR." >&2
-  echo "warning: the SVGs can differ from the ones made in the container." >&2
-else
-  echo "Docker not found, and no fallback (Java and SPECMGR_PLANTUML_JAR)" >&2
-  exit 2
+# Sets the array docker: (docker), (wsl.exe -- docker) or empty.
+. scripts/lib/docker.sh
+if [ "${#docker[@]}" -eq 0 ]; then
+  if [ -n "${SPECMGR_PLANTUML_JAR:-}" ] && command -v java >/dev/null; then
+    echo "warning: Docker not found; rendering with $SPECMGR_PLANTUML_JAR." >&2
+    echo "warning: the SVGs can differ from the ones made in the container." >&2
+  else
+    echo "Docker not found, and no fallback (Java and SPECMGR_PLANTUML_JAR)" >&2
+    exit 2
+  fi
 fi
 
 # Render one PlantUML text from stdin to an SVG on stdout.

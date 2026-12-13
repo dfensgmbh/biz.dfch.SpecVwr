@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Gate workflow-scan: the workflows have no security findings of zizmor
+# (for example template injection, too wide permissions, credentials
+# kept after the checkout). zizmor runs offline, so it uses only the
+# audits that need no GitHub API.
+#
+# Usage: scripts/gates/workflow-scan.sh [path ...]
+#   Without paths: .github/workflows/.
+# Needs uv (uvx) on the PATH.
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+version=1.33.1
+
+if [ "$#" -eq 0 ]; then
+  set -- .github/workflows
+fi
+
+# zizmor prints symbols that the Windows console code page cannot show.
+export PYTHONUTF8=1
+uvx --quiet "zizmor==$version" --offline "$@"

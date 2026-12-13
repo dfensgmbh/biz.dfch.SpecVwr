@@ -48,3 +48,15 @@ check-pins:
 # Gate: no script runs a command with sudo.
 check-sudo:
     scripts/gates/check-sudo.sh
+
+# actionlint (with shellcheck) in a pinned container without network.
+
+# Gate: the workflows have no syntax, expression or shell errors.
+check-workflows:
+    scripts/gates/check-workflows.sh
+
+# zizmor, offline: template injection, permissions, credentials.
+
+# Gate: the workflows have no security findings.
+workflow-scan:
+    scripts/gates/workflow-scan.sh

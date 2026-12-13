@@ -4,7 +4,7 @@ created: '2026-12-13T00:44:37.515+01:00'
 id: feat-14-weekly-report-2026-w51
 status: planning
 type: feat
-updated: '2026-12-13T22:46:14.679+01:00'
+updated: '2026-12-13T22:48:00.189+01:00'
 version: 1.0.0
 ---
 
@@ -69,7 +69,7 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 - [x] Task 130.110: The gate `commit-check`: a commit-msg hook for Conventional Commits (scope `feat-<NNN>` or no scope) in `.pre-commit-config.yaml`, checked with `scripts/check-commit-messages.sh`. The script moved to `scripts/gates/`; tested with three good and six bad messages; the 15 commits of the branch pass.
 - [x] Task 130.120: The gate `diagrams` (`scripts/render-diagrams.sh --check`), and the recipe `render-diagrams` to render again (not a gate). Tested: the gate passes in about 30 seconds.
 - [x] Task 130.130: The gates `check-pins` and `check-sudo`. Tested: both pass on the repository and fail on bad examples (a tag, a SHA without a version comment, a container without a digest; `sudo` in a command).
-- [ ] Task 130.140: The gates `check-workflows` (actionlint v1.7.12, container pinned by digest) and `workflow-scan` (zizmor 1.33.1, offline).
+- [x] Task 130.140: The gates `check-workflows` (actionlint v1.7.12, container pinned by digest) and `workflow-scan` (zizmor 1.33.1, offline). The search for Docker is in `scripts/lib/docker.sh`, shared with `scripts/render-diagrams.sh`. Tested: both pass on the repository; a bad workflow fails both (a shell error; `pull_request_target`, template injection, permissions).
 - [ ] Task 130.150: The gate `secret-scan` (gitleaks v8.30.1, container pinned by digest).
 - [ ] Task 130.160: The recipe `test-gates`: each own gate (`commit-check`, `check-pins`, `check-sudo`) fails on a bad example.
 - [ ] Task 130.170: `.github/workflows/ci.yml` with one job per recipe; it replaces `commit-messages.yml`.
