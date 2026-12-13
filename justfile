@@ -35,3 +35,16 @@ diagrams:
 # Render the diagrams again and remove orphaned SVGs (not a gate).
 render-diagrams:
     scripts/render-diagrams.sh
+
+# Each `uses:` in .github/workflows/ has a full commit SHA and a version
+# comment; a container action needs a digest.
+
+# Gate: each action in the workflows is pinned to a commit SHA.
+check-pins:
+    scripts/gates/check-pins.sh
+
+# Checks scripts/, .github/, .specmgr/feat/*/bin/ and the justfile.
+
+# Gate: no script runs a command with sudo.
+check-sudo:
+    scripts/gates/check-sudo.sh
