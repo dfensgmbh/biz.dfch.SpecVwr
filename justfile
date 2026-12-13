@@ -60,3 +60,10 @@ check-workflows:
 # Gate: the workflows have no security findings.
 workflow-scan:
     scripts/gates/workflow-scan.sh
+
+# gitleaks over the whole git history, in a pinned container without
+# network; findings are redacted.
+
+# Gate: no secret in the git history.
+secret-scan:
+    scripts/gates/secret-scan.sh
