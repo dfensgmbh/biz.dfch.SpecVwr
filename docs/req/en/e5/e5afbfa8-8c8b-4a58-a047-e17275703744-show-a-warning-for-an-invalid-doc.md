@@ -4,13 +4,13 @@ created: '2026-11-30T20:09:56.288+01:00'
 id: e5afbfa8-8c8b-4a58-a047-e17275703744
 status: draft
 type: req
-updated: '2026-12-12T21:02:55.402+01:00'
+updated: '2026-12-13T00:19:06.933+01:00'
 version: 1.0.0
 ---
 
 # Show a Warning for an Invalid Doc
 
-When a doc is not valid, SpecVwr MUST show a warning in the warning column that says what the problem is, MUST mark the cell with the problem, MUST make the warning clear with colour and with a symbol, and MUST continue to show the other docs.
+When a doc is not valid, SpecVwr MUST show a warning in the warning column that says what the problem is, MUST mark the cell with the problem, MUST make the warning clear with colour and with the symbol ⚠ (DEC f2633a37-873f-4ed7-b7d6-eb3d68986061), and MUST continue to show the other docs.
 
 ## Description
 
@@ -38,7 +38,7 @@ SRS
 
 ## Source
 
-QA 850d1d09-40af-480b-b716-33295a157159, 5.0010 and 5.0030 (maintainer), 5.0011 (client)
+QA 850d1d09-40af-480b-b716-33295a157159, 5.0010 and 5.0030 (maintainer), 5.0011 (client); the symbol ⚠ from the review of PR #1 by the product owner, 2026-12-12 (answer 1)
 
 ## Related Artifacts
 

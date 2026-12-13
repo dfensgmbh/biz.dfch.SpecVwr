@@ -4,13 +4,13 @@ created: '2026-11-30T20:09:55.538+01:00'
 id: f37bc57a-0585-42ef-aab2-69d1e418fb58
 status: draft
 type: req
-updated: '2026-12-11T12:33:15.596+01:00'
+updated: '2026-12-13T00:22:45.111+01:00'
 version: 1.0.0
 ---
 
 # Show the Table in Pages
 
-SpecVwr MUST show the table in pages.
+SpecVwr MUST show the table in pages, MUST let the user go to the next and to the previous page, and MUST show the page number with the number of pages (for example "page 3 of 12").
 
 ## Description
 
@@ -43,9 +43,13 @@ SRS
 
 ## Source
 
-QA 850d1d09-40af-480b-b716-33295a157159, 2.0010 (maintainer)
+QA 850d1d09-40af-480b-b716-33295a157159, 2.0010 (maintainer); the previous page and the page number from the review of PR #1 by the product owner, 2026-12-12 (answer 2)
 
 ## Related Artifacts
+
+### Requirements
+
+- REQ 303c5812-5deb-487f-8a98-6f8bbbab7694: Show the Number of Docs in the Table
 
 ### Goals
 

@@ -4,7 +4,7 @@ created: '2026-11-30T20:09:55.843+01:00'
 id: 10e41b79-c642-4adf-8fec-9f2060315680
 status: draft
 type: req
-updated: '2026-12-12T20:39:31.415+01:00'
+updated: '2026-12-13T00:24:00.890+01:00'
 version: 1.0.0
 ---
 
@@ -48,7 +48,7 @@ QA 850d1d09-40af-480b-b716-33295a157159, 2.0030 (maintainer)
 
 ### Requirements
 
-- REQ a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e: Show Each Next Page Within 7 Seconds
+- REQ a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e: Show Each Next and Previous Page Within 7 Seconds
 - REQ 316a93c5-4a82-4ebf-8937-36d731c36924: Show the First Page Within 20 Seconds
 
 ### Goals

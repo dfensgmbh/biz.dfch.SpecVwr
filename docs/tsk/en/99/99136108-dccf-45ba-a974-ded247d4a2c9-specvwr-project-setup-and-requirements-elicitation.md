@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-12T22:31:31.101+01:00'
+updated: '2026-12-13T00:39:15.904+01:00'
 version: 1.0.0
 ---
 
@@ -62,6 +62,40 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-12 23:50:00.000Z - Handover: answers of the product owner in PR #13, weekly workflow
+
+- The product owner approved PR #1 (merged) and answered the five
+  questions in the review
+  (https://github.com/dfensgmbh/biz.dfch.SpecVwr/pull/1#pullrequestreview-6315793352);
+  OK for the team sessions early in P1 (tasks 7, 17, 20 and 21 of TSK
+  f7468942-1f7e-4f56-ae74-a143c498b8e3).
+- Issue #12, feature `feat-12-product-owner-answers` (branch with the
+  same name) and PR #13 (reviewer: product owner) have all five answers:
+  DEC f2633a37 and REQ 31d2ae86, e5afbfa8, 19241fc9 (⚠, ✖); UC
+  88392659, REQ f37bc57a, a3ad3ca0 (renamed), new REQ 303c5812 (paging,
+  number of docs); REQ 0890636c (the same position); UC 54fc7288, REQ
+  80be3836, 15c537b0 (search in the columns, sort by one column); UC
+  abfa2eb2 (contradictions); sequence diagrams of UC 88392659 and UC
+  54fc7288 rendered again. The state is in the feature plan.
+- New rule in AGENTS.md (decided by Irene, 2026-12-12 and 2026-12-13):
+  each week has one issue, one feature (`feat-<issue>-<slug>`, branch
+  with the same name) and one pull request, reviewed together with the
+  weekly report; the issue and the feature for the next report are
+  opened as soon as the current report is committed; the feature plan is
+  the source of truth, not the issue.
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. Wait for the review of the product owner of PR #13 (DEC f2633a37
+   needs the review of the code owner).
+2. Open the issue and the feature for the weekly report 2026-W51 (the W50
+   report is committed); continue the W51 draft (TXT
+   f33003f1-3db4-4511-9ff6-5620922810a1) on that branch, an entry each
+   day.
+3. Issue #4 on a topic branch from `dev`.
+4. Issue #2: its links still point to the old flat layout; fix them when
+   Irene agrees.
 
 ### 2026-12-12 21:45:00.000Z - Handover: W50 published, report template, W51 draft
 
