@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-13T00:49:02.328+01:00'
+updated: '2026-12-13T19:38:08.898+01:00'
 version: 1.0.0
 ---
 
@@ -62,6 +62,42 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-13 18:40:00.000Z - Handover: PR #13 merged, feat-14 rebased, issue #4 mostly done
+
+- PR #13 (feat-12-product-owner-answers) is approved by the product
+  owner without review comments and merged into `dev` (ae598ca); issue
+  #12 is closed. Before the merge, the product owner changed AGENTS.md
+  (commit scope `feat-<NNN>`) and DEC f2633a37 (reason for the symbols,
+  QA 4.0030).
+- The branch `feat-14-weekly-report-2026-w51` is rebased onto `dev`
+  without the feat-12 commits and pushed (force-push with lease). Our
+  own change of DEC f2633a37 is dropped in favour of the text of the
+  product owner (decided by Irene). The state is in the feature plan.
+- Issue #4: eight of ten points are done on feat-14 (related artifacts,
+  README, `.mcp.json` pinned to specmgr 0.40.0 and asdste100 3.0.0,
+  `scripts/render-diagrams.sh` stops on errors, renders in the SANDBOX
+  profile and finds repeated file names). Open: `--check` in a pinned
+  container (Docker or Podman is not installed yet) and `CODEOWNERS`.
+- Issue #2: the links pointed to the deleted branch `setup/specmgr`;
+  all 35 links now point to commit 03498c5 on `dev`.
+- Issue #15 (consent to use the evidence) has no answer yet.
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. From 2026-12-14: an entry each day in the W51 report (TXT
+   f33003f1-3db4-4511-9ff6-5620922810a1) on the feat-14 branch. The
+   first entry includes the work of 2026-12-13: issues #3 and #10
+   closed, issue #15, the merge of PR #13, issue #4, issue #2, the
+   specmgr version.
+2. Install Docker or Podman (Irene), then the pinned PlantUML container
+   for `scripts/render-diagrams.sh --check` together with task 19.
+3. `CODEOWNERS` together with task 24 of the project plan (TSK
+   f7468942-1f7e-4f56-ae74-a143c498b8e3).
+4. At the end of the week: tick the checklist of the W51 report, commit
+   it, update issue #14, open the pull request of feat-14 with the
+   product owner as reviewer, then the issue and the feature for
+   2026-W52 (feat-14, phase 120).
 
 ### 2026-12-13 00:00:00.000Z - Handover: PR #13 in review, W51 branch ready
 
