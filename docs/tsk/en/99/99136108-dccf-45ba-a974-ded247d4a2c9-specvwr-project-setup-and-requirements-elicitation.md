@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-13T22:32:17.827+01:00'
+updated: '2026-12-13T23:06:25.779+01:00'
 version: 1.0.0
 ---
 
@@ -62,6 +62,41 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-13 22:10:00.000Z - Handover: gates in CI, draft PR #16
+
+- First part of task 24 of the project plan and task 19 done on
+  feat-14 (phase 130 of the plan): `justfile` with the gates
+  `validate`, `commit-check`, `diagrams`, `check-pins`, `check-sudo`,
+  `check-workflows`, `workflow-scan`, `secret-scan` and `test-gates`
+  (scripts in `scripts/gates/`), `.github/workflows/ci.yml` (one job per
+  recipe, replaces `commit-messages.yml`), `.github/CODEOWNERS`. The
+  diagrams render in the pinned container `plantuml/plantuml:1.2026.10`
+  (Docker Engine in WSL 2, called through `wsl.exe`).
+- Draft PR #16 (feat-14 into `dev`, "Closes #4"): the first CI run
+  passes (nine jobs). Irene ran the gates locally and checked the run
+  (task 130.190). All points of issue #4 are done.
+- Tools on this computer: just 1.59.0 (`uv tool install
+  rust-just==1.59.0`), Docker Engine with Compose in WSL 2 (rootful).
+- EFZ: journal entry h2.2, h3.1, h3.6 (not committed yet).
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. From 2026-12-14: an entry each day in the W51 report (TXT
+   f33003f1-3db4-4511-9ff6-5620922810a1); the first entry includes the
+   work of 2026-12-13 (issues #3, #10, #15, the merge of PR #13, issues
+   #4 and #2, the specmgr version, the gates and draft PR #16).
+2. Before each push: `just commit-check` and the gates of the changed
+   files (for example `just validate`, `just diagrams`).
+3. At the end of the week: tick the checklist of the W51 report, commit
+   it, update issue #14, mark PR #16 ready for review with the product
+   owner as reviewer (code owner), then the issue and the feature for
+   2026-W52.
+4. After the merge of PR #16: branch protection with the required
+   checks and the review of the code owner, with the agreement of the
+   product owner.
+5. After the proof of concept: the gates for the code (second part of
+   task 24).
 
 ### 2026-12-13 18:40:00.000Z - Handover: PR #13 merged, feat-14 rebased, issue #4 mostly done
 

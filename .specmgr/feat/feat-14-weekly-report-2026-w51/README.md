@@ -4,7 +4,7 @@ created: '2026-12-13T00:44:37.515+01:00'
 id: feat-14-weekly-report-2026-w51
 status: planning
 type: feat
-updated: '2026-12-13T22:51:29.234+01:00'
+updated: '2026-12-13T23:06:08.073+01:00'
 version: 1.0.0
 ---
 
@@ -74,7 +74,7 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 - [x] Task 130.160: The recipe `test-gates`: each own gate (`commit-check`, `check-pins`, `check-sudo`) fails on a bad example. Examples in `scripts/gates/fixtures/` (not checked by `check-sudo`); 18 tests pass, among them `check-commit-messages.sh` on a temporary repository with a bad commit.
 - [x] Task 130.170: `.github/workflows/ci.yml` with one job per recipe; it replaces `commit-messages.yml`. The setup of uv, just and pre-commit is the local action `.github/actions/setup`; zizmor's hint `self-repository` is switched off in `.github/zizmor.yml`, because actionlint 1.7.12 does not accept `$/`. Tested locally: `check-pins`, `check-workflows`, `workflow-scan` and `check-sudo` pass; the first CI run is in the pull request.
 - [x] Task 130.180: `.github/CODEOWNERS` with the product owner for `.github/`, `justfile`, `scripts/`, `.pre-commit-config.yaml` and `docs/dec/` (issue #4). The product owner has write access (admin), as GitHub requires.
-- [ ] Task 130.190: Irene runs `just` locally, checks the first CI run in the pull request and assesses the results (HK h3.1, h3.2).
+- [x] Task 130.190: Irene runs `just` locally, checks the first CI run in the pull request and assesses the results (HK h3.1, h3.2). Done on 2026-12-13: Irene ran `just`, `just validate`, `just test-gates` and `just diagrams` in Git Bash (all pass) and checked the first CI run of draft PR #16 (all nine jobs pass).
 
 #### Phase 120: Review and Next Week
 
