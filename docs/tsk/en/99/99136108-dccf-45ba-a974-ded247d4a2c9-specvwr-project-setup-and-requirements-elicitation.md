@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-13T19:38:08.898+01:00'
+updated: '2026-12-13T22:15:18.134+01:00'
 version: 1.0.0
 ---
 
@@ -90,8 +90,10 @@ Next steps, in this order (walk Irene through them one at a time):
    first entry includes the work of 2026-12-13: issues #3 and #10
    closed, issue #15, the merge of PR #13, issue #4, issue #2, the
    specmgr version.
-2. Install Docker or Podman (Irene), then the pinned PlantUML container
-   for `scripts/render-diagrams.sh --check` together with task 19.
+2. Done on 2026-12-13 evening: Irene installed Docker Engine with
+   Compose in WSL 2; `scripts/render-diagrams.sh` renders in the pinned
+   PlantUML container (a338eba). Still open: the CI job for `--check`
+   (task 19).
 3. `CODEOWNERS` together with task 24 of the project plan (TSK
    f7468942-1f7e-4f56-ae74-a143c498b8e3).
 4. At the end of the week: tick the checklist of the W51 report, commit

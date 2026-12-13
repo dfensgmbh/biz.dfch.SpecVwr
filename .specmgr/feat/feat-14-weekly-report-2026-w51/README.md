@@ -4,7 +4,7 @@ created: '2026-12-13T00:44:37.515+01:00'
 id: feat-14-weekly-report-2026-w51
 status: planning
 type: feat
-updated: '2026-12-13T19:01:54.685+01:00'
+updated: '2026-12-13T22:15:01.319+01:00'
 version: 1.0.0
 ---
 
@@ -57,7 +57,7 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 #### Phase 110: Work of the Week
 
 - [x] Task 110.100: Work in the review of the product owner of PR #13. Done on 2026-12-13: the product owner approved PR #13 without review comments and merged it (ae598ca); before the merge, the product owner changed AGENTS.md (scope `feat-<NNN>`) and DEC f2633a37 (reason for the symbols) directly. No more changes needed.
-- [ ] Task 110.110: Issue #4 (follow-up to PR #1). Done on 2026-12-13: related artifacts (03fa67a), README (cb6e725), `.mcp.json` pinned (b4b673d), five points of `scripts/render-diagrams.sh` and AGENTS.md (8c4a765); DEC f2633a37 corrected by the product owner in PR #13 (ae598ca). Open: `--check` in a pinned container (with task 19 of TSK 99136108; Docker or Podman is not installed yet) and `CODEOWNERS` (with task 24 of the project plan).
+- [ ] Task 110.110: Issue #4 (follow-up to PR #1). Done on 2026-12-13: related artifacts (03fa67a), README (cb6e725), `.mcp.json` pinned (b4b673d), five points of `scripts/render-diagrams.sh` and AGENTS.md (8c4a765); DEC f2633a37 corrected by the product owner in PR #13 (ae598ca); rendering in the pinned container `plantuml/plantuml:1.2026.10` with Docker Engine in WSL 2 through `wsl.exe`, all SVGs rendered again (a338eba). Open: `CODEOWNERS` (with task 24 of the project plan). The CI job for `--check` stays task 19 of TSK 99136108.
 - [x] Task 110.120: Issue #2: change its links to the folder layout of specmgr 0.39.0, when Irene agrees. Done on 2026-12-13: the links already used the 0.39.0 layout, but pointed to the deleted branch `setup/specmgr`; all 35 links now point to commit 03498c5 on `dev` (decided by Irene); the 16 line numbers are checked.
 
 #### Phase 120: Review and Next Week
@@ -74,6 +74,10 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-13 21:20:00.000Z - Diagrams rendered in a pinned container
+
+Irene installed Docker Engine with Compose in WSL 2 (rootful, CLI only; decided by Irene). `scripts/render-diagrams.sh` renders in `plantuml/plantuml:1.2026.10` (pinned by digest, no network) and falls back to Java and `SPECMGR_PLANTUML_JAR`; all nine SVGs are rendered again in the container (a338eba). Nine of ten points of issue #4 are done; `CODEOWNERS` stays open.
 
 #### 2026-12-13 18:30:00.000Z - PR #13 merged, branch rebased onto dev
 
