@@ -10,11 +10,15 @@ SpecVwr (Spec Viewer) is an OpenCode plugin that shows specmgr artifacts (GOL, R
 - uv and uvx: start the specmgr and ASD-STE100 MCP servers (`.mcp.json`).
 - pre-commit 4.7.0: `uv tool install pre-commit==4.7.0`, then
   `pre-commit install` once per clone (AGENTS.md).
-- Java and PlantUML 1.2026.10: `scripts/render-diagrams.sh` renders the
-  diagrams locally. Set `SPECMGR_PLANTUML_JAR` to the path of
-  `plantuml.jar`. The SVGs in `docs/img/` are made with PlantUML
-  1.2026.10; another version gives other SVGs, and
-  `scripts/render-diagrams.sh --check` then fails.
+- Docker: `scripts/render-diagrams.sh` renders the diagrams locally in
+  the pinned container image `plantuml/plantuml:1.2026.10` (without
+  network). On Windows, the script calls Docker Engine in WSL 2 through
+  `wsl.exe` from Git Bash. The image fixes PlantUML, Java and the fonts,
+  so the SVGs in `docs/img/` are the same on every computer and
+  `scripts/render-diagrams.sh --check` can compare them.
+- Fallback without Docker: Java and `SPECMGR_PLANTUML_JAR` (path to
+  `plantuml.jar`, PlantUML 1.2026.10). Other fonts give other SVGs, so
+  `--check` then fails.
 
 ## Contributing
 

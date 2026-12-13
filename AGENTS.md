@@ -94,9 +94,11 @@ feat-12-product-owner-answers):
   change or remove a PlantUML block, run `scripts/render-diagrams.sh` and
   commit the SVG in the same commit. Never edit an SVG by hand.
   `scripts/render-diagrams.sh --check` fails when an SVG is missing, out
-  of date or orphaned (no source block). Rendering is local only (Java
-  and `SPECMGR_PLANTUML_JAR`, see biz.dfch.LlmOps feat-57); never send a
-  diagram to a public PlantUML server.
+  of date or orphaned (no source block). Rendering is local only, in the
+  pinned container image `plantuml/plantuml:1.2026.10` with Docker (on
+  Windows: Docker Engine in WSL 2, called through `wsl.exe`); the
+  fallback is Java and `SPECMGR_PLANTUML_JAR` (see biz.dfch.LlmOps
+  feat-57). Never send a diagram to a public PlantUML server.
 
 ## Where to continue
 
