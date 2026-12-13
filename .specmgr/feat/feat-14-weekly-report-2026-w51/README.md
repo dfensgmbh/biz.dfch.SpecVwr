@@ -4,7 +4,7 @@ created: '2026-12-13T00:44:37.515+01:00'
 id: feat-14-weekly-report-2026-w51
 status: planning
 type: feat
-updated: '2026-12-13T22:42:01.535+01:00'
+updated: '2026-12-13T22:43:15.910+01:00'
 version: 1.0.0
 ---
 
@@ -65,7 +65,7 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 
 #### Phase 130: Gates for the Docs, the Commits and the Workflows
 
-- [ ] Task 130.100: `justfile` and the gate `validate` (`specmgr lint` 0.40.0 over the tracked docs in `docs/` and `.specmgr/`).
+- [x] Task 130.100: `justfile` and the gate `validate` (`specmgr lint` 0.40.0 over the tracked docs in `docs/` and `.specmgr/`). The version comes from `.mcp.json`; tested: 95 docs pass, a broken heading fails.
 - [ ] Task 130.110: The gate `commit-check`: a commit-msg hook for Conventional Commits (scope `feat-<NNN>` or no scope) in `.pre-commit-config.yaml`, checked with `scripts/check-commit-messages.sh`.
 - [ ] Task 130.120: The gate `diagrams` (`scripts/render-diagrams.sh --check`).
 - [ ] Task 130.130: The gates `check-pins` and `check-sudo`.
