@@ -4,7 +4,7 @@ created: '2026-12-13T00:44:37.515+01:00'
 id: feat-14-weekly-report-2026-w51
 status: planning
 type: feat
-updated: '2026-12-13T11:41:22.284+01:00'
+updated: '2026-12-13T19:01:54.685+01:00'
 version: 1.0.0
 ---
 
@@ -44,7 +44,7 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 
 #### Depends On
 
-- feat-12-product-owner-answers (PR #13): this branch is based on the feat-12 branch (decided by Irene, 2026-12-13), so that it has the weekly workflow in AGENTS.md and the handover in TSK 99136108 without a merge conflict. After the merge of PR #13, rebase this branch onto `dev`.
+- feat-12-product-owner-answers (PR #13): this branch is based on the feat-12 branch (decided by Irene, 2026-12-13), so that it has the weekly workflow in AGENTS.md and the handover in TSK 99136108 without a merge conflict. After the merge of PR #13, rebase this branch onto `dev`. Done on 2026-12-13: PR #13 is merged (ae598ca); this branch is rebased onto `dev`.
 
 ### Task List
 
@@ -56,9 +56,9 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 
 #### Phase 110: Work of the Week
 
-- [ ] Task 110.100: Work in the review of the product owner of PR #13.
-- [ ] Task 110.110: Issue #4 (follow-up to PR #1).
-- [ ] Task 110.120: Issue #2: change its links to the folder layout of specmgr 0.39.0, when Irene agrees.
+- [x] Task 110.100: Work in the review of the product owner of PR #13. Done on 2026-12-13: the product owner approved PR #13 without review comments and merged it (ae598ca); before the merge, the product owner changed AGENTS.md (scope `feat-<NNN>`) and DEC f2633a37 (reason for the symbols) directly. No more changes needed.
+- [ ] Task 110.110: Issue #4 (follow-up to PR #1). Done on 2026-12-13: related artifacts (03fa67a), README (cb6e725), `.mcp.json` pinned (b4b673d), five points of `scripts/render-diagrams.sh` and AGENTS.md (8c4a765); DEC f2633a37 corrected by the product owner in PR #13 (ae598ca). Open: `--check` in a pinned container (with task 19 of TSK 99136108; Docker or Podman is not installed yet) and `CODEOWNERS` (with task 24 of the project plan).
+- [x] Task 110.120: Issue #2: change its links to the folder layout of specmgr 0.39.0, when Irene agrees. Done on 2026-12-13: the links already used the 0.39.0 layout, but pointed to the deleted branch `setup/specmgr`; all 35 links now point to commit 03498c5 on `dev` (decided by Irene); the 16 line numbers are checked.
 
 #### Phase 120: Review and Next Week
 
@@ -69,11 +69,19 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 
 ### Current Status
 
-**As of 2026-12-13**: Issue #14, this feature and the branch `feat-14-weekly-report-2026-w51` exist. The branch is based on `feat-12-product-owner-answers`; the handover of 2026-12-13 is in TSK 99136108. The daily entries in the report draft (TXT f33003f1) start on 2026-12-14; the work of 2026-12-13 (issues #3 and #10 closed, report header linked to issue #14) goes into that entry.
+**As of 2026-12-13**: Issue #14, this feature and the branch `feat-14-weekly-report-2026-w51` exist. The branch was based on `feat-12-product-owner-answers` and is rebased onto `dev` after the merge of PR #13 (2026-12-13); the handover of 2026-12-13 is in TSK 99136108. The daily entries in the report draft (TXT f33003f1) start on 2026-12-14; the work of 2026-12-13 (issues #3 and #10 closed, report header linked to issue #14) goes into that entry.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-13 18:30:00.000Z - PR #13 merged, branch rebased onto dev
+
+The product owner approved and merged PR #13 (ae598ca; task 110.100). This branch is rebased onto `dev` without the feat-12 commits. Our own change of DEC f2633a37 (old commit 005bf9f) is dropped, because the product owner made the same correction in PR #13 with QA 4.0030 as the source (decided by Irene). The commit ids of this branch changed with the rebase.
+
+#### 2026-12-13 14:00:00.000Z - Issue #4 mostly done, issue #2 links fixed
+
+Eight of the ten points of issue #4 are done (task 110.110); the pinned container and `CODEOWNERS` stay open. The links in issue #2 point to commit 03498c5 on `dev` (task 110.120). These items go into the 2026-12-14 entry of the W51 report.
 
 #### 2026-12-12 23:58:00.000Z - Created
 
