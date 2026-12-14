@@ -4,7 +4,7 @@ created: '2026-12-13T00:44:37.515+01:00'
 id: feat-14-weekly-report-2026-w51
 status: planning
 type: feat
-updated: '2026-12-13T23:06:08.073+01:00'
+updated: '2026-12-14T20:11:14.590+01:00'
 version: 1.0.0
 ---
 
@@ -75,6 +75,11 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 - [x] Task 130.170: `.github/workflows/ci.yml` with one job per recipe; it replaces `commit-messages.yml`. The setup of uv, just and pre-commit is the local action `.github/actions/setup`; zizmor's hint `self-repository` is switched off in `.github/zizmor.yml`, because actionlint 1.7.12 does not accept `$/`. Tested locally: `check-pins`, `check-workflows`, `workflow-scan` and `check-sudo` pass; the first CI run is in the pull request.
 - [x] Task 130.180: `.github/CODEOWNERS` with the product owner for `.github/`, `justfile`, `scripts/`, `.pre-commit-config.yaml` and `docs/dec/` (issue #4). The product owner has write access (admin), as GitHub requires.
 - [x] Task 130.190: Irene runs `just` locally, checks the first CI run in the pull request and assesses the results (HK h3.1, h3.2). Done on 2026-12-13: Irene ran `just`, `just validate`, `just test-gates` and `just diagrams` in Git Bash (all pass) and checked the first CI run of draft PR #16 (all nine jobs pass).
+
+#### Phase 140: Analysis of the Docs and Comparison of the Variants
+
+- [ ] Task 140.100: Task 15 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): analyse a real SpecMgr docs folder (types, references, languages, invalid artifacts, missing references). The real folder is the `docs/` folder of this repository (QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 2.0010: the reference set is the real docs of the project repository plus generated docs, no data of a customer); only the files tracked by git. Planned for 2026-12-14 in issue #5, started on 2026-12-14. Result: TXT d11e959d-9b19-4147-974f-eb2d8966d910 ("Analysis of the SpecVwr Docs Folder"), made with `scripts/analyse-docs.py` (decided by Irene, 2026-12-14; the script needs the review of the code owner). Open: Irene checks the results and the conclusions; then tick task 15 in the project plan.
+- [ ] Task 140.110: Task 12 of the project plan: compare the variants for reading the docs, for the docs index and for the TUI table, with potentials and risks. Planned for 2026-12-14 and 2026-12-15 in issue #5.
 
 #### Phase 120: Review and Next Week
 

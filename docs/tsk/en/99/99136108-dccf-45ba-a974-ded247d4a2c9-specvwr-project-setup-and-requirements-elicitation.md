@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-14T19:19:10.400+01:00'
+updated: '2026-12-14T19:58:12.763+01:00'
 version: 1.0.0
 ---
 
@@ -65,6 +65,9 @@ current state and where to continue. -->
 
 ### 2026-12-14 18:20:00.000Z - Handover: first daily entry in the W51 report
 
+- Issue #15 is closed (2026-12-14): the consent is recorded in the W51
+  report. The handover of 08:05Z said that the product owner assigned
+  the issue to himself; corrected there.
 - Committed and pushed on feat-14: 9ed3b27 (consent of issue #15 in
   the W51 report and the handover of 08:05Z) and 6723526 (entry of
   2026-12-14 in the W51 report, TXT
@@ -78,11 +81,32 @@ current state and where to continue. -->
 - Note: `git status` can show a clean tree while files are changed
   (stale index on this computer); run `git update-index
   --really-refresh` before you trust a clean status.
+- Hours: Irene gives her hours once a week, at the end of the week,
+  not each day (decided by Irene on 2026-12-14). The daily entries in
+  the weekly report have no hours.
+- GitHub, 2026-12-14: issue #15 closed (see above); in issue #5, tasks
+  10 (2026-12-11) and 41 (2026-12-10, PR #6) ticked and the item "tick
+  task 39" marked as done; in issue #2, the note on the links changed
+  to commit 03498c5 on `dev`. Still open: tasks 15 and 12, planned for
+  2026-12-14 in issue #5, are not started; the end of P0 is on
+  2026-12-18 (for the W51 report and RSK
+  77136291-c264-4a44-9e09-e00e7d3a711f).
+
+- Task 15 of the project plan started late on 2026-12-14 (feat-14,
+  phase 140): the analysis of the 92 tracked docs is in TXT
+  d11e959d-9b19-4147-974f-eb2d8966d910, made with the new script
+  `scripts/analyse-docs.py` (code owner review in PR #16). Irene still
+  checks the results; task 15 is not ticked yet.
+- At the start of each session, read the schedule in issue #5 as well
+  as this handover; the next steps below do not repeat it.
 
 Next steps, in this order (walk Irene through them one at a time):
 
+0. Irene checks TXT d11e959d (results and conclusions); then tick task
+   15 in the project plan and task 140.100 in feat-14. Then task 12
+   (task 140.110), and on 2026-12-15 the start of task 13 (issue #5).
 1. Each day until the end of the week: an entry in the W51 report,
-   with the hours of the day.
+   without hours.
 2. Before each push: `just commit-check` and the gates of the changed
    files (for example `just validate`, `just diagrams`).
 3. At the end of the week: fill in the open sections of the W51
@@ -105,6 +129,9 @@ Next steps, in this order (walk Irene through them one at a time):
   "no answer yet"; corrected there.
 - Irene thanked him in the issue on 2026-12-14. The issue stays open;
   the product owner assigned it to himself.
+  Correction (2026-12-14): wrong; the product owner assigned the issue
+  back to Irene at 13:17Z, right after his consent. Irene closed the
+  issue on 2026-12-14 (handover of 18:20Z).
 - The request in the W51 report (TXT
   f33003f1-3db4-4511-9ff6-5620922810a1) is ticked.
 - The next steps of the handover of 22:10Z still apply.
