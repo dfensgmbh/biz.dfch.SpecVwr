@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-14T09:05:00.000+01:00'
+updated: '2026-12-14T19:19:10.400+01:00'
 version: 1.0.0
 ---
 
@@ -62,6 +62,38 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-14 18:20:00.000Z - Handover: first daily entry in the W51 report
+
+- Committed and pushed on feat-14: 9ed3b27 (consent of issue #15 in
+  the W51 report and the handover of 08:05Z) and 6723526 (entry of
+  2026-12-14 in the W51 report, TXT
+  f33003f1-3db4-4511-9ff6-5620922810a1).
+- The entry of 2026-12-14 includes the work of 2026-12-13 in "Done
+  This Week" and three decisions in "Decisions This Week". Still TODO
+  in the report: summary, milestones, effort (hours), risks and the
+  plan for next week.
+- `just commit-check` (27 commits) and `just validate` (95 documents)
+  pass; draft PR #16: all nine CI jobs pass.
+- Note: `git status` can show a clean tree while files are changed
+  (stale index on this computer); run `git update-index
+  --really-refresh` before you trust a clean status.
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. Each day until the end of the week: an entry in the W51 report,
+   with the hours of the day.
+2. Before each push: `just commit-check` and the gates of the changed
+   files (for example `just validate`, `just diagrams`).
+3. At the end of the week: fill in the open sections of the W51
+   report, tick its checklist, commit it, update issue #14, mark PR
+   #16 ready for review with the product owner as reviewer (code
+   owner), then the issue and the feature for 2026-W52.
+4. After the merge of PR #16: branch protection with the required
+   checks and the review of the code owner, with the agreement of the
+   product owner.
+5. After the proof of concept: the gates for the code (second part of
+   task 24).
 
 ### 2026-12-14 08:05:00.000Z - Handover: consent of issue #15 recorded
 
