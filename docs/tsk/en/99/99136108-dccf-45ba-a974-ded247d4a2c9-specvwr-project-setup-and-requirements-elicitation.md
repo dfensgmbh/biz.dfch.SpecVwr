@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-14T21:56:31.221+01:00'
+updated: '2026-12-14T22:14:57.754+01:00'
 version: 1.0.0
 ---
 
@@ -58,6 +58,8 @@ current state and where to continue. -->
 - [ ] Task 21: Update the system context (TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d) after the proof of concept and review it with the maintainer (decided on 2026-12-06)
 
 - [x] Task 22: The product owner confirms the probability and impact of RSK 4d714447-4ab2-484f-9d81-995a01ad2046 and RSK 77136291-c264-4a44-9e09-e00e7d3a711f
+
+- [ ] Task 23: Before the specmgr pin goes above 0.40.0 (SpecMgr PR #308, open; UC and QA need `version: 2.0.0`, the other types `1.0.0`; a wrong version no longer parses, no migration tool): set `version: 2.0.0` in the 4 QA and 5 UC docs; make the generator of feat-8 write the version of each type and run `just reference-docs`; ask the product owner whether REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd ("supports the format version 1.0.0") becomes "supports the format version of each type" (decided by Irene, 2026-12-14)
 
 ## Recent Updates
 
