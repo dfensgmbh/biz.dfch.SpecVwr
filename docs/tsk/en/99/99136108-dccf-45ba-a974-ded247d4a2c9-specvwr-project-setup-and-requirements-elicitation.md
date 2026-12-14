@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-14T19:58:12.763+01:00'
+updated: '2026-12-14T20:37:12.580+01:00'
 version: 1.0.0
 ---
 
@@ -95,16 +95,17 @@ current state and where to continue. -->
 - Task 15 of the project plan started late on 2026-12-14 (feat-14,
   phase 140): the analysis of the 92 tracked docs is in TXT
   d11e959d-9b19-4147-974f-eb2d8966d910, made with the new script
-  `scripts/analyse-docs.py` (code owner review in PR #16). Irene still
-  checks the results; task 15 is not ticked yet.
+  `scripts/analyse-docs.py` (code owner review in PR #16). Irene
+  reviewed it (no mention of the local log; only supported types;
+  conclusion 1 on the UUIDs in the free text confirmed by the product
+  owner); task 15 is ticked in the project plan.
 - At the start of each session, read the schedule in issue #5 as well
   as this handover; the next steps below do not repeat it.
 
 Next steps, in this order (walk Irene through them one at a time):
 
-0. Irene checks TXT d11e959d (results and conclusions); then tick task
-   15 in the project plan and task 140.100 in feat-14. Then task 12
-   (task 140.110), and on 2026-12-15 the start of task 13 (issue #5).
+0. EFZ journal entry for task 15 (HK c1, c4). Then task 12 (task
+   140.110), and on 2026-12-15 the start of task 13 (issue #5).
 1. Each day until the end of the week: an entry in the W51 report,
    without hours.
 2. Before each push: `just commit-check` and the gates of the changed

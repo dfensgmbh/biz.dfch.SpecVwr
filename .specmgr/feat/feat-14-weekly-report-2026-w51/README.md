@@ -4,7 +4,7 @@ created: '2026-12-13T00:44:37.515+01:00'
 id: feat-14-weekly-report-2026-w51
 status: planning
 type: feat
-updated: '2026-12-14T20:11:14.590+01:00'
+updated: '2026-12-14T20:36:47.970+01:00'
 version: 1.0.0
 ---
 
@@ -78,7 +78,7 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 
 #### Phase 140: Analysis of the Docs and Comparison of the Variants
 
-- [ ] Task 140.100: Task 15 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): analyse a real SpecMgr docs folder (types, references, languages, invalid artifacts, missing references). The real folder is the `docs/` folder of this repository (QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 2.0010: the reference set is the real docs of the project repository plus generated docs, no data of a customer); only the files tracked by git. Planned for 2026-12-14 in issue #5, started on 2026-12-14. Result: TXT d11e959d-9b19-4147-974f-eb2d8966d910 ("Analysis of the SpecVwr Docs Folder"), made with `scripts/analyse-docs.py` (decided by Irene, 2026-12-14; the script needs the review of the code owner). Open: Irene checks the results and the conclusions; then tick task 15 in the project plan.
+- [x] Task 140.100: Task 15 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): analyse a real SpecMgr docs folder (types, references, languages, invalid artifacts, missing references). The real folder is the `docs/` folder of this repository (QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 2.0010: the reference set is the real docs of the project repository plus generated docs, no data of a customer); only the files tracked by git. Planned for 2026-12-14 in issue #5, started on 2026-12-14. Result: TXT d11e959d-9b19-4147-974f-eb2d8966d910 ("Analysis of the SpecVwr Docs Folder"), made with `scripts/analyse-docs.py` (decided by Irene, 2026-12-14; the script needs the review of the code owner). Done on 2026-12-14: Irene reviewed the TXT (three comments worked in; conclusion 1 on the UUIDs in the free text confirmed by the product owner); task 15 ticked in the project plan.
 - [ ] Task 140.110: Task 12 of the project plan: compare the variants for reading the docs, for the docs index and for the TUI table, with potentials and risks. Planned for 2026-12-14 and 2026-12-15 in issue #5.
 
 #### Phase 120: Review and Next Week

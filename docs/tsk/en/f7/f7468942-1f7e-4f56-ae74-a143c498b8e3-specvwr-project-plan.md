@@ -4,7 +4,7 @@ created: '2026-11-30T19:47:24.854+01:00'
 id: f7468942-1f7e-4f56-ae74-a143c498b8e3
 status: draft
 type: tsk
-updated: '2026-12-12T22:52:00.000+01:00'
+updated: '2026-12-14T20:36:39.888+01:00'
 version: 1.0.0
 ---
 
@@ -38,7 +38,7 @@ be normal project work, not extra scope. -->
 - [ ] Task 12 (P1; HK a3.3, a3.4, g4.1): Compare the variants for reading the docs (parse the Markdown files or call the specmgr CLI; a second SpecMgr instance is not permitted, QA 3.0060), for the docs index (own data structures in memory, or SQLite in memory with full-text search; the index is in memory only and is never written to the disk, decided by the product owner on 2026-12-07; the proof of concept of task 13 measures both) and for the TUI table, with potentials and risks
 - [ ] Task 13 (P1; HK a3.5, g4.5): Build a proof of concept (spike): a minimal OpenCode v2 plugin that reads the docs in its server part and gives them to its TUI part through RPC, on Windows and Linux; measure both variants of task 12 and the search for UUIDs in the free text with some thousand docs (QA 1.0010, 3.0060), and check how SpecVwr reads the frontmatter of SVG docs (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3); check how and when SpecVwr reads the docs again after a change (on open, on a key, or when files change; QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 1.0070)
 - [ ] Task 14 (P1; HK g4.2, g4.3): Make a weighted scoring (Nutzwertanalyse) of the variants with the maintainer and record the decision as a DEC (TSK 99136108 task 16)
-- [ ] Task 15 (P1; HK c1.1 to c1.4, c4.1 to c4.5): Analyse a real SpecMgr docs folder: types, references, languages, invalid artifacts and missing references
+- [x] Task 15 (P1; HK c1.1 to c1.4, c4.1 to c4.5): Analyse a real SpecMgr docs folder: types, references, languages, invalid artifacts and missing references (TXT d11e959d-9b19-4147-974f-eb2d8966d910, done 2026-12-14)
 - [ ] Task 16 (P1; HK c1.5 to c1.7, c2.1): Define the data model of the docs index (artifacts, references, language variants) and select how the index is kept in memory; for SQLite in memory, a normalised schema with referential integrity and a plan for the import of the docs at each start (no schema changes between versions are necessary, because the index is built again at each start)
 - [ ] Task 17 (P1; HK g3.1 to g3.5, c3.2 to c3.4): Make a threat model with the sources that the CISO named (Grundschutz and Cyber Security Weisung of the Kanton Bern, QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0040) and further community sources (the CISO finds OWASP not a good fit, 6.0080); the main threat is Markdown injection in the renderer (REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65); record the risks as RSK artifacts, update the REQ artifacts, explain the security measures to the product owner as team member (g3.4) and review them with him
 - [ ] Task 18 (P1; HK g2.1 to g2.5): Make UI mockups and a clickable prototype of the table and the artifact view, review them with the client and record the changes
