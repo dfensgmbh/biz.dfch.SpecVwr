@@ -4,7 +4,7 @@ created: '2026-12-14T19:57:44.641+01:00'
 id: d11e959d-9b19-4147-974f-eb2d8966d910
 status: draft
 type: txt
-updated: '2026-12-14T20:34:16.375+01:00'
+updated: '2026-12-14T20:54:58.673+01:00'
 version: 1.0.0
 ---
 
@@ -16,6 +16,7 @@ Result of task 15 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3)
 
 - Folder: `docs/` of this repository, branch `feat-14-weekly-report-2026-w51`, state of 2026-12-14 (after commit 92562ef). It is the real part of the reference set (QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 2.0010: the real docs of the project repository plus generated docs, no data of a customer). No other real SpecMgr docs folder is available to the project.
 - Only the files that git tracks.
+- This TXT itself is in the folder: a new run also counts it, its references and the three missing UUIDs in its table (on 2026-12-14: 93 docs, 670 references, 6 missing UUIDs).
 - Tool: `scripts/analyse-docs.py` (Python standard library, run with `uv run --script scripts/analyse-docs.py docs --git`). It only reads. A UUID is any text in the 8-4-4-4-12 hex form; a reference is counted once for each doc and UUID.
 - Invalid docs: `just validate` (`specmgr lint` 0.40.0).
 
