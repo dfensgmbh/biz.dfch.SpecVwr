@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-14T21:33:47.776+01:00'
+updated: '2026-12-14T21:56:31.221+01:00'
 version: 1.0.0
 ---
 
@@ -89,6 +89,19 @@ current state and where to continue. -->
   2026-12-14.
 - The check of the cases with `specmgr lint` (ACC-004 of feat-8) runs
   with a temporary script so far; suggestion: a `just` recipe.
+  Update (2026-12-14 20:50Z): done on feat-8 (b2ecf0a): the gate
+  `just check-reference-docs` and the recipe `just reference-docs`, and
+  a tenth CI job; all ten jobs of PR #17 pass. The W51 report entry of
+  the evening is committed (ad0d766).
+  Update (2026-12-14 21:00Z): a draft for task 12 is in TXT
+  6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1, with first measurements: one
+  specmgr CLI start 3.0 s, `specmgr lint` of 3,000 docs 296 s (the
+  first page must come within 20 s), reading the files 0.38 s; the
+  specmgr CLI 0.40.0 has no command that gives the docs as JSON. Step 1
+  of tomorrow starts with Irene's review of this draft, then the
+  research of the TUI table (section C) and her assessment. The five
+  questions for the product owner are drafted but not posted (Irene
+  decides).
 
 Next steps, in this order (walk Irene through them one at a time):
 
