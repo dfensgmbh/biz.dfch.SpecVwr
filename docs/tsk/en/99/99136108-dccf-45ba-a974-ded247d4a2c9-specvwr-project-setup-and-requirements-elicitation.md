@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-14T20:37:12.580+01:00'
+updated: '2026-12-14T21:33:47.776+01:00'
 version: 1.0.0
 ---
 
@@ -62,6 +62,47 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-14 20:35:00.000Z - Handover: task 15 done, test set in draft PR #17
+
+- Task 15 of the project plan is done and ticked (TXT
+  d11e959d-9b19-4147-974f-eb2d8966d910, `scripts/analyse-docs.py`).
+- Test set (feat-8-reference-doc-generator, GitHub issue #8): Irene
+  decided on 2026-12-14 to make it now, as a stable set that does not
+  change with this repository: a small edge-case set with a fixed seed
+  is committed in `tests/fixtures/reference-docs/` (130 generated docs,
+  13 German variants, 45 edge cases; coverage table of all 54 REQs),
+  the setup cases in `tests/fixtures/setup/`; the large set (3,000
+  docs) is generated from a fixed seed and not committed. Own branch
+  `feat-8-reference-doc-generator`, based on this branch until PR #16 is
+  merged; draft PR #17 (base: this branch; GitHub changes the base to
+  `dev` after the merge of PR #16). Issue #8 is updated.
+- Finding for task 12: `specmgr lint` 0.40.0 does not detect a doc
+  without frontmatter, without an id, or with an id that differs from
+  the file name.
+- Five questions for the product owner, marked "open" in
+  `tests/fixtures/reference-docs/CASES.md`: two docs with the same id; a
+  doc outside the folder layout; a reference to itself; a UUID in upper
+  case or inside a word; a UUID in a code block.
+- Task 12 (comparison of the variants, planned for 2026-12-14 and
+  2026-12-15 in issue #5) is not started; the test set took its time on
+  2026-12-14.
+- The check of the cases with `specmgr lint` (ACC-004 of feat-8) runs
+  with a temporary script so far; suggestion: a `just` recipe.
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. 2026-12-15 morning: task 12 (feat-14, task 140.110), with the
+   finding on `specmgr lint`; afternoon: start of task 13, with the
+   test set (issue #5).
+2. Ask the product owner the five open questions of the test set (for
+   example in PR #17).
+3. An entry in the W51 report for 2026-12-14 (tasks 15 and the test
+   set), without hours.
+4. Before each push: `just commit-check` and the gates of the changed
+   files.
+5. At the end of the week: as in the handover of 18:20Z (W51 report,
+   PR #16 ready for review, W52); then PR #17 ready for review.
 
 ### 2026-12-14 18:20:00.000Z - Handover: first daily entry in the W51 report
 
