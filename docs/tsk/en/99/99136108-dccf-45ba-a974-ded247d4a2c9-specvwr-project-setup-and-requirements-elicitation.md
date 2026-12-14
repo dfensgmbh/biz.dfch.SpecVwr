@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-13T23:15:16.768+01:00'
+updated: '2026-12-14T09:05:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -63,6 +63,20 @@ current state and where to continue. -->
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
 
+### 2026-12-14 08:05:00.000Z - Handover: consent of issue #15 recorded
+
+- The product owner gave his consent in issue #15 on 2026-12-13 at
+  13:17Z (https://github.com/dfensgmbh/biz.dfch.SpecVwr/issues/15#issuecomment-7672987597):
+  the evidence from SpecVwr may be used on the closed validation tool
+  of the Canton of Zurich, with roles instead of names and with
+  sensitive data left out or blacked out. The handover of 18:40Z said
+  "no answer yet"; corrected there.
+- Irene thanked him in the issue on 2026-12-14. The issue stays open;
+  the product owner assigned it to himself.
+- The request in the W51 report (TXT
+  f33003f1-3db4-4511-9ff6-5620922810a1) is ticked.
+- The next steps of the handover of 22:10Z still apply.
+
 ### 2026-12-13 22:10:00.000Z - Handover: gates in CI, draft PR #16
 
 - First part of task 24 of the project plan and task 19 done on
@@ -119,6 +133,8 @@ Next steps, in this order (walk Irene through them one at a time):
 - Issue #2: the links pointed to the deleted branch `setup/specmgr`;
   all 35 links now point to commit 03498c5 on `dev`.
 - Issue #15 (consent to use the evidence) has no answer yet.
+  Correction (2026-12-14): wrong; the product owner had already given
+  his consent on 2026-12-13 at 13:17Z. The comment was overlooked.
 
 Next steps, in this order (walk Irene through them one at a time):
 
