@@ -4,7 +4,7 @@ created: '2026-12-11T11:56:36.333+01:00'
 id: feat-8-reference-doc-generator
 status: planning
 type: feat
-updated: '2026-12-14T21:30:53.835+01:00'
+updated: '2026-12-14T21:44:46.420+01:00'
 version: 1.0.0
 ---
 
@@ -80,13 +80,14 @@ A script that generates a synthetic reference set of specmgr docs for the speed 
 #### Phase 130: Committed Fixtures
 
 - [x] Task 130.100: Generate the edge-case set into `tests/fixtures/reference-docs/` and add the setup cases in `tests/fixtures/setup/`, each with a README; check ACC-004 and ACC-006. Done on 2026-12-14: 130 generated docs, 13 German variants, 45 cases (197 files, 1.1 MB); 7 setup cases; `.gitignore` lets the `.env` files of the setup cases through; gitleaks finds no secret in `tests/`.
+- [x] Task 130.120: A repeatable check of ACC-004 and ACC-006: the gate `just check-reference-docs` (`scripts/gates/check-reference-docs.py`) and the recipe `just reference-docs` to make the set again (decided by Irene, 2026-12-14). Done on 2026-12-14: the gate passes (197 files, 44 cases, about 20 seconds) and fails on a changed doc and on a wrong expectation in `CASES.md`; `just reference-docs` gives the committed files. The CI job `check-reference-docs` runs the gate (decided by Irene, 2026-12-14).
 - [x] Task 130.110: Update GitHub issue #8 (scope: committed edge-case set, languages, cases). Done on 2026-12-14: scope, layout and state changed; draft PR #17.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-14**: The generator makes valid docs of all 13 supported types, German variants and 45 edge cases. The edge-case set and 7 setup cases are in `tests/fixtures/`, with a coverage table of all 54 REQs. Draft PR #17 (base: the branch of PR #16). Open: the five questions marked "open" in `CASES.md`; a repeatable check of ACC-004 and ACC-006 (so far with a temporary script).
+**As of 2026-12-14**: The generator makes valid docs of all 13 supported types, German variants and 45 edge cases. The edge-case set and 7 setup cases are in `tests/fixtures/`, with a coverage table of all 54 REQs. Draft PR #17 (base: the branch of PR #16). The gate `just check-reference-docs` checks ACC-004 and ACC-006, locally and as a CI job. Open: the five questions marked "open" in `CASES.md`.
 
 ### Updates
 

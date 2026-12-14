@@ -68,6 +68,19 @@ workflow-scan:
 secret-scan:
     scripts/gates/secret-scan.sh
 
+# Generates tests/fixtures/reference-docs/ again and compares it byte for
+# byte with the committed files; lints each case and compares the result
+# with the column "Lint" of CASES.md (feat-8).
+
+# Gate: the committed test set is complete and correct.
+check-reference-docs:
+    uv run --quiet --script scripts/gates/check-reference-docs.py
+
+# Make tests/fixtures/reference-docs/ again after a change of the
+# generator (not a gate); check the diff before the commit.
+reference-docs:
+    uv run --quiet --script scripts/gates/check-reference-docs.py --update
+
 # Runs the own gates (check-pins, check-sudo, commit-check) on the good
 # and bad examples in scripts/gates/fixtures/.
 

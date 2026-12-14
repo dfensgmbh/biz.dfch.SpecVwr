@@ -11,15 +11,17 @@ links point only to the reserved domain `example.invalid`.
 ## How It Is Made
 
 The folder `docs/` and the file `CASES.md` are generated; do not edit them.
-To make them again, delete both and run (from the repository root):
+The generator is
+`.specmgr/feat/feat-8-reference-doc-generator/bin/100.100-01-generate-reference-docs.py`;
+its arguments for this set (`--total 130 --de 0.1 --cases --seed 42`) are
+in `scripts/gates/check-reference-docs.py`. The same arguments give the
+same files.
 
-```sh
-uv run --script .specmgr/feat/feat-8-reference-doc-generator/bin/100.100-01-generate-reference-docs.py \
-  tests/fixtures/reference-docs-new --total 130 --de 0.1 --cases --seed 42
-```
-
-Then move `docs/` and `CASES.md` from `reference-docs-new` to this folder.
-The same command gives the same files.
+- `just check-reference-docs` (gate): generates the set again and compares
+  it byte for byte with this folder, then lints each case and compares the
+  result with the column "Lint" of `CASES.md`.
+- `just reference-docs`: makes `docs/` and `CASES.md` again after a change
+  of the generator; check the diff before the commit.
 
 - 130 generated docs of all 13 supported types, with references between
   them, and 13 German variants.
