@@ -12,6 +12,14 @@ Instructions for AI coding agents working in this repository.
   `fix/<topic>` or `docs/<topic>`.
 - Commit and push only when the user asks for it.
 - Changes reach `dev` and `main` only through a pull request.
+- Merge a pull request with "Squash and merge". The title of the squash
+  commit follows Conventional Commits, for example
+  `docs(feat-14): weekly report 2026-W51 and the work of the week`,
+  because the gate `commit-check` checks each commit that reaches `dev`
+  and `main` (it skips only merge commits). Give a revert a conventional
+  subject too, for example `revert(feat-14): ...`, not the
+  `Revert "..."` that GitHub suggests (decided by the product owner on
+  2026-12-15).
 - A person other than the developer must approve each pull request.
 - Commit messages follow Conventional Commits
   (<https://www.conventionalcommits.org/>). The scope is the specmgr feature
