@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-15T20:55:21.640+01:00'
 id: feat-26-task-8-as-is-and-to-be-process
-status: planning
+status: progress
 type: feat
-updated: '2026-12-15T21:03:56.170+01:00'
+updated: '2026-12-15T21:04:50.895+01:00'
 version: 1.0.0
 ---
 
@@ -88,3 +88,5 @@ Created for GitHub issue #26, requested by Irene on 2026-12-15.
 ### Related PRs / Commits
 
 - GitHub issue #26
+- PR #27
+- 3eb65d7 docs(feat-26): record the confirmation of the client and draft the to-be process
