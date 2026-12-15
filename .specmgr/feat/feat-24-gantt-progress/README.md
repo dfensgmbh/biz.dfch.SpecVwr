@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-15T20:37:20.728+01:00'
 id: feat-24-gantt-progress
-status: planning
+status: progress
 type: feat
-updated: '2026-12-15T20:53:10.045+01:00'
+updated: '2026-12-15T20:54:43.373+01:00'
 version: 1.0.0
 ---
 
@@ -27,7 +27,7 @@ The Gantt chart of the project plan in the project charter (TXT d7a57676-d5e3-48
 
 - [x] ACC-001: The chart shows T1, T2, T3, T4, T6, T9, T10, T11, T15, T39 and T41 as completed and green (state of the project plan on 2026-12-15).
 - [x] ACC-002: The chart shows T7, T8 and T23 in red (planned for 10 and 11 December, still open on 2026-12-15).
-- [ ] ACC-003: `scripts/render-diagrams.sh --check` passes; the SVG is in the same commit as the block.
+- [x] ACC-003: `scripts/render-diagrams.sh --check` passes; the SVG is in the same commit as the block.
 
 ### Scope
 
@@ -61,18 +61,22 @@ PlantUML Gantt supports `is 100% completed`, `is colored in` and `today is`. A t
 #### Phase 100: Chart
 
 - [x] Task 100.100: Change the PlantUML block: completed and green for the done tasks, red for the late tasks, `today is 2026-12-15`, legend below the chart. Done on 2026-12-15: the rendered SVG has 11 green task bars (`#90EE90`) and 3 red task bars (`#FF6347`); open tasks keep the default light grey (`#E2E2F0`). The legend is Markdown text below the image, not a PlantUML `legend`.
-- [ ] Task 100.110: Render the SVG with `scripts/render-diagrams.sh`, run `scripts/render-diagrams.sh --check`, `just validate` and `just commit-check`.
-- [ ] Task 100.120: Open the pull request with the product owner as reviewer.
+- [x] Task 100.110: Render the SVG with `scripts/render-diagrams.sh`, run `scripts/render-diagrams.sh --check`, `just validate` and `just commit-check`. Done on 2026-12-15 (37f53ac); `just reuse-lint` passes too.
+- [x] Task 100.120: Open the pull request with the product owner as reviewer. Done on 2026-12-15: PR #25.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-15**: The chart is changed and rendered (task 100.100); `just validate`, `just diagrams` and `just reuse-lint` pass. Next: commit, `just commit-check`, pull request.
+**As of 2026-12-15**: All tasks are done; PR #25 waits for the review of the product owner.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-15 20:55:00.000Z - Committed, PR #25
+
+Irene decided that late means late against the first planned day (REQ-002, Design Notes). Committed (37f53ac), `just commit-check` passes; PR #25 opened with the product owner as reviewer.
 
 #### 2026-12-15 20:45:00.000Z - Chart changed and rendered
 
@@ -85,3 +89,5 @@ Created for GitHub issue #24, requested by Irene on 2026-12-15.
 ### Related PRs / Commits
 
 - GitHub issue #24
+- PR #25
+- 37f53ac docs(feat-24): show the progress of the project plan in the Gantt chart
