@@ -6,15 +6,14 @@ Instructions for AI coding agents working in this repository.
 
 - `dev` is the integration branch. Never commit or push directly to `dev`
   (and never to `main`).
-- Do all work on a topic branch created from `dev`. Work that belongs to a
-  specmgr feature goes on a branch with the name of the feature id
-  (`feat-<NNN>-<slug>`, see "Weekly report"). Other work uses, for example,
-  `fix/<topic>` or `docs/<topic>`.
+- Do all work on a topic branch created from `dev`. The branch has the
+  name of the specmgr feature id of the work unit (`feat-<NNN>-<slug>`,
+  see "Work units").
 - Commit and push only when the user asks for it.
 - Changes reach `dev` and `main` only through a pull request.
 - Merge a pull request with "Squash and merge". The title of the squash
   commit follows Conventional Commits, for example
-  `docs(feat-14): weekly report 2026-W51 and the work of the week`,
+  `docs(feat-14): weekly report 2026-W51`,
   because the gate `commit-check` checks each commit that reaches `dev`
   and `main` (it skips only merge commits). Give a revert a conventional
   subject too, for example `revert(feat-14): ...`, not the
@@ -47,9 +46,37 @@ The rules for pull requests, reviews and commit messages come from answer
 7.0010 in the stakeholder interview guide
 (QA 850d1d09-40af-480b-b716-33295a157159).
 
-A commit that belongs to no feature (setup, documentation, configuration)
-has no scope, for example `docs: add the task list` (decided by the
-maintainer, QA 0.0140).
+Every commit belongs to a work unit and has its feature id as scope.
+This replaces the commits without a scope for setup, documentation and
+configuration (QA 0.0140), decided by the product owner on 2026-12-15.
+
+## Work units
+
+**Every work unit has its own GitHub issue, its own specmgr feature, its
+own branch and its own pull request.** Never put a work unit on the
+branch of another work unit, and never on the branch of a weekly report
+(decided by the product owner on 2026-12-15).
+
+A work unit is one change that can be reviewed on its own: for example a
+gate, a fix, a document or an analysis, a requirement change, or a piece
+of SpecVwr itself.
+
+1. Open a GitHub issue that describes the work unit.
+2. Create the feature with the specmgr tool `create_feat`. The feature id
+   is `feat-<NNN>-<slug>`, where `<NNN>` is the issue number (as in
+   `feat-8-reference-doc-generator` for issue #8).
+3. Create a branch from `dev` with the name of the feature id and do the
+   work there. Commits use `feat-<NNN>` as the scope, for example
+   `feat(feat-21): add the artifact table`.
+4. Open one pull request for the branch. It closes the issue.
+
+The feature plan (`.specmgr/feat/<id>/README.md`) is the source of truth
+for the scope and the state of the work. The issue only points to the
+feature; do not keep the state in the issue.
+
+Work that you find while you work on a unit (a bug, a new idea, a review
+finding outside the scope) gets a new issue, not a change on the current
+branch.
 
 ## Weekly report
 
@@ -57,23 +84,19 @@ Every week, the project lead writes a progress report as a specmgr TXT
 document and creates a GitHub issue that links to the TXT and is assigned
 to the product owner (GitHub `dfch`) (QA 0.0100).
 
-Each week has one GitHub issue, one specmgr feature and one pull request
-(decided by the project lead on 2026-12-12 and 2026-12-13; feature
-feat-12-product-owner-answers):
+The weekly report is a work unit of its own: each week has one GitHub
+issue, one specmgr feature, one branch and one pull request for the
+report only (decided by the project lead on 2026-12-12 and 2026-12-13,
+feature feat-12-product-owner-answers; changed by the product owner on
+2026-12-15):
 
-- As soon as the report of a week is committed, open the GitHub issue for
-  the next weekly report. Then create the feature for it with the specmgr
-  tool `create_feat`. The feature id is `feat-<NNN>-<slug>`, where `<NNN>`
-  is the issue number (as in `feat-8-reference-doc-generator` for issue
-  #8). Then create a branch from `dev` with the name of the feature id.
-  Work on the next week starts directly on that branch.
-- All changes of the week go on that branch. Commits use `feat-<NNN>`
-  as the scope, for example `docs(feat-12): change the paging in the UC`.
-- At the end of the week, the report is committed on that branch, and the
-  product owner reviews one pull request together with the report.
-- The feature plan (`.specmgr/feat/<id>/README.md`) is the source of
-  truth for the scope and the state of the work. The issue only points to
-  the feature; do not keep the state in the issue.
+- As soon as the report of a week is committed, open the GitHub issue and
+  create the feature for the next weekly report, as for any work unit.
+- The branch of the weekly report holds the report and nothing else. The
+  work of the week goes on the branches of its own work units; the report
+  links to their issues and pull requests.
+- At the end of the week, the report is committed on its branch, and the
+  product owner reviews its pull request.
 
 ## Project conventions
 
