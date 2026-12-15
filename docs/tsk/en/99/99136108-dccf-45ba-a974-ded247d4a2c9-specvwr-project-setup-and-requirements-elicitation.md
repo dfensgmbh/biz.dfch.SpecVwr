@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-15T10:46:54.716+01:00'
+updated: '2026-12-15T14:15:13.332+01:00'
 version: 1.0.0
 ---
 
@@ -64,6 +64,34 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-15 13:20:00.000Z - Burndown chart planned for 2026-W52
+
+Decided by Irene on 2026-12-15 (W51 report, "Decisions This Week"):
+from 2026-W52, each weekly report has a burndown chart of the project
+plan up to release 1.0.0 (2027-02-20). Until task 21: open tasks of P0
+to P3 (tasks that end in P4, now 36 and 37, are not counted; the phase
+is read from the plan of each week); after task 21: remaining estimated
+hours. One value per week from 2026-W49, with an ideal line to
+2027-02-20. Planned with Irene:
+
+- Chart: a PlantUML `@startchart` block in the weekly report (tested
+  with the pinned image 1.2026.10); the SVG comes from
+  `scripts/render-diagrams.sh`, the gate is `just diagrams`.
+- Data: a data file (for example `docs/burndown.csv`: week, value,
+  commit, source); `just burndown` adds the row of the week and writes
+  the block; `just burndown --check` uses the file only (no network).
+- Values so far: W49 = 35 (commit dee9f7e from `refs/pull/1/head`, not
+  in dev because PR #1 was squash-merged), W50 = 32 (aabf1bc), now 30
+  (4967e4b).
+- Irene writes the script herself (evidence for HK h3.2); the AI only
+  helps to plan, review and test it.
+
+Next steps: on Fri 18.12., after the W51 report, add the task to the
+plan of the W52 feature ("Write the burndown script, fill the data file
+from W49, add the chart to the W52 report"). After the first chart,
+remind Irene to record a6.2 (estimate against actual, with the hours)
+and a6.3 (corrective measures) in the evidence journal.
 
 ### 2026-12-15 09:55:00.000Z - Handover: plan for the rest of P0, task 12 draft, as-is process
 
