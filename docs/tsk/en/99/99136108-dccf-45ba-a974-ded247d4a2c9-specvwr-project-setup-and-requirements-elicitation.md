@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-15T20:24:53.545+01:00'
+updated: '2026-12-15T21:13:14.931+01:00'
 version: 1.0.0
 ---
 
@@ -64,6 +64,68 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-15 21:30:00.000Z - Handover: Gantt progress, task 8 and task 23
+
+This entry adds to the handover of 19:30Z below; its next steps stay
+valid unless this entry changes them. New since 19:30Z (all pushed):
+
+- feat-24 (issue #24, PR #25, product owner as reviewer): the Gantt
+  chart in the project charter (TXT d7a57676) shows the progress: done
+  tasks completed and green, late tasks red, `today is 2026-12-15`,
+  legend below the image. Rule decided by Irene: late means open after
+  the FIRST planned day; a task that was planned again stays red. Red
+  now: T7, T8, T23. After the merge of the PRs of task 8 and task 23,
+  T8 and T23 turn green in a follow-up change of the chart (update the
+  `today` date then too); change the chart whenever a task is ticked or
+  becomes late (legend in the charter).
+- feat-26 (issue #26, PR #27, product owner as reviewer): the client
+  agreed with A1 to A5 of the as-is process on 2026-12-15 (told by
+  Irene; recorded in TXT 20ef9e72). To-be process in TXT
+  b2f03546-0ead-40e9-8dea-b175e5791c7c, checked by Irene. Open: task
+  110.120, the client sees the to-be process; then tick task 8 in the
+  project plan (task 110.130).
+- feat-28 (issue #28, branch `feat-28-workstation-and-linux-test-machine`,
+  74936c8, NO pull request yet): TXT
+  bbf7604b-956e-4164-b4ab-d2d3d3931d77 records the workstation, the
+  ergonomic workplace (as Irene described it) and WSL 2 as the Linux
+  test machine; task 23 is ticked in the project plan on that branch.
+  Next: Irene checks the TXT, then open the PR (task 100.120).
+- Findings for task 13 (Wed 16.12.): OpenCode is installed in WSL 2
+  (1.19.4, `~/.opencode/bin`, on the PATH only in an interactive shell:
+  use `wsl.exe -e bash -ic ...`), but NOT on Windows; install it on
+  Windows first. The UCs require OpenCode 2.0 or later, the installed
+  version is 1.19.4: check which version the plugin API needs. The
+  workstation and WSL 2 are ARM64, the CI runners x86-64.
+- Schedule check of 2026-12-15 (no document yet): P0 is on track (only
+  task 5 open, planned for Fri 18.12.). P1 is the risk: 15 of 18 tasks
+  open (14 after the merge of feat-28) with about 10 working days until
+  2027-01-01 (holidays 24, 25, 31 December). Suggested to Irene: talk
+  with the product owner soon about which P1 tasks become smaller (RSK
+  77136291, DEC 59fa2ac3), not only at the checkpoint (task 42); no
+  decision yet.
+- W51 report (feat-14): entries of 2026-12-15 in Done This Week and
+  Decisions This Week.
+- Evidence journal (efz-validation-2027): two new entries of
+  2026-12-15 (b4, task 8; b1 and g5.1, task 23) with points "offen".
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. Irene checks TXT bbf7604b; then open the PR of feat-28 with the
+   product owner as reviewer ("Closes #28").
+2. Reviews by the product owner: PR #21, #22, #25, #27 (and #18 on
+   Fri). After the merge of #27 and of the feat-28 PR: follow-up of
+   the chart (T8, T23), as a change on its own work unit.
+3. Show the to-be process to the client (feat-26, task 110.120).
+4. Wed 16.12.: install OpenCode on Windows; then task 13 as in the
+   handover of 19:30Z, step 2.
+5. Thu 17.12. and Fri 18.12.: as in the handover of 19:30Z, steps 3
+   and 4. In the W51 report: the summary, the milestones and the
+   status of RSK 77136291 with the P1 schedule check above.
+6. Evidence journal, open for Irene: task 8: alternatives and
+   reflection; task 23: which parts of the technical setup she set up
+   herself, reason, alternatives (own Linux machine, VM) and reflection;
+   still from before: c1.1 (4V) and the burndown entry.
 
 ### 2026-12-15 19:30:00.000Z - Handover: work units, PR #18, #21 and #22
 
