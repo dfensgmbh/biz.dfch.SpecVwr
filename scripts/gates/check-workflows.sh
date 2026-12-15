@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+
 # Gate check-workflows: the workflow files have no syntax errors, no
 # wrong expressions and no shell errors in `run:` steps (actionlint with
 # shellcheck, in a pinned container without network).

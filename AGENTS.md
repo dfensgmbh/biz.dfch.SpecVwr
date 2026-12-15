@@ -79,6 +79,24 @@ feat-12-product-owner-answers):
   ignored by git and must never be committed. Add new entries at the top of
   its `## Updates` section: state what the AI did, what the user did or
   decided, and which files or artifacts are affected.
+- Every source code file that can hold a comment starts with an SPDX
+  header in the comment syntax of the language (REUSE Specification 3.3,
+  REQ c123cdb2-e89f-410a-9bc6-5a58ea25c319), directly after a shebang
+  line:
+
+  <!-- REUSE-IgnoreStart -->
+
+  ```text
+  SPDX-License-Identifier: AGPL-3.0-only
+  SPDX-FileCopyrightText: <year> <name>, https://d-fens.ch
+  ```
+
+  <!-- REUSE-IgnoreEnd -->
+
+  The copyright holder is the person who contributes, in the year of the
+  contribution; a new contributor adds an own line. Files that cannot
+  hold a comment, generated files and specmgr documents are annotated in
+  `REUSE.toml`. `just reuse-lint` checks it.
 - Exception for the architecture model: it is a C4 model in the
   Structurizr DSL with all seven viewpoints of Rozanski and Woods (REQ
   37f868d0-a671-4a02-8316-0a46c52b3007). Its views are exported to SVG

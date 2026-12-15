@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+
 # Render every ```plantuml block in the Markdown files under docs/ to an SVG
 # in docs/img/, so that GitHub can show the diagrams.
 #

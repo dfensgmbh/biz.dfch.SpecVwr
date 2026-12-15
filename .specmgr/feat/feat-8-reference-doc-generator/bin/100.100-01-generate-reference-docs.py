@@ -1,4 +1,7 @@
 #!/usr/bin/env -S uv run --script
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+
 # /// script
 # requires-python = ">=3.12"
 # dependencies = ["typer>=0.12"]

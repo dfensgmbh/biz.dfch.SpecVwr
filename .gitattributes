@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+
 # Text files: store and check out with LF on Windows and WSL alike, so
 # files written by Windows tools (CRLF) do not show up as modified in WSL.
 * text=auto eol=lf

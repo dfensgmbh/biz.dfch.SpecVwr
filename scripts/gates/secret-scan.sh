@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+
 # Gate secret-scan: no secret (token, key, password) in any commit of
 # the git history (gitleaks, in a pinned container without network).
 # Findings are printed redacted. Git-ignored files, for example the

@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+
 # Check the messages of a range of commits with the commit-msg hooks of
 # .pre-commit-config.yaml: the same check as the local commit-msg hook,
 # for the server side (CI) and for commits made without the hook.

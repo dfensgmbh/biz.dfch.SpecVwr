@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+
 # The one entry point for the gates, locally and in CI. Each CI job runs
 # one recipe of this file (QA 850d1d09-40af-480b-b716-33295a157159,
 # 7.0010). The gate scripts are in scripts/gates/.
@@ -67,6 +70,13 @@ workflow-scan:
 # Gate: no secret in the git history.
 secret-scan:
     scripts/gates/secret-scan.sh
+
+# reuse lint (reuse 6.3.0, pinned in the script): each file has its
+# copyright and licence (REQ c123cdb2-e89f-410a-9bc6-5a58ea25c319).
+
+# Gate: the repository complies with the REUSE Specification 3.3.
+reuse-lint:
+    scripts/gates/reuse-lint.sh
 
 # Runs the own gates (check-pins, check-sudo, commit-check) on the good
 # and bad examples in scripts/gates/fixtures/.

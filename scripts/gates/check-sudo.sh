@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+
 # Gate check-sudo: no script of the project runs a command with sudo.
 # A gate or a recipe must work with the rights of the user, locally and
 # in CI.

@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+
 # Test the own gates with the examples in scripts/gates/fixtures/: each
 # gate passes on the good examples and fails on each bad one. A gate
 # that never fails protects nothing.

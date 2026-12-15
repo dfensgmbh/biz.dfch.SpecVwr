@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+
 # Gate validate: every tracked specmgr document is valid.
 #
 # Lints the tracked Markdown files under docs/ and the feature plans
