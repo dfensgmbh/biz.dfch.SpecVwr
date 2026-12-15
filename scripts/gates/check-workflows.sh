@@ -6,6 +6,12 @@
 # wrong expressions and no shell errors in `run:` steps (actionlint with
 # shellcheck, in a pinned container without network).
 #
+# The repository is mounted read-only, so actionlint also reads the
+# local actions (.github/actions/*/action.yml) and checks the `with:`
+# inputs of each `uses: ./...` step against them. actionlint does not
+# lint the `run:` scripts inside a composite action; that is a limit of
+# the tool.
+#
 # Usage: scripts/gates/check-workflows.sh [file ...]
 #   Without files: all workflow files in .github/workflows/.
 # Needs Docker (see scripts/lib/docker.sh).
@@ -21,17 +27,15 @@ if [ "$#" -eq 0 ]; then
   set -- .github/workflows/*.yml .github/workflows/*.yaml
 fi
 
-checked=0
-failed=0
+files=()
 for f in "$@"; do
-  [ -f "$f" ] || continue
-  checked=$((checked + 1))
-  # The file goes in through stdin, so the container needs no mount.
-  if ! "${docker[@]}" run --rm -i --network none "$image" \
-      -stdin-filename "$f" - < "$f"; then
-    failed=$((failed + 1))
-  fi
+  [ -f "$f" ] && files+=("$f")
 done
+[ "${#files[@]}" -gt 0 ] || { echo "check-workflows: no workflow file found" >&2; exit 2; }
 
-echo "checked: $checked, failed: $failed"
-[ "$failed" -eq 0 ]
+# The paths are relative to the root of the repository, which is the
+# working directory in the container.
+"${docker[@]}" run --rm --network none \
+  -v "$(host_path .):/repo:ro" -w /repo \
+  "$image" "${files[@]}"
+echo "checked: ${#files[@]}"

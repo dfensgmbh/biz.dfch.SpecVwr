@@ -19,7 +19,8 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
 if [ "$#" -eq 0 ]; then
-  set -- .github/workflows/*.yml .github/workflows/*.yaml \n    .github/actions/*/action.yml .github/actions/*/action.yaml
+  set -- .github/workflows/*.yml .github/workflows/*.yaml \
+    .github/actions/*/action.yml .github/actions/*/action.yaml
 fi
 
 checked=0

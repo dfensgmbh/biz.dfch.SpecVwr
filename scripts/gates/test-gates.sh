@@ -10,7 +10,8 @@
 #   check-sudo    sudo-good.sh, sudo-bad.sh
 #   commit-check  commit-messages.txt (the commit-msg hooks), and
 #                 check-commit-messages.sh on a temporary repository
-#                 with one good and one bad commit
+#                 with one good and one bad commit, and a merge
+#                 commit that it skips
 #
 # Usage: scripts/gates/test-gates.sh
 # Needs git and pre-commit (4.7.0) on the PATH.
@@ -66,7 +67,8 @@ expect fail "commit-msg hooks: Co-authored-by trailer for Claude" hook "$tmp/msg
 repo="$tmp/repo"
 git init -q "$repo"
 cp .pre-commit-config.yaml "$repo/"
-g() { git -C "$repo" -c user.name=test -c user.email=test@example.invalid -c core.hooksPath=/dev/null "$@"; }
+g() { git -C "$repo" -c user.name=test -c user.email=test@example.invalid -c core.hooksPath=/dev/null \
+  -c commit.gpgsign=false -c tag.gpgsign=false "$@"; }
 g add .pre-commit-config.yaml
 g commit -q -m "chore: add the hook configuration"
 g commit -q --allow-empty -m "docs(feat-1): a good message"
@@ -74,6 +76,12 @@ g commit -q --allow-empty -m "A bad message"
 check_range() { (cd "$repo" && "$root/scripts/gates/check-commit-messages.sh" "$1"); }
 expect pass "check-commit-messages.sh: good range" check_range HEAD~2..HEAD~1
 expect fail "check-commit-messages.sh: range with a bad commit" check_range HEAD~2..HEAD
+# A merge commit (message written by GitHub) is skipped.
+g switch -q -c topic HEAD~1
+g commit -q --allow-empty -m "fix(feat-1): a change on a topic branch"
+g switch -q -
+g merge -q --no-ff --no-edit -m "Merge pull request #1 from user/topic" topic
+expect pass "check-commit-messages.sh: merge commit skipped" check_range HEAD~1..HEAD
 
 echo "tests: $tests, failed: $failed"
 [ "$failed" -eq 0 ]

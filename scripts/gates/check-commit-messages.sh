@@ -25,7 +25,10 @@ trap 'rm -rf "$tmp"' EXIT
 # unknown commit after a force push) fails the script. A process
 # substitution (`done < <(git rev-list ...)`) hides the exit code of git
 # from `set -e`, and the script then checked nothing and passed.
-git rev-list "$range" > "$tmp/commits"
+# Merge commits are skipped: GitHub writes their messages ("Merge pull
+# request #N ...", "Merge branch 'dev' into ..." from "Update branch"),
+# and they do not follow Conventional Commits.
+git rev-list --no-merges "$range" > "$tmp/commits"
 
 checked=0
 failed=0

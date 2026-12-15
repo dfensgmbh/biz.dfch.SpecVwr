@@ -4,7 +4,7 @@ created: '2026-12-13T00:44:37.515+01:00'
 id: feat-14-weekly-report-2026-w51
 status: planning
 type: feat
-updated: '2026-12-15T18:17:13.411+01:00'
+updated: '2026-12-15T18:27:34.449+01:00'
 version: 1.0.0
 ---
 
@@ -76,6 +76,7 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 - [x] Task 130.180: `.github/CODEOWNERS` with the product owner for `.github/`, `justfile`, `scripts/`, `.pre-commit-config.yaml` and `docs/dec/` (issue #4). The product owner has write access (admin), as GitHub requires.
 - [x] Task 130.190: Irene runs `just` locally, checks the first CI run in the pull request and assesses the results (HK h3.1, h3.2). Done on 2026-12-13: Irene ran `just`, `just validate`, `just test-gates` and `just diagrams` in Git Bash (all pass) and checked the first CI run of draft PR #16 (all nine jobs pass).
 - [x] Task 130.200: REUSE Specification 3.3 (REQ c123cdb2-e89f-410a-9bc6-5a58ea25c319, accepted by the product owner on 2026-12-15): an SPDX header (`AGPL-3.0-only`, `2026 Irene Hofstetter, https://d-fens.ch`) in each source code file that can hold a comment; `REUSE.toml` with annotations for the specmgr documents, the SVGs, the root Markdown files, the JSON files and the gate fixtures; `LICENSES/AGPL-3.0-only.txt` (the text of `LICENSE`); the gate `reuse-lint` (reuse 6.3.0 with uvx) in the `justfile` and as a CI job. Tested: 142 of 142 files comply; `validate`, `check-pins`, `check-sudo`, `check-workflows`, `workflow-scan` and `test-gates` pass. Needs the review of the code owner (`justfile`, `scripts/`, `.github/`).
+- [x] Task 130.210: Fix the findings of the review of PR #16 (2026-12-15): `check-commit-messages.sh` skips merge commits (`--no-merges`; GitHub writes their messages); `check-pins.sh` has a real line continuation instead of a literal `\n`; `validate.sh` fails when it finds no document (`xargs -r`); `test-gates.sh` switches off commit signing in its temporary repository and tests a merge commit; `check-workflows.sh` mounts the repository read-only, so that actionlint checks the `with:` inputs against the local actions (it does not lint the `run:` scripts of a composite action). Tested: all gates pass, 19 gate tests pass; a wrong input name in `ci.yml` fails `check-workflows`. Needs the review of the code owner (`scripts/`).
 
 #### Phase 140: Analysis of the Docs and Comparison of the Variants
 
