@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-15T14:15:13.332+01:00'
+updated: '2026-12-15T19:24:25.665+01:00'
 version: 1.0.0
 ---
 
@@ -65,6 +65,27 @@ current state and where to continue. -->
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
 
+### 2026-12-15 18:10:00.000Z - Burndown script reviewed
+
+Irene reviewed `scripts/burndown.py` with the AI (task 100.105 of
+feat-14). The script is not her code (see the change of 16:00Z); the
+note of 13:20Z ("Irene writes the script herself") is out of date.
+Checked: 22 unit tests, `just burndown-check` and `just diagrams` pass;
+the values W49 = 35 (dee9f7e, `refs/pr/1`), W50 = 32 (ae598ca, the last
+commit on `origin/dev` in W50; the note of 13:20Z names aabf1bc, the
+plan is the same) and W51 = 30 were counted again and agree. Fixes
+from the review (not committed): a task ticked with `[X]` counts as
+done, `__pycache__/` in `.gitignore`, the docstring tells how to get
+`refs/pr/1` (`git fetch origin pull/1/head:refs/pr/1`).
+
+Decided by Irene: the CI jobs for `just burndown-check` and
+`just test-burndown` do not go into PR #16, which the product owner
+reviews now; they go into a separate change for his review (where: to
+be decided).
+
+Next steps: Irene reviews the task 12 draft (TXT 6eeeb7ec); then the
+plan of the handover of 09:55Z.
+
 ### 2026-12-15 13:20:00.000Z - Burndown chart planned for 2026-W52
 
 Decided by Irene on 2026-12-15 (W51 report, "Decisions This Week"):
@@ -87,9 +108,32 @@ hours. One value per week from 2026-W49, with an ideal line to
 - Irene writes the script herself (evidence for HK h3.2); the AI only
   helps to plan, review and test it.
 
-Next steps: on Fri 18.12., after the W51 report, add the task to the
-plan of the W52 feature ("Write the burndown script, fill the data file
-from W49, add the chart to the W52 report"). After the first chart,
+Changed by Irene at 13:45Z: the first chart is already in the W51
+report; Irene writes the script this week (the AI gave her a
+suggestion for the design, no code). The work is task 100.105 of
+feat-14.
+
+Changed by Irene at 16:00Z: the AI writes the script, Irene reviews
+it. Done, not committed: `scripts/burndown.py`, its tests, three
+recipes, `docs/data/burndown.csv` and the first chart in the W51 report
+(task 100.105 of feat-14). Note: the local branch `dev` is behind
+`origin/dev`; use `--rev origin/dev` for past weeks.
+
+Points for Irene's review (in a new session): (1) the script writes
+into the W51 report, only between the markers that were placed with
+specmgr edit; the frontmatter `updated` does not change (chosen by the
+AI, Irene did not decide it yet); (2) the counting rule in
+`count_open` and the ideal line over 12 weeks (2026 has a W53); (3) the
+end of a week is Sunday 23:59:59 +01:00, correct until 2027-03-27.
+Open question: add CI jobs for `burndown-check` and `test-burndown` in
+this PR (CI change, review of the code owner)? After the review: commit
+on feat-14 (scope `feat-14`), without the unrelated change in TXT
+d11e959d. `refs/pr/1` exists only in the local clone (needed only to
+count W49 again).
+
+Next steps: Irene reviews the script; on Fri 18.12., `just burndown
+2026-W51` sets the final value of W51 before the report is committed;
+decide about the CI jobs. After the first chart,
 remind Irene to record a6.2 (estimate against actual, with the hours)
 and a6.3 (corrective measures) in the evidence journal.
 
