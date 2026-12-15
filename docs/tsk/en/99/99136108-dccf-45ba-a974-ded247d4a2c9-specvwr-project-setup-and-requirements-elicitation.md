@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-15T19:24:25.665+01:00'
+updated: '2026-12-15T20:24:53.545+01:00'
 version: 1.0.0
 ---
 
@@ -64,6 +64,54 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-15 19:30:00.000Z - Handover: work units, PR #18, #21 and #22
+
+The entry of 18:10Z is out of date. State at the end of 2026-12-15:
+
+- The product owner merged PR #16 (squash a75778d) with REUSE 3.3 (REQ
+  c123cdb2, gate `reuse-lint`), review fixes of the gates and the new
+  rule "Work units" in AGENTS.md: every work unit has its own issue,
+  feature, branch and pull request; the branch of the weekly report
+  holds only the report; every commit has a feature id as scope; pull
+  requests are merged with "Squash and merge".
+- feat-14: the local commits are on `dev` again (rebased, no force
+  push). The product owner decided an exception: the work already
+  planned in feat-14 (burndown, task 100.105; task 12, task 140.110;
+  the report) is completed on this branch in draft PR #18 ("Closes
+  #14"). Pushed: the burndown script with SPDX headers, section C of
+  task 12 (C1 chosen, C4 dropped, A3 kept), the 4V placement of the
+  analysis (reviewed by Irene), and `dev` merged in after PR #20.
+- feat-19 (issue #19): `just reuse-lint` failed on Windows (no
+  encoding module); fixed in PR #20, approved and merged by the product
+  owner (400c45d). Follow-up PR #22 closes the feature plan.
+- feat-8 (issue #8): PR #17 was closed without a merge when the
+  branch of PR #16 was deleted. `dev` is merged into the branch
+  (8441169, no rebase, decided by Irene), with REUSE headers and an
+  annotation for `tests/fixtures/**`; PR #21 replaces PR #17. The five
+  questions to the product owner are still open (linked in PR #21).
+- Issue #23: CI jobs for the burndown gates; feature and branch after
+  the merge of PR #18.
+- Local only: the stash "work of 2026-12-15 before the rebase onto dev"
+  and the branch `backup/feat-14-2026-12-15`; delete them after the
+  merge of PR #18.
+
+Next steps, in this order:
+
+1. Review of PR #21 and PR #22 by the product owner; the answers to
+   the five questions go into `CASES.md` and the affected REQs (on
+   feat-8).
+2. Wed 16.12.: task 13 (proof of concept): the five questions of TXT
+   6eeeb7ec, including A3 and the control characters in TextTable;
+   then Irene's assessment of A1 to A3 and B1, B2, and the
+   recommendation of task 12.
+3. Thu 17.12.: measurements on Windows and WSL 2; system context (task
+   5); personas with the product owner (task 7).
+4. Fri 18.12.: end of P0 (see the entry of 09:55Z); the value of W51
+   (`just burndown 2026-W51`), the W51 report, PR #18 ready for review;
+   then issue #23; issue and feature for W52 (report only).
+5. For the EFZ journal: reason, alternatives and reflection for c1.1
+   (4V) and the burndown entry are "offen".
 
 ### 2026-12-15 18:10:00.000Z - Burndown script reviewed
 
