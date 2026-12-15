@@ -4,7 +4,7 @@ created: '2026-12-15T18:15:42.339+01:00'
 id: c123cdb2-e89f-410a-9bc6-5a58ea25c319
 status: accepted
 type: req
-updated: '2026-12-15T18:17:00.696+01:00'
+updated: '2026-12-15T18:22:45.060+01:00'
 version: 1.0.0
 ---
 
@@ -18,10 +18,14 @@ Each file has its copyright and its licence in a form that tools can read:
 
 1. Each source code file that can hold a comment starts with these two lines, in the comment syntax of the language:
 
+   <!-- REUSE-IgnoreStart -->
+
    ```text
    SPDX-License-Identifier: AGPL-3.0-only
    SPDX-FileCopyrightText: <year> <name>, https://d-fens.ch
    ```
+
+   <!-- REUSE-IgnoreEnd -->
 
 2. The copyright holder is always the person who contributes, for example `2026 Ronald Rink, https://d-fens.ch`. The year is the year of the contribution. A new contributor adds an own `SPDX-FileCopyrightText` line and keeps the lines that exist.
 3. The URL is separated from the name by a comma, not in angle brackets, and the line has no punctuation at the end.
