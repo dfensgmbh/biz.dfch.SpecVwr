@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-14T22:14:57.754+01:00'
+updated: '2026-12-15T10:46:54.716+01:00'
 version: 1.0.0
 ---
 
@@ -64,6 +64,58 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-15 09:55:00.000Z - Handover: plan for the rest of P0, task 12 draft, as-is process
+
+State since the handover of 2026-12-14 20:35Z (all pushed):
+
+- feat-8 (draft PR #17, base: the branch of PR #16): the gate
+  `just check-reference-docs` and the recipe `just reference-docs`
+  (b2ecf0a), with a tenth CI job; all ten jobs pass. The five open
+  questions of the test set are posted, with suggestions, in PR #17
+  (issuecomment-7713911547); no answer yet.
+- feat-14: task 12 draft TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1
+  (5ac33d7); as-is process TXT 20ef9e72-3a6c-4779-83c7-86a83c0f15c3,
+  checked by Irene (4967e4b); task 9 ticked; task 23 of this list
+  (SpecMgr PR #308, 9bef04b); the W51 report has the entries up to the
+  late evening of 2026-12-14.
+- Decisions of Irene on 2026-12-14 (project plan, update 21:30Z;
+  issue #5): task 14 stays on Fri 18.12.; task 7 (personas, with the
+  product owner) on Thu 17.12.; nothing moves to P2; WSL 2 counts as
+  the Linux test machine (task 23 of the project plan).
+- GitHub: issues #2 (links, review of the system context planned for
+  Fri 18.12.), #5 (checklist, schedule, P2 sentence), #8 (scope) and
+  #14 (placeholder) are up to date; issue #15 is closed.
+- The note of 20:35Z that the questions are "drafted but not posted"
+  is out of date: they are posted.
+- EFZ: journal entries for task 15 and the as-is process (task 8) are
+  committed in efz-validation-2027; the open points for Irene are in
+  the journal under "Offen für Irene" (newest entries first).
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. Tue 15.12.: Irene reviews the task 12 draft (TXT 6eeeb7ec); research
+   of the TUI table (section C); her assessment and recommendation
+   (HK a3.3, a3.4, g4.1). Afternoon: start of task 13.
+2. Read the answer of the product owner in PR #17; work it into
+   `CASES.md` (column "SpecVwr") and the affected REQs.
+3. Wed 16.12.: task 13 (plugin, server part, RPC, TUI part).
+4. Thu 17.12.: measurements on Windows and WSL 2 with the test set;
+   update the system context (task 5); personas with the product owner
+   (task 7).
+5. Fri 18.12.: end of P0: review of the system context by the product
+   owner (issue #2); weighted scoring (task 14); W51 report with the
+   hours, checklist, issue #14; PR #16 and then PR #17 ready for review
+   with the product owner as code owner; issue and feature for W52.
+6. Open for Irene from the evidence journal, due this week or next:
+   show the as-is process to the client and clear the assumptions A1 to
+   A5 (task 8); choose a presentation of the analysis results (c4.3,
+   c4.4) and place the data in the 4V model (c1.1); ask the product
+   owner for the code-owner review in PR #16 and PR #17; after the merge
+   of PR #16, branch protection with him; the to-be process on
+   2026-12-28.
+7. Each day: an entry in the W51 report, without hours; before each
+   push: `just commit-check` and the gates of the changed files.
 
 ### 2026-12-14 20:35:00.000Z - Handover: task 15 done, test set in draft PR #17
 
