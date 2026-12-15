@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+
 # Gate validate: every tracked specmgr document is valid.
 #
 # Lints the tracked Markdown files under docs/ and the feature plans
@@ -23,8 +26,15 @@ version=$(grep -oE 'biz-dfch-specmgr\[mcp\]==[0-9][0-9.]*' .mcp.json \
 # specmgr prints symbols that the Windows console code page cannot show.
 export PYTHONUTF8=1
 
+# A gate that finds no document checks nothing, so it fails.
+docs=(-- 'docs/*.md' '.specmgr/feat/*/README.md')
+[ -n "$(git ls-files "${docs[@]}")" ] || {
+  echo "validate: no tracked specmgr document found" >&2
+  exit 2
+}
+
 # Batches of 100 files keep the command line short on Windows; xargs
 # exits with 123 when one batch fails.
-git ls-files -z -- 'docs/*.md' '.specmgr/feat/*/README.md' |
-  xargs -0 -n 100 uvx --quiet --from "biz-dfch-specmgr[cli,mcp]==$version" \
+git ls-files -z "${docs[@]}" |
+  xargs -0 -r -n 100 uvx --quiet --from "biz-dfch-specmgr[cli,mcp]==$version" \
     specmgr lint

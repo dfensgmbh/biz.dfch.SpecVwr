@@ -12,6 +12,10 @@ SpecVwr (Spec Viewer) is an OpenCode plugin that shows specmgr artifacts (GOL, R
   `pre-commit install` once per clone (AGENTS.md).
 - just 1.59.0: `uv tool install rust-just==1.59.0`. `just` lists the
   gates; each gate is one recipe of the `justfile`, locally and in CI.
+- reuse 6.3.0: the gate `just reuse-lint` runs it with uvx (no
+  install). Each source code file starts with an SPDX header (REQ
+  c123cdb2-e89f-410a-9bc6-5a58ea25c319); other files are annotated in
+  `REUSE.toml`.
 - Docker: `scripts/render-diagrams.sh` renders the diagrams locally in
   the pinned container image `plantuml/plantuml:1.2026.10` (without
   network). On Windows, the script calls Docker Engine in WSL 2 through

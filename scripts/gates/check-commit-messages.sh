@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+
 # Check the messages of a range of commits with the commit-msg hooks of
 # .pre-commit-config.yaml: the same check as the local commit-msg hook,
 # for the server side (CI) and for commits made without the hook.
@@ -22,7 +25,10 @@ trap 'rm -rf "$tmp"' EXIT
 # unknown commit after a force push) fails the script. A process
 # substitution (`done < <(git rev-list ...)`) hides the exit code of git
 # from `set -e`, and the script then checked nothing and passed.
-git rev-list "$range" > "$tmp/commits"
+# Merge commits are skipped: GitHub writes their messages ("Merge pull
+# request #N ...", "Merge branch 'dev' into ..." from "Update branch"),
+# and they do not follow Conventional Commits.
+git rev-list --no-merges "$range" > "$tmp/commits"
 
 checked=0
 failed=0

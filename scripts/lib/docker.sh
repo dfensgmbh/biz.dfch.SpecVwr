@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+
 # Shared by the scripts that run a pinned container (source it, do not
 # run it). Finds Docker and sets:
 #

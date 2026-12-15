@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-14T20:37:12.580+01:00'
+updated: '2026-12-15T10:46:54.716+01:00'
 version: 1.0.0
 ---
 
@@ -59,9 +59,117 @@ current state and where to continue. -->
 
 - [x] Task 22: The product owner confirms the probability and impact of RSK 4d714447-4ab2-484f-9d81-995a01ad2046 and RSK 77136291-c264-4a44-9e09-e00e7d3a711f
 
+- [ ] Task 23: Before the specmgr pin goes above 0.40.0 (SpecMgr PR #308, open; UC and QA need `version: 2.0.0`, the other types `1.0.0`; a wrong version no longer parses, no migration tool): set `version: 2.0.0` in the 4 QA and 5 UC docs; make the generator of feat-8 write the version of each type and run `just reference-docs`; ask the product owner whether REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd ("supports the format version 1.0.0") becomes "supports the format version of each type" (decided by Irene, 2026-12-14)
+
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-15 09:55:00.000Z - Handover: plan for the rest of P0, task 12 draft, as-is process
+
+State since the handover of 2026-12-14 20:35Z (all pushed):
+
+- feat-8 (draft PR #17, base: the branch of PR #16): the gate
+  `just check-reference-docs` and the recipe `just reference-docs`
+  (b2ecf0a), with a tenth CI job; all ten jobs pass. The five open
+  questions of the test set are posted, with suggestions, in PR #17
+  (issuecomment-7713911547); no answer yet.
+- feat-14: task 12 draft TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1
+  (5ac33d7); as-is process TXT 20ef9e72-3a6c-4779-83c7-86a83c0f15c3,
+  checked by Irene (4967e4b); task 9 ticked; task 23 of this list
+  (SpecMgr PR #308, 9bef04b); the W51 report has the entries up to the
+  late evening of 2026-12-14.
+- Decisions of Irene on 2026-12-14 (project plan, update 21:30Z;
+  issue #5): task 14 stays on Fri 18.12.; task 7 (personas, with the
+  product owner) on Thu 17.12.; nothing moves to P2; WSL 2 counts as
+  the Linux test machine (task 23 of the project plan).
+- GitHub: issues #2 (links, review of the system context planned for
+  Fri 18.12.), #5 (checklist, schedule, P2 sentence), #8 (scope) and
+  #14 (placeholder) are up to date; issue #15 is closed.
+- The note of 20:35Z that the questions are "drafted but not posted"
+  is out of date: they are posted.
+- EFZ: journal entries for task 15 and the as-is process (task 8) are
+  committed in efz-validation-2027; the open points for Irene are in
+  the journal under "Offen für Irene" (newest entries first).
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. Tue 15.12.: Irene reviews the task 12 draft (TXT 6eeeb7ec); research
+   of the TUI table (section C); her assessment and recommendation
+   (HK a3.3, a3.4, g4.1). Afternoon: start of task 13.
+2. Read the answer of the product owner in PR #17; work it into
+   `CASES.md` (column "SpecVwr") and the affected REQs.
+3. Wed 16.12.: task 13 (plugin, server part, RPC, TUI part).
+4. Thu 17.12.: measurements on Windows and WSL 2 with the test set;
+   update the system context (task 5); personas with the product owner
+   (task 7).
+5. Fri 18.12.: end of P0: review of the system context by the product
+   owner (issue #2); weighted scoring (task 14); W51 report with the
+   hours, checklist, issue #14; PR #16 and then PR #17 ready for review
+   with the product owner as code owner; issue and feature for W52.
+6. Open for Irene from the evidence journal, due this week or next:
+   show the as-is process to the client and clear the assumptions A1 to
+   A5 (task 8); choose a presentation of the analysis results (c4.3,
+   c4.4) and place the data in the 4V model (c1.1); ask the product
+   owner for the code-owner review in PR #16 and PR #17; after the merge
+   of PR #16, branch protection with him; the to-be process on
+   2026-12-28.
+7. Each day: an entry in the W51 report, without hours; before each
+   push: `just commit-check` and the gates of the changed files.
+
+### 2026-12-14 20:35:00.000Z - Handover: task 15 done, test set in draft PR #17
+
+- Task 15 of the project plan is done and ticked (TXT
+  d11e959d-9b19-4147-974f-eb2d8966d910, `scripts/analyse-docs.py`).
+- Test set (feat-8-reference-doc-generator, GitHub issue #8): Irene
+  decided on 2026-12-14 to make it now, as a stable set that does not
+  change with this repository: a small edge-case set with a fixed seed
+  is committed in `tests/fixtures/reference-docs/` (130 generated docs,
+  13 German variants, 45 edge cases; coverage table of all 54 REQs),
+  the setup cases in `tests/fixtures/setup/`; the large set (3,000
+  docs) is generated from a fixed seed and not committed. Own branch
+  `feat-8-reference-doc-generator`, based on this branch until PR #16 is
+  merged; draft PR #17 (base: this branch; GitHub changes the base to
+  `dev` after the merge of PR #16). Issue #8 is updated.
+- Finding for task 12: `specmgr lint` 0.40.0 does not detect a doc
+  without frontmatter, without an id, or with an id that differs from
+  the file name.
+- Five questions for the product owner, marked "open" in
+  `tests/fixtures/reference-docs/CASES.md`: two docs with the same id; a
+  doc outside the folder layout; a reference to itself; a UUID in upper
+  case or inside a word; a UUID in a code block.
+- Task 12 (comparison of the variants, planned for 2026-12-14 and
+  2026-12-15 in issue #5) is not started; the test set took its time on
+  2026-12-14.
+- The check of the cases with `specmgr lint` (ACC-004 of feat-8) runs
+  with a temporary script so far; suggestion: a `just` recipe.
+  Update (2026-12-14 20:50Z): done on feat-8 (b2ecf0a): the gate
+  `just check-reference-docs` and the recipe `just reference-docs`, and
+  a tenth CI job; all ten jobs of PR #17 pass. The W51 report entry of
+  the evening is committed (ad0d766).
+  Update (2026-12-14 21:00Z): a draft for task 12 is in TXT
+  6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1, with first measurements: one
+  specmgr CLI start 3.0 s, `specmgr lint` of 3,000 docs 296 s (the
+  first page must come within 20 s), reading the files 0.38 s; the
+  specmgr CLI 0.40.0 has no command that gives the docs as JSON. Step 1
+  of tomorrow starts with Irene's review of this draft, then the
+  research of the TUI table (section C) and her assessment. The five
+  questions for the product owner are drafted but not posted (Irene
+  decides).
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. 2026-12-15 morning: task 12 (feat-14, task 140.110), with the
+   finding on `specmgr lint`; afternoon: start of task 13, with the
+   test set (issue #5).
+2. Ask the product owner the five open questions of the test set (for
+   example in PR #17).
+3. An entry in the W51 report for 2026-12-14 (tasks 15 and the test
+   set), without hours.
+4. Before each push: `just commit-check` and the gates of the changed
+   files.
+5. At the end of the week: as in the handover of 18:20Z (W51 report,
+   PR #16 ready for review, W52); then PR #17 ready for review.
 
 ### 2026-12-14 18:20:00.000Z - Handover: first daily entry in the W51 report
 

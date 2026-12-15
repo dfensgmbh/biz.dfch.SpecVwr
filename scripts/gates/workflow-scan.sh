@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+
 # Gate workflow-scan: the workflows have no security findings of zizmor
 # (for example template injection, too wide permissions, credentials
 # kept after the checkout). zizmor runs offline, so it uses only the

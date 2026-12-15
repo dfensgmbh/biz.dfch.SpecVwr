@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+
 # Gate check-pins: each action in the workflows is pinned to a full
 # commit SHA with a version comment (QA 850d1d09-40af-480b-b716-33295a157159,
 # 7.0010), for example:
@@ -16,7 +19,8 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
 if [ "$#" -eq 0 ]; then
-  set -- .github/workflows/*.yml .github/workflows/*.yaml \n    .github/actions/*/action.yml .github/actions/*/action.yaml
+  set -- .github/workflows/*.yml .github/workflows/*.yaml \
+    .github/actions/*/action.yml .github/actions/*/action.yaml
 fi
 
 checked=0
