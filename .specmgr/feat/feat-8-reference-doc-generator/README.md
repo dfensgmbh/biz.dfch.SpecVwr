@@ -4,7 +4,7 @@ created: '2026-12-11T11:56:36.333+01:00'
 id: feat-8-reference-doc-generator
 status: planning
 type: feat
-updated: '2026-12-14T21:44:46.420+01:00'
+updated: '2026-12-15T20:22:28.979+01:00'
 version: 1.0.0
 ---
 
@@ -87,11 +87,15 @@ A script that generates a synthetic reference set of specmgr docs for the speed 
 
 ### Current Status
 
-**As of 2026-12-14**: The generator makes valid docs of all 13 supported types, German variants and 45 edge cases. The edge-case set and 7 setup cases are in `tests/fixtures/`, with a coverage table of all 54 REQs. Draft PR #17 (base: the branch of PR #16). The gate `just check-reference-docs` checks ACC-004 and ACC-006, locally and as a CI job. Open: the five questions marked "open" in `CASES.md`.
+**As of 2026-12-15**: The generator makes valid docs of all 13 supported types, German variants and 45 edge cases. The edge-case set and 7 setup cases are in `tests/fixtures/`, with a coverage table of all 54 REQs. PR #21 (base: `dev`) is in review with the product owner; it replaces PR #17, which GitHub closed without a merge when the branch of PR #16 was deleted. `dev` is merged into the branch (8441169), with REUSE headers and annotations. The gate `just check-reference-docs` checks ACC-004 and ACC-006, locally and as a CI job. Open: the five questions marked "open" in `CASES.md` (asked in PR #17, linked in PR #21; no answer yet).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-15 19:30:00.000Z - New pull request after the merge of PR #16
+
+The product owner merged PR #16 and deleted its branch, so GitHub closed PR #17 without a merge. `dev` is merged into this branch (8441169; no rebase, decided by the project lead): the own changes of feat-8 stay as they were; the job and recipe `check-reference-docs` stay next to `reuse-lint`; `scripts/gates/check-reference-docs.py` has an SPDX header and `REUSE.toml` annotates `tests/fixtures/**`. All gates pass. PR #21 replaces PR #17.
 
 #### 2026-12-14 20:30:00.000Z - Edge cases and committed fixtures
 
@@ -104,3 +108,5 @@ Created from GitHub issue #8 after the decision of the product owner on the refe
 ### Related PRs / Commits
 
 - GitHub issue #8
+- PR #17 (closed without a merge on 2026-12-15, when its base branch was deleted)
+- PR #21 (replaces PR #17)
