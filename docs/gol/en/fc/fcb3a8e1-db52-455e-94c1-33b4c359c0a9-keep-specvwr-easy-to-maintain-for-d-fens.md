@@ -4,7 +4,7 @@ created: '2026-11-30T20:08:29.420+01:00'
 id: fcb3a8e1-db52-455e-94c1-33b4c359c0a9
 status: draft
 type: gol
-updated: '2026-12-06T13:03:02.645+01:00'
+updated: '2026-12-13T13:36:30.471+01:00'
 version: 1.0.0
 ---
 
@@ -55,6 +55,8 @@ QA 850d1d09-40af-480b-b716-33295a157159, 0.0030, 7.0010 and 8.0010 (maintainer)
 
 - REQ 0eeae506-a7e9-4f41-8bf7-141aaa21c024: Pass the CI Gates Before a Merge
 - REQ 555544de-a3a9-40bd-b066-eefef50b410a: Follow the OpenCode v2 Plugin Conventions
+- REQ 37f868d0-a671-4a02-8316-0a46c52b3007: Document the Architecture With the Rozanski and Woods Viewpoints in Structurizr
+- REQ 5d94e14a-5632-4d7b-ad14-eb27b06bf24c: Reach 99 Percent Line Coverage With the Unit Tests
 
 ### Decisions
 

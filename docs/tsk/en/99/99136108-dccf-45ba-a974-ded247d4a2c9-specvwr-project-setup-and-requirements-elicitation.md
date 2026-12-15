@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-13T00:39:15.904+01:00'
+updated: '2026-12-15T10:46:54.716+01:00'
 version: 1.0.0
 ---
 
@@ -51,7 +51,7 @@ current state and where to continue. -->
 
 - [x] Task 18: Request the code owner as reviewer of PR #1 in GitHub (`gh pr edit 1 --add-reviewer <login>`), so that the review shows in the reviewer's queue
 
-- [ ] Task 19: Add `scripts/render-diagrams.sh --check` as a CI gate (a `just` recipe and a CI job), so that a pull request with a missing or out-of-date diagram SVG fails; together with task 13 and task 24 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3)
+- [ ] Task 19: Add `scripts/render-diagrams.sh --check` as a CI gate (a `just` recipe and a CI job), so that a pull request with a missing or out-of-date diagram SVG fails; together with task 13 and task 24 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3); the script renders in a pinned container since 2026-12-13 (a338eba); the CI job and the just recipe come with the first part of task 24 (doc and process gates) on feat-14 (decided by Irene, 2026-12-13)
 
 - [x] Task 20: Make a template for the weekly report (specmgr TXT) and write the first report with a GitHub issue assigned to the product owner (QA 0.0100, AGENTS.md); the first report, TXT 60951a8f-b40d-4bd5-b84b-7d57ca92eb8c with issue #3, is the template for the next ones; from 2026-W51, the template is TXT 1711a38c-507d-471f-94be-2d97d58aa70d (with the rules and the checklist before publishing)
 
@@ -59,9 +59,303 @@ current state and where to continue. -->
 
 - [x] Task 22: The product owner confirms the probability and impact of RSK 4d714447-4ab2-484f-9d81-995a01ad2046 and RSK 77136291-c264-4a44-9e09-e00e7d3a711f
 
+- [ ] Task 23: Before the specmgr pin goes above 0.40.0 (SpecMgr PR #308, open; UC and QA need `version: 2.0.0`, the other types `1.0.0`; a wrong version no longer parses, no migration tool): set `version: 2.0.0` in the 4 QA and 5 UC docs; make the generator of feat-8 write the version of each type and run `just reference-docs`; ask the product owner whether REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd ("supports the format version 1.0.0") becomes "supports the format version of each type" (decided by Irene, 2026-12-14)
+
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-15 09:55:00.000Z - Handover: plan for the rest of P0, task 12 draft, as-is process
+
+State since the handover of 2026-12-14 20:35Z (all pushed):
+
+- feat-8 (draft PR #17, base: the branch of PR #16): the gate
+  `just check-reference-docs` and the recipe `just reference-docs`
+  (b2ecf0a), with a tenth CI job; all ten jobs pass. The five open
+  questions of the test set are posted, with suggestions, in PR #17
+  (issuecomment-7713911547); no answer yet.
+- feat-14: task 12 draft TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1
+  (5ac33d7); as-is process TXT 20ef9e72-3a6c-4779-83c7-86a83c0f15c3,
+  checked by Irene (4967e4b); task 9 ticked; task 23 of this list
+  (SpecMgr PR #308, 9bef04b); the W51 report has the entries up to the
+  late evening of 2026-12-14.
+- Decisions of Irene on 2026-12-14 (project plan, update 21:30Z;
+  issue #5): task 14 stays on Fri 18.12.; task 7 (personas, with the
+  product owner) on Thu 17.12.; nothing moves to P2; WSL 2 counts as
+  the Linux test machine (task 23 of the project plan).
+- GitHub: issues #2 (links, review of the system context planned for
+  Fri 18.12.), #5 (checklist, schedule, P2 sentence), #8 (scope) and
+  #14 (placeholder) are up to date; issue #15 is closed.
+- The note of 20:35Z that the questions are "drafted but not posted"
+  is out of date: they are posted.
+- EFZ: journal entries for task 15 and the as-is process (task 8) are
+  committed in efz-validation-2027; the open points for Irene are in
+  the journal under "Offen für Irene" (newest entries first).
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. Tue 15.12.: Irene reviews the task 12 draft (TXT 6eeeb7ec); research
+   of the TUI table (section C); her assessment and recommendation
+   (HK a3.3, a3.4, g4.1). Afternoon: start of task 13.
+2. Read the answer of the product owner in PR #17; work it into
+   `CASES.md` (column "SpecVwr") and the affected REQs.
+3. Wed 16.12.: task 13 (plugin, server part, RPC, TUI part).
+4. Thu 17.12.: measurements on Windows and WSL 2 with the test set;
+   update the system context (task 5); personas with the product owner
+   (task 7).
+5. Fri 18.12.: end of P0: review of the system context by the product
+   owner (issue #2); weighted scoring (task 14); W51 report with the
+   hours, checklist, issue #14; PR #16 and then PR #17 ready for review
+   with the product owner as code owner; issue and feature for W52.
+6. Open for Irene from the evidence journal, due this week or next:
+   show the as-is process to the client and clear the assumptions A1 to
+   A5 (task 8); choose a presentation of the analysis results (c4.3,
+   c4.4) and place the data in the 4V model (c1.1); ask the product
+   owner for the code-owner review in PR #16 and PR #17; after the merge
+   of PR #16, branch protection with him; the to-be process on
+   2026-12-28.
+7. Each day: an entry in the W51 report, without hours; before each
+   push: `just commit-check` and the gates of the changed files.
+
+### 2026-12-14 20:35:00.000Z - Handover: task 15 done, test set in draft PR #17
+
+- Task 15 of the project plan is done and ticked (TXT
+  d11e959d-9b19-4147-974f-eb2d8966d910, `scripts/analyse-docs.py`).
+- Test set (feat-8-reference-doc-generator, GitHub issue #8): Irene
+  decided on 2026-12-14 to make it now, as a stable set that does not
+  change with this repository: a small edge-case set with a fixed seed
+  is committed in `tests/fixtures/reference-docs/` (130 generated docs,
+  13 German variants, 45 edge cases; coverage table of all 54 REQs),
+  the setup cases in `tests/fixtures/setup/`; the large set (3,000
+  docs) is generated from a fixed seed and not committed. Own branch
+  `feat-8-reference-doc-generator`, based on this branch until PR #16 is
+  merged; draft PR #17 (base: this branch; GitHub changes the base to
+  `dev` after the merge of PR #16). Issue #8 is updated.
+- Finding for task 12: `specmgr lint` 0.40.0 does not detect a doc
+  without frontmatter, without an id, or with an id that differs from
+  the file name.
+- Five questions for the product owner, marked "open" in
+  `tests/fixtures/reference-docs/CASES.md`: two docs with the same id; a
+  doc outside the folder layout; a reference to itself; a UUID in upper
+  case or inside a word; a UUID in a code block.
+- Task 12 (comparison of the variants, planned for 2026-12-14 and
+  2026-12-15 in issue #5) is not started; the test set took its time on
+  2026-12-14.
+- The check of the cases with `specmgr lint` (ACC-004 of feat-8) runs
+  with a temporary script so far; suggestion: a `just` recipe.
+  Update (2026-12-14 20:50Z): done on feat-8 (b2ecf0a): the gate
+  `just check-reference-docs` and the recipe `just reference-docs`, and
+  a tenth CI job; all ten jobs of PR #17 pass. The W51 report entry of
+  the evening is committed (ad0d766).
+  Update (2026-12-14 21:00Z): a draft for task 12 is in TXT
+  6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1, with first measurements: one
+  specmgr CLI start 3.0 s, `specmgr lint` of 3,000 docs 296 s (the
+  first page must come within 20 s), reading the files 0.38 s; the
+  specmgr CLI 0.40.0 has no command that gives the docs as JSON. Step 1
+  of tomorrow starts with Irene's review of this draft, then the
+  research of the TUI table (section C) and her assessment. The five
+  questions for the product owner are drafted but not posted (Irene
+  decides).
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. 2026-12-15 morning: task 12 (feat-14, task 140.110), with the
+   finding on `specmgr lint`; afternoon: start of task 13, with the
+   test set (issue #5).
+2. Ask the product owner the five open questions of the test set (for
+   example in PR #17).
+3. An entry in the W51 report for 2026-12-14 (tasks 15 and the test
+   set), without hours.
+4. Before each push: `just commit-check` and the gates of the changed
+   files.
+5. At the end of the week: as in the handover of 18:20Z (W51 report,
+   PR #16 ready for review, W52); then PR #17 ready for review.
+
+### 2026-12-14 18:20:00.000Z - Handover: first daily entry in the W51 report
+
+- Issue #15 is closed (2026-12-14): the consent is recorded in the W51
+  report. The handover of 08:05Z said that the product owner assigned
+  the issue to himself; corrected there.
+- Committed and pushed on feat-14: 9ed3b27 (consent of issue #15 in
+  the W51 report and the handover of 08:05Z) and 6723526 (entry of
+  2026-12-14 in the W51 report, TXT
+  f33003f1-3db4-4511-9ff6-5620922810a1).
+- The entry of 2026-12-14 includes the work of 2026-12-13 in "Done
+  This Week" and three decisions in "Decisions This Week". Still TODO
+  in the report: summary, milestones, effort (hours), risks and the
+  plan for next week.
+- `just commit-check` (27 commits) and `just validate` (95 documents)
+  pass; draft PR #16: all nine CI jobs pass.
+- Note: `git status` can show a clean tree while files are changed
+  (stale index on this computer); run `git update-index
+  --really-refresh` before you trust a clean status.
+- Hours: Irene gives her hours once a week, at the end of the week,
+  not each day (decided by Irene on 2026-12-14). The daily entries in
+  the weekly report have no hours.
+- GitHub, 2026-12-14: issue #15 closed (see above); in issue #5, tasks
+  10 (2026-12-11) and 41 (2026-12-10, PR #6) ticked and the item "tick
+  task 39" marked as done; in issue #2, the note on the links changed
+  to commit 03498c5 on `dev`. Still open: tasks 15 and 12, planned for
+  2026-12-14 in issue #5, are not started; the end of P0 is on
+  2026-12-18 (for the W51 report and RSK
+  77136291-c264-4a44-9e09-e00e7d3a711f).
+
+- Task 15 of the project plan started late on 2026-12-14 (feat-14,
+  phase 140): the analysis of the 92 tracked docs is in TXT
+  d11e959d-9b19-4147-974f-eb2d8966d910, made with the new script
+  `scripts/analyse-docs.py` (code owner review in PR #16). Irene
+  reviewed it (no mention of the local log; only supported types;
+  conclusion 1 on the UUIDs in the free text confirmed by the product
+  owner); task 15 is ticked in the project plan.
+- At the start of each session, read the schedule in issue #5 as well
+  as this handover; the next steps below do not repeat it.
+
+Next steps, in this order (walk Irene through them one at a time):
+
+0. EFZ journal entry for task 15 (HK c1, c4). Then task 12 (task
+   140.110), and on 2026-12-15 the start of task 13 (issue #5).
+1. Each day until the end of the week: an entry in the W51 report,
+   without hours.
+2. Before each push: `just commit-check` and the gates of the changed
+   files (for example `just validate`, `just diagrams`).
+3. At the end of the week: fill in the open sections of the W51
+   report, tick its checklist, commit it, update issue #14, mark PR
+   #16 ready for review with the product owner as reviewer (code
+   owner), then the issue and the feature for 2026-W52.
+4. After the merge of PR #16: branch protection with the required
+   checks and the review of the code owner, with the agreement of the
+   product owner.
+5. After the proof of concept: the gates for the code (second part of
+   task 24).
+
+### 2026-12-14 08:05:00.000Z - Handover: consent of issue #15 recorded
+
+- The product owner gave his consent in issue #15 on 2026-12-13 at
+  13:17Z (https://github.com/dfensgmbh/biz.dfch.SpecVwr/issues/15#issuecomment-7672987597):
+  the evidence from SpecVwr may be used on the closed validation tool
+  of the Canton of Zurich, with roles instead of names and with
+  sensitive data left out or blacked out. The handover of 18:40Z said
+  "no answer yet"; corrected there.
+- Irene thanked him in the issue on 2026-12-14. The issue stays open;
+  the product owner assigned it to himself.
+  Correction (2026-12-14): wrong; the product owner assigned the issue
+  back to Irene at 13:17Z, right after his consent. Irene closed the
+  issue on 2026-12-14 (handover of 18:20Z).
+- The request in the W51 report (TXT
+  f33003f1-3db4-4511-9ff6-5620922810a1) is ticked.
+- The next steps of the handover of 22:10Z still apply.
+
+### 2026-12-13 22:10:00.000Z - Handover: gates in CI, draft PR #16
+
+- First part of task 24 of the project plan and task 19 done on
+  feat-14 (phase 130 of the plan): `justfile` with the gates
+  `validate`, `commit-check`, `diagrams`, `check-pins`, `check-sudo`,
+  `check-workflows`, `workflow-scan`, `secret-scan` and `test-gates`
+  (scripts in `scripts/gates/`), `.github/workflows/ci.yml` (one job per
+  recipe, replaces `commit-messages.yml`), `.github/CODEOWNERS`. The
+  diagrams render in the pinned container `plantuml/plantuml:1.2026.10`
+  (Docker Engine in WSL 2, called through `wsl.exe`).
+- Draft PR #16 (feat-14 into `dev`, "Closes #4"): the first CI run
+  passes (nine jobs). Irene ran the gates locally and checked the run
+  (task 130.190). All points of issue #4 are done.
+- Tools on this computer: just 1.59.0 (`uv tool install
+  rust-just==1.59.0`), Docker Engine with Compose in WSL 2 (rootful).
+- EFZ: journal entry h2.2, h3.1, h3.6, committed and pushed in
+  efz-validation-2027 (7b830a4); its handover is TSK
+  867208c3-9706-4985-a7c2-d0498b8c26de.
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. From 2026-12-14: an entry each day in the W51 report (TXT
+   f33003f1-3db4-4511-9ff6-5620922810a1); the first entry includes the
+   work of 2026-12-13 (issues #3, #10, #15, the merge of PR #13, issues
+   #4 and #2, the specmgr version, the gates and draft PR #16).
+2. Before each push: `just commit-check` and the gates of the changed
+   files (for example `just validate`, `just diagrams`).
+3. At the end of the week: tick the checklist of the W51 report, commit
+   it, update issue #14, mark PR #16 ready for review with the product
+   owner as reviewer (code owner), then the issue and the feature for
+   2026-W52.
+4. After the merge of PR #16: branch protection with the required
+   checks and the review of the code owner, with the agreement of the
+   product owner.
+5. After the proof of concept: the gates for the code (second part of
+   task 24).
+
+### 2026-12-13 18:40:00.000Z - Handover: PR #13 merged, feat-14 rebased, issue #4 mostly done
+
+- PR #13 (feat-12-product-owner-answers) is approved by the product
+  owner without review comments and merged into `dev` (ae598ca); issue
+  #12 is closed. Before the merge, the product owner changed AGENTS.md
+  (commit scope `feat-<NNN>`) and DEC f2633a37 (reason for the symbols,
+  QA 4.0030).
+- The branch `feat-14-weekly-report-2026-w51` is rebased onto `dev`
+  without the feat-12 commits and pushed (force-push with lease). Our
+  own change of DEC f2633a37 is dropped in favour of the text of the
+  product owner (decided by Irene). The state is in the feature plan.
+- Issue #4: eight of ten points are done on feat-14 (related artifacts,
+  README, `.mcp.json` pinned to specmgr 0.40.0 and asdste100 3.0.0,
+  `scripts/render-diagrams.sh` stops on errors, renders in the SANDBOX
+  profile and finds repeated file names). Open: `--check` in a pinned
+  container (Docker or Podman is not installed yet) and `CODEOWNERS`.
+- Issue #2: the links pointed to the deleted branch `setup/specmgr`;
+  all 35 links now point to commit 03498c5 on `dev`.
+- Issue #15 (consent to use the evidence) has no answer yet.
+  Correction (2026-12-14): wrong; the product owner had already given
+  his consent on 2026-12-13 at 13:17Z. The comment was overlooked.
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. From 2026-12-14: an entry each day in the W51 report (TXT
+   f33003f1-3db4-4511-9ff6-5620922810a1) on the feat-14 branch. The
+   first entry includes the work of 2026-12-13: issues #3 and #10
+   closed, issue #15, the merge of PR #13, issue #4, issue #2, the
+   specmgr version.
+2. Done on 2026-12-13 evening: Irene installed Docker Engine with
+   Compose in WSL 2; `scripts/render-diagrams.sh` renders in the pinned
+   PlantUML container (a338eba). The CI job for `--check` (task 19)
+   comes with the first part of task 24 on feat-14 (decided by Irene):
+   the gates for the docs, the commits and the workflows, a first
+   `justfile` and `CODEOWNERS`; the gates for the code follow after the
+   proof of concept.
+3. `CODEOWNERS` together with task 24 of the project plan (TSK
+   f7468942-1f7e-4f56-ae74-a143c498b8e3).
+4. At the end of the week: tick the checklist of the W51 report, commit
+   it, update issue #14, open the pull request of feat-14 with the
+   product owner as reviewer, then the issue and the feature for
+   2026-W52 (feat-14, phase 120).
+
+### 2026-12-13 00:00:00.000Z - Handover: PR #13 in review, W51 branch ready
+
+- PR #13 (feat-12-product-owner-answers, issue #12) has all five answers
+  of the product owner and the weekly workflow in AGENTS.md; reviewer:
+  product owner; DEC f2633a37 needs the review of the code owner. The
+  state is in the feature plan.
+- First weekly feature of the new workflow: issue #14 (assigned to the
+  product owner) and feat-14-weekly-report-2026-w51 (branch with the same
+  name, not pushed). The branch is based on
+  `feat-12-product-owner-answers` (decided by Irene, 2026-12-13), so that
+  it has the weekly workflow and no conflict in this task list; until PR
+  #13 is merged, the pull request of feat-14 also shows the commits of
+  feat-12. All changes of the week go on the feat-14 branch; the product
+  owner reviews one pull request with the report.
+- EFZ evidence journal: two new entries of 2026-12-13 (a6.5 weekly
+  workflow; g1.7, g1.8 answers of the product owner; reason,
+  alternatives and reflection of the second entry are "offen"); not
+  committed in efz-validation-2027.
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. From 2026-12-14: an entry each day in the W51 report (TXT
+   f33003f1-3db4-4511-9ff6-5620922810a1) on the feat-14 branch; also
+   link issue #14 in its header comment.
+2. Wait for the review of PR #13 and work it in (feat-14, task 110.100).
+   After the merge of PR #13, rebase feat-14 onto `dev`.
+3. Ask Irene for the reason, alternatives and reflection of the g1.7,
+   g1.8 journal entry; commit the journal when she asks.
+4. Issue #4, then issue #2 (links), on the feat-14 branch.
+5. When the W51 report is committed: the pull request of feat-14 and the
+   issue and feature for 2026-W52.
 
 ### 2026-12-12 23:50:00.000Z - Handover: answers of the product owner in PR #13, weekly workflow
 

@@ -1,0 +1,86 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+
+# The one entry point for the gates, locally and in CI. Each CI job runs
+# one recipe of this file (QA 850d1d09-40af-480b-b716-33295a157159,
+# 7.0010). The gate scripts are in scripts/gates/.
+#
+# Install just once: uv tool install rust-just==1.59.0 (see README).
+
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+# List the recipes.
+default:
+    @just --list
+
+# Lints the tracked Markdown files under docs/ and the feature plans with
+# the specmgr version that .mcp.json pins.
+
+# Gate: every tracked specmgr document is valid (specmgr lint).
+validate:
+    scripts/gates/validate.sh
+
+# Runs the commit-msg hooks of .pre-commit-config.yaml on each commit of
+# the range: Conventional Commits with the feature id as scope, and no
+# Co-authored-by trailer for Claude.
+
+# Gate: the commit messages in the range follow the rules of AGENTS.md.
+commit-check range="origin/dev..HEAD":
+    scripts/gates/check-commit-messages.sh "{{ range }}"
+
+# Renders each PlantUML block in the pinned container and compares the
+# result with the SVG in docs/img/; also fails on an orphaned SVG.
+
+# Gate: the diagram SVGs are complete and up to date.
+diagrams:
+    scripts/render-diagrams.sh --check
+
+# Render the diagrams again and remove orphaned SVGs (not a gate).
+render-diagrams:
+    scripts/render-diagrams.sh
+
+# Each `uses:` in .github/workflows/ has a full commit SHA and a version
+# comment; a container action needs a digest.
+
+# Gate: each action in the workflows is pinned to a commit SHA.
+check-pins:
+    scripts/gates/check-pins.sh
+
+# Checks scripts/, .github/, .specmgr/feat/*/bin/ and the justfile.
+
+# Gate: no script runs a command with sudo.
+check-sudo:
+    scripts/gates/check-sudo.sh
+
+# actionlint (with shellcheck) in a pinned container without network.
+
+# Gate: the workflows have no syntax, expression or shell errors.
+check-workflows:
+    scripts/gates/check-workflows.sh
+
+# zizmor, offline: template injection, permissions, credentials.
+
+# Gate: the workflows have no security findings.
+workflow-scan:
+    scripts/gates/workflow-scan.sh
+
+# gitleaks over the whole git history, in a pinned container without
+# network; findings are redacted.
+
+# Gate: no secret in the git history.
+secret-scan:
+    scripts/gates/secret-scan.sh
+
+# reuse lint (reuse 6.3.0, pinned in the script): each file has its
+# copyright and licence (REQ c123cdb2-e89f-410a-9bc6-5a58ea25c319).
+
+# Gate: the repository complies with the REUSE Specification 3.3.
+reuse-lint:
+    scripts/gates/reuse-lint.sh
+
+# Runs the own gates (check-pins, check-sudo, commit-check) on the good
+# and bad examples in scripts/gates/fixtures/.
+
+# Test: each own gate passes on good and fails on bad examples.
+test-gates:
+    scripts/gates/test-gates.sh

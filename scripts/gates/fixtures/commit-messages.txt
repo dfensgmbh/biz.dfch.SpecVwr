@@ -1,0 +1,11 @@
+# Examples for test-gates: one commit message subject per line,
+# "pass" or "fail" first, then a tab, then the subject.
+pass	docs(feat-14): add the gate
+pass	docs: add the task list
+pass	feat(feat-12)!: change the table
+pass	revert(feat-3): undo the change
+fail	fix(qa): wrong scope
+fail	Update README
+fail	docs(feat-14):no space
+fail	ci(feat-14-weekly): scope with the slug
+fail	Docs(feat-14): type in upper case

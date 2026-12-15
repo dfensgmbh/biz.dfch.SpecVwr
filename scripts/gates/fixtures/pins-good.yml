@@ -1,0 +1,6 @@
+# Example for test-gates: check-pins must pass.
+steps:
+  - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+  - uses: ./local-action
+  - uses: docker://alpine@sha256:0000000000000000000000000000000000000000000000000000000000000000
+  # uses: commented/out@v1

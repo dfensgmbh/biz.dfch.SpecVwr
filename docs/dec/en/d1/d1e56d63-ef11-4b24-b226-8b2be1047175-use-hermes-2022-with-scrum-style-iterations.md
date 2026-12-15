@@ -4,7 +4,7 @@ created: '2026-12-06T12:15:00.000+01:00'
 id: d1e56d63-ef11-4b24-b226-8b2be1047175
 status: accepted
 type: dec
-updated: '2026-12-09T08:31:01.535+01:00'
+updated: '2026-12-13T13:36:31.356+01:00'
 version: 1.0.0
 ---
 
@@ -106,6 +106,10 @@ Cost, Method); task 11 of TSK f7468942-1f7e-4f56-ae74-a143c498b8e3.
 ### Decisions
 
 - DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9: Give the Deadline Priority over the Scope
+
+### Risks
+
+- RSK 4d714447-4ab2-484f-9d81-995a01ad2046: Pull Requests Wait for the Only Reviewer
 
 ## Pros and Cons
 

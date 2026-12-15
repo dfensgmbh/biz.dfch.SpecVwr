@@ -4,7 +4,7 @@ created: '2026-11-30T20:09:56.876+01:00'
 id: 884270b0-5c16-4827-acd5-2e72f3835012
 status: draft
 type: req
-updated: '2026-12-12T20:50:36.629+01:00'
+updated: '2026-12-13T13:36:51.069+01:00'
 version: 1.0.0
 ---
 
@@ -36,6 +36,16 @@ SRS
 ## Source
 
 QA 850d1d09-40af-480b-b716-33295a157159, 4.0010 (maintainer as architect)
+
+## Related Artifacts
+
+### Decisions
+
+- DEC 47ea1248-18ba-4dc2-8bea-3ff50ca2addd: Show One Row per Artifact in the Selected Language
+
+### Goals
+
+- GOL 7ce2584e-06f3-48de-8d7e-100c04963d54: Find SpecMgr Docs in OpenCode
 
 ## Notes
 

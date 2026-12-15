@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+
+# A change to the CI configuration, the justfile, the gate scripts or the
+# decisions needs the review of the code owner (AGENTS.md; QA
+# 850d1d09-40af-480b-b716-33295a157159, 7.0010). The code owner is the
+# product owner. GitHub asks for this review automatically; it is
+# required once branch protection requires the review of a code owner.
+/.github/                @dfch
+/justfile                @dfch
+/scripts/                @dfch
+/.pre-commit-config.yaml @dfch
+/docs/dec/               @dfch
