@@ -25,7 +25,7 @@ Task 12 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3, P1, HK a3
 
 ### Acceptance Criteria
 
-- [ ] ACC-001: A1 and A2 have an assessment; `just validate` passes.
+- [x] ACC-001: A1 and A2 have an assessment; `just validate` passes.
 - [ ] ACC-002: A3, B1 and B2 have an assessment and the recommendation is written.
 - [ ] ACC-003: Task 12 is ticked in the project plan.
 
@@ -59,7 +59,7 @@ The section C was researched on the branch of the weekly report (feat-14, 739d04
 #### Phase 100: A1 and A2 (time box 2 h)
 
 - [x] Task 100.100: Take over the section C from feat-14 (739d048). Done on 2026-12-16.
-- [ ] Task 100.110: Assess A1 and A2.
+- [x] Task 100.110: Assess A1 and A2. Done on 2026-12-16: A1 suitable, A2 not suitable with specmgr 0.40.0; question to the maintainer on issue #37 (JSON command).
 
 #### Phase 200: After the proof of concept
 
@@ -70,11 +70,15 @@ The section C was researched on the branch of the weekly report (feat-14, 739d04
 
 ### Current Status
 
-**As of 2026-12-16**: Issue, feature and branch created.
+**As of 2026-12-16**: Phase 100 done (A1 and A2 assessed). Phase 200 waits for the proof of concept (task 13) and the answer of the maintainer on issue #37.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-16 13:26:00.000Z - A1 and A2 assessed
+
+Irene agreed with the assessments of A1 (suitable) and A2 (not suitable with specmgr 0.40.0) and asked to put the question about a JSON command to the maintainer (issue #37).
 
 #### 2026-12-16 13:23:55.885Z - Created
 
@@ -83,3 +87,4 @@ Created for GitHub issue #37, requested by Irene on 2026-12-16.
 ### Related PRs / Commits
 
 - GitHub issue #37
+- 3b75cdd docs(feat-37): take over the section C of the comparison of the variants from 739d048

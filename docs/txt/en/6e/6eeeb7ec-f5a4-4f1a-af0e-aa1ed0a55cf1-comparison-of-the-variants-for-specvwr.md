@@ -4,7 +4,7 @@ created: '2026-12-14T21:55:11.452+01:00'
 id: 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1
 status: draft
 type: txt
-updated: '2026-12-15T19:34:44.206+01:00'
+updated: '2026-12-16T14:26:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -12,7 +12,7 @@ version: 1.0.0
 
 <!-- Task 12 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK a3.3, a3.4, g4.1). DRAFT: facts and open points only; the assessment and the recommendation are TODO for the project lead. The proof of concept (task 13) measures the variants; the weighted scoring (task 14) decides with the maintainer (DEC d2b567df-ca4d-499b-b1c5-b9420659df25). -->
 
-Status: draft of 2026-12-14, section C researched on 2026-12-15. This TXT compares the variants of task 12 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): how SpecVwr reads the docs, how it keeps the docs index, and how it shows the table. It lists the potentials and the risks of each variant with their sources. The assessment and the recommendation are TODO.
+Status: draft of 2026-12-14, section C researched on 2026-12-15, A1 and A2 assessed on 2026-12-16. This TXT compares the variants of task 12 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): how SpecVwr reads the docs, how it keeps the docs index, and how it shows the table. It lists the potentials and the risks of each variant with their sources. The assessment and the recommendation are TODO.
 
 ## Inputs
 
@@ -36,14 +36,14 @@ First numbers on the development computer (Windows 11, specmgr 0.40.0 through `u
 
 - Potentials: no extra process; reading the files is fast (0.38 s for 2,940 files, see above); SpecVwr can detect the problems that `specmgr lint` 0.40.0 does not detect (no frontmatter, no id, id differs from the file name; feat-8, `CASES.md`).
 - Risks: SpecVwr must copy the parse and validation rules of specmgr in TypeScript and keep them up to date (DEC d2b567df-ca4d-499b-b1c5-b9420659df25); the format version decides which rules apply (REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd).
-- TODO (project lead): assessment.
+- Assessment (project lead, 2026-12-16): suitable. A1 is the only variant that reaches the 20 seconds with the specmgr of today. The main risk is the maintenance, because the rules exist twice. It is acceptable, because the specmgr format is stable (QA 850d1d09-40af-480b-b716-33295a157159, 3.0020) and the test set of feat-8 detects a deviation. SpecVwr checks the format version of a doc (REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd) and shows an error for an unknown version, instead of guessing.
 
 ### A2: Call the specmgr CLI
 
 - Potentials: specmgr parses and validates with its own rules (DEC d2b567df-ca4d-499b-b1c5-b9420659df25).
 - Risks: the specmgr CLI 0.40.0 has no command that gives the content of the docs in a machine-readable form; it has `lint` (valid or not, with the error), `req-parse` (one REQ, printed for the terminal) and `schema` (JSON Schema) (`specmgr --help`, 2026-12-14). One start takes about 3 s; `lint` takes about 0.1 s per doc, so a check of 3,000 docs at the start does not fit into 20 seconds (see above). `lint` 0.40.0 does not detect three kinds of invalid docs (feat-8).
 - Open: would the maintainer add a command that prints all docs as JSON in one call? Then one call could replace the parsing in SpecVwr; task 13 would measure it.
-- TODO (project lead): assessment.
+- Assessment (project lead, 2026-12-16): not suitable as the only way to read the docs with specmgr 0.40.0: there is no machine-readable output, and the check takes about 15 times longer than the 20 seconds allow. A2 becomes an option again only if the maintainer adds a command that gives all docs as JSON in one call; then it is measured again. Until then, A2 is not followed further, and the proof of concept does not measure it (P1 schedule check, GitHub issue #5). The question to the maintainer is in GitHub issue #37 (https://github.com/dfensgmbh/biz.dfch.SpecVwr/issues/37#issuecomment-7772265038).
 
 ### A3: Mixed
 
@@ -114,6 +114,10 @@ TODO (project lead).
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-16 13:26:00.000Z - A1 and A2 assessed
+
+The project lead assessed A1 (suitable) and A2 (not suitable with specmgr 0.40.0) in the time box of the P1 schedule check (GitHub issue #5). The maintainer is asked in GitHub issue #37 whether he adds a JSON command to the specmgr CLI. A3, B1 and B2 follow after the proof of concept (task 13).
 
 ### 2026-12-15 18:45:00.000Z - Variant C4 dropped
 
