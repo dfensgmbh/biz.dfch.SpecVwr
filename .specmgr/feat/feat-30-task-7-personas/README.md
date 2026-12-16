@@ -68,18 +68,22 @@ Sources: the stakeholder interview guide (QA 850d1d09-40af-480b-b716-33295a15715
 
 #### Phase 200: Completion
 
-- [ ] Task 200.100: Tick task 7 in the project plan, run `just validate`, `just commit-check` and `scripts/render-diagrams.sh --check`.
-- [ ] Task 200.110: Open the pull request with the product owner as reviewer.
+- [x] Task 200.100: Tick task 7 in the project plan, run `just validate`, `just commit-check` and `scripts/render-diagrams.sh --check`. Done on 2026-12-16 (a7bfe74); `just reuse-lint` passes too.
+- [x] Task 200.110: Open the pull request with the product owner as reviewer. Done on 2026-12-16: PR #36.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-16**: The three personas are written and task 7 is ticked in the project plan. Not committed yet; the product owner confirms the personas in the review of the pull request.
+**As of 2026-12-16**: The three personas are written and task 7 is ticked in the project plan. PR #36 waits for the review of the product owner, who confirms the personas there (ACC-002).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-16 12:15:00.000Z - Committed, PR #36
+
+Committed (a7bfe74), `just commit-check` passes; PR #36 opened with the product owner as reviewer.
 
 #### 2026-12-16 12:00:00.000Z - Personas written, task 7 ticked
 
@@ -104,3 +108,5 @@ Irene and the product owner decided: the nine proposed fields plus "priority" (I
 ### Related PRs / Commits
 
 - GitHub issue #30
+- PR #36
+- a7bfe74 docs(feat-30): personas of the business analyst, the architect and the tester
