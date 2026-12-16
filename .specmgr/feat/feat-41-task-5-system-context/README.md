@@ -4,7 +4,7 @@ created: '2026-12-16T17:20:28.086+01:00'
 id: feat-41-task-5-system-context
 status: planning
 type: feat
-updated: '2026-12-16T18:08:00.292+01:00'
+updated: '2026-12-16T18:10:27.043+01:00'
 version: 1.0.0
 ---
 
@@ -27,7 +27,7 @@ Task 5 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3, P0, HK a1.
 
 - [x] ACC-001: Irene has checked the updated diagram, the interfaces, the boundary and the open points.
 - [x] ACC-002: `scripts/render-diagrams.sh --check` passes.
-- [ ] ACC-003: The gates pass (`just validate`, `just reuse-lint`, `just commit-check`).
+- [x] ACC-003: The gates pass (`just validate`, `just reuse-lint`, `just commit-check`).
 - [x] ACC-004: The Structurizr workspace passes `validate`; the findings of `inspect` are fixed or recorded as expected.
 
 ### Scope
@@ -78,17 +78,21 @@ C4 view (VP01), following the Structurizr mapping of the "Architecture Model" of
 
 #### Phase 200: Pull request
 
-- [ ] Task 200.100: Run the gates, commit, push and open the pull request (closes #41).
+- [x] Task 200.100: Run the gates, commit, push and open the pull request (closes #41). Done on 2026-12-16: the gates pass; pushed; pull request opened with the product owner as reviewer.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-16**: Phase 100 done; Irene reviewed the result (OK). Committed; push and pull request (Task 200.100) are open.
+**As of 2026-12-16**: Phases 100 and 200 done; Irene reviewed the result (OK). The pull request waits for the review of the product owner; merge it after PR #39 and feat-33 (Depends On). The review with the maintainer follows (task 21).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-16 17:10:18.000Z - Pull request
+
+`just commit-check` passes (ACC-003). Pushed and pull request opened against `dev` with the product owner as reviewer (Task 200.100).
 
 #### 2026-12-16 17:07:53.000Z - Reviewed by Irene, committed
 
