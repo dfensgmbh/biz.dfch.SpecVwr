@@ -1,0 +1,107 @@
+---
+classification: null
+created: '2026-12-16T17:20:28.086+01:00'
+id: feat-41-task-5-system-context
+status: planning
+type: feat
+updated: '2026-12-16T18:08:00.292+01:00'
+version: 1.0.0
+---
+
+# Feature: Task 5 - System Context after the Proof of Concept
+
+## Plan
+
+### Overview
+
+Task 5 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3, P0, HK a1.3, h1.1, due 2026-12-17): update the system context (TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d) with the results of the proof of concept (TXT 57546c95-4db4-4221-abaf-336607ce7b5e, feat-38, PR #39) and of the assessment of the variants (TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1, feat-37, PR #40). The review with the maintainer follows (task 21 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9, GitHub issue #2). GitHub issue #41.
+
+### Requirements
+
+- REQ-001: The diagram and the interfaces of TXT 096aa39b show the facts of the proof of concept: the server part and the TUI part of the plugin talk through RPC, per location; how the server part reads the docs folder; the optional call of the specmgr CLI.
+- REQ-002: What is not decided yet (DEC d2b567df-ca4d-499b-b1c5-b9420659df25 is a draft; the weighted scoring of task 14 decides B) is shown as a recommendation or an open point, not as a decision.
+- REQ-003: The rendered SVG in `docs/img/` matches the PlantUML block.
+- REQ-004: The system context is also a C4 system context view in the Structurizr DSL (Context viewpoint VP01, REQ 37f868d0-a671-4a02-8316-0a46c52b3007), exported locally without network and stored as a specmgr svg document; the PlantUML diagram stays (decided by Irene, 2026-12-16).
+
+### Acceptance Criteria
+
+- [x] ACC-001: Irene has checked the updated diagram, the interfaces, the boundary and the open points.
+- [x] ACC-002: `scripts/render-diagrams.sh --check` passes.
+- [ ] ACC-003: The gates pass (`just validate`, `just reuse-lint`, `just commit-check`).
+- [x] ACC-004: The Structurizr workspace passes `validate`; the findings of `inspect` are fixed or recorded as expected.
+
+### Scope
+
+#### Included
+
+- TXT 096aa39b: diagram, interfaces, system boundary, open points, update entry; the rendered SVG.
+- The Structurizr workspace `workspace.dsl` and the export script `bin/100.100-01-export-system-context.sh` in this feature folder; the exported SVG fb7905c6-9204-41bc-beaa-17cf869b8ff1 in `docs/svg/`; its annotation in `REUSE.toml`.
+
+#### Explicitly Out Of Scope
+
+- The review with the maintainer itself (task 21) and its results.
+- The decision of DEC d2b567df and the weighted scoring (task 14).
+- The other viewpoints (VP02 to VP07) of the architecture model (task 19).
+- Ticking task 5 in the project plan (after the review, together with tasks 12 and 13; decided by Irene).
+
+### Dependencies
+
+#### Depends On
+
+- feat-38-task-13-proof-of-concept (PR #39) and feat-37-task-12-assessment-of-the-variants (PR #40): the facts.
+- feat-33-complete-references-and-drift (issue #33): the draft REQ d86aa7cc-c7b5-451c-9745-06e0d4acf46d, not committed yet.
+- Merge order: TXT 57546c95-4db4-4221-abaf-336607ce7b5e (PR #39) and REQ d86aa7cc (feat-33) are not on `dev` yet; `list_references` reports them as not found until those branches are merged. Merge this pull request after PR #39 and feat-33, or accept the two open references until then.
+
+#### Blocks
+
+- Task 21 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9 (review with the maintainer).
+
+### Design Notes
+
+The TXTs 57546c95 and 6eeeb7ec are on the branches of PR #39 and #40, not on `dev` yet; the system context refers to them by their UUID.
+
+C4 view (VP01), following the Structurizr mapping of the "Architecture Model" of the specmgr repository (document 30983f27-f5aa-4d42-972e-5593f0c3ba09 of biz.dfch.SpecMgr, section 8.1, branch feat-267-arch-rvw: <https://github.com/dfch/biz.dfch.SpecMgr/blob/feat-267-arch-rvw/docs/txt/en/30/30983f27-f5aa-4d42-972e-5593f0c3ba09-architecture-model-viewpoints-perspectives-and-structurizr-m.md>) and the C4 skills of specmgr feat-250 (branch feat-250-c4-structurizr-skills of biz.dfch.SpecMgr):
+
+- The Structurizr CLI 2026.10.26 exports an SVG directly only from a diagram page (`-url`); the offline path is the export to PlantUML and the local PlantUML container. The format `plantuml/structurizr` keeps the styles of the model; `plantuml/c4plantuml` drops them (all elements blue, no dashed lines).
+- In this Structurizr version a relationship style is `style solid` or `style dashed`; `dashed true` is ignored.
+- The relationships of the software systems are defined before those of the containers, so that Structurizr adds no implied relationships with other descriptions.
+- The view has the property `viewpoint` = `VP01` (convention proposed in the Architecture Model of specmgr, section 8.4).
+- `inspect`, expected findings: no documentation and no decisions for SpecVwr, and the containers are on no view yet (container view with VP02, task 19).
+
+### Task List
+
+#### Phase 100: Update the system context
+
+- [x] Task 100.100: Update the diagram, the interfaces, the boundary and the open points of TXT 096aa39b; render the SVG. Done on 2026-12-16: SpecVwr with its TUI part and server part (option A, decided by Irene); `--check`, `just validate` and `just reuse-lint` pass.
+- [x] Task 100.120: Add the C4 system context view (VP01) in the Structurizr DSL, export it to SVG and store it with `adopt_svg`; link it in TXT 096aa39b. Done on 2026-12-16: `validate` passes, `inspect` has four expected findings (Design Notes); SVG fb7905c6-9204-41bc-beaa-17cf869b8ff1.
+- [x] Task 100.110: Irene checks the result. Done on 2026-12-16: review OK (Irene checked the SVG).
+
+#### Phase 200: Pull request
+
+- [ ] Task 200.100: Run the gates, commit, push and open the pull request (closes #41).
+
+## Progress
+
+### Current Status
+
+**As of 2026-12-16**: Phase 100 done; Irene reviewed the result (OK). Committed; push and pull request (Task 200.100) are open.
+
+### Updates
+
+<!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-16 17:07:53.000Z - Reviewed by Irene, committed
+
+Irene checked the SVG and the TXT: review OK (Task 100.110, ACC-001). The specmgr docs were checked with the specmgr MCP server in the worktree: all parse; two references wait for PR #39 and feat-33 (Depends On). Committed on the branch; not pushed yet.
+
+#### 2026-12-16 16:53:00.000Z - C4 system context view (VP01)
+
+Irene asked for a new version of the system context with the Structurizr C4 method (specmgr feat-250 and feat-267) and decided: in this work unit, keep the PlantUML diagram, the SVG in the specmgr default path (`docs/svg/`, `adopt_svg`), the other files in this feature folder. Workspace, export script and SVG fb7905c6-9204-41bc-beaa-17cf869b8ff1 added; `REUSE.toml` covers `docs/svg/`.
+
+#### 2026-12-16 16:28:00.000Z - System context updated
+
+TXT 096aa39b updated and the SVG rendered (Task 100.100). Irene chose to show the TUI part and the server part (option A); the arrows to .env, the log files and the log server stay at SpecVwr, because the proof of concept did not show which part uses them (open point).
+
+#### 2026-12-16 16:20:18.000Z - Created
+
+Work unit of task 5 created: GitHub issue #41, this feature, the branch from `origin/dev`.
