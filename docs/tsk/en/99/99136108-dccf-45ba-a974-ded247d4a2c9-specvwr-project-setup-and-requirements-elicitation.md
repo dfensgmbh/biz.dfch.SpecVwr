@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-16T13:47:53.292+01:00'
+updated: '2026-12-16T14:01:59.708+01:00'
 version: 1.0.0
 ---
 
@@ -64,6 +64,52 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-16 13:00:00.000Z - Handover: end of the session of 2026-12-16 (midday)
+
+This entry is the starting point for the next session. It replaces the next steps of all older entries; the entry of 12:40Z below has the details of the work of today.
+
+State (everything committed and pushed; the main folder is clean on `feat-14-weekly-report-2026-w51`):
+
+| Work unit | Issue | PR | Branch head | State |
+|---|---|---|---|---|
+| feat-8 test set | #8 | #21 | – | waits for review; five questions to the product owner open |
+| feat-14 W51 report | #14 | #18 (draft) | this branch | report and handovers; ready for review on Fri 18.12. |
+| feat-19 reuse-lint on Windows | #19 | #22 | – | waits for review (closes the feature plan) |
+| feat-24 Gantt progress | #24 | #25 | – | waits for review; changes the charter |
+| feat-26 task 8 | #26 | #27 | bc57388 | all done; waits for review; changes the project plan |
+| feat-28 task 23 | #28 | #29 | 02a88a2 | all done; waits for review; changes the project plan |
+| feat-30 task 7 personas | #30 | #36 | worktree `../biz.dfch.SpecVwr-feat-30` | parallel session; waits for review; changes the project plan |
+| feat-31 OpenCode 2 | #31 | #32 | f692927 | all done; waits for review (also as code owner: `justfile`) |
+| feat-33 references and drift | #33 | – | worktree `../biz.dfch.SpecVwr-feat-33` | two draft REQs NOT committed; waits for the answer of the product owner on #33 |
+| feat-34 Auftraggeberin | #34 | #35 | 7e915c7 | all done; waits for review; changes the charter |
+
+- On 2026-12-16 13:00Z, the product owner was asked on issue #2 to review the eight PRs and #33 before Friday, and to merge #27, #29 and #36 one after the other (https://github.com/dfensgmbh/biz.dfch.SpecVwr/issues/2#issuecomment-7771438460).
+- Conflicts to expect: #27, #29 and #36 (project plan: a tick and an entry at the top of Updates); #25 and #35 (charter: Updates). Fix: keep all entries, newest first; fix on the branch of the PR that is merged second.
+- Tools: OpenCode 2.5.1 on Windows (`opencode2`, also `opencode`) and in WSL 2 (`opencode2`; `opencode` stays 1.19.4). `just install-opencode --check` shows the state.
+- efz-validation-2027: the evidence journal is committed and pushed (16ad479).
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. Check issue #2 and the eight PRs for a review. Fix conflicts after each merge. After the merge of #27 and #29: follow-up of the Gantt chart (T8, T23 green; new `today`), as its own work unit. After the answer on #33: commit the two REQs of feat-33 in its worktree and open the PR.
+2. Task 13 (proof of concept), suggested by the AI and not yet decided by Irene: its own work unit (issue, feature, branch from `dev`), in steps that Irene can check: (1) a "hello" TUI plugin with `Plugin.define({ id, setup })` that shows one line in OpenCode 2, on Windows and in WSL 2, to confirm the v2 plugin API (the facts in TXT 5830083d come from community sources; the official guide returned 404); (2) the server part reads 10 docs and the TUI part shows them through RPC; (3) the measurements of task 12 with the test set of feat-8 (3,000 docs). Pin `@opencode/plugin` and `@opencode/client` in the `package.json` of the proof of concept. Open questions: the five questions of TXT 6eeeb7ec (A3, control characters in TextTable), how the TUI part gets the docs from the server part, the gap "no resolved configuration for TUI plugins". Then Irene's assessment of A1 to A3 and B1, B2, and the recommendation of task 12.
+3. Thu 17.12.: measurements on Windows and WSL 2; system context (task 5, the last open task of P0); add the entries of feat-30 (personas, PR #36) and feat-33 to the W51 report (ask Irene what was decided in that session).
+4. Fri 18.12.: end of P0; `just burndown 2026-W51`; the W51 report (summary, milestones, RSK 77136291 with the P1 schedule check of 2026-12-15: 15 of 18 P1 tasks open, about 10 working days); PR #18 ready for review; then issue #23 (CI jobs of the burndown gates); issue and feature for W52 (report only).
+5. Schedule risk P1 (no decision yet): Irene talks with the product owner soon about which P1 tasks become smaller (RSK 77136291, DEC 59fa2ac3).
+6. Evidence journal (efz-validation-2027): after the reviews of #29, #32 and #35, add the results; fill in b1 and b1.4 in the HK questionnaire; still "offen": c1.1 (4V) and the burndown entry; b1.3 stays partly covered (no written d-fens guideline).
+7. Before the specmgr pin goes above 0.40.0: task 23 of this list.
+8. After the merge of #18: delete the stash "work of 2026-12-15 before the rebase onto dev" and the branch `backup/feat-14-2026-12-15`.
+
+Notes for the agent (learned on 2026-12-16):
+
+- Read the evidence journal and the AI usage log before asking Irene for facts; both often have the answer (for example the client's view of the to-be process, the work of a parallel session).
+- Several agents can work at the same time. Check `git worktree list` and the newest entries of the AI usage log at the start. The specmgr MCP server writes into the main folder; move new files into the right worktree at once.
+- Git Bash changes paths in arguments: use `MSYS_NO_PATHCONV=1` for `git show <ref>:<path>` and for `wsl.exe` calls with Linux paths.
+- WSL 2 has the Windows PATH on its PATH (`/mnt/c/...`); check Linux tools by their full path. OpenCode 1 in WSL 2 is on the PATH only in an interactive shell (`bash -ic`).
+- npm packages can be renamed between major versions (OpenCode 1 `opencode-ai`, OpenCode 2 `@opencode/cli`); search the registry and the README before saying that a version does not exist.
+- Update timestamps: use the current UTC time (`date -u`), never a time in the future; the newest entry must stay at the top.
+- The CRLF warnings of git on files written by specmgr are harmless (git stores LF).
+- A diagram preview as PNG: render it with the pinned container into a folder from `mktemp -d`, look at it, delete it.
 
 ### 2026-12-16 12:40:00.000Z - Handover: PR #29, #32, #35, task 8 recorded, OpenCode 2
 
