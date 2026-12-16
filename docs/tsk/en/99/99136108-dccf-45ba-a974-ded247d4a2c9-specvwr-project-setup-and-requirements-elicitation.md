@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-16T14:01:59.708+01:00'
+updated: '2026-12-16T18:16:33.000+01:00'
 version: 1.0.0
 ---
 
@@ -64,6 +64,24 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-16 17:16:33.000Z - Handover: task 5 done (PR #42)
+
+This entry replaces next step 1 (task 5) of the entry of 16:15Z; the other next steps stay, so next step 2 (prepare the session of Mon 21.12.: scoring, task 14, and threat model, task 17) is now first.
+
+- Task 5 (issue #41, feature feat-41-task-5-system-context, worktree `../biz.dfch.SpecVwr-feat-41`, PR #42, product owner as reviewer): TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d is updated after the proof of concept (TUI part and server part through RPC per location, A1 recommended, A3 optional, `filesystem.changed` as a candidate, cleaning of the table cells, new open points). New: the same context as a C4 system context view in the Structurizr DSL (Context viewpoint VP01, REQ 37f868d0-a671-4a02-8316-0a46c52b3007), the first view of the architecture model of task 19; the PlantUML diagram stays (decided by Irene). Irene reviewed the result (OK).
+- C4 view: workspace `.specmgr/feat/feat-41-task-5-system-context/workspace.dsl`, export script `bin/100.100-01-export-system-context.sh` in the same folder, SVG fb7905c6-9204-41bc-beaa-17cf869b8ff1 in `docs/svg/` (stored with the specmgr tool `adopt_svg`), `REUSE.toml` covers `docs/svg/`. Method from specmgr feat-267 (Architecture Model, section 8.1) and feat-250 (C4 skills), both on branches of biz.dfch.SpecMgr. Facts for task 19: the Structurizr CLI 2026.10.26 cannot export SVG offline (only with `-url`); export to PlantUML (`plantuml/structurizr`, keeps the styles; `plantuml/c4plantuml` drops them) and render with `plantuml/plantuml:1.2026.10`; a relationship style is `style dashed`, not `dashed true`; define the relationships of the software systems before those of the containers.
+- Merge order: PR #42 after PR #39 (TXT 57546c95) and feat-33 (REQ d86aa7cc), else two references stay open until then.
+- Issue #5: task 5 ticked. Issue #2: comment that the system context is ready for the review with the maintainer (task 21). Task 5 is ticked in the project plan after the review, with 12 and 13.
+- efz-validation-2027: journal entry a1.3 (task 5) committed and pushed (7819638).
+- Open for the product owner, new: PR #42.
+
+Notes for the agent (learned on 2026-12-16 evening):
+
+- The specmgr MCP server works on the folder in which the session started. After `/cd` into a worktree and a restart of the session, it reads and writes the worktree; a doc of another branch (for example this TSK on the W51 branch in the main folder) must then be edited with the file tools. Check the location with a doc that exists in one folder only.
+- For a small doc-only work unit, a branch switch in the main folder is enough and lets the specmgr tools do the edits; use a worktree when several units are open at the same time (agreed with Irene).
+- `CLAUDE.local.md` is only in the main folder; a session in a worktree does not load it. Follow its rules anyway, or copy it into the worktree (it is excluded through `.git/info/exclude`).
+- Look up ids (feature ids too) before you write them; a feat-33 id written from memory was wrong.
 
 ### 2026-12-16 16:15:00.000Z - Handover: end of the session of 2026-12-16 (afternoon)
 
