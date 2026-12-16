@@ -27,7 +27,7 @@ Task 13 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3, P1, HK a3
 
 - [x] ACC-001: Irene saw the line of the hello plugin in OpenCode 2.5.1 on Windows and in WSL 2.
 - [x] ACC-002: The answers to the five questions of TXT 6eeeb7ec are recorded with the measurements.
-- [ ] ACC-003: The gates pass (`just validate`, `just reuse-lint`, `just check-pins`, `just commit-check`).
+- [x] ACC-003: The gates pass (`just validate`, `just reuse-lint`, `just check-pins`, `just commit-check`).
 
 ### Scope
 
@@ -83,11 +83,15 @@ Learned in Phase 200 (2026-12-16, from the OpenCode log and a private local serv
 
 ### Current Status
 
-**As of 2026-12-16**: Phases 100 to 300 done; all five questions of TXT 6eeeb7ec are answered on Windows and in WSL 2 (TXT 57546c95-4db4-4221-abaf-336607ce7b5e). Open: ACC-003 (gates and pull request).
+**As of 2026-12-16**: Phases 100 to 300 done; all five questions of TXT 6eeeb7ec are answered on Windows and in WSL 2 (TXT 57546c95-4db4-4221-abaf-336607ce7b5e). PR #39 waits for the review of the product owner; task 13 is ticked in the project plan after the review.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-16 15:21:59.000Z - PR #39
+
+Committed (b400d2d) and pushed; the gates pass. PR #39 opened with the product owner as reviewer.
 
 #### 2026-12-16 15:20:19.000Z - Table C1 checked by Irene
 
@@ -116,3 +120,5 @@ Created for GitHub issue #38, requested by Irene on 2026-12-16.
 ### Related PRs / Commits
 
 - GitHub issue #38
+- PR #39
+- 9b0c97e, 24d5cfb, 776245a, b400d2d
