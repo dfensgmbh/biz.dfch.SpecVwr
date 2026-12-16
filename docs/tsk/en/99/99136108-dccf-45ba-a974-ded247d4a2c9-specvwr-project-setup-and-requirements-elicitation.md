@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-16T13:44:09.106+01:00'
+updated: '2026-12-16T13:47:53.292+01:00'
 version: 1.0.0
 ---
 
@@ -75,19 +75,21 @@ This entry replaces the next steps of the handover of 2026-12-15 21:30Z. New on 
 - feat-31 (issue #31, PR #32): OpenCode 2 is released as `@opencode/cli` (2.5.1; first release 2.0.0 on 2026-09-11). The check of the old package `opencode-ai` showed no version 2, which was wrong at first. `scripts/install-opencode.sh` (`just install-opencode`) installs 2.5.1 on Windows and in WSL 2 (`opencode2`); OpenCode 1.19.4 stays in WSL 2 (`opencode`). Irene started the terminal UI on both. Research in TXT 5830083d: the v2 plugin API (`Plugin.define({ id, setup })`, `@opencode/plugin`, `@opencode/client`) comes from community sources; the official guide was not found (404).
 - feat-34 (issue #34, PR #35): the project charter names the client as the Auftraggeberin in the sense of HERMES 2022 and says that she is informed at each milestone (decided by Irene; the product owner as Auftraggeber was considered and not chosen). Org chart rendered again.
 - W51 report: entries of 2026-12-16 in Done This Week and Decisions This Week.
+- In a parallel session on 2026-12-16 (worktrees `../biz.dfch.SpecVwr-feat-30` and `../biz.dfch.SpecVwr-feat-33`; see the AI usage log, entry of 12:20Z): task 7 (personas) is done with the product owner, TXT 85c935ea, task 7 ticked in the project plan (feat-30, issue #30, PR #36, product owner as reviewer). feat-33 (issue #33): two draft REQs (87389da8, d86aa7cc) for complete references and a warning when the docs on disk changed, NOT committed, in the worktree of feat-33; the product owner is asked on issue #33 to confirm text and priority. The W51 report does not have these entries yet.
 - Evidence journal (efz-validation-2027, not committed): new entry b1.4 (OpenCode 2); additions to the entries b1 (task 23), b4 (task 8) and a1.1 (Auftraggeberin).
 
-Merge conflicts to expect: PR #27 and PR #29 both add an entry at the top of the Updates of the project plan; PR #25 and PR #35 both change the charter. Keep both entries, newest first.
+Merge conflicts to expect: PR #27, PR #29 and PR #36 all change the project plan (a tick and an entry at the top of the Updates); PR #25 and PR #35 both change the charter. Keep all entries, newest first.
 
 Next steps, in this order (walk Irene through them one at a time):
 
-1. Reviews by the product owner: PR #21, #22, #25, #27, #29, #32, #35 (and #18 on Fri). Seven pull requests wait; suggest to Irene to tell him before the end of P0. After the merge of #27 and #29: the follow-up of the Gantt chart (T8 and T23 green, new `today`), as its own work unit.
+1. Reviews by the product owner: PR #21, #22, #25, #27, #29, #32, #35, #36 (and #18 on Fri), and his answer on issue #33 (then commit the two REQs of feat-33). Eight pull requests wait; suggest to Irene to tell him before the end of P0. After the merge of #27 and #29: the follow-up of the Gantt chart (T8 and T23 green, new `today`), as its own work unit.
 2. Task 13 (proof of concept) with OpenCode 2.5.1: the five questions of TXT 6eeeb7ec, including A3 and the control characters in TextTable; the open points of TXT 5830083d (how the TUI part gets the docs from the server part; pinned `@opencode/plugin` and `@opencode/client`); then Irene's assessment of A1 to A3 and B1, B2, and the recommendation of task 12.
-3. Thu 17.12.: measurements on Windows and WSL 2; system context (task 5, the last open task of P0); personas with the product owner (task 7).
+3. Thu 17.12.: measurements on Windows and WSL 2; system context (task 5, the last open task of P0). Task 7 (personas) is already done (PR #36). Add the entries of feat-30 and feat-33 to the W51 report.
 4. Fri 18.12.: end of P0; `just burndown 2026-W51`, the W51 report (summary, milestones, RSK 77136291 with the P1 schedule check of 2026-12-15), PR #18 ready for review; then issue #23; issue and feature for W52 (report only).
 5. Schedule risk P1 (no decision yet): talk with the product owner soon about which P1 tasks become smaller (RSK 77136291, DEC 59fa2ac3).
 6. Evidence journal: commit in efz-validation-2027 only when Irene asks; after the reviews of PR #29, #32 and #35, add the results; fill in b1 and b1.4 in the HK questionnaire; still open from before: c1.1 (4V) and the burndown entry.
-7. Local only: the stash "work of 2026-12-15 before the rebase onto dev" and the branch `backup/feat-14-2026-12-15`; delete them after the merge of PR #18.
+7. Several agents work at the same time: the main folder is used for feat-14 and for switching between branches; feat-30 and feat-33 have their own worktrees. The specmgr MCP server writes into the main folder; move new files into the right worktree at once.
+8. Local only: the stash "work of 2026-12-15 before the rebase onto dev" and the branch `backup/feat-14-2026-12-15`; delete them after the merge of PR #18.
 
 ### 2026-12-15 21:30:00.000Z - Handover: Gantt progress, task 8 and task 23
 
