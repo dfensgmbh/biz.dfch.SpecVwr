@@ -56,6 +56,14 @@ Task 13 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3, P1, HK a3
 
 Steps that Irene can check one by one. The plugin API facts in TXT 5830083d come from community sources; the first step confirms them against the installed packages.
 
+Learned in Phase 200 (2026-12-16, from the OpenCode log and a private local server):
+
+- OpenCode loads the server part of a plugin lazily, after the services of a location (folder) start; the first RPC call after a start can fail with `rpc.unavailable`. The TUI part retries.
+- An RPC is registered per location. A call without a location goes to the home folder and fails; the TUI part passes its location (`context.location`, else the working folder).
+- The TUI `setup` must not wait for a dialog; OpenCode warns "plugin operation stalled".
+- After a change of the server part, the background service can keep a broken version; `opencode2 service restart` helps.
+- Test without the TUI: `opencode2 api rpc.call --param rpcID=specvwr --param method=docs --param directory=<folder> -d '{"input":{"limit":3}}'`; a private server (`opencode2 serve`) needs `OPENCODE_PASSWORD`.
+
 ### Task List
 
 #### Phase 100: Hello plugin
@@ -65,7 +73,7 @@ Steps that Irene can check one by one. The plugin API facts in TXT 5830083d come
 
 #### Phase 200: Server part and TUI part
 
-- [ ] Task 200.100: The server part reads 10 docs; the TUI part shows them.
+- [x] Task 200.100: The server part reads 10 docs; the TUI part shows them. Done on 2026-12-16: the RPC `specvwr` (method `docs`, JSON Schema) in `src/rpc.ts`; the server part reads the docs folder of the repository (option `docsDir`, relative to the location; decided by Irene) with variant A1 (id and type from the frontmatter, the H1 title) and returns 96 docs in total; the TUI part shows the first 10 in a dialog list. Irene saw the dialog on Windows and in WSL 2.
 
 #### Phase 300: Measurements
 
@@ -75,11 +83,15 @@ Steps that Irene can check one by one. The plugin API facts in TXT 5830083d come
 
 ### Current Status
 
-**As of 2026-12-16**: Phase 100 done: the plugin API is confirmed and the hello plugin works in OpenCode 2.5.1 on Windows and in WSL 2. Phase 200 (server part reads docs, TUI part shows them through RPC) is next.
+**As of 2026-12-16**: Phases 100 and 200 done: the server part reads the docs and the TUI part shows them through RPC, on Windows and in WSL 2. Phase 300 (measurements with the test set of feat-8) is next.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-16 14:25:38.000Z - Server part and TUI part work through RPC
+
+Irene saw the dialog "SpecVwr PoC: 10 of 96 docs" on Windows and in WSL 2 (Task 200.100). Two fixes were needed: the TUI part no longer waits in `setup`, and it passes its location with the RPC call (see Design Notes).
 
 #### 2026-12-16 14:13:13.000Z - Hello plugin works on Windows and in WSL 2
 
