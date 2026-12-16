@@ -65,7 +65,7 @@ current state and where to continue. -->
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
 
-### 2026-12-16 13:20:00.000Z - Handover: W51 entries, issue #5, P1 schedule check
+### 2026-12-16 13:16:00.000Z - Handover: W51 entries, issue #5, P1 schedule check
 
 This entry replaces the next steps 3 (W51 entries of feat-30 and feat-33) and 5 (schedule talk) of the entry of 13:00Z; the other next steps stay.
 
