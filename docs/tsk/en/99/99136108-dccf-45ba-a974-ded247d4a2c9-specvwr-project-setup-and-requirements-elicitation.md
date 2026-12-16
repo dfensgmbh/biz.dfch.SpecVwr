@@ -65,6 +65,15 @@ current state and where to continue. -->
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
 
+### 2026-12-16 15:23:00.000Z - Handover: task 13 proof of concept done (PR #39)
+
+This entry replaces next step 2 (task 13) of the entry of 13:00Z; the other next steps stay.
+
+- Task 13 (issue #38, feature feat-38-task-13-proof-of-concept, worktree `../biz.dfch.SpecVwr-feat-38`, PR #39, product owner as reviewer): all five questions of TXT 6eeeb7ec answered on Windows and in WSL 2; results in TXT 57546c95-4db4-4221-abaf-336607ce7b5e. Code in `poc/specvwr-poc/` (server part, RPC `specvwr` with `docs`, `rows`, `measure`; TUI table `/specvwr <docsDir>`). Start `opencode2` in `poc/try`; after a change of the server part, run `opencode2 service restart` (Windows and WSL 2 have their own service). Task 13 is not ticked in the project plan yet (after the review, to avoid more conflicts).
+- Test set (not committed, feat-8 REQ-008): `C:/Users/irene/AppData/Local/Temp/tmp.TS43J1qLow/set/docs` and `~/specvwr-poc-testset/docs` in WSL 2; rebuild with the command in TXT 57546c95. Keep until the scoring on 21.12.
+- Next for Irene: task 12 Phase 200 (feat-37): her assessment of A3, B1 and B2 with the measurements, and the recommendation; then the scoring (14) and the threat model (17) on Mon 21.12. Task 5 (system context) can now use the RPC and the location facts.
+- Open for the product owner, new: PR #39; issue #37 (JSON command, not urgent).
+
 ### 2026-12-16 13:16:00.000Z - Handover: W51 entries, issue #5, P1 schedule check
 
 This entry replaces the next steps 3 (W51 entries of feat-30 and feat-33) and 5 (schedule talk) of the entry of 13:00Z; the other next steps stay.
