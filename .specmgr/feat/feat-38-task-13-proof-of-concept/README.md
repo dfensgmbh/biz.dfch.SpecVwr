@@ -26,7 +26,7 @@ Task 13 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3, P1, HK a3
 ### Acceptance Criteria
 
 - [x] ACC-001: Irene saw the line of the hello plugin in OpenCode 2.5.1 on Windows and in WSL 2.
-- [ ] ACC-002: The answers to the five questions of TXT 6eeeb7ec are recorded with the measurements.
+- [x] ACC-002: The answers to the five questions of TXT 6eeeb7ec are recorded with the measurements.
 - [ ] ACC-003: The gates pass (`just validate`, `just reuse-lint`, `just check-pins`, `just commit-check`).
 
 ### Scope
@@ -77,17 +77,21 @@ Learned in Phase 200 (2026-12-16, from the OpenCode log and a private local serv
 
 #### Phase 300: Measurements
 
-- [ ] Task 300.100: Measure the questions of TXT 6eeeb7ec with the test set of feat-8 on Windows and in WSL 2; record the results. A1, A3, B1 and B2 done on 2026-12-16 (RPC method `measure`, `src/measure.ts`; results in TXT 57546c95-4db4-4221-abaf-336607ce7b5e); the table C1 (question 5) is open.
+- [x] Task 300.100: Measure the questions of TXT 6eeeb7ec with the test set of feat-8 on Windows and in WSL 2; record the results. Done on 2026-12-16: A1, A3, B1 and B2 with the RPC method `measure` (`src/measure.ts`); C1 with the RPC method `rows` and the table page `/specvwr` (`src/tui.tsx`), checked by Irene; results in TXT 57546c95-4db4-4221-abaf-336607ce7b5e.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-16**: Phases 100 and 200 done; in Phase 300, A1, A3, B1 and B2 are measured on Windows and in WSL 2 (TXT 57546c95-4db4-4221-abaf-336607ce7b5e). The TUI table C1 (question 5) is next.
+**As of 2026-12-16**: Phases 100 to 300 done; all five questions of TXT 6eeeb7ec are answered on Windows and in WSL 2 (TXT 57546c95-4db4-4221-abaf-336607ce7b5e). Open: ACC-003 (gates and pull request).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-16 15:20:19.000Z - Table C1 checked by Irene
+
+The TextTable shows the 3,285 docs on Windows and in WSL 2. Four tries were needed: the first page was higher than the terminal (borders not counted) and PageDown and PageUp did not reach the plugin (OpenCode binds them; fixed with a higher priority); the empty rows were edge cases of feat-8, not a fault of the table (Irene's screenshot). Irene chose the full grid (option A). The text "Esc goes back" was on the page before Esc was bound; fixed.
 
 #### 2026-12-16 14:41:06.000Z - A1, A3, B1 and B2 measured
 

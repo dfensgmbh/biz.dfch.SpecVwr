@@ -54,6 +54,14 @@ export const SpecVwr = Rpc.define({
         additionalProperties: false,
       },
     },
+    rows: {
+      input: {
+        type: "object",
+        properties: { docsDir: { type: "string" } },
+        additionalProperties: false,
+      },
+      output: { type: "object" },
+    },
     measure: {
       input: {
         type: "object",

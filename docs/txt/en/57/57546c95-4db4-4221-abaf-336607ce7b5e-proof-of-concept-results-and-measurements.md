@@ -4,7 +4,7 @@ created: '2026-12-16T15:40:54.319+01:00'
 id: 57546c95-4db4-4221-abaf-336607ce7b5e
 status: draft
 type: txt
-updated: '2026-12-16T15:40:54.319+01:00'
+updated: '2026-12-16T15:20:19.000+00:00'
 version: 1.0.0
 ---
 
@@ -56,7 +56,7 @@ The limits are 20 seconds for the first page (REQ 316a93c5-4a82-4ebf-8937-36d731
 2. Not measured: the specmgr CLI has no JSON command; the question to the maintainer is in GitHub issue #37 (P1 schedule check, GitHub issue #5: A2 is not measured again).
 3. A3: one `specmgr lint` call takes about 5.4 s on Windows (12.5 s for the first call) and 1.3 s in WSL 2.
 4. B1 and B2: see the table. `bun:sqlite` is part of the Bun runtime of OpenCode and works in the plugin on Windows and Linux without a native build; this answers the open point of B2.
-5. Open: the TUI table (C1) with 3,285 rows and the injection cases follows in the next step.
+5. C1 (OpenTUI TextTable) shows the 3,285 docs on Windows and in WSL 2, with paging (PageDown, PageUp) and Esc; Irene checked it on 2026-12-16 (slash command `/specvwr <docsDir>`). Load of all rows through the RPC: 302 ms and 436 ms on Windows, 1,238 ms in WSL 2 (two runs on Windows, one in WSL 2; the times vary between runs); building one page: 0.2 ms. TextTable does not filter escape sequences: the title of the edge case `inj-title` reaches the terminal with its escape sequence, so SpecVwr must clean each cell (the proof of concept removes CSI and OSC sequences, C0 and C1 control characters, bidi and zero-width characters, and cuts titles to 120 characters, and marks a changed cell with `!`). The other injection cases of feat-8 have their content in the body, not in the title; they are a test for the doc view, not for the table.
 
 ## Findings
 
@@ -67,10 +67,18 @@ The limits are 20 seconds for the first page (REQ 316a93c5-4a82-4ebf-8937-36d731
 - The search of B1 (title contains "lorem" or body contains "postgresql") and the full-text search of B2 (`lorem OR postgresql` in title and body) are not the same query; only the times are comparable, not the number of hits.
 - On Windows, the times of 2026-12-16 vary between runs (A1 from 78 ms with a smaller set to 190 ms with this set); the reason is not known (for example the virus protection on new files).
 - The measurements of 2026-12-14 in TXT 6eeeb7ec do not record the options of the generator; from now on, the command above is the reference.
+- The table (C1): TextTable is not a Solid element; it is registered with `extend()` from `@opentui/solid`. The page must fit the terminal: with the full grid (frame, column lines and a line between the rows; chosen by Irene), a row needs two lines, so the rows per page follow the height of the terminal (173 pages for 3,285 docs in the window of the test). A page that is higher than the terminal hides the first line. TextTable has no option for column lines without lines between the rows (like a Markdown table); this is a question for the mockups (task 18).
+- OpenCode binds PageDown and PageUp itself; the key layer of the plugin needs a higher priority. Esc does not go back by itself; the plugin binds it.
+- Rows with empty cells in the table are edge cases of feat-8: no H1 title (`no-title`), no frontmatter (`no-frontmatter`) and `docs/README.md` (`not-a-doc`). The proof of concept shows them without a warning; SpecVwr shows a warning (REQ e5afbfa8-8c8b-4a58-a047-e17275703744) and does not show files that are not docs (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3).
+- The table shows the language variants as separate rows with the same id (for example `64657945`, DE and EN); this confirms the finding on the key of the data model.
 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-16 15:20:19.000Z - Table C1 checked
+
+Question 5 answered: the TextTable with 3,285 docs, paging, the cleaning of the cells and the full grid, checked by Irene on Windows and in WSL 2. All five questions are answered.
 
 ### 2026-12-16 14:40:54.319Z - Created
 

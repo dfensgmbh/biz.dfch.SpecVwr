@@ -14,7 +14,7 @@ import { dirname, join, sep } from "node:path"
 
 const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g
 
-interface Doc {
+export interface Doc {
   readonly path: string
   readonly id: string
   readonly type: string
@@ -26,7 +26,7 @@ interface Doc {
 
 const ms = (start: number) => Math.round((performance.now() - start) * 10) / 10
 
-function parse(path: string, text: string): Doc {
+export function parse(path: string, text: string): Doc {
   let id = ""
   let type = ""
   let status = ""

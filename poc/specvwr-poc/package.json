@@ -6,9 +6,14 @@
   "license": "AGPL-3.0-only",
   "exports": {
     ".": "./src/index.ts",
-    "./tui": "./src/tui.ts"
+    "./tui": "./src/tui.tsx"
   },
   "dependencies": {
     "@opencode/plugin": "2.5.1"
+  },
+  "peerDependencies": {
+    "@opentui/core": "0.9.13",
+    "@opentui/solid": "0.9.13",
+    "solid-js": "1.9.17"
   }
 }
