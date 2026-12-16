@@ -65,6 +65,52 @@ current state and where to continue. -->
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
 
+### 2026-12-16 16:15:00.000Z - Handover: end of the session of 2026-12-16 (afternoon)
+
+This entry is the starting point for the next session. It replaces the next steps of all older entries; the older entries of 2026-12-16 have the details. Read also the newest entries of the AI usage log (local, `docs/txt/en/3b/`) and of the evidence journal (efz-validation-2027) before you ask Irene for facts.
+
+State (no other agent works in the repository; everything is committed and pushed, except feat-33):
+
+| Work unit | Issue | PR | Folder | State |
+|---|---|---|---|---|
+| feat-8 test set | #8 | #21 | – | waits for review; five questions to the product owner open |
+| feat-14 W51 report | #14 | #18 (draft) | main folder | report and handovers; ready for review on Fri 18.12. |
+| feat-19 reuse-lint | #19 | #22 | – | waits for review |
+| feat-24 Gantt progress | #24 | #25 | – | waits for review; changes the charter |
+| feat-26 task 8 | #26 | #27 | – | done; waits for review; changes the project plan |
+| feat-28 task 23 | #28 | #29 | – | done; waits for review; changes the project plan |
+| feat-30 task 7 personas | #30 | #36 | `../biz.dfch.SpecVwr-feat-30` | done; waits for review (the product owner confirms the personas there); changes the project plan |
+| feat-31 OpenCode 2 | #31 | #32 | – | waits for review (code owner: `justfile`) |
+| feat-33 references and drift | #33 | – | `../biz.dfch.SpecVwr-feat-33` | two draft REQs (87389da8, d86aa7cc) NOT committed; issue #33 assigned to the product owner; after his answer (text, priority 20): commit, open the PR |
+| feat-34 Auftraggeberin | #34 | #35 | – | waits for review; changes the charter |
+| feat-37 task 12 variants | #37 | #40 | `../biz.dfch.SpecVwr-feat-37` | done: all variants assessed; recommendation A1, B1 or B2 (the scoring decides), C1 with own cleaning of the cells; question to the maintainer about a JSON command (not urgent) |
+| feat-38 task 13 proof of concept | #38 | #39 | `../biz.dfch.SpecVwr-feat-38` | done: all five questions answered on Windows and in WSL 2; results in TXT 57546c95-4db4-4221-abaf-336607ce7b5e |
+
+- Issue #5: 7, 8, 12, 13 and 23 are ticked. The P1 schedule check is posted (comments 7772005471 and 7772142890): the product owner says whether he keeps the fallback (task 20 to P2) as a reserve, and confirms the session dates (14 and 17 on Mon 21.12., 20 on 29.12., 21 on 30.12., 42 on 31.12.). With tasks 12 and 13 done, P1 is on plan again.
+- Issue #2 (comment of 13:00Z) asks the product owner to review the PRs before Friday; PR #39 and #40 are newer. Expected conflicts: #27, #29, #36 (project plan); #25, #35 (charter). Fix them on the branch that is merged second; keep all entries, newest first.
+- Project plan: tasks 7, 8 and 23 are ticked on their branches; 12 and 13 are NOT ticked yet (decided by Irene). After the reviews, one small work unit ticks 12 and 13 and updates the Gantt chart (T7, T8, T12, T13, T23 green, new `today`).
+- Proof of concept: start `opencode2` in `poc/try` (feat-38 worktree); `/specvwr <docsDir>` shows the table. After a change of the server part: `opencode2 service restart` (Windows and WSL 2 each have their own service). Test without the TUI: a private server `opencode2 serve --hostname 127.0.0.1 --port 47811` with `OPENCODE_PASSWORD` set, then `opencode2 api --server http://127.0.0.1:47811 rpc.call --param rpcID=specvwr --param method=docs --param directory=<the poc/try folder>` with the body `{"input": {...}}`. The first call after the start fails (lazy loading). Stop the server with `taskkill` (PID from `netstat -ano`). The OpenCode log on Windows is `C:/Users/irene/.local/share/opencode/log/opencode.log`; it logs only failed HTTP calls.
+- Test set (not committed, feat-8 REQ-008): `C:/Users/irene/AppData/Local/Temp/tmp.TS43J1qLow/set/docs`, and `~/specvwr-poc-testset/docs` in WSL 2 (3,285 docs). Rebuild with `--total 3000 --seed 42 --de 0.1 --dangling 0.02 --cases` (TXT 57546c95). Keep it until the scoring on 21.12. Look for an existing set before you generate a new one, and ask Irene.
+- efz-validation-2027: the journal entries of 2026-12-16 are committed and pushed (b7ea423): g1.2 (personas), a6 (schedule check), a3 and g4.1 (task 12), a3.5 and g4.5 (proof of concept). The results follow after the reviews.
+
+Next steps, in this order (walk Irene through them one at a time: facts, a concrete suggestion, a recommendation, then wait for her answer):
+
+1. Task 5 (system context, the last open task of P0, due Thu 17.12.): its own work unit (issue, feature, worktree from `origin/dev`). The P0 version is in TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d (PlantUML). Update it with the facts of the proof of concept (TXT 57546c95): SpecVwr is a plugin inside OpenCode 2 with a server part and a TUI part that talk through RPC (per location); the server part reads the docs folder (A1) and may call the specmgr CLI (A3, optional, with `PYTHONUTF8=1`); the event `filesystem.changed` is a candidate for REQ d86aa7cc (draft). Render with `scripts/render-diagrams.sh` and check with `--check`. The review with the maintainer follows (task 21 of this list; issue #2).
+2. Prepare the session of Mon 21.12.: the weighted scoring (task 14: criteria and weights as a proposal for the maintainer, from TXT 6eeeb7ec and TXT 57546c95) and the threat model (task 17: the sources of the CISO, QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0040; the main threat is Markdown injection, REQ 6d2bb968; the proof of concept showed that the table needs its own cleaning of the cells).
+3. Reviews: check the PRs and the issues #33, #5 and #37 for answers; fix the conflicts after each merge; after the answer on #33: commit the REQs of feat-33 and open the PR; after the merges: the work unit "tick 12 and 13, Gantt follow-up".
+4. Fri 18.12.: end of P0; `just burndown 2026-W51`; finish the W51 report (summary, milestones, RSK 77136291 with the schedule check, the hours from Irene, Plan for Next Week); PR #18 ready for review; then issue #23; issue and feature for W52 (report only).
+5. Evidence journal: after the reviews, add the results; HK questionnaire: b1, b1.4, g1.2, a6, a3, g4.1, a3.5, g4.5; still "offen": c1.1 (4V) and the burndown entry.
+6. After the merge of #18: delete the stash "work of 2026-12-15 before the rebase onto dev" and the branch `backup/feat-14-2026-12-15`. After all merges: remove the worktrees (`git worktree remove`).
+
+Notes for the agent (learned on 2026-12-16 afternoon):
+
+- The specmgr MCP server writes into the main folder. For a worktree, create the doc with the MCP tool and move it into the worktree at once (as for feat-30, feat-33, feat-37 and feat-38).
+- The tool layer can turn a double backslash into a single one. Do not write Windows paths or regex escapes with backslashes through heredocs or Python strings; use forward slashes, `cygpath -m`, or build a backslash with `chr(92)`. Check new code for hidden control characters. For long texts, write a file with the Write tool first.
+- Never complete a UUID from its first 8 characters by guessing; look it up (for example `ls docs/gol/en/*/fcb3a8e1*`).
+- Timestamps: take the time from `date -u` or from Python `datetime.now(timezone.utc)` when you write the entry; some entries of today had future times and needed a fix.
+- Commit, push and commits in efz-validation-2027 only when Irene says so clearly; one "yes" to several questions is not a permission for all of them.
+- When you guess the cause of a problem in the user interface, say that it is a guess, and ask Irene early for a screenshot or a text copy of the screen.
+
 ### 2026-12-16 15:23:00.000Z - Handover: task 13 proof of concept done (PR #39)
 
 This entry replaces next step 2 (task 13) of the entry of 13:00Z; the other next steps stay.
