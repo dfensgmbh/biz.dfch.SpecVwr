@@ -4,7 +4,7 @@ created: '2026-12-15T20:55:21.640+01:00'
 id: feat-26-task-8-as-is-and-to-be-process
 status: progress
 type: feat
-updated: '2026-12-15T21:04:50.895+01:00'
+updated: '2026-12-16T12:06:48.654+01:00'
 version: 1.0.0
 ---
 
@@ -26,8 +26,8 @@ Task 8 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK b4.1 to
 
 - [x] ACC-001: TXT 20ef9e72-3a6c-4779-83c7-86a83c0f15c3 shows A1 to A5 as confirmed by the client on 2026-12-15.
 - [x] ACC-002: A TXT with the to-be process exists, with the diagram, its sources and a comparison with the as-is process; checked by Irene.
-- [ ] ACC-003: `scripts/render-diagrams.sh --check`, `just validate` and `just commit-check` pass.
-- [ ] ACC-004: The client has seen the to-be process (task 8 of the project plan says: give the diagrams to the client).
+- [x] ACC-003: `scripts/render-diagrams.sh --check`, `just validate` and `just commit-check` pass.
+- [x] ACC-004: The client has seen the to-be process (task 8 of the project plan says: give the diagrams to the client).
 
 ### Scope
 
@@ -64,8 +64,8 @@ The to-be process keeps the swimlanes of the as-is process (business analyst, st
 
 - [x] Task 110.100: Draft the to-be process as a TXT with the diagram, the sources of the steps and the comparison with the as-is process; render the SVG. Done on 2026-12-15: TXT b2f03546-0ead-40e9-8dea-b175e5791c7c; `just validate`, `just diagrams` and `just reuse-lint` pass.
 - [x] Task 110.110: Irene checks the draft. Done on 2026-12-15: correct.
-- [ ] Task 110.120: Give the as-is and the to-be process to the client.
-- [ ] Task 110.130: Open the pull request with the product owner as reviewer; tick task 8 in the project plan after the client has seen the to-be process.
+- [x] Task 110.120: Give the as-is and the to-be process to the client. Done on 2026-12-15: the client saw the to-be process, and the as-is process again for the differences; she was satisfied and had no further remarks (told by Irene, 2026-12-16).
+- [x] Task 110.130: Open the pull request with the product owner as reviewer; tick task 8 in the project plan after the client has seen the to-be process. Done: PR #27 (2026-12-15); task 8 ticked on 2026-12-16.
 
 ## Progress
 

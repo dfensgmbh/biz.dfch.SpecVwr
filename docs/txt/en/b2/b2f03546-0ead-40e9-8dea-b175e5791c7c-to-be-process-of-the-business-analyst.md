@@ -4,7 +4,7 @@ created: '2026-12-15T20:55:57.007+01:00'
 id: b2f03546-0ead-40e9-8dea-b175e5791c7c
 status: draft
 type: txt
-updated: '2026-12-15T21:03:55.686+01:00'
+updated: '2026-12-16T12:04:05.603+01:00'
 version: 1.0.0
 ---
 
@@ -124,6 +124,10 @@ Unchanged: the interview, the creation of the artifacts with the SpecMgr MCP ser
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-16 11:00:00.000Z - Seen by the client
+
+On 2026-12-15, the project lead showed the client the to-be process and the as-is process again, to point out the differences. The client was satisfied and had no further remarks.
 
 ### 2026-12-15 21:15:00.000Z - Checked by the project lead
 
