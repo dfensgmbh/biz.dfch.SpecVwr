@@ -4,7 +4,7 @@ created: '2026-12-16T13:06:45.055+01:00'
 id: feat-34-client-as-auftraggeberin
 status: planning
 type: feat
-updated: '2026-12-16T13:13:09.771+01:00'
+updated: '2026-12-16T13:14:51.392+01:00'
 version: 1.0.0
 ---
 
@@ -25,7 +25,7 @@ Name the client (key user) as the Auftraggeberin of the project in the sense of 
 ### Acceptance Criteria
 
 - [x] ACC-001: The charter shows REQ-001 to REQ-003; the org chart SVG is rendered again (`scripts/render-diagrams.sh`).
-- [ ] ACC-002: `just validate`, `just diagrams`, `just reuse-lint` and `just commit-check` pass.
+- [x] ACC-002: `just validate`, `just diagrams`, `just reuse-lint` and `just commit-check` pass.
 
 ### Scope
 
@@ -58,13 +58,13 @@ PR #25 (feat-24) also changes the charter (the Gantt chart in the section Time a
 
 - [x] Task 100.100: Change the Roles table, the text, the org chart and the Communication table; render the SVG. Done on 2026-12-16; `just diagrams`, `just validate` and `just reuse-lint` pass.
 - [x] Task 100.110: Irene checks the change. Done on 2026-12-16: correct; only the milestones, no other duties. The org chart was checked as an image; its title has the date 2026-12-16.
-- [ ] Task 100.120: Run the gates, commit, open the pull request with the product owner as reviewer.
+- [x] Task 100.120: Run the gates, commit, open the pull request with the product owner as reviewer. Done on 2026-12-16: PR #35.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-16**: Feature created.
+**As of 2026-12-16**: The charter is changed and checked by Irene; PR #35 is open. Next: the review by the product owner.
 
 ### Updates
 
@@ -77,3 +77,4 @@ Created for GitHub issue #34, requested by Irene on 2026-12-16.
 ### Related PRs / Commits
 
 - GitHub issue #34
+- PR #35
