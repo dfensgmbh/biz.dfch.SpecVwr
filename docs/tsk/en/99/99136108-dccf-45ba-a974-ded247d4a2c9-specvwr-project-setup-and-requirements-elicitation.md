@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-15T21:13:14.931+01:00'
+updated: '2026-12-16T13:44:09.106+01:00'
 version: 1.0.0
 ---
 
@@ -21,7 +21,7 @@ current state and where to continue. -->
 
 - [x] Task 3: Turn off AI attribution in commits and pull requests
 
-- [ ] Task 4: Get approval from a second person and merge PR #1 (setup/specmgr into dev)
+- [x] Task 4: Get approval from a second person and merge PR #1 (setup/specmgr into dev); approved and merged by the product owner on 2026-12-12
 
 - [x] Task 5: Add the follow-up questions from the QA review to the QA (contradictions, technical risks, open points)
 
@@ -64,6 +64,30 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-16 12:40:00.000Z - Handover: PR #29, #32, #35, task 8 recorded, OpenCode 2
+
+This entry replaces the next steps of the handover of 2026-12-15 21:30Z. New on 2026-12-16 (all pushed):
+
+- Task 4 ticked: the product owner approved and merged PR #1 on 2026-12-12.
+- feat-28 (issue #28): setup steps added to TXT bbf7604b (Windows 11 Home preinstalled; network and connection test; Windows defaults for the firewall and the virus protection, because d-fens has no written guideline; peripheral devices tested by Irene). PR #29 is open, product owner as reviewer. The section "Current Status" of the feat-28 plan still says "no pull request yet"; correct it on the branch if the review asks for a change.
+- feat-26 (PR #27): the client saw the to-be process on 2026-12-15 and had no further remarks (from the evidence journal, confirmed by Irene); task 8 ticked in the project plan, ACC-004 and tasks 110.120 and 110.130 done (bc57388).
+- feat-31 (issue #31, PR #32): OpenCode 2 is released as `@opencode/cli` (2.5.1; first release 2.0.0 on 2026-09-11). The check of the old package `opencode-ai` showed no version 2, which was wrong at first. `scripts/install-opencode.sh` (`just install-opencode`) installs 2.5.1 on Windows and in WSL 2 (`opencode2`); OpenCode 1.19.4 stays in WSL 2 (`opencode`). Irene started the terminal UI on both. Research in TXT 5830083d: the v2 plugin API (`Plugin.define({ id, setup })`, `@opencode/plugin`, `@opencode/client`) comes from community sources; the official guide was not found (404).
+- feat-34 (issue #34, PR #35): the project charter names the client as the Auftraggeberin in the sense of HERMES 2022 and says that she is informed at each milestone (decided by Irene; the product owner as Auftraggeber was considered and not chosen). Org chart rendered again.
+- W51 report: entries of 2026-12-16 in Done This Week and Decisions This Week.
+- Evidence journal (efz-validation-2027, not committed): new entry b1.4 (OpenCode 2); additions to the entries b1 (task 23), b4 (task 8) and a1.1 (Auftraggeberin).
+
+Merge conflicts to expect: PR #27 and PR #29 both add an entry at the top of the Updates of the project plan; PR #25 and PR #35 both change the charter. Keep both entries, newest first.
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. Reviews by the product owner: PR #21, #22, #25, #27, #29, #32, #35 (and #18 on Fri). Seven pull requests wait; suggest to Irene to tell him before the end of P0. After the merge of #27 and #29: the follow-up of the Gantt chart (T8 and T23 green, new `today`), as its own work unit.
+2. Task 13 (proof of concept) with OpenCode 2.5.1: the five questions of TXT 6eeeb7ec, including A3 and the control characters in TextTable; the open points of TXT 5830083d (how the TUI part gets the docs from the server part; pinned `@opencode/plugin` and `@opencode/client`); then Irene's assessment of A1 to A3 and B1, B2, and the recommendation of task 12.
+3. Thu 17.12.: measurements on Windows and WSL 2; system context (task 5, the last open task of P0); personas with the product owner (task 7).
+4. Fri 18.12.: end of P0; `just burndown 2026-W51`, the W51 report (summary, milestones, RSK 77136291 with the P1 schedule check of 2026-12-15), PR #18 ready for review; then issue #23; issue and feature for W52 (report only).
+5. Schedule risk P1 (no decision yet): talk with the product owner soon about which P1 tasks become smaller (RSK 77136291, DEC 59fa2ac3).
+6. Evidence journal: commit in efz-validation-2027 only when Irene asks; after the reviews of PR #29, #32 and #35, add the results; fill in b1 and b1.4 in the HK questionnaire; still open from before: c1.1 (4V) and the burndown entry.
+7. Local only: the stash "work of 2026-12-15 before the rebase onto dev" and the branch `backup/feat-14-2026-12-15`; delete them after the merge of PR #18.
 
 ### 2026-12-15 21:30:00.000Z - Handover: Gantt progress, task 8 and task 23
 
