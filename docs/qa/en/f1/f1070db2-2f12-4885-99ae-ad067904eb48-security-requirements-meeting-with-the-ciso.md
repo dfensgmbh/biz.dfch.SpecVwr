@@ -4,7 +4,7 @@ created: '2026-12-07T15:15:51.484+01:00'
 id: f1070db2-2f12-4885-99ae-ad067904eb48
 status: draft
 type: qa
-updated: '2026-12-09T08:34:40.185+01:00'
+updated: '2026-12-16T19:53:10.639+01:00'
 version: 1.0.0
 ---
 
@@ -300,3 +300,7 @@ REQ c4c064eb-3d97-442d-9d6a-a98790091728: rejected by the product owner
 on 2026-12-09 (review of PR #1). The classification is also not shown in
 the formatted frontmatter (REQ 58c1fdb8-871a-4bd7-99d3-13e95d29474a, REQ
 76b86c66-157a-49ef-be04-1c20d3cdb1d9).
+
+Clarified by Irene with the CISO on 2026-12-16 (input for the threat
+model, task 17): 6.0040: the Grundschutz and the Cyber Security Weisung
+of the Kanton Bern correspond to ISO/IEC 27001 and its Annex A.
