@@ -77,17 +77,21 @@ Learned in Phase 200 (2026-12-16, from the OpenCode log and a private local serv
 
 #### Phase 300: Measurements
 
-- [ ] Task 300.100: Measure the questions of TXT 6eeeb7ec with the test set of feat-8 on Windows and in WSL 2; record the results.
+- [ ] Task 300.100: Measure the questions of TXT 6eeeb7ec with the test set of feat-8 on Windows and in WSL 2; record the results. A1, A3, B1 and B2 done on 2026-12-16 (RPC method `measure`, `src/measure.ts`; results in TXT 57546c95-4db4-4221-abaf-336607ce7b5e); the table C1 (question 5) is open.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-16**: Phases 100 and 200 done: the server part reads the docs and the TUI part shows them through RPC, on Windows and in WSL 2. Phase 300 (measurements with the test set of feat-8) is next.
+**As of 2026-12-16**: Phases 100 and 200 done; in Phase 300, A1, A3, B1 and B2 are measured on Windows and in WSL 2 (TXT 57546c95-4db4-4221-abaf-336607ce7b5e). The TUI table C1 (question 5) is next.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-16 14:41:06.000Z - A1, A3, B1 and B2 measured
+
+Measured on Windows and in WSL 2 with the test set of feat-8 (`--total 3000 --seed 42 --de 0.1 --dangling 0.02 --cases`, 3,285 docs). A first run used only `--total 3000 --seed 42 --cases` without asking Irene and without looking for the set of 2026-12-14 (which is not stored, feat-8 REQ-008); Irene decided to generate the set again with all options and to measure again. Results and findings in TXT 57546c95-4db4-4221-abaf-336607ce7b5e.
 
 #### 2026-12-16 14:25:38.000Z - Server part and TUI part work through RPC
 

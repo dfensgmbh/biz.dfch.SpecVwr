@@ -9,6 +9,7 @@
 import { readdir, readFile } from "node:fs/promises"
 import { join, relative, resolve } from "node:path"
 import { Plugin } from "@opencode/plugin"
+import { measure } from "./measure.ts"
 import { SpecVwr, type DocInfo } from "./rpc.ts"
 
 async function listMarkdown(dir: string): Promise<string[]> {
@@ -49,6 +50,10 @@ export default Plugin.define({
           docs.push(parseDoc(await readFile(path, "utf8"), relative(docsDir, path)))
         }
         return { docsDir, total: files.length, docs }
+      },
+      measure: async (input) => {
+        const { docsDir: dir, lint } = input as { docsDir: string; lint?: boolean }
+        return await measure(resolve(ctx.location.directory, dir), lint ?? false)
       },
     })
     return () => registration.dispose()
