@@ -4,15 +4,15 @@ created: '2026-12-14T21:55:11.452+01:00'
 id: 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1
 status: draft
 type: txt
-updated: '2026-12-16T14:26:00.000+01:00'
+updated: '2026-12-16T16:06:53.000+00:00'
 version: 1.0.0
 ---
 
 # Comparison of the Variants for SpecVwr
 
-<!-- Task 12 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK a3.3, a3.4, g4.1). DRAFT: facts and open points only; the assessment and the recommendation are TODO for the project lead. The proof of concept (task 13) measures the variants; the weighted scoring (task 14) decides with the maintainer (DEC d2b567df-ca4d-499b-b1c5-b9420659df25). -->
+<!-- Task 12 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK a3.3, a3.4, g4.1). Facts, the assessment of the project lead (2026-12-16) and her recommendation. The proof of concept (task 13) measures the variants; the weighted scoring (task 14) decides with the maintainer (DEC d2b567df-ca4d-499b-b1c5-b9420659df25). -->
 
-Status: draft of 2026-12-14, section C researched on 2026-12-15, A1 and A2 assessed on 2026-12-16. This TXT compares the variants of task 12 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): how SpecVwr reads the docs, how it keeps the docs index, and how it shows the table. It lists the potentials and the risks of each variant with their sources. The assessment and the recommendation are TODO.
+Status: draft of 2026-12-14, section C researched on 2026-12-15, all variants assessed on 2026-12-16. This TXT compares the variants of task 12 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): how SpecVwr reads the docs, how it keeps the docs index, and how it shows the table. It lists the potentials and the risks of each variant with their sources, the assessment of the project lead and her recommendation.
 
 ## Inputs
 
@@ -49,7 +49,7 @@ First numbers on the development computer (Windows 11, specmgr 0.40.0 through `u
 
 - A possible combination: SpecVwr parses the files itself for the table (A1), and calls `specmgr lint` only for one doc when the user opens it, or in the background. Not in the project plan; named here as an option.
 - Kept by the project lead on 2026-12-15: task 13 also measures one `specmgr lint` call when a doc is opened.
-- TODO (project lead): assessment.
+- Assessment (project lead, 2026-12-16): suitable only in the background: SpecVwr shows the doc at once (A1) and adds the result of `specmgr lint` as a warning when it arrives. Waiting for lint before the doc is shown is not acceptable: one call takes about 1.3 s in WSL 2 and about 5.4 s on Windows, the first call 12.5 s (TXT 57546c95-4db4-4221-abaf-336607ce7b5e). Because of the extra setup on Windows (`PYTHONUTF8=1`, the extra `[mcp]`, the working folder), A3 is optional for the first version.
 
 ## B: The Docs Index
 
@@ -57,14 +57,14 @@ First numbers on the development computer (Windows 11, specmgr 0.40.0 through `u
 
 - Potentials: no dependency; simple to test.
 - Risks: SpecVwr must build the search, the multi-column filter, the sort and the incoming references itself (REQ 80be3836-6781-4659-b3c1-d66bb3f51cad, REQ 472493f8-07c9-43b9-8dba-c187a2362bf1, REQ 15c537b0-6922-4690-9eb8-0af7ce4b037c, REQ d3310bd9-8c77-48d1-9073-6b05127dfb62).
-- TODO (project lead): assessment.
+- Assessment (project lead, 2026-12-16): suitable. Far below the limits: build 4 to 10 ms, search 8 to 16 ms, filter and sort under 4 ms with 3,285 docs (TXT 57546c95-4db4-4221-abaf-336607ce7b5e), more than 400 times faster than the 7 seconds. Simplest to maintain (GOL fcb3a8e1-db52-455e-94c1-33b4c359c0a9). SpecVwr must write and test its own search.
 
 ### B2: SQLite in Memory With Full-Text Search
 
 - Potentials: search, filter and sort as queries; full-text search.
 - Risks: a native dependency in an OpenCode plugin on Windows and Linux; which SQLite binding the runtime of OpenCode offers is not checked. The index must stay in memory (product owner, 2026-12-07).
 - Open: which SQLite is available in the plugin runtime of OpenCode v2 without a native build? Task 13 checks it.
-- TODO (project lead): assessment.
+- Assessment (project lead, 2026-12-16): suitable. Also far below the limits: build 92 to 177 ms, search 2.5 to 6 ms (TXT 57546c95-4db4-4221-abaf-336607ce7b5e); full-text search and queries come with SQLite. The open point is answered: `bun:sqlite` is part of the Bun runtime of OpenCode and works in the plugin on Windows and Linux without a native build. Risk: SpecVwr depends on the Bun runtime of OpenCode; if OpenCode changes it, the index must change. More code concepts (SQL schema, with the id and the language as the key) than B1.
 
 ## C: The TUI Table
 
@@ -109,11 +109,21 @@ First numbers on the development computer (Windows 11, specmgr 0.40.0 through `u
 
 ## Assessment and Recommendation
 
-TODO (project lead).
+Recommendation of the project lead (2026-12-16), as input for the weighted scoring with the maintainer (task 14, DEC d2b567df-ca4d-499b-b1c5-b9420659df25):
+
+- A (read the docs): A1; A3 optional, in the background only. A2 is not suitable with specmgr 0.40.0 (question to the maintainer in GitHub issue #37).
+- B (docs index): B1 and B2 are both suitable; the weighted scoring with the maintainer on 2026-12-21 decides.
+- C (TUI table): C1 with SpecVwr's own cleaning of each cell (the proof of concept showed that TextTable does not filter escape sequences, TXT 57546c95-4db4-4221-abaf-336607ce7b5e); C2 stays the fallback.
+
+The measurements of the proof of concept (task 13) are in TXT 57546c95-4db4-4221-abaf-336607ce7b5e.
 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-16 16:06:53.000Z - A3, B1 and B2 assessed, recommendation
+
+The project lead assessed A3 (background only, optional), B1 and B2 (both suitable) with the measurements of the proof of concept (TXT 57546c95-4db4-4221-abaf-336607ce7b5e) and wrote the recommendation: A1, the scoring decides B, C1 with own cleaning of the cells.
 
 ### 2026-12-16 13:26:00.000Z - A1 and A2 assessed
 

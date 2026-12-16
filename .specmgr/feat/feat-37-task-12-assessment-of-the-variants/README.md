@@ -26,7 +26,7 @@ Task 12 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3, P1, HK a3
 ### Acceptance Criteria
 
 - [x] ACC-001: A1 and A2 have an assessment; `just validate` passes.
-- [ ] ACC-002: A3, B1 and B2 have an assessment and the recommendation is written.
+- [x] ACC-002: A3, B1 and B2 have an assessment and the recommendation is written.
 - [ ] ACC-003: Task 12 is ticked in the project plan.
 
 ### Scope
@@ -63,18 +63,22 @@ The section C was researched on the branch of the weekly report (feat-14, 739d04
 
 #### Phase 200: After the proof of concept
 
-- [ ] Task 200.100: Assess A3, B1 and B2 with the measurements of task 13.
+- [x] Task 200.100: Assess A3, B1 and B2 with the measurements of task 13. Done on 2026-12-16 with TXT 57546c95-4db4-4221-abaf-336607ce7b5e (feat-38): A3 background only and optional, B1 and B2 suitable.
 - [ ] Task 200.110: Write the assessment and the recommendation; tick task 12 in the project plan; open the pull request with the product owner as reviewer.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-16**: Phase 100 done (A1 and A2 assessed). Phase 200 waits for the proof of concept (task 13) and the answer of the maintainer on issue #37.
+**As of 2026-12-16**: All variants are assessed and the recommendation is written (Irene accepted the suggested texts). Open: task 12 in the project plan and the pull request (Task 200.110, ACC-003).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-16 16:07:06.000Z - A3, B1 and B2 assessed, recommendation
+
+Irene accepted the suggested assessments of A3, B1 and B2 and the recommendation (A1; the scoring on 21.12. decides B; C1 with own cleaning of the cells).
 
 #### 2026-12-16 13:26:00.000Z - A1 and A2 assessed
 
