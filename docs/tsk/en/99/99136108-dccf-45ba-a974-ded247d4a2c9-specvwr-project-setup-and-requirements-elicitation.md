@@ -65,6 +65,15 @@ current state and where to continue. -->
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
 
+### 2026-12-16 13:20:00.000Z - Handover: W51 entries, issue #5, P1 schedule check
+
+This entry replaces the next steps 3 (W51 entries of feat-30 and feat-33) and 5 (schedule talk) of the entry of 13:00Z; the other next steps stay.
+
+- W51 report: the entries of feat-30 (personas) and feat-33 (new REQs) are added (2978d8e), and the decision of the P1 schedule check.
+- Issue #5: tasks 7, 8 and 23 are ticked in the checklist.
+- P1 schedule check posted on issue #5 for the product owner (https://github.com/dfensgmbh/biz.dfch.SpecVwr/issues/5#issuecomment-7772005471): about 1 day behind (12 and 13). Decided by Irene: task 13 measures only A1 and the one `specmgr lint` call of A3 (about half a day). Rejected by Irene: static mockups instead of the prototype (18), fewer viewpoints in P1 (19), the data model inside the realisation concept (16). Open for the product owner: the fallback "task 20 moves to the first week of P2" (likely needed) and the session dates (14 on Mon 21.12., 17 on 21.12. or 22.12., 20 on 29.12. or P2, 21 on 30.12., 42 on 31.12.). Irene talks with him when she sees him. After his answer: update issue #5 (schedule table), the project plan and RSK 77136291 as a work unit of their own.
+- Next for Irene without the product owner: task 12 (her assessment of A1 to A3 and B1/B2 in TXT 6eeeb7ec) and task 13 (proof of concept, steps in next step 2 of the entry of 13:00Z).
+
 ### 2026-12-16 13:00:00.000Z - Handover: end of the session of 2026-12-16 (midday)
 
 This entry is the starting point for the next session. It replaces the next steps of all older entries; the entry of 12:40Z below has the details of the work of today.
