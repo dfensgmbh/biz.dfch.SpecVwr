@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-16T18:16:33.000+01:00'
+updated: '2026-12-16T20:34:57.179+01:00'
 version: 1.0.0
 ---
 
@@ -65,7 +65,22 @@ current state and where to continue. -->
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
 
-### 2026-12-16 17:16:33.000Z - Handover: task 5 done (PR #42)
+### 2026-12-16 19:34:34.000Z - Handover: session of 21.12. prepared (PR #44, #46)
+
+This entry replaces next step 2 of the entry of 16:15Z (prepare the session of Mon 21.12.); the other next steps of that entry stay.
+
+- Task 14 (issue #43, feature feat-43-task-14-weighted-scoring, draft PR #44, product owner as reviewer): TXT b048e07f-429c-4cbb-81f0-70080b62c52c has the must criteria M1 to M6 (A2 and C4 excluded), the criteria and weights from Irene's talk with the maintainer on 2026-12-16 (K1 maintainability 20 %, K2 functionality 30 %, K3 effort until the deadline 15 %, K4 dependencies and platform risk 20 %, K5 performance reserve 15 %), the scale 1 to 5 and the scoring sheet. Decided by Irene: all three groups (A, B, C) are scored; one DEC for each group (A in DEC d2b567df-ca4d-499b-b1c5-b9420659df25, new DECs for B and C); the TXT is not sent before the session. Phase 100 done; Phase 200 (scoring on 21.12.) and Phase 300 (DECs) are open.
+- Task 17 (issue #45, feature feat-45-task-17-threat-model, draft PR #46, product owner as reviewer): TXT 1d93c08a-effd-4bda-9277-385b80143147 is the threat model: STRIDE for each element of the system context (chosen by Irene), the measures refer to ISO/IEC 27001:2022 Annex A (all numbers checked by Irene); 16 threats, medium remaining risk for T09 (specmgr CLI call) and T11 (supply chain); proposed REQ changes and five open questions for the product owner. The CISO said on 2026-12-16 that the rules of 6.0040 correspond to ISO/IEC 27001 and its Annex A (QA f1070db2-2f12-4885-99ae-ad067904eb48, More Information). Irene reviewed it without changes. Phases 100 and 200 done; Phase 400 (session with the product owner) comes before Phase 300 (RSKs and REQs).
+- Both units were done in the main folder by switching branches, without a worktree (decided by Irene).
+- No answers yet on the PRs #21 to #42 and on the issues #33, #5 and #37 (checked at 17:25Z).
+- efz-validation-2027: journal entries g4.2, g4.3 (task 14, 0f76e50) and g3.1, g3.2, g3.3 (task 17, 0450cc5) committed and pushed.
+
+Next steps, in this order:
+
+1. Mon 21.12., session with the maintainer: the scoring of the groups A, B and C with TXT b048e07f (feat-43 Phase 200); check that the weights do not decide the result before the scoring (Irene's reflection). Then the DECs (Phase 300).
+2. Mon 21.12., session with the product owner: explain the measures of the threat model and ask the five open questions (feat-45 Phase 400); then the RSKs for T09 and T11 and the REQ changes (Phase 300).
+3. The other next steps of the entry of 16:15Z (reviews, Fri 18.12. end of P0 and the W51 report, evidence journal, clean-up).
+
 
 This entry replaces next step 1 (task 5) of the entry of 16:15Z; the other next steps stay, so next step 2 (prepare the session of Mon 21.12.: scoring, task 14, and threat model, task 17) is now first.
 
