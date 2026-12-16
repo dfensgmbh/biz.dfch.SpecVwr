@@ -64,17 +64,21 @@ The section C was researched on the branch of the weekly report (feat-14, 739d04
 #### Phase 200: After the proof of concept
 
 - [x] Task 200.100: Assess A3, B1 and B2 with the measurements of task 13. Done on 2026-12-16 with TXT 57546c95-4db4-4221-abaf-336607ce7b5e (feat-38): A3 background only and optional, B1 and B2 suitable.
-- [ ] Task 200.110: Write the assessment and the recommendation; tick task 12 in the project plan; open the pull request with the product owner as reviewer.
+- [x] Task 200.110: Write the assessment and the recommendation; tick task 12 in the project plan; open the pull request with the product owner as reviewer. Done on 2026-12-16: PR #40 (40ba7e4). Task 12 is ticked in the project plan after the reviews (decided by Irene, to avoid more conflicts).
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-16**: All variants are assessed and the recommendation is written (Irene accepted the suggested texts). Open: task 12 in the project plan and the pull request (Task 200.110, ACC-003).
+**As of 2026-12-16**: All variants are assessed and the recommendation is written (Irene accepted the suggested texts). PR #40 waits for the review of the product owner; task 12 is ticked in the project plan after the reviews.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-16 16:10:20.000Z - PR #40
+
+Committed (40ba7e4) and pushed; PR #40 opened with the product owner as reviewer.
 
 #### 2026-12-16 16:07:06.000Z - A3, B1 and B2 assessed, recommendation
 
@@ -91,4 +95,6 @@ Created for GitHub issue #37, requested by Irene on 2026-12-16.
 ### Related PRs / Commits
 
 - GitHub issue #37
+- PR #40
 - 3b75cdd docs(feat-37): take over the section C of the comparison of the variants from 739d048
+- 85d9623, 40ba7e4
