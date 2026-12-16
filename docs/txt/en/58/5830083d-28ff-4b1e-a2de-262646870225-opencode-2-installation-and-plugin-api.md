@@ -1,0 +1,99 @@
+---
+classification: null
+created: '2026-12-16T12:23:05.041+01:00'
+id: 5830083d-28ff-4b1e-a2de-262646870225
+status: draft
+type: txt
+updated: '2026-12-16T12:26:11.164+01:00'
+version: 1.0.0
+---
+
+# OpenCode 2: Installation and Plugin API
+
+<!-- Research for the installation of OpenCode 2 and for the proof of concept (task 13 of the project plan, TSK f7468942-1f7e-4f56-ae74-a143c498b8e3). Feature feat-31-install-opencode-2, GitHub issue #31. -->
+
+This TXT records how OpenCode 2 is released and installed, and what is known about its plugin API before the proof of concept. The facts were checked on 2026-12-16 in the npm registry and in public sources (see Sources). The plugin API facts come from community sources, not from an official guide; the proof of concept (task 13) must confirm them.
+
+## OpenCode 1 and OpenCode 2 on npm
+
+| | OpenCode 1 | OpenCode 2 |
+|---|---|---|
+| npm package | `opencode-ai` | `@opencode/cli` |
+| Version on 2026-12-16 | 1.19.6 | 2.5.1 (published 2026-12-09) |
+| First release | – | 2.0.0 (published 2026-09-11) |
+| Commands | `opencode` | `opencode` and `opencode2` |
+| Packages for plugins | `@opencode-ai/plugin` | `@opencode/plugin`, `@opencode/client` |
+| npm maintainer | `thdxr` | `thdxr` (the same) |
+| Repository | – | `github.com/anomalyco/opencode` |
+
+Findings:
+
+- An npm check of the old package name `opencode-ai` alone shows no version 2; OpenCode 2 is published under the new scope `@opencode`.
+- `@opencode/cli` has a build for each platform as an optional dependency, among them `@opencode/cli-windows-arm64`, `@opencode/cli-windows-x64`, `@opencode/cli-linux-arm64` and `@opencode/cli-linux-x64`. The workstation and WSL 2 are ARM64; the GitHub CI runners are x86-64.
+- The npm package `opencode2` is NOT OpenCode: it is a security placeholder (`0.0.1-security`) of npm. Never install it.
+- The terminal UI of OpenCode 2 is part of `@opencode/cli`; there is no separate package for it.
+- The project lead and the client use OpenCode 1.19.4. SpecVwr supports only OpenCode 2.0 or later (REQ c61eb452-905b-4133-87f2-ce2aca714e52, decided by the product owner on 2026-12-11), so the client needs OpenCode 2 to use SpecVwr.
+
+## Ways to Install
+
+The README of the repository names these ways (among others):
+
+- `npm i -g @opencode/cli@latest` (or bun, pnpm, yarn).
+- The install script `curl -fsSL https://opencode.ai/v2/install | bash`, which the README calls "YOLO". It installs to `$HOME/.opencode/bin`, the same folder as OpenCode 1.19.4 in WSL 2, so it would replace OpenCode 1.
+- Homebrew, mise, Nix and the package managers of Arch Linux.
+
+For Windows, the README offers only the desktop app; the npm package with its Windows build is the way for the terminal UI.
+
+SpecVwr uses `scripts/install-opencode.sh` (`just install-opencode`), with a pinned version:
+
+- Windows: `npm install -g` into `%APPDATA%\npm`, without administrator rights.
+- WSL 2: the global npm prefix is `/usr/local` and needs `sudo`, which the gate `check-sudo` does not permit. The script installs into `~/.local/opt/opencode-<version>` and links only `opencode2` into `~/.local/bin`; `opencode` stays OpenCode 1.19.4 (decided by Irene, 2026-12-16).
+- WSL 2 puts the Windows PATH on its PATH, so `command -v opencode2` in WSL 2 can find the Windows `opencode2` under `/mnt/c`. The script checks the Linux `opencode2` by its path.
+- `@opencode/cli` has a postinstall script (`postinstall.mjs`): it links the binary of the platform package (for example `@opencode/cli-windows-arm64`) to `bin/` and, if that fails, installs the pinned platform package into a temporary folder. npm 11 warns about install scripts that are not allowed; the script allows them for `@opencode/cli` only (`--allow-scripts=@opencode/cli`).
+- Installed on 2026-12-16: OpenCode 2.5.1 on Windows (native ARM64) and in WSL 2 (native aarch64).
+
+## Plugin API of OpenCode 2
+
+OpenCode 2 has a new plugin API that is not compatible with the plugin API of OpenCode 1. Known from community sources:
+
+- The packages are renamed: `@opencode/plugin` (with `@opencode/plugin/tui`) and `@opencode/client` instead of `@opencode-ai/plugin`.
+- A plugin is defined with `Plugin.define({ id, setup(ctx) })`; `setup` returns the cleanup.
+- The TUI loader of OpenCode 2 accepts the default export of `./tui` only when it has a non-empty string `id` and a function `setup`; otherwise it fails with "Invalid V2 TUI plugin module". A plugin for both versions exports `{ id, setup, tui }`.
+- Removed APIs of OpenCode 1 and their replacements: `api.slots.register` → `ui.slot(...)`; `api.state` → `data` (a reactive store) and `client`; `api.event.on` → `client.event.subscribe` (server-sent events, not verified); `api.kv` and `api.state.path` → `storage` and XDG paths.
+- The keys of the TUI `api` in OpenCode 2: `options`, `location`, `app`, `renderer`, `client`, `data`, `attention`, `theme`, `themeMode`, `markdown`, `keymap`, `storage`, `ui`.
+- TUI plugins are stable in OpenCode 2 and reload when they change.
+- Known gaps: OpenCode 2 does not give the resolved configuration to TUI plugins; the published types of the SDK do not match the behaviour of OpenCode 2 in every case.
+
+From the official documentation (`opencode.ai/docs/plugins`):
+
+- Plugins are listed in `plugins` in `opencode.json(c)`, as npm packages (with an optional version), local folders or `file://` URLs; TUI-only plugins are listed in `cli.json`.
+- Local plugins are loaded from `.opencode/plugins/` in the project and from `~/.config/opencode/plugins/`.
+- `opencode plugin add`, `list`, `check`, `update` and `remove` manage plugins. Exact versions stay pinned; version ranges and branches update at the start and every 24 hours.
+- The documentation distinguishes server, GUI-only and TUI-only plugins. It does not describe how the TUI part of a plugin talks to its server part.
+
+## Open Points for the Proof of Concept (Task 13)
+
+- How the TUI part of SpecVwr gets the docs from its server part (RPC; not described in the documentation).
+- Whether the gap "no resolved configuration for TUI plugins" affects SpecVwr.
+- Pin `@opencode/plugin` and `@opencode/client` in the `package.json` of the proof of concept; pin the plugin in the configuration with an exact version, so that it does not update itself (security: REQ 73056625-a01a-4e1d-ba9e-a2287bfd9480).
+- The official guide for building plugins was not found (`opencode.ai/build/plugins` returned 404 on 2026-12-16).
+
+## Sources
+
+All checked on 2026-12-16:
+
+- npm registry: `npm view @opencode/cli`, `npm view opencode-ai`, `npm view opencode2`.
+- Repository README: <https://github.com/anomalyco/opencode>
+- Plugin documentation: <https://opencode.ai/docs/plugins>
+- Issue "Invalid V2 TUI plugin module": <https://github.com/streetturtle/opencode-better-sidebar/issues/15>
+- Port to the V2 TUI plugin API: <https://github.com/karamanliev/opencode-mini-session/pull/25>
+- OpenCode 2 support (V2 TUI plugin API): <https://github.com/satas20/opencode-usage-bar/pull/1>
+- Summary of the release: <https://aideveloper44.com/blog/opencode-2-0-update-summary>
+
+## Updates
+
+<!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-16 11:25:00.000Z - Created
+
+Research for GitHub issue #31 (feature feat-31-install-opencode-2), requested by Irene on 2026-12-16.

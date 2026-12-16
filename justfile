@@ -78,6 +78,14 @@ secret-scan:
 reuse-lint:
     scripts/gates/reuse-lint.sh
 
+# OpenCode 2 (@opencode/cli) in the pinned version of the script, on
+# Windows and in WSL 2; keeps OpenCode 1 in WSL 2 (feat-31). Add --check
+# to change nothing, --no-wsl to skip WSL 2.
+
+# Install OpenCode 2 (not a gate).
+install-opencode *args:
+    scripts/install-opencode.sh {{ args }}
+
 # Runs the own gates (check-pins, check-sudo, commit-check) on the good
 # and bad examples in scripts/gates/fixtures/.
 
