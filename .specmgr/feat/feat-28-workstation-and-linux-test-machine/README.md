@@ -4,7 +4,7 @@ created: '2026-12-15T21:05:17.455+01:00'
 id: feat-28-workstation-and-linux-test-machine
 status: planning
 type: feat
-updated: '2026-12-16T11:56:45.652+01:00'
+updated: '2026-12-16T11:58:11.532+01:00'
 version: 1.0.0
 ---
 
@@ -25,7 +25,7 @@ Task 23 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK b1.1 t
 
 - [x] ACC-001: The TXT exists; the technical facts are checked on the computer (2026-12-15); the ergonomic workplace is as Irene described it.
 - [x] ACC-002: Task 23 is ticked in the project plan.
-- [ ] ACC-003: `just validate`, `just reuse-lint` and `just commit-check` pass.
+- [x] ACC-003: `just validate`, `just reuse-lint` and `just commit-check` pass.
 
 ### Scope
 
@@ -59,7 +59,7 @@ The facts come from read-only commands on 2026-12-15 (`wsl --version`, `wsl -l -
 - [x] Task 100.100: Write the TXT with the facts of the computer and the ergonomic workplace. Done on 2026-12-15: TXT bbf7604b-956e-4164-b4ab-d2d3d3931d77.
 - [x] Task 100.110: Tick task 23 in the project plan. Done on 2026-12-15.
 - [x] Task 100.115: Add the setup steps to the TXT: the operating system, the network and the connection test, the firewall and the virus protection, and the test of the peripheral devices, as Irene confirmed them. Done on 2026-12-16: Windows 11 Home was preinstalled; d-fens has no written guideline for the workstation, so the Windows defaults apply (decided by Irene, 2026-12-16).
-- [ ] Task 100.120: Run the gates, commit, open the pull request with the product owner as reviewer.
+- [x] Task 100.120: Run the gates, commit, open the pull request with the product owner as reviewer. Done on 2026-12-16: PR #29.
 
 ## Progress
 
