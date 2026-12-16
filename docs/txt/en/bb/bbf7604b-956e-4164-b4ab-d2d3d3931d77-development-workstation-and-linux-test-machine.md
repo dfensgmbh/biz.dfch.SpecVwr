@@ -4,7 +4,7 @@ created: '2026-12-15T21:05:33.068+01:00'
 id: bbf7604b-956e-4164-b4ab-d2d3d3931d77
 status: draft
 type: txt
-updated: '2026-12-15T21:05:33.068+01:00'
+updated: '2026-12-16T11:56:05.993+01:00'
 version: 1.0.0
 ---
 
@@ -24,6 +24,32 @@ This TXT records the setup of the development workstation of the project lead an
 | Graphics | Qualcomm Adreno X1-85 |
 | Built-in screen | 2880 × 1920 |
 | Operating system | Windows 11 Home, version 10.0.26300 |
+
+## Setup Steps
+
+### Operating System
+
+Windows 11 Home came preinstalled on the Surface Pro. The project lead set it up for the project: Windows Update keeps it up to date (the latest updates: KB5143579 on 2026-12-12, KB5137299 and KB5135565 on 2026-12-09). Then she installed WSL 2 with Ubuntu 26.04.1 LTS as the Linux test machine, Docker Engine in Ubuntu with the pinned PlantUML image, and the tools on Windows and in WSL 2 that the tables below list.
+
+### Network and Connection Test
+
+The workstation is connected to the network over Wi-Fi (Qualcomm FastConnect 7800). WSL 2 is connected through the virtual network adapter of Hyper-V (NAT, with its own address range). Test on 2026-12-16:
+
+- On Windows, `Test-NetConnection github.com -Port 443` succeeded.
+- In WSL 2, `curl -I https://github.com` returned HTTP 200.
+- `git push` and the GitHub CLI work on Windows.
+
+### Firewall and Virus Protection
+
+d-fens has no written guideline for the workstation; the project lead uses the defaults of Windows (checked on 2026-12-16):
+
+- Windows Defender Firewall is on for the domain, private and public profiles, with the default rules (block incoming connections, allow outgoing connections). Windows classifies the Wi-Fi as a public network, the stricter profile.
+- Microsoft Defender Antivirus is on, with real-time protection. Its signatures update automatically (last update on 2026-12-16); the last quick scan was on 2026-12-14.
+- WSL 2 runs behind the Hyper-V firewall.
+
+### Peripheral Devices
+
+At the work desk, the project lead connected the two external monitors, the external keyboard and the external mouse and tested them: Windows detected both monitors and the display is set to "Extend"; she set the resolution and the scaling and adjusted the contrast; she tried every key and the mouse buttons.
 
 ## Ergonomic Workplace
 
@@ -73,6 +99,10 @@ This TXT records the setup of the development workstation of the project lead an
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-16 10:55:00.000Z - Setup steps added
+
+New section "Setup Steps": the setup of the operating system (Windows 11 Home preinstalled), the network and the connection test, the firewall and the virus protection (Windows defaults; d-fens has no written guideline for the workstation), and the test of the peripheral devices, as the project lead confirmed on 2026-12-16. The network, the firewall and the antivirus were checked on the computer on 2026-12-16 with read-only commands.
 
 ### 2026-12-15 21:15:00.000Z - Created
 
