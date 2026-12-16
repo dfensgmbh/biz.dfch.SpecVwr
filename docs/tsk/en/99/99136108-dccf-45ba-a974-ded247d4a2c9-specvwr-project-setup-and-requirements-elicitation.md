@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-16T20:34:57.179+01:00'
+updated: '2026-12-16T20:50:07.015+01:00'
 version: 1.0.0
 ---
 
@@ -80,6 +80,16 @@ Next steps, in this order:
 1. Mon 21.12., session with the maintainer: the scoring of the groups A, B and C with TXT b048e07f (feat-43 Phase 200); check that the weights do not decide the result before the scoring (Irene's reflection). Then the DECs (Phase 300).
 2. Mon 21.12., session with the product owner: explain the measures of the threat model and ask the five open questions (feat-45 Phase 400); then the RSKs for T09 and T11 and the REQ changes (Phase 300).
 3. The other next steps of the entry of 16:15Z (reviews, Fri 18.12. end of P0 and the W51 report, evidence journal, clean-up).
+
+State at the end of the session: the main folder is on the W51 branch; everything is committed and pushed (also efz-validation-2027). The W51 report has the work of 2026-12-16 evening (tasks 5, 14 and 17). feat-43 and feat-45 have no worktree; to continue one of them, switch the main folder to its branch (`git switch feat-43-task-14-weighted-scoring` or `git switch feat-45-task-17-threat-model`); the specmgr MCP server then edits that branch. Switch back to the W51 branch for the handover and the report.
+
+Notes for the agent (learned on 2026-12-16 evening, session 2):
+
+- Where the result of the scoring goes (the scoring sheet in TXT b048e07f, the DECs, or both) is not decided; ask Irene in the session of 21.12.
+- For the evidence journal, give Irene numbered options for the reason, the alternatives and the reflection, each from the facts of the work; she picks, changes or answers "offen". Write only what she picked.
+- Irene edits docs herself between the turns. Before you record a review, read the file and `git status`; record her edits as hers.
+- Leave out details of the work process that do not help the reader (for example failed attempts to get a source); Irene asked for this. If unsure, ask before you write them into a doc or the journal.
+- Downloaded files belong in their own folder outside the repository; move them out at once if they land in the repository folder, and delete them when they are no longer needed.
 
 
 This entry replaces next step 1 (task 5) of the entry of 16:15Z; the other next steps stay, so next step 2 (prepare the session of Mon 21.12.: scoring, task 14, and threat model, task 17) is now first.
