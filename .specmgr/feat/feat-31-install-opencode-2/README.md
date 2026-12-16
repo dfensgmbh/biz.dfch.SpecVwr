@@ -4,7 +4,7 @@ created: '2026-12-16T12:22:23.564+01:00'
 id: feat-31-install-opencode-2
 status: planning
 type: feat
-updated: '2026-12-16T12:35:20.683+01:00'
+updated: '2026-12-16T12:36:17.827+01:00'
 version: 1.0.0
 ---
 
@@ -30,7 +30,7 @@ Install OpenCode 2 (`@opencode/cli`, pinned to 2.5.1) with its terminal UI on th
 - [x] ACC-002: In WSL 2, `opencode --version` shows 1.19.4 and `opencode2 --version` shows 2.5.1; on Windows, `opencode2 --version` shows 2.5.1.
 - [x] ACC-003: The terminal UI of OpenCode 2 starts on Windows and in WSL 2 (checked by Irene).
 - [x] ACC-004: The TXT with the research results exists.
-- [ ] ACC-005: `just validate`, `just reuse-lint`, `just check-sudo` and `just commit-check` pass.
+- [x] ACC-005: `just validate`, `just reuse-lint`, `just check-sudo` and `just commit-check` pass.
 
 ### Scope
 
@@ -74,13 +74,13 @@ Install OpenCode 2 (`@opencode/cli`, pinned to 2.5.1) with its terminal UI on th
 - [x] Task 100.120: Write the script and the just recipe. Done on 2026-12-16: `scripts/install-opencode.sh`, `just install-opencode`.
 - [x] Task 100.130: Run the script on Windows and in WSL 2, twice each; check the versions. Done on 2026-12-16: OpenCode 2.5.1 on Windows (ARM64) and in WSL 2 (aarch64); OpenCode 1.19.4 in WSL 2 unchanged; the second run installs nothing.
 - [x] Task 100.140: Irene starts the terminal UI of OpenCode 2 on Windows and in WSL 2. Done on 2026-12-16: it opened on both.
-- [ ] Task 100.150: Run the gates, commit, open the pull request with the product owner as reviewer.
+- [x] Task 100.150: Run the gates, commit, open the pull request with the product owner as reviewer. Done on 2026-12-16: PR #32.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-16**: OpenCode 2.5.1 is installed on Windows and in WSL 2 with `just install-opencode`; the research is in TXT 5830083d. Irene started the terminal UI on both (2026-12-16). Next: the pull request (task 100.150).
+**As of 2026-12-16**: OpenCode 2.5.1 is installed on Windows and in WSL 2 with `just install-opencode`; the research is in TXT 5830083d. Irene started the terminal UI on both (2026-12-16). PR #32 is open; next: the review by the product owner (also as code owner, for the `justfile`).
 
 ### Updates
 
@@ -97,3 +97,4 @@ Created for GitHub issue #31, requested by Irene on 2026-12-16.
 ### Related PRs / Commits
 
 - GitHub issue #31
+- PR #32
