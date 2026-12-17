@@ -4,7 +4,7 @@ created: '2026-12-16T18:35:44.266+01:00'
 id: feat-43-task-14-weighted-scoring
 status: planning
 type: feat
-updated: '2026-12-16T18:53:27.088+01:00'
+updated: '2026-12-17T13:01:40.122+01:00'
 version: 1.0.0
 ---
 
@@ -74,7 +74,7 @@ The work is done in the main folder on the branch of this feature, without a wor
 
 ### Current Status
 
-**As of 2026-12-16**: Phase 100 done (TXT b048e07f-429c-4cbb-81f0-70080b62c52c, reviewed by Irene); Phase 200 (the scoring with the maintainer on Mon 21.12.) is next.
+**As of 2026-12-17**: Phase 100 done (TXT b048e07f-429c-4cbb-81f0-70080b62c52c, reviewed by Irene). The maintainer reviewed the proposal on 2026-12-17 and changed it himself (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0120): A2 excluded with specmgr 0.40.0 and assessed again after the spike dfch/biz.dfch.SpecMgr#310; a reason for C4; weights K1 25 %, K2 30 %, K3 15 %, K4 25 %, K5 5 %; the criteria per group, a sensitivity check and a tie rule. Phase 200 (the scoring with the maintainer on Mon 21.12.) is next.
 
 ### Updates
 
