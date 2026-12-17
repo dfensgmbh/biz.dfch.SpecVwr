@@ -72,6 +72,8 @@ web_modules/
 .env
 .env.*
 !.env.example
+# test projects of the setup cases (feat-8); they contain no secrets
+!/tests/fixtures/setup/*/.env
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache

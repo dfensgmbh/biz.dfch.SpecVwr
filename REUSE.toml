@@ -35,9 +35,16 @@ path = "docs/data/**/*.csv"
 SPDX-FileCopyrightText = "2026 Irene Hofstetter, https://d-fens.ch"
 SPDX-License-Identifier = "AGPL-3.0-only"
 
+# The test set of feat-8: generated docs and the setup cases; a header
+# would change what the tests see.
+[[annotations]]
+path = "tests/fixtures/**"
+SPDX-FileCopyrightText = "2026 Irene Hofstetter, https://d-fens.ch"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
 # JSON cannot hold a comment.
 [[annotations]]
-path = [".mcp.json", ".claude/settings.json"]
+path = [".mcp.json", ".claude/settings.json", "poc/**/package.json"]
 SPDX-FileCopyrightText = "2026 Irene Hofstetter, https://d-fens.ch"
 SPDX-License-Identifier = "AGPL-3.0-only"
 

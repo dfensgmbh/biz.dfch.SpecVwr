@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-12T22:56:00.000+01:00'
+updated: '2026-12-17T13:10:08.013+01:00'
 version: 1.0.0
 ---
 
@@ -73,13 +73,12 @@ project plan).
 title SpecVwr Project Plan
 printscale weekly
 Project starts 2026-11-22
-today is 2026-12-07 and is colored in Orange
+today is 2026-12-17 and is colored in Orange
 
 -- P0 Initiation and elicitation --
 [P0 Initiation and elicitation] as [P0] starts 2026-11-22 and ends 2026-12-18
 [P0] is colored in SteelBlue
 [T1 Interviews: maintainer and client] as [T1] starts 2026-11-22 and ends 2026-11-29
-[T1] is 100% completed
 [T3 CISO interview] as [T3] starts 2026-11-22 and ends 2026-12-18
 [T4 Project charter] as [T4] starts 2026-11-22 and ends 2026-12-18
 [T5 System context] as [T5] starts 2026-11-22 and ends 2026-12-18
@@ -95,7 +94,6 @@ today is 2026-12-07 and is colored in Orange
 [P1 Research and concept] as [P1] starts 2026-12-14 and ends 2027-01-01
 [P1] is colored in SteelBlue
 [T2 Research OpenCode plugin API] as [T2] starts 2026-11-22 and ends 2026-11-29
-[T2] is 100% completed
 [T7 Personas] as [T7] starts 2026-12-14 and ends 2027-01-01
 [T8 Activity diagrams as-is and to-be] as [T8] starts 2026-12-14 and ends 2027-01-01
 [T39 Shadowing of the client] as [T39] starts 2026-12-14 and ends 2027-01-01
@@ -150,12 +148,50 @@ today is 2026-12-07 and is colored in Orange
 [T36 Monitor dependencies] as [T36] starts 2027-02-22 and ends 2027-06-11
 [T37 Support] as [T37] starts 2027-02-15 and ends 2027-06-11
 [End of operation and support] happens 2027-06-11
+
+' Progress: state of the project plan (TSK f7468942) on the "today" date.
+' Done: ticked in the project plan.
+[T1] is 100% completed
+[T2] is 100% completed
+[T3] is 100% completed
+[T4] is 100% completed
+[T6] is 100% completed
+[T9] is 100% completed
+[T10] is 100% completed
+[T11] is 100% completed
+[T15] is 100% completed
+[T39] is 100% completed
+[T41] is 100% completed
+[T1] is colored in LightGreen
+[T2] is colored in LightGreen
+[T3] is colored in LightGreen
+[T4] is colored in LightGreen
+[T6] is colored in LightGreen
+[T9] is colored in LightGreen
+[T10] is colored in LightGreen
+[T11] is colored in LightGreen
+[T15] is colored in LightGreen
+[T39] is colored in LightGreen
+[T41] is colored in LightGreen
+' Done late: ticked in the project plan, but after the first day for which
+' the project plan planned it.
+[T7] is 100% completed
+[T8] is 100% completed
+[T23] is 100% completed
+[T7] is colored in Gold
+[T8] is colored in Gold
+[T23] is colored in Gold
+' Late: open after the first day for which the project plan planned it.
+[T12] is colored in Tomato
+[T13] is colored in Tomato
 @endgantt
 ```
 
 Rendered image (generated from the block above with `scripts/render-diagrams.sh`; do not edit it by hand, render it again after each change of the block):
 
 ![Gantt chart of the SpecVwr project plan](../../../img/d7a57676-d5e3-48f2-88ba-c8673ad181af-specvwr-project-charter-1.svg)
+
+Legend: green = done (ticked in the project plan); yellow = done late (ticked, but after the first day for which the project plan planned it, so that the slip stays visible after the task is done; decided by the product owner on 2026-12-17, QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0040); red = late (open after the first day for which the project plan planned it; a task that was planned again stays red, so that the slip stays visible); light grey = open and not late; dark blue = phase; light blue = iteration; orange line = the day of the last update of the progress. A task without a planned day is late only when its phase has ended. Change the progress when a task is ticked or becomes late.
 
 ## Cost
 
@@ -213,7 +249,8 @@ The maintainer confirmed these quality goals on 2026-12-06 (QA 0.0110).
 
 | Role | Person | Responsibilities |
 |---|---|---|
-| Client (key user) | an employee of a customer of d-fens who will use SpecVwr; her job is business analyst | gives requirements, reviews prototypes and requirements, takes part in the acceptance |
+| Auftraggeber in the sense of HERMES 2022 (two co-leads) | the client and a second person of the customer of d-fens, together | decide at the milestones; give their decisions to the product owner, who brings them into the project |
+| Client (key user; co-lead of the Auftraggeber) | an employee of a customer of d-fens who will use SpecVwr; her job is business analyst | gives requirements, reviews prototypes and requirements, takes part in the acceptance, is informed at each milestone |
 | Product owner | specmgr maintainer (architect) | sets the goals and priorities, decides on the scope within the available time, accepts the release |
 | Project lead, business analyst and requirements engineer, developer | Irene Hofstetter | plans and leads the project; elicits, analyses, documents and validates the requirements; designs, builds, tests and delivers SpecVwr; reports the progress |
 | Users | business analysts, architects, testers at the customer of d-fens | give feedback, use SpecVwr after the delivery |
@@ -224,7 +261,7 @@ The maintainer confirmed these quality goals on 2026-12-06 (QA 0.0110).
 | Maintainers after the project | d-fens employees | maintain SpecVwr after the handover (QA 7.0010) |
 | Superior of the project lead | line manager of the project lead (d-fens); not a project role | approves the working time of the project lead, decides on changes to the effort or the deadline, is informed at each milestone |
 
-The client is the person who will use SpecVwr (key user). She and the other users work for a customer of d-fens, not for d-fens. Her job at the customer is business analyst, but she is not the business analyst of this project: the project lead does the business analysis and the requirements engineering for SpecVwr. The product owner is not the client. The superior of the project lead is not a project role: as line manager, the superior approves the working time of the project lead and decides on changes to the effort or the deadline (decided by Irene Hofstetter on 2026-12-09).
+The client is the person who will use SpecVwr (key user). The role of the Auftraggeber in the sense of HERMES 2022 is held by two co-leads together: the client and a second person of the customer of d-fens (decided by the product owner on 2026-12-17, QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0050). By HERMES, the Auftraggeber comes from the permanent organisation, which is the side of the customer (Irene Hofstetter, 2026-12-09). The second co-lead has no direct access to the systems of the project: the product owner is in contact with both co-leads, brings their decisions into the project and records them. The client is informed at each milestone (decided by Irene Hofstetter on 2026-12-16). Within the project, the product owner sets the goals and the scope and accepts the release; the superior of the project lead approves the working time of the project lead and decides on changes to the effort or the deadline. She and the other users work for a customer of d-fens, not for d-fens. Her job at the customer is business analyst, but she is not the business analyst of this project: the project lead does the business analysis and the requirements engineering for SpecVwr. The product owner is not the client. The superior of the project lead is not a project role: as line manager, the superior approves the working time of the project lead and decides on changes to the effort or the deadline (decided by Irene Hofstetter on 2026-12-09).
 
 The maintainer confirmed the role of product owner on 2026-12-06 (QA 0.0070). There is no backup reviewer (QA 0.0090): each pull request waits for the maintainer. The product owner accepts this risk (RSK 4d714447-4ab2-484f-9d81-995a01ad2046, strategy accept).
 
@@ -234,7 +271,7 @@ Org chart: the roles, their tasks and what goes between them (decided by Irene H
 
 ```plantuml
 @startuml
-title Roles in the SpecVwr Project (2026-12-09)
+title Roles in the SpecVwr Project (2026-12-17)
 top to bottom direction
 skinparam defaultTextAlignment left
 skinparam rectangle {
@@ -254,7 +291,10 @@ rectangle "d-fens" {
 }
 
 rectangle "Customer of d-fens" {
-  rectangle "**Client (key user)**\nemployee of the customer who will use SpecVwr\njob: business analyst (not the business analyst of this project)\n- gives requirements\n- reviews prototypes and requirements\n- takes part in the acceptance" as CL
+  rectangle "**Auftraggeber (HERMES 2022), two co-leads**" as AG {
+    rectangle "**Client (key user, co-lead)**\nemployee of the customer who will use SpecVwr\njob: business analyst (not the business analyst of this project)\n- gives requirements\n- reviews prototypes and requirements\n- takes part in the acceptance\n- is informed at each milestone" as CL
+    rectangle "**Second co-lead**\nperson of the customer\n- decides at the milestones, with the client\n- no direct access to the project systems" as CO
+  }
   rectangle "**Users**\nbusiness analysts, architects, testers\n- give feedback\n- use SpecVwr after the delivery" as US
 }
 
@@ -262,8 +302,10 @@ SUP --> PL : line manager:\nworking time, effort, deadline
 SUP <-- PL : progress, used effort,\nrisks (each milestone)
 PO --> PL : goals, priorities, scope;\nreviews and approves pull requests
 PL --> PO : weekly report, pull requests,\ndecisions for review
-PL --> CL : walkthrough, prototypes,\nacceptance test
+PL --> CL : walkthrough, prototypes,\nprogress (each milestone),\nacceptance test
 CL --> PL : requirements, feedback
+AG --> PO : decisions of the Auftraggeber
+PO --> AG : progress, decisions needed
 CISO --> PL : security requirements,\nreview of the security concept
 PL --> US : release notes, user guide
 PL --> MA : handover
@@ -284,7 +326,8 @@ HERMES 2022 as the frame (phases P0 to P4 with milestones, see Time) with three 
 |---|---|---|---|
 | Superior of the project lead | progress, used effort, risks for the deadline | short meeting or mail | at each milestone (see Time) |
 | Product owner (maintainer) | progress, open questions, decisions for review | weekly report as a SpecMgr TXT document, with a GitHub issue that links to the TXT and is assigned to the product owner; pull requests; DEC artifacts | every week (QA 0.0100) |
-| Client (key user) | requirements and prototypes for review, acceptance test | meeting or mail | requirements walkthrough in P0, end of each iteration, acceptance |
+| Client (key user, co-lead of the Auftraggeber) | requirements and prototypes for review, progress, acceptance test | meeting or mail | requirements walkthrough in P0, at each milestone (see Time), end of each iteration, acceptance |
+| Auftraggeber (both co-leads) | progress, decisions at the milestones | through the product owner, who records the decisions | at each milestone (see Time) and when a decision is needed |
 | Security advisor (CISO) | security requirements, security concept | meeting or mail | interview in P0, review of the security concept, security review before the release |
 | Users (business analysts, architects, testers) | release notes, user documentation | mail | at the release |
 
@@ -293,6 +336,22 @@ Escalation: when the deadline is at risk, the project lead informs the product o
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-17 12:10:00.000Z - Gantt chart: done late
+
+The progress of the Gantt chart is updated to 2026-12-17: tasks 7, 8 and 23 are ticked in the project plan (PR #36, #27, #29) and are shown as done late, in a new colour (yellow), so that the slip stays visible (decided by the product owner on 2026-12-17, QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0040). Tasks 12 and 13 are open after their first planned day (15.12.) and are shown as late; they are ticked after the merge of PR #39 and PR #40.
+
+### 2026-12-17 12:03:00.000Z - Auftraggeber: two co-leads
+
+The role of the Auftraggeber in the sense of HERMES 2022 is held by two co-leads together: the client (key user) and a second person of the customer of d-fens; the product owner is in contact with both and brings their decisions into the project (decided by the product owner on 2026-12-17 in the review of PR #35, QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0050). Changed by the product owner: the Roles table, the text below it, the org chart (with the date 2026-12-17 in its title) and the Communication table.
+
+### 2026-12-16 12:05:00.000Z - Client as Auftraggeberin
+
+The client is named as the Auftraggeberin in the sense of HERMES 2022 (decided by Irene Hofstetter on 2026-12-09; kept on 2026-12-16), and she is informed at each milestone (decided by Irene Hofstetter on 2026-12-16). Changed: the Roles table, the text below it (with the duties of the Auftraggeber that other roles have), the org chart (with the date 2026-12-16 in its title) and the Communication table. Feature feat-34-client-as-auftraggeberin, GitHub issue #34.
+
+### 2026-12-15 20:45:00.000Z - Progress in the Gantt chart
+
+Requested by Irene Hofstetter on 2026-12-15 (GitHub issue #24, feature feat-24-gantt-progress): the Gantt chart shows the progress of the project plan. Done tasks are completed and green (T1, T2, T3, T4, T6, T9, T10, T11, T15, T39, T41); late tasks are red (T7, T8 and T23, planned for 10 and 11 December, update of the project plan of 2026-12-14); today is 2026-12-15. A legend is below the chart. Dates are unchanged.
 
 ### 2026-12-12 21:56:00.000Z - Task 8 as UML activity diagrams
 
