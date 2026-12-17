@@ -4,7 +4,7 @@ created: '2026-12-16T12:19:55.480+01:00'
 id: feat-30-task-7-personas
 status: planning
 type: feat
-updated: '2026-12-16T12:19:55.480+01:00'
+updated: '2026-12-17T12:56:19.107+01:00'
 version: 1.0.0
 ---
 
@@ -26,7 +26,7 @@ Task 7 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3, P1, HK g1.
 ### Acceptance Criteria
 
 - [x] ACC-001: The specmgr TXT document "Personas of the SpecVwr Users" holds the three personas and passes `just validate`.
-- [ ] ACC-002: The product owner confirmed the three personas (in the review of the pull request, decided by Irene on 2026-12-16).
+- [x] ACC-002: The product owner confirmed the three personas (in the review of the pull request, decided by Irene on 2026-12-16). Done on 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0080 and 0.0081).
 
 ### Scope
 
@@ -75,7 +75,7 @@ Sources: the stakeholder interview guide (QA 850d1d09-40af-480b-b716-33295a15715
 
 ### Current Status
 
-**As of 2026-12-16**: The three personas are written and task 7 is ticked in the project plan. PR #36 waits for the review of the product owner, who confirms the personas there (ACC-002).
+**As of 2026-12-17**: The three personas are written and task 7 is ticked in the project plan. The product owner confirmed the personas in the review of PR #36 (ACC-002): the architect persona is now general, the tester persona is provisional and is checked with a tester before task 25, and A5 is recorded as confirmed by the client. Next: the merge of PR #36.
 
 ### Updates
 
