@@ -1,6 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # SPDX-License-Identifier: AGPL-3.0-only
 # SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+# SPDX-FileCopyrightText: 2026 Ronald Rink, https://d-fens.ch
 
 # /// script
 # requires-python = ">=3.12"
@@ -92,12 +93,22 @@ def lint(fixture: Path, version: str) -> int:
     failed: set[str] = set()
     env = {**os.environ, "PYTHONUTF8": "1"}
     for i in range(0, len(rel), BATCH):
-        out = subprocess.run(["uvx", "--quiet", "--from", f"biz-dfch-specmgr[cli,mcp]=={version}", "specmgr", "lint", *rel[i:i + BATCH]],
-                             cwd=docs, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
-        for line in out.splitlines():
-            m = re.match(r"^✗ (\S+)", line)
-            if m:
-                failed.add("docs/" + m.group(1).replace("\\", "/"))
+        batch = rel[i:i + BATCH]
+        r = subprocess.run(["uvx", "--quiet", "--from", f"biz-dfch-specmgr[cli,mcp]=={version}", "specmgr", "lint", *batch],
+                           cwd=docs, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        marked = [m.group(1) for m in (re.match(r"^✗ (\S+)", line) for line in r.stdout.splitlines()) if m]
+        # specmgr lint exits with 1 or 2 both for an invalid doc and for an error
+        # of the call, so the gate trusts the output only when its summary
+        # line agrees with the marked files (review of PR #21, QA 1e1a7781,
+        # 7.0010); otherwise it stops with a setup error.
+        s = re.search(r"^summary: linted=(\d+) failed=(\d+) skipped=(\d+) layout=(\d+)$", r.stdout, re.MULTILINE)
+        if (r.returncode not in (0, 1, 2) or not s
+                or int(s[1]) + int(s[3]) + int(s[4]) != len(batch) or int(s[2]) + int(s[4]) != len(marked)):
+            print(r.stdout + r.stderr, file=sys.stderr)
+            print(f"check-reference-docs: cannot read the result of specmgr lint {version} "
+                  f"(exit code {r.returncode}, {len(batch)} files, {len(marked)} marked)", file=sys.stderr)
+            sys.exit(2)
+        failed.update("docs/" + p.replace("\\", "/") for p in marked)
 
     expected: dict[str, tuple[str, str]] = {}  # path -> (case, lint)
     for row in (fixture / "CASES.md").read_text(encoding="utf-8").splitlines():

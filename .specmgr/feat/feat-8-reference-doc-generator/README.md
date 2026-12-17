@@ -4,7 +4,7 @@ created: '2026-12-11T11:56:36.333+01:00'
 id: feat-8-reference-doc-generator
 status: planning
 type: feat
-updated: '2026-12-15T20:22:28.979+01:00'
+updated: '2026-12-17T13:00:25.233+01:00'
 version: 1.0.0
 ---
 
@@ -87,11 +87,21 @@ A script that generates a synthetic reference set of specmgr docs for the speed 
 
 ### Current Status
 
-**As of 2026-12-15**: The generator makes valid docs of all 13 supported types, German variants and 45 edge cases. The edge-case set and 7 setup cases are in `tests/fixtures/`, with a coverage table of all 54 REQs. PR #21 (base: `dev`) is in review with the product owner; it replaces PR #17, which GitHub closed without a merge when the branch of PR #16 was deleted. `dev` is merged into the branch (8441169), with REUSE headers and annotations. The gate `just check-reference-docs` checks ACC-004 and ACC-006, locally and as a CI job. Open: the five questions marked "open" in `CASES.md` (asked in PR #17, linked in PR #21; no answer yet).
+**As of 2026-12-15**: The generator makes valid docs of all 13 supported types, German variants and 45 edge cases. The edge-case set and 7 setup cases are in `tests/fixtures/`, with a coverage table of all 54 REQs. PR #21 (base: `dev`) is in review with the product owner; it replaces PR #17, which GitHub closed without a merge when the branch of PR #16 was deleted. `dev` is merged into the branch (8441169), with REUSE headers and annotations. The gate `just check-reference-docs` checks ACC-004 and ACC-006, locally and as a CI job. The five questions marked "open" in `CASES.md` are answered by the product owner (2026-12-17, QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0040 to 1.0080).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-17 12:01:00.000Z - Review of the product owner
+
+The product owner reviewed PR #21 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 7.0010) and made these changes himself (QA 0.0130):
+
+- `scripts/gates/check-reference-docs.py` checks the result of `specmgr lint`: the exit code and the summary line must agree with the marked files; otherwise the gate stops with exit code 2 (setup error) instead of a list of false differences. Tested: the set passes; a wrong specmgr version stops the gate with exit code 2.
+- The generator pins `typer==0.29.4` and resolves its dependencies with `exclude-newer = "2026-12-17T00:00:00Z"`; the generated docs do not change.
+- The answers to the five open cases are in the generator and in `CASES.md` (1.0040 to 1.0080): a UUID in a code block is a reference.
+
+The comparison per file, the specmgr version in the generated text, the status of this plan and a timeout of the CI job are GitHub issue #49.
 
 #### 2026-12-15 19:30:00.000Z - New pull request after the merge of PR #16
 

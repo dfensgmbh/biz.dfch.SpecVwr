@@ -1,10 +1,14 @@
 #!/usr/bin/env -S uv run --script
 # SPDX-License-Identifier: AGPL-3.0-only
 # SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+# SPDX-FileCopyrightText: 2026 Ronald Rink, https://d-fens.ch
 
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["typer>=0.12"]
+# dependencies = ["typer==0.29.4"]
+#
+# [tool.uv]
+# exclude-newer = "2026-12-17T00:00:00Z"
 # ///
 """Generate a synthetic reference set of specmgr docs for the tests of SpecVwr.
 
@@ -691,8 +695,8 @@ SPECVWR = {
     "adr-folder": "not shown (REQ 12682c70)",
     "unknown-type": "row marked \"unsupported type\"; raw text without effect of the escape sequence",
     "not-a-doc": "not shown",
-    "duplicate-id": "open: two docs with the same id",
-    "layout": "open: row with a warning, or not shown",
+    "duplicate-id": "both rows with a ⚠ warning that names the other file; a reference to the id gets a ⚠ warning, because it is ambiguous, and offers both docs (QA 1e1a7781, 1.0040)",
+    "layout": "row with a ⚠ warning that names the correct path; references to the doc resolve to it (QA 1e1a7781, 1.0050)",
     "no-frontmatter": "row with a ⚠ warning (REQ e5afbfa8)",
     "no-id": "row with a ⚠ warning (REQ e5afbfa8)",
     "id-mismatch": "row with a ⚠ warning (REQ e5afbfa8)",
@@ -700,8 +704,8 @@ SPECVWR = {
     "many-out": "row; 60 outgoing references fit into the cell",
     "missing-ref": "row with a ⚠ warning for each missing reference (REQ 19241fc9)",
     "unsupported-refs": "row; neutral marker for ADR, FEAT and SYSRS, no warning (REQ 8cc825b6)",
-    "self-and-special-refs": "row; open: a reference to itself, a UUID in upper case, a UUID inside a word",
-    "example-uuid": "open: does a UUID in a code block count as a reference (then a ⚠ warning)?",
+    "self-and-special-refs": "row; a reference to itself, a UUID in upper case and a UUID inside a word are not references (QA 1e1a7781, 1.0060, 1.0070)",
+    "example-uuid": "row; a UUID in a code block is a reference: it resolves to no doc, so a ⚠ warning (REQ 19241fc9; QA 1e1a7781, 1.0080)",
     "en-de": "one row; language cell EN, DE",
     "de-only": "one row in DE; with EN selected, a warning that EN is missing (REQ 7dceb03d)",
     "de-invalid": "one row; ⚠ warning for the DE variant",

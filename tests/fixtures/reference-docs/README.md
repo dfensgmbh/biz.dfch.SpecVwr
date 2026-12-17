@@ -42,10 +42,11 @@ same files.
   itself (input for task 12 of the project plan).
 - `specmgr lint` rejects raw HTML in a Markdown doc and a `<script>` in an
   SVG doc; these docs are invalid, so SpecVwr shows a warning.
-- Some cases have no answer in the requirements yet; `CASES.md` marks them
-  "open": two docs with the same id, a doc outside the folder layout, a
-  reference to itself, a UUID in upper case or inside a word, and a UUID in
-  a code block.
+- The product owner answered the five cases that the requirements did not
+  answer (2026-12-17, QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0040 to
+  1.0080); `CASES.md` has the answers: two docs with the same id, a doc
+  outside the folder layout, a reference to itself, a UUID in upper case or
+  inside a word, and a UUID in a code block (it is a reference).
 
 ## Coverage of the Requirements
 
