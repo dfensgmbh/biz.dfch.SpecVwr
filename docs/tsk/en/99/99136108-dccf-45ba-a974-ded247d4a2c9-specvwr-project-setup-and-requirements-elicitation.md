@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-17T15:05:53.609+01:00'
+updated: '2026-12-17T16:51:38.588+01:00'
 version: 1.0.0
 ---
 
@@ -64,6 +64,39 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-17 15:25:00.000Z - Handover: end of the session of 2026-12-17
+
+This entry replaces the next steps of the entry of 13:05Z and of the earlier entries.
+
+What the product owner did on 2026-12-17 afternoon (all pulled; local branches and the worktree of feat-41 are up to date):
+
+- Merged #52 (diagram of task 12) after he changed the boxes A2 (assessed again after the spike dfch/biz.dfch.SpecMgr#310) and A3 (in production a pinned specmgr installed beforehand; no download through `uvx`).
+- #18 (this branch): merged `dev` in (`REUSE.toml`: both entries kept); the recipe `burndown` reads `origin/dev` by default, W51 = 27; code review of the burndown tooling: approved after this change (comment of 14:18Z).
+- #32: TXT 5830083d corrected (the official plugin guide exists), the recipe `install-opencode` moved to the end of the `justfile`. #42: only the C4 view stays; the model is at `architecture/workspace.dsl`, the export script at `scripts/export-architecture-view.sh`. #44: weights K1 22 %, K2 34 %, K3 17 %, K4 22 %, K5 5 %, a sensitivity check (+/- 5 points) and a tie rule (less than 0.2 apart: more points in K1 wins). #46: answers to the open questions 1, 2, 4 and 5 (protection level "normal" and TLS for the log server, both confirmed by the CISO); the production network is isolated, so `uvx` cannot download at run time.
+- New: issue #48 (the RPC of the proof of concept does not check the path; first step of task 18), issue #49 (gate of the test set; task 24 in P2), issue #50 with PR #53 (AGENTS.md for the architecture model; no reviewer requested), and the spike dfch/biz.dfch.SpecMgr#310, assigned to Irene.
+- Issue #2, decision of the Auftraggeber (both co-leads) at the end of P0: the results of P0 are accepted; P1 continues with the current plan; the goals, the scope and the acceptance of the release are delegated to the product owner, the decisions at the milestones stay with the Auftraggeber.
+- PR #42: review of the system context with the product owner (task 21) on Fri 18.12., 30 minutes; agenda: the five open points in his comment of 14:16Z.
+
+Done in this session: feat-33 (issue #33): REQ 87389da8 with the text of QA 1e1a7781 1.0010 and the rules of 1.0040 to 1.0080 in its description, REQ d86aa7cc with SHOULD (1.0020), priority 20 (1.0030); PR #54 with the product owner as reviewer (30795b9, 073fcc0). The worktree of feat-33 is fast-forwarded to `dev`.
+
+Next steps, in this order:
+
+1. Fri 18.12.: the review of the system context with the product owner (PR #42 comment of 14:16Z); record the result in TXT 096aa39b on the branch of feat-41 (worktree `../biz.dfch.SpecVwr-feat-41`).
+2. Fri 18.12.: finish the W51 report (#18): the decision of the Auftraggeber, the review of 18.12., the new issues #48, #49, #50 and dfch/biz.dfch.SpecMgr#310, PR #54, the note that tasks 12 and 13 show as late in the Gantt chart only because they are ticked after 21.12. (comment of the product owner on #18, 14:18Z); `just burndown 2026-W51` (now on `origin/dev`); summary, hours, plan for next week; PR #18 ready for review; issue and feature for W52.
+3. #32: the script installs with `--ignore-scripts` and runs the reviewed `postinstall.mjs` explicitly, and rejects an npm under `/mnt/` in WSL 2 (QA 1e1a7781 6.0010); pull the branch first; test on Windows and in WSL 2.
+4. Before Mon 21.12.: threat model question 3 (does the OpenCode server accept local calls without a password?), checked in the source of OpenCode 2.5.1 (QA 1e1a7781 6.0050); prepare the sessions with the new state of #44 and #46.
+5. Ask the product owner when the spike dfch/biz.dfch.SpecMgr#310 is due and how much time it gets (not in the project plan), and whether Irene reviews PR #53.
+6. Later: #48 as the first step of task 18 (test on Windows and in WSL 2). After 21.12.: the unit "tick 12 and 13, Gantt", with the example UUID 9f3a1c22 in QA a3dbc7a1 (1.0080) and the entry for the new session dates in the project plan (0.0090); then the delegation in the project charter.
+7. Clean-up: remove the worktrees of feat-30 and feat-38 (merged) and the local branches whose remote branch is gone; after the merge of #18, the stash and `backup/feat-14-2026-12-15`.
+
+State at the end of the session: the main folder is on the W51 branch; everything is committed and pushed. Worktrees: feat-30, feat-33 (PR #54), feat-38, feat-41 (PR #42). The evidence journal (task 12 diagram, task 13 screenshots, the acceptance of P0) is written by the EFZ agent; the screenshots are with Irene, outside the repository.
+
+Notes for the agent (learned on 2026-12-17):
+
+- Fetch before you push to a branch: the product owner merges PRs and deletes their branches, and he pushes fixes to open PR branches. A push to a deleted branch creates it again without a PR.
+- The product owner writes his decisions in QA 1e1a7781 and as comments on the PRs and on issue #2; read both before you continue on a branch.
+- `just validate` lints only files that git tracks; stage new docs before you run it.
 
 ### 2026-12-17 13:05:00.000Z - Handover: review of the product owner, diagram of the variants (PR #52)
 
