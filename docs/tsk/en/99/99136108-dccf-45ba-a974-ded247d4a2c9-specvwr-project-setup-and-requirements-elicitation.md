@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-16T20:50:07.015+01:00'
+updated: '2026-12-17T12:51:53.983+01:00'
 version: 1.0.0
 ---
 
@@ -91,6 +91,7 @@ Notes for the agent (learned on 2026-12-16 evening, session 2):
 - Leave out details of the work process that do not help the reader (for example failed attempts to get a source); Irene asked for this. If unsure, ask before you write them into a doc or the journal.
 - Downloaded files belong in their own folder outside the repository; move them out at once if they land in the repository folder, and delete them when they are no longer needed.
 
+### 2026-12-16 17:16:33.000Z - Handover: task 5 done (PR #42)
 
 This entry replaces next step 1 (task 5) of the entry of 16:15Z; the other next steps stay, so next step 2 (prepare the session of Mon 21.12.: scoring, task 14, and threat model, task 17) is now first.
 
