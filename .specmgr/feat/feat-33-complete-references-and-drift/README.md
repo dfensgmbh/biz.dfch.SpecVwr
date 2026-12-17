@@ -57,7 +57,7 @@ REQ 7a88b78e-a8f4-401a-bde3-1b4413540f61 says that SpecVwr shows changes after a
 
 - [x] Task 100.100: Write the two REQs. Done on 2026-12-16: REQ 87389da8-30de-42ef-929c-1fac77c9dea4 and REQ d86aa7cc-c7b5-451c-9745-06e0d4acf46d.
 - [x] Task 100.110: The product owner confirms the two REQs. Done on 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0010 to 1.0030; issue #33): REQ 87389da8 with the text that says "another doc" and "lower-case specmgr id", and the rules of 1.0040 to 1.0080 in its description; REQ d86aa7cc with SHOULD instead of MUST (no watcher at this time); priority 20 for both.
-- [ ] Task 100.120: Run `just validate` and `just commit-check`; open the pull request with the product owner as reviewer.
+- [x] Task 100.120: Run `just validate` and `just commit-check`; open the pull request with the product owner as reviewer. Done on 2026-12-17: PR #54 (30795b9).
 
 ## Progress
 
@@ -80,3 +80,5 @@ Created for GitHub issue #33, requested by Irene on 2026-12-16.
 ### Related PRs / Commits
 
 - GitHub issue #33
+- PR #54
+- 30795b9 docs(feat-33): requirements for complete references and for a note when the docs changed
