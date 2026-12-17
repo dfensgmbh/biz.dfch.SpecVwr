@@ -4,15 +4,15 @@ created: '2026-12-15T20:55:57.007+01:00'
 id: b2f03546-0ead-40e9-8dea-b175e5791c7c
 status: draft
 type: txt
-updated: '2026-12-16T12:04:05.603+01:00'
+updated: '2026-12-17T12:55:10.745+01:00'
 version: 1.0.0
 ---
 
 # To-Be Process of the Business Analyst
 
-<!-- Task 8 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK b4.1 to b4.4), to-be part. UML activity diagram in PlantUML instead of BPMN (decided by the project lead, 2026-12-12). As-is process: TXT 20ef9e72-3a6c-4779-83c7-86a83c0f15c3. Feature feat-26-task-8-as-is-and-to-be-process, GitHub issue #26. DRAFT: the project lead checks it, then the client sees it (task 8). -->
+<!-- Task 8 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK b4.1 to b4.4), to-be part. UML activity diagram in PlantUML instead of BPMN (decided by the project lead, 2026-12-12). As-is process: TXT 20ef9e72-3a6c-4779-83c7-86a83c0f15c3. Feature feat-26-task-8-as-is-and-to-be-process, GitHub issue #26. Checked by the project lead and seen by the client on 2026-12-15 (task 8). -->
 
-Status: draft of 2026-12-15, checked by the project lead on 2026-12-15; not yet seen by the client. This TXT models how a business analyst (the users of SpecVwr) will work with SpecMgr docs when SpecVwr is in use: the same elicitation process as in the as-is process (TXT 20ef9e72-3a6c-4779-83c7-86a83c0f15c3), from the interview to the artifacts that the architects use. The roles, the trigger and the result stay the same; SpecVwr replaces the search in the file tree of the code editor. Roles are swimlanes; tools and outputs are notes. Each step has a source (UC, REQ or QA); the five UC artifacts describe the steps in detail.
+Status: draft of 2026-12-15, checked by the project lead on 2026-12-15; seen by the client on 2026-12-15, who had no further remarks. This TXT models how a business analyst (the users of SpecVwr) will work with SpecMgr docs when SpecVwr is in use: the same elicitation process as in the as-is process (TXT 20ef9e72-3a6c-4779-83c7-86a83c0f15c3), from the interview to the artifacts that the architects use. The roles, the trigger and the result stay the same; SpecVwr replaces the search in the file tree of the code editor. Roles are swimlanes; tools and outputs are notes. Each step has a source (UC, REQ or QA); the five UC artifacts describe the steps in detail.
 
 ## Diagram
 
@@ -124,6 +124,10 @@ Unchanged: the interview, the creation of the artifacts with the SpecMgr MCP ser
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-17 11:55:00.000Z - Status line corrected
+
+The status line and the comment below the title still said that the client had not seen the to-be process; corrected (review of PR #27, QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0060).
 
 ### 2026-12-16 11:00:00.000Z - Seen by the client
 

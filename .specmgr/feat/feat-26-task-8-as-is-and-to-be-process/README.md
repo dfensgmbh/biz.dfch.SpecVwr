@@ -4,7 +4,7 @@ created: '2026-12-15T20:55:21.640+01:00'
 id: feat-26-task-8-as-is-and-to-be-process
 status: progress
 type: feat
-updated: '2026-12-16T12:06:48.654+01:00'
+updated: '2026-12-17T12:55:10.783+01:00'
 version: 1.0.0
 ---
 
@@ -71,11 +71,15 @@ The to-be process keeps the swimlanes of the as-is process (business analyst, st
 
 ### Current Status
 
-**As of 2026-12-15**: The confirmation of the client is recorded (task 100.100); the to-be process is drafted (task 110.100, TXT b2f03546-0ead-40e9-8dea-b175e5791c7c). Irene checked the draft (task 110.110). Next: the client sees the as-is and the to-be process (task 110.120); then task 8 is ticked in the project plan.
+**As of 2026-12-17**: All tasks are done. The client saw the as-is and the to-be process on 2026-12-15 (task 110.120); task 8 is ticked in the project plan. The product owner reviewed PR #27 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0060); the status line of TXT b2f03546 is corrected. Next: the merge of PR #27.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-17 11:55:00.000Z - Review of the product owner
+
+The product owner reviewed PR #27 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0060): approve after the status line of TXT b2f03546 is corrected; the client saw the to-be process on 2026-12-15. Corrected by the product owner (QA 0.0130).
 
 #### 2026-12-15 21:10:00.000Z - Confirmation recorded, to-be process drafted
 
