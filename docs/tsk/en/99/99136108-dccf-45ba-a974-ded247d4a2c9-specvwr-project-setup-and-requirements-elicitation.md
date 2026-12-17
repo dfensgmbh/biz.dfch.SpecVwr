@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-17T12:51:53.983+01:00'
+updated: '2026-12-17T15:05:53.609+01:00'
 version: 1.0.0
 ---
 
@@ -64,6 +64,30 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-17 13:05:00.000Z - Handover: review of the product owner, diagram of the variants (PR #52)
+
+This entry replaces next step 3 (reviews) of the entry of 16:15Z: the product owner reviewed all open PRs on 2026-12-17. The other next steps stay.
+
+- Review of the product owner (PR #47, merged): QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d has the questions of the review of the open PRs and of the issues #5, #33 and #37, with his answers. Read it before you continue on any PR branch. He pushes the fixes to the PR branches himself and approves them (QA 0.0130, an exception to the review rule); each PR has a note of 11:53Z.
+- Merged on 2026-12-17 by the product owner: #21, #22, #25, #27, #29, #35, #36, #39 (task 13), #40 (task 12), #47. Closed issues: #8, #24, #26, #28, #30, #34, #38. Issue #37 stays open until the spike of the maintainer on a JSON output (dfch/biz.dfch.SpecMgr#310, QA 1e1a7781 3.0010).
+- Merge order (QA 1e1a7781 0.0010): feat-33, then #42, then #44 and #46 after the session of 21.12., then the work unit "tick tasks 12 and 13 and update the Gantt chart", and #18 last.
+- Do not push to #32, #42, #44 and #46 until the fixes of the product owner are in; then pull before you continue. Stays with Irene on #32: `--ignore-scripts` with an explicit run of the reviewed `postinstall.mjs`, and reject an npm under `/mnt/` in WSL 2 (QA 1e1a7781 6.0010), tested on Windows and in WSL 2.
+- Note on #18 (this branch): reset TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1 to `dev` (`git checkout origin/dev -- <file>`, QA 1e1a7781 0.0030, option A); the rest stays under the exception of 2026-12-15, no further exceptions for W52; record in the report that the scoring and the threat model are on Mon 21.12. (0.0090).
+- Review changes of #40 that affect later work: A1 is measured for the parsing only; a conformance test against specmgr is needed in P2; A2 is rejected on preliminary data (TXT 6eeeb7ec).
+- New work unit (requested by Irene as evidence of task 12): issue #51, feature feat-51-task-12-diagram-of-the-variants, PR #52 with the product owner as reviewer. A PlantUML WBS diagram in TXT 6eeeb7ec shows A1 to C4 with the assessment and the main numbers. It was first pushed to the feat-37 branch after the merge of #40, which recreated the deleted branch; that branch, its worktree and the local branch are deleted.
+- Irene ran the proof of concept again on Windows and in WSL 2 with the test set of 2026-12-16 (feat-8 generator, `--total 3000 --seed 42 --de 0.1 --dangling 0.02 --cases`, 3,285 docs) and took screenshots for the evidence journal; the test set is deleted. The EFZ agent writes the journal entry.
+- The handover entry of 17:16:33Z had lost its heading in 1dcdffa; restored (67de315).
+
+Next steps, in this order:
+
+1. On this branch (#18): reset TXT 6eeeb7ec to `dev`; record the move of the scoring and the threat model to Mon 21.12. in the W51 report; add today's merges, issue #51 and PR #52 to the report.
+2. #32: the two changes that stay with Irene (see above), after the fixes of the product owner are in.
+3. Fri 18.12.: end of P0, as in the entry of 16:15Z (burndown, W51 report, PR #18 ready for review, issue #23, issue and feature for W52).
+4. Mon 21.12.: the sessions as in the entry of 19:34Z; pull #44 and #46 first (the product owner changes the weights of TXT b048e07f to option B, adds a tie rule and a sensitivity check of +/- 5 %, and adds the answers of the CISO to the threat model).
+5. Clean-up: remove the worktree of feat-38 (#39 merged) and the other worktrees after their merges.
+
+State at the end of the session: the main folder is on the W51 branch; everything is committed and pushed. Worktrees: feat-30, feat-33, feat-38, feat-41 (feat-30 and feat-38 are merged).
 
 ### 2026-12-16 19:34:34.000Z - Handover: session of 21.12. prepared (PR #44, #46)
 
