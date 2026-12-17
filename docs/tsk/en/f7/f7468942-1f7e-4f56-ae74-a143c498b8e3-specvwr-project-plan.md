@@ -4,7 +4,7 @@ created: '2026-11-30T19:47:24.854+01:00'
 id: f7468942-1f7e-4f56-ae74-a143c498b8e3
 status: draft
 type: tsk
-updated: '2026-12-15T21:05:53.300+01:00'
+updated: '2026-12-16T12:04:05.170+01:00'
 version: 1.0.0
 ---
 
@@ -28,7 +28,7 @@ be normal project work, not extra scope. -->
 - [ ] Task 5 (P0; HK a1.3, h1.1): Draw the system context diagram with the interfaces to OpenCode, the SpecMgr docs and the file system; P0 version in TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d (2026-12-07), updated after the proof of concept and then reviewed with the maintainer (task 21 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9)
 - [x] Task 6 (P0; HK a1.4): Record the goal conflicts and their resolution (scope against deadline, diagram against table, languages) as DEC artifacts (DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9, DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b, DEC 47ea1248-18ba-4dc2-8bea-3ff50ca2addd, done 2026-12-07)
 - [ ] Task 7 (P1; HK g1.2): Develop personas for the business analyst, the architect and the tester in a team with the product owner (team member, see the Roles of the project charter)
-- [ ] Task 8 (P1; HK b4.1 to b4.4): Model the elicitation process of the business analysts (users) as-is and to-be with SpecVwr as UML activity diagrams in PlantUML (SVG), with triggers, results, roles as swimlanes, tools and outputs; give the diagrams to the client when she checks the as-is process
+- [x] Task 8 (P1; HK b4.1 to b4.4): Model the elicitation process of the business analysts (users) as-is and to-be with SpecVwr as UML activity diagrams in PlantUML (SVG), with triggers, results, roles as swimlanes, tools and outputs; give the diagrams to the client when she checks the as-is process (TXT 20ef9e72-3a6c-4779-83c7-86a83c0f15c3 and TXT b2f03546-0ead-40e9-8dea-b175e5791c7c, done 2026-12-15)
 - [x] Task 39 (P1; HK a1.2, b4.1, b4.2): Observe the client in a real SpecMgr session after an interview (shadowing) and record the observations (TXT 848751d0-747b-499b-be16-07df1f32af06, done 2026-12-09)
 - [ ] Task 40 (P1; HK a1.2, g2.5): Walk the client and the maintainer through a screen mockup with a time jump ("imagine it is June 2027 …") and record the answers
 - [x] Task 41 (P0; HK a1.7): Define the requirements management rules on the basis of the specmgr templates, record them as a DEC or SOP (the RFC 2119 keyword in the statement, for example MUST or SHOULD, decides whether a requirement is in the first version, the priority does not; QA 850d1d09-40af-480b-b716-33295a157159, 0.0063; since specmgr 0.39.0 the section Level holds the ISO 29148 kind SRS or StRS, not the keyword) and update the GOL, REQ and UC artifacts to match
@@ -68,6 +68,10 @@ be normal project work, not extra scope. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-16 11:00:00.000Z - Task 8 done
+
+On 2026-12-15, the project lead showed the client the as-is process (TXT 20ef9e72-3a6c-4779-83c7-86a83c0f15c3; the client agreed with the assumptions A1 to A5) and the to-be process with SpecVwr (TXT b2f03546-0ead-40e9-8dea-b175e5791c7c), and showed the as-is process again to point out the differences. The client was satisfied and had no further remarks (feature feat-26-task-8-as-is-and-to-be-process, GitHub issue #26). The to-be process was planned for 2026-12-28 and is done earlier.
 
 ### 2026-12-15 21:15:00.000Z - Task 23 done
 
