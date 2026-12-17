@@ -4,7 +4,7 @@ created: '2026-12-16T18:39:21.467+01:00'
 id: b048e07f-429c-4cbb-81f0-70080b62c52c
 status: draft
 type: txt
-updated: '2026-12-17T13:01:40.039+01:00'
+updated: '2026-12-17T13:30:25.578+01:00'
 version: 1.0.0
 ---
 
@@ -40,14 +40,14 @@ Excluded before the scoring:
 
 ## Criteria and Weights
 
-The weights come from the talk of the project lead with the maintainer, changed by the maintainer on 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0120, option B): K2 counts only the coverage of the requirements, so that "little own work" is not counted in K1, K2 and K3 at the same time; K5 gets 5 %, because all variants are 40 to 1,000 times below the limits and K5 hardly separates them; K1 and K4 get the rest. Before: K1 20 %, K2 30 %, K3 15 %, K4 20 %, K5 15 %.
+The weights come from the talk of the project lead with the maintainer, changed by the maintainer on 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0120, option B): K2 counts only the coverage of the requirements, so that "little own work" is not counted in K1, K2 and K3 at the same time; K5 gets 5 %, because all variants are 40 to 1,000 times below the limits and K5 hardly separates them. The 10 freed points go to K1 to K4 in proportion to their weights, so that the order of K1 to K4 stays as before and no criterion gains on its own (decided by the maintainer on 2026-12-17; a first proposal gave the points to K1 and K4 only, which favoured B1 over B2 before the scoring). Before: K1 20 %, K2 30 %, K3 15 %, K4 20 %, K5 15 %.
 
 | Id | Criterion | What gets high points | Weight | Source |
 |---|---|---|---|---|
-| K1 | Maintainability | Little own code, few concepts, rules not kept twice | 25 % | GOL fcb3a8e1-db52-455e-94c1-33b4c359c0a9; QA 850d1d09-40af-480b-b716-33295a157159, 0.0030 |
-| K2 | Functionality | Covers the requirements: search, multi-column filter, sort, incoming references and the warnings (the effort is in K1 and K3) | 30 % | REQ 80be3836-6781-4659-b3c1-d66bb3f51cad, REQ 472493f8-07c9-43b9-8dba-c187a2362bf1, REQ 15c537b0-6922-4690-9eb8-0af7ce4b037c, REQ d3310bd9-8c77-48d1-9073-6b05127dfb62, REQ e5afbfa8-8c8b-4a58-a047-e17275703744 |
-| K3 | Effort until the deadline | Little work and little risk to finish by 2027-02-20 | 15 % | QA 850d1d09-40af-480b-b716-33295a157159, 0.0030 |
-| K4 | Dependencies and platform risk | Few dependencies; works the same on Windows and Linux without extra setup; no dependency on details of the runtime of OpenCode that the plugin API does not promise (for example `bun:sqlite`) | 25 % | QA 850d1d09-40af-480b-b716-33295a157159, 0.0030; TXT 57546c95-4db4-4221-abaf-336607ce7b5e (Findings) |
+| K1 | Maintainability | Little own code, few concepts, rules not kept twice | 22 % | GOL fcb3a8e1-db52-455e-94c1-33b4c359c0a9; QA 850d1d09-40af-480b-b716-33295a157159, 0.0030 |
+| K2 | Functionality | Covers the requirements: search, multi-column filter, sort, incoming references and the warnings (the effort is in K1 and K3) | 34 % | REQ 80be3836-6781-4659-b3c1-d66bb3f51cad, REQ 472493f8-07c9-43b9-8dba-c187a2362bf1, REQ 15c537b0-6922-4690-9eb8-0af7ce4b037c, REQ d3310bd9-8c77-48d1-9073-6b05127dfb62, REQ e5afbfa8-8c8b-4a58-a047-e17275703744 |
+| K3 | Effort until the deadline | Little work and little risk to finish by 2027-02-20 | 17 % | QA 850d1d09-40af-480b-b716-33295a157159, 0.0030 |
+| K4 | Dependencies and platform risk | Few dependencies; works the same on Windows and Linux without extra setup; no dependency on details of the runtime of OpenCode that the plugin API does not promise (for example `bun:sqlite`) | 22 % | QA 850d1d09-40af-480b-b716-33295a157159, 0.0030; TXT 57546c95-4db4-4221-abaf-336607ce7b5e (Findings) |
 | K5 | Performance reserve | Far below the limits of M5, also on Windows | 5 % | TXT 57546c95-4db4-4221-abaf-336607ce7b5e |
 
 Which criteria separate the variants of a group (added by the maintainer on 2026-12-17):
@@ -102,7 +102,7 @@ One sheet for each group; the points are filled in with the maintainer. Weighted
 
 ### 2026-12-17 12:01:00.000Z - Changed by the maintainer
 
-The maintainer reviewed the draft (PR #44; QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0120 and 3.0010) and changed it himself: A2 is excluded with specmgr 0.40.0 and assessed again after the spike dfch/biz.dfch.SpecMgr#310; C4 is excluded with its own reason, not with M6 alone; new weights K1 25 %, K2 30 % (only the coverage of the requirements), K3 15 %, K4 25 %, K5 5 %; a table of the criteria that separate the variants of each group; a sensitivity check and a rule for a tie.
+The maintainer reviewed the draft (PR #44; QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0120 and 3.0010) and changed it himself: A2 is excluded with specmgr 0.40.0 and assessed again after the spike dfch/biz.dfch.SpecMgr#310; C4 is excluded with its own reason, not with M6 alone; new weights K1 22 %, K2 34 % (only the coverage of the requirements), K3 17 %, K4 22 %, K5 5 % (the freed points of K5 in proportion); a table of the criteria that separate the variants of each group; a sensitivity check and a rule for a tie.
 
 ### 2026-12-16 17:52:53.000Z - Reviewed by the project lead
 
