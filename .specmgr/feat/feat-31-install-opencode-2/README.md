@@ -4,7 +4,7 @@ created: '2026-12-16T12:22:23.564+01:00'
 id: feat-31-install-opencode-2
 status: planning
 type: feat
-updated: '2026-12-16T12:36:17.827+01:00'
+updated: '2026-12-17T12:58:51.810+01:00'
 version: 1.0.0
 ---
 
@@ -80,7 +80,7 @@ Install OpenCode 2 (`@opencode/cli`, pinned to 2.5.1) with its terminal UI on th
 
 ### Current Status
 
-**As of 2026-12-16**: OpenCode 2.5.1 is installed on Windows and in WSL 2 with `just install-opencode`; the research is in TXT 5830083d. Irene started the terminal UI on both (2026-12-16). PR #32 is open; next: the review by the product owner (also as code owner, for the `justfile`).
+**As of 2026-12-16**: OpenCode 2.5.1 is installed on Windows and in WSL 2 with `just install-opencode`; the research is in TXT 5830083d. Irene started the terminal UI on both (2026-12-16). PR #32 is open; next: the review by the product owner (also as code owner, for the `justfile`). Review of 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0010 and 7.0020): the product owner corrected TXT 5830083d (the official plugin guide exists; `--allow-scripts`; no lockfile) and moved the recipe `install-opencode` to the end of the `justfile`, under "Tools for the development workstation (not gates)". Open for Irene: the script installs with `--ignore-scripts` and runs the reviewed `postinstall.mjs` explicitly, and rejects an npm under `/mnt/` in WSL 2; tested on Windows and in WSL 2. PR #32 is merged after this change.
 
 ### Updates
 
