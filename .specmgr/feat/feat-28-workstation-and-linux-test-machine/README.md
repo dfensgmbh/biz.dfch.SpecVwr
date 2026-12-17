@@ -4,7 +4,7 @@ created: '2026-12-15T21:05:17.455+01:00'
 id: feat-28-workstation-and-linux-test-machine
 status: planning
 type: feat
-updated: '2026-12-16T11:58:11.532+01:00'
+updated: '2026-12-17T12:55:46.371+01:00'
 version: 1.0.0
 ---
 
@@ -65,11 +65,15 @@ The facts come from read-only commands on 2026-12-15 (`wsl --version`, `wsl -l -
 
 ### Current Status
 
-**As of 2026-12-15**: The setup is recorded (TXT bbf7604b) and task 23 is ticked. Committed and pushed on 2026-12-15 at the end of the session (Irene: "commit and push everything that is ready"); no pull request yet. Next: Irene checks the TXT; then the pull request with the product owner as reviewer (task 100.120).
+**As of 2026-12-17**: The setup is recorded (TXT bbf7604b) and task 23 is ticked. PR #29 is reviewed by the product owner (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0070 and 6.0090); the TXT now records OpenCode 2.5.1 and that the workstation holds no customer docs. Next: the merge of PR #29.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-17 11:58:00.000Z - Review of the product owner
+
+The product owner reviewed PR #29: approve with nits. Changed by the product owner (QA 0.0130): OpenCode 2.5.1 in TXT bbf7604b; the reason why disk encryption is not required (development system without customer docs, 6.0090); this status.
 
 #### 2026-12-15 21:15:00.000Z - Setup recorded
 
@@ -82,3 +86,4 @@ Created for GitHub issue #28, requested by Irene on 2026-12-15.
 ### Related PRs / Commits
 
 - GitHub issue #28
+- PR #29

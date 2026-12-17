@@ -4,7 +4,7 @@ created: '2026-12-15T21:05:33.068+01:00'
 id: bbf7604b-956e-4164-b4ab-d2d3d3931d77
 status: draft
 type: txt
-updated: '2026-12-16T11:56:05.993+01:00'
+updated: '2026-12-17T12:55:46.239+01:00'
 version: 1.0.0
 ---
 
@@ -47,6 +47,8 @@ d-fens has no written guideline for the workstation; the project lead uses the d
 - Microsoft Defender Antivirus is on, with real-time protection. Its signatures update automatically (last update on 2026-12-16); the last quick scan was on 2026-12-14.
 - WSL 2 runs behind the Hyper-V firewall.
 
+The workstation is a development system: it holds no customer docs, only the docs of this repository and generated test docs. Disk encryption (BitLocker), the screen lock and an account without admin rights are therefore not required (decided by the product owner on 2026-12-17, QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0090).
+
 ### Peripheral Devices
 
 At the work desk, the project lead connected the two external monitors, the external keyboard and the external mouse and tested them: Windows detected both monitors and the display is set to "Extend"; she set the resolution and the scaling and adjusted the contrast; she tried every key and the mouse buttons.
@@ -71,7 +73,7 @@ At the work desk, the project lead connected the two external monitors, the exte
 | Node.js / npm | 24.19.0 / 11.17.0 | Build of the OpenCode plugin |
 | Java (OpenJDK) | 21.0.13.1 | Fallback for PlantUML (`SPECMGR_PLANTUML_JAR`) |
 | Docker | not installed on Windows | Docker runs in WSL 2 and is called through `wsl.exe` (AGENTS.md) |
-| OpenCode | not installed on Windows | Needed for task 13 on Windows |
+| OpenCode | 2.5.1 (`opencode2`, installed on 2026-12-16 with `scripts/install-opencode.sh`, PR #32) | Not installed on 2026-12-15; needed for task 13 on Windows |
 
 ## Linux Test Machine (WSL 2)
 
@@ -83,7 +85,7 @@ At the work desk, the project lead connected the two external monitors, the exte
 | Resources | 12 CPUs, 7.5 GB memory, 1 TB virtual disk |
 | Docker Engine | 29.1.3 (service active; the user is in the group `docker`) |
 | PlantUML image | `plantuml/plantuml:1.2026.10` (pinned image of `scripts/render-diagrams.sh`) |
-| OpenCode | 1.19.4 in `~/.opencode/bin`; on the PATH only in an interactive shell (`~/.bashrc`) |
+| OpenCode | 1.19.4 in `~/.opencode/bin`; on the PATH only in an interactive shell (`~/.bashrc`). OpenCode 2.5.1 as `opencode2` since 2026-12-16 (PR #32) |
 | Git | 2.53.0 |
 | Node.js / npm | 22.22.1 / 9.2.0 |
 | Python / uv | 3.14.4 / 0.13.5 |
@@ -91,7 +93,7 @@ At the work desk, the project lead connected the two external monitors, the exte
 
 ## Notes for the Proof of Concept (Task 13)
 
-- OpenCode is installed in WSL 2, but not on Windows. Task 13 runs the plugin on Windows and on Linux, so OpenCode must be installed on Windows first.
+- OpenCode was installed in WSL 2, but not on Windows. Task 13 runs the plugin on Windows and on Linux, so OpenCode must be installed on Windows first. Done on 2026-12-16: OpenCode 2.5.1 on both (PR #32).
 - The project plan and the UC artifacts speak of the OpenCode v2 plugin API (UC 88392659-e2a7-4aff-9071-ebc40d7dbafb: OpenCode 2.0 or later). The installed version in WSL 2 is 1.19.4; task 13 checks which version it needs.
 - The test machine and the workstation are ARM64. The CI runners of GitHub are x86-64 by default; tests on ARM64 and x86-64 can show different results (for example the speed).
 - In a non-interactive shell (for example `wsl.exe -e bash -c ...`), OpenCode is not on the PATH; use `bash -ic` or the full path.
@@ -99,6 +101,10 @@ At the work desk, the project lead connected the two external monitors, the exte
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-17 11:58:00.000Z - Review of the product owner
+
+OpenCode 2.5.1 is now recorded on Windows and in WSL 2 (installed on 2026-12-16, PR #32). New: the workstation is a development system without customer docs, so disk encryption, the screen lock and an account without admin rights are not required (product owner, QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0070 and 6.0090).
 
 ### 2026-12-16 10:55:00.000Z - Setup steps added
 
