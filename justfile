@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+# SPDX-FileCopyrightText: 2026 Ronald Rink, https://d-fens.ch
 
 # The one entry point for the gates, locally and in CI. Each CI job runs
 # one recipe of this file (QA 850d1d09-40af-480b-b716-33295a157159,
@@ -41,12 +42,13 @@ render-diagrams:
 
 # Counts the open tasks of the project plan (P0 to P3) for the week,
 # writes the row into docs/data/burndown.csv and the chart into each
-# report with burndown markers, and renders the SVGs. Without rev: the
-# plan in the working tree; with rev: the plan at the end of the week
-# on that ref, for example origin/dev.
+# report with burndown markers, and renders the SVGs. The plan is read
+# at the end of the week on rev, by default origin/dev, where the work
+# units are merged (review of PR #18, 2026-12-17); rev="" reads the plan
+# in the working tree.
 
 # Burndown: add the value of a week and update the charts (not a gate).
-burndown week rev="":
+burndown week rev="origin/dev":
     uv run --script scripts/burndown.py add --week "{{ week }}" --rev "{{ rev }}"
     uv run --script scripts/burndown.py chart
     scripts/render-diagrams.sh
