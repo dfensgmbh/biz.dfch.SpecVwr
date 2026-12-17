@@ -4,7 +4,7 @@ created: '2026-12-15T20:37:20.728+01:00'
 id: feat-24-gantt-progress
 status: progress
 type: feat
-updated: '2026-12-15T20:54:43.373+01:00'
+updated: '2026-12-17T13:10:13.402+01:00'
 version: 1.0.0
 ---
 
@@ -26,7 +26,7 @@ The Gantt chart of the project plan in the project charter (TXT d7a57676-d5e3-48
 ### Acceptance Criteria
 
 - [x] ACC-001: The chart shows T1, T2, T3, T4, T6, T9, T10, T11, T15, T39 and T41 as completed and green (state of the project plan on 2026-12-15).
-- [x] ACC-002: The chart shows T7, T8 and T23 in red (planned for 10 and 11 December, still open on 2026-12-15).
+- [x] ACC-002: The chart shows T7, T8 and T23 in red (planned for 10 and 11 December, still open on 2026-12-15). Changed on 2026-12-17 after the review of the product owner (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0040): T7, T8 and T23 are ticked and shown as done late (yellow); T12 and T13 are late (red); `today` is 2026-12-17.
 - [x] ACC-003: `scripts/render-diagrams.sh --check` passes; the SVG is in the same commit as the block.
 
 ### Scope
@@ -68,7 +68,7 @@ PlantUML Gantt supports `is 100% completed`, `is colored in` and `today is`. A t
 
 ### Current Status
 
-**As of 2026-12-15**: All tasks are done; PR #25 waits for the review of the product owner.
+**As of 2026-12-17**: All tasks are done. The product owner reviewed PR #25 and changed it himself (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0040, option B): `dev` merged in (tasks 7, 8 and 23 ticked), a new colour for done late, `today` 2026-12-17. Next: the merge of PR #25.
 
 ### Updates
 

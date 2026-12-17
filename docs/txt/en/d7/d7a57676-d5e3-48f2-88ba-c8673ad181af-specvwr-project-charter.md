@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-15T20:52:57.484+01:00'
+updated: '2026-12-17T13:10:08.013+01:00'
 version: 1.0.0
 ---
 
@@ -73,7 +73,7 @@ project plan).
 title SpecVwr Project Plan
 printscale weekly
 Project starts 2026-11-22
-today is 2026-12-15 and is colored in Orange
+today is 2026-12-17 and is colored in Orange
 
 -- P0 Initiation and elicitation --
 [P0 Initiation and elicitation] as [P0] starts 2026-11-22 and ends 2026-12-18
@@ -173,10 +173,17 @@ today is 2026-12-15 and is colored in Orange
 [T15] is colored in LightGreen
 [T39] is colored in LightGreen
 [T41] is colored in LightGreen
-' Late: open after the day for which the project plan planned it.
-[T7] is colored in Tomato
-[T8] is colored in Tomato
-[T23] is colored in Tomato
+' Done late: ticked in the project plan, but after the first day for which
+' the project plan planned it.
+[T7] is 100% completed
+[T8] is 100% completed
+[T23] is 100% completed
+[T7] is colored in Gold
+[T8] is colored in Gold
+[T23] is colored in Gold
+' Late: open after the first day for which the project plan planned it.
+[T12] is colored in Tomato
+[T13] is colored in Tomato
 @endgantt
 ```
 
@@ -184,7 +191,7 @@ Rendered image (generated from the block above with `scripts/render-diagrams.sh`
 
 ![Gantt chart of the SpecVwr project plan](../../../img/d7a57676-d5e3-48f2-88ba-c8673ad181af-specvwr-project-charter-1.svg)
 
-Legend: green = done (ticked in the project plan); red = late (open after the first day for which the project plan planned it; a task that was planned again stays red, so that the slip stays visible); light grey = open and not late; dark blue = phase; light blue = iteration; orange line = the day of the last update of the progress. A task without a planned day is late only when its phase has ended. Change the progress when a task is ticked or becomes late.
+Legend: green = done (ticked in the project plan); yellow = done late (ticked, but after the first day for which the project plan planned it, so that the slip stays visible after the task is done; decided by the product owner on 2026-12-17, QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0040); red = late (open after the first day for which the project plan planned it; a task that was planned again stays red, so that the slip stays visible); light grey = open and not late; dark blue = phase; light blue = iteration; orange line = the day of the last update of the progress. A task without a planned day is late only when its phase has ended. Change the progress when a task is ticked or becomes late.
 
 ## Cost
 
@@ -322,6 +329,10 @@ Escalation: when the deadline is at risk, the project lead informs the product o
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-17 12:10:00.000Z - Gantt chart: done late
+
+The progress of the Gantt chart is updated to 2026-12-17: tasks 7, 8 and 23 are ticked in the project plan (PR #36, #27, #29) and are shown as done late, in a new colour (yellow), so that the slip stays visible (decided by the product owner on 2026-12-17, QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0040). Tasks 12 and 13 are open after their first planned day (15.12.) and are shown as late; they are ticked after the merge of PR #39 and PR #40.
 
 ### 2026-12-15 20:45:00.000Z - Progress in the Gantt chart
 
