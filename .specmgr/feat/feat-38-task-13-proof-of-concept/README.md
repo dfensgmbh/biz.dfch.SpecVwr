@@ -4,7 +4,7 @@ created: '2026-12-16T14:35:13.928+01:00'
 id: feat-38-task-13-proof-of-concept
 status: planning
 type: feat
-updated: '2026-12-16T14:35:13.928+01:00'
+updated: '2026-12-17T12:57:02.939+01:00'
 version: 1.0.0
 ---
 
@@ -83,7 +83,7 @@ Learned in Phase 200 (2026-12-16, from the OpenCode log and a private local serv
 
 ### Current Status
 
-**As of 2026-12-16**: Phases 100 to 300 done; all five questions of TXT 6eeeb7ec are answered on Windows and in WSL 2 (TXT 57546c95-4db4-4221-abaf-336607ce7b5e). PR #39 waits for the review of the product owner; task 13 is ticked in the project plan after the review.
+**As of 2026-12-16**: Phases 100 to 300 done; all five questions of TXT 6eeeb7ec are answered on Windows and in WSL 2 (TXT 57546c95-4db4-4221-abaf-336607ce7b5e). PR #39 waits for the review of the product owner; task 13 is ticked in the project plan after the review. Review of 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 2.0010, 6.0020, 6.0050): the product owner added the limits of the measurements and the finding on `OPENCODE_PASSWORD` to TXT 57546c95; the check of the path in the RPC is GitHub issue #48. Next: the merge of PR #39; task 13 is ticked with task 12 in the follow-up unit after the merges.
 
 ### Updates
 
