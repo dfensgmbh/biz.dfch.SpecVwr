@@ -4,7 +4,7 @@ created: '2026-12-16T14:23:55.885+01:00'
 id: feat-37-task-12-assessment-of-the-variants
 status: planning
 type: feat
-updated: '2026-12-16T14:23:55.885+01:00'
+updated: '2026-12-17T12:57:49.012+01:00'
 version: 1.0.0
 ---
 
@@ -70,7 +70,7 @@ The section C was researched on the branch of the weekly report (feat-14, 739d04
 
 ### Current Status
 
-**As of 2026-12-16**: All variants are assessed and the recommendation is written (Irene accepted the suggested texts). PR #40 waits for the review of the product owner; task 12 is ticked in the project plan after the reviews.
+**As of 2026-12-16**: All variants are assessed and the recommendation is written (Irene accepted the suggested texts). PR #40 waits for the review of the product owner; task 12 is ticked in the project plan after the reviews. Review of 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0110 and 3.0010): the product owner changed the texts of TXT 6eeeb7ec (A2 on preliminary data, the spike dfch/biz.dfch.SpecMgr#310, a conformance test for A1, answered open points); PR #40 no longer closes issue #37, which stays open until the spike. Next: the merge of PR #40 after PR #39; task 12 is ticked with task 13 in the follow-up unit after the merges.
 
 ### Updates
 
