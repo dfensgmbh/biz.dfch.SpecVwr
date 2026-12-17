@@ -4,7 +4,7 @@ created: '2026-12-16T20:03:14.950+01:00'
 id: 1d93c08a-effd-4bda-9277-385b80143147
 status: draft
 type: txt
-updated: '2026-12-17T13:02:29.136+01:00'
+updated: '2026-12-17T15:23:47.603+01:00'
 version: 1.0.0
 ---
 
@@ -95,8 +95,8 @@ Answered by the product owner on 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4
 
 Further points from the review of the product owner, to discuss in the session of 2026-12-21 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0080):
 
-- The address of the log server, or the switch for the logging over the network, must never come from a `.env` file in the repository; otherwise a changed repository sends the logs to a server of an attacker. The spoofing of the log server is not yet a threat.
-- `uvx` can download from PyPI while SpecVwr runs (A3); the supply chain of Python and the install scripts of npm are not yet in T09 and T11.
+- The address of the log server, or the switch for the logging over the network, must never come from a `.env` file in the repository; otherwise a changed repository sends the logs to a server of an attacker. The spoofing of the log server is not yet a threat. Answer of the product owner (2026-12-17): in production, the network is isolated, and firewall rules allow connections only to certain servers; logs cannot reach a server that the firewall does not allow. This lowers the risk; the rule that the address comes only from the configuration of the user stays (CISO, 6.0170).
+- `uvx` can download from PyPI while SpecVwr runs (A3); the supply chain of Python and the install scripts of npm are not yet in T09 and T11. Answer of the product owner (2026-12-17): in production, the network is isolated, so `uvx` cannot download at run time. Consequence for A3: in production, SpecVwr cannot start specmgr through `uvx` with a download; specmgr must be installed in a pinned version beforehand, or A3 is not available (A3 is optional, TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1). The supply chain of Python and npm at install time stays a point for T11.
 - T10 holds only for the same user of the operating system: another local account that reaches the port of the OpenCode server reads the docs with the rights of this user.
 - A renderer that loads remote images or PlantUML URLs breaks REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4; many lint calls in the background (denial of service); the output of `specmgr lint` and error messages must be cleaned before they are shown.
 - Controls: 8.19 fits T09 badly (better 8.28 with 8.7); T13 could add 8.11; T11 could add 8.4, 5.19 and 5.20.
