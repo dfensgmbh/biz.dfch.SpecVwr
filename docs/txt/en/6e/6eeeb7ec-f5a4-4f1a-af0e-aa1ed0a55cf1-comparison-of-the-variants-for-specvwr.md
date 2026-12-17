@@ -117,9 +117,50 @@ Recommendation of the project lead (2026-12-16), as input for the weighted scori
 
 The measurements of the proof of concept (task 13) are in TXT 57546c95-4db4-4221-abaf-336607ce7b5e.
 
+The diagram shows the variants of the three questions with the assessment of the project lead. The text of each box gives the result, so the diagram can be read without the colours.
+
+```plantuml
+@startwbs
+title Variants for SpecVwr: Assessment of the Project Lead (2026-12-16)
+<style>
+wbsDiagram {
+  node {
+    MaximumWidth 260
+  }
+}
+</style>
+* SpecVwr\n(OpenCode 2 plugin)
+** A: How SpecVwr reads the docs
+***[#PaleGreen] A1: parse the Markdown files in SpecVwr\n<b>recommended</b>\nreaches the 20 s: parse 3,285 docs in about 190 ms (Windows)
+***[#Moccasin] A3: mixed, A1 and specmgr lint\n<b>optional, in the background only</b>\none lint call takes 1.3 s (WSL 2) to 5.4 s (Windows)
+***[#LightSalmon] A2: call the specmgr CLI\n<b>not suitable with specmgr 0.40.0</b>\nno JSON output; lint of 3,000 docs takes 296 s\n(first numbers of 2026-12-14; issue #37)
+** B: The docs index
+***[#LightGreen] B1: own data structures in memory\n<b>suitable</b>\nbuild 4 to 10 ms, search 8 to 16 ms
+***[#LightGreen] B2: SQLite in memory (bun:sqlite, FTS5)\n<b>suitable</b>\nbuild 92 to 177 ms, search 2.5 to 6 ms
+***[#White] B1 or B2:\n<b>the weighted scoring decides (2026-12-21)</b>
+** C: The TUI table
+***[#PaleGreen] C1: OpenTUI TextTable\n<b>recommended</b>\nwith own cleaning of each cell
+***[#Moccasin] C2: own table from boxes and texts\n<b>fallback</b>\nmore own code than C1
+***[#LightGray] C3: OpenTUI Select or ui.dialog.select\n<b>not chosen</b>\nno columns, one colour for each line
+***[#LightSalmon] C4: Markdown table\n<b>dropped</b>\nMarkdown injection (REQ 6d2bb968)
+legend right
+  Green: recommended or suitable
+  Yellow: optional or fallback
+  Grey: not chosen
+  Red: not suitable or dropped
+endlegend
+@endwbs
+```
+
+![Variants for SpecVwr: assessment of the project lead](../../../img/6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1-comparison-of-the-variants-for-specvwr.svg)
+
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-17 12:30:00.000Z - Diagram of the assessment
+
+A PlantUML diagram shows the variants A1 to C4 with the assessment of the project lead and the main numbers; no assessment is changed (feat-51-task-12-diagram-of-the-variants, GitHub issue #51).
 
 ### 2026-12-17 11:57:00.000Z - Review of the product owner
 
