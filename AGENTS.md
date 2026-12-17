@@ -130,12 +130,18 @@ feature feat-12-product-owner-answers; changed by the product owner on
   `REUSE.toml`. `just reuse-lint` checks it.
 - Exception for the architecture model: it is a C4 model in the
   Structurizr DSL with all seven viewpoints of Rozanski and Woods (REQ
-  37f868d0-a671-4a02-8316-0a46c52b3007). Its views are exported to SVG
-  with the Structurizr CLI, which runs locally in a container (directly
-  to SVG, or to C4-PlantUML and then with the local PlantUML). Never use
-  a Structurizr cloud service or another public server.
-- Make every other chart and diagram with PlantUML (for example the system
-  context, sequence diagrams, BPMN-like process models and Gantt charts).
+  37f868d0-a671-4a02-8316-0a46c52b3007), in `architecture/workspace.dsl`.
+  Its views are exported to SVG with the Structurizr CLI, which runs
+  locally in a container without network, through PlantUML (format
+  `plantuml/structurizr`, which keeps the styles) and then the local
+  PlantUML: `scripts/export-architecture-view.sh <view-key> <output.svg>`.
+  Store the SVG as a specmgr svg document in `docs/svg/` with the specmgr
+  tool `adopt_svg`. The system context is the C4 view VP01, not a
+  PlantUML diagram. Never use a Structurizr cloud service or another
+  public server. A gate that checks the exported views against the model
+  comes with task 24 (CI pipeline) of the project plan.
+- Make every other chart and diagram with PlantUML (for example sequence
+  diagrams, BPMN-like process models and Gantt charts).
   Do not use other tools or formats (no Mermaid, no hand-made images).
   Images in the repository are SVG only; never commit PNG or other raster
   images. An agent may render a temporary PNG preview to check a diagram,
