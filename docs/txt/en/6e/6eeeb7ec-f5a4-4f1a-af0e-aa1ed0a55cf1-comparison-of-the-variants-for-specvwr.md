@@ -4,7 +4,7 @@ created: '2026-12-14T21:55:11.452+01:00'
 id: 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1
 status: draft
 type: txt
-updated: '2026-12-17T12:57:41.859+01:00'
+updated: '2026-12-17T15:35:29.815+01:00'
 version: 1.0.0
 ---
 
@@ -132,8 +132,8 @@ wbsDiagram {
 * SpecVwr\n(OpenCode 2 plugin)
 ** A: How SpecVwr reads the docs
 ***[#PaleGreen] A1: parse the Markdown files in SpecVwr\n<b>recommended</b>\nreaches the 20 s: parse 3,285 docs in about 190 ms (Windows)
-***[#Moccasin] A3: mixed, A1 and specmgr lint\n<b>optional, in the background only</b>\none lint call takes 1.3 s (WSL 2) to 5.4 s (Windows)
-***[#LightSalmon] A2: call the specmgr CLI\n<b>not suitable with specmgr 0.40.0</b>\nno JSON output; lint of 3,000 docs takes 296 s\n(first numbers of 2026-12-14; issue #37)
+***[#Moccasin] A3: mixed, A1 and specmgr lint\n<b>optional, in the background only</b>\none lint call takes 1.3 s (WSL 2) to 5.4 s (Windows)\nin production: a pinned specmgr installed beforehand\n(no download through uvx)
+***[#LightSalmon] A2: call the specmgr CLI\n<b>not suitable with specmgr 0.40.0</b>\nno JSON output; lint of 3,000 docs takes 296 s\n(first numbers of 2026-12-14; issue #37)\nassessed again after the spike dfch/biz.dfch.SpecMgr#310
 ** B: The docs index
 ***[#LightGreen] B1: own data structures in memory\n<b>suitable</b>\nbuild 4 to 10 ms, search 8 to 16 ms
 ***[#LightGreen] B2: SQLite in memory (bun:sqlite, FTS5)\n<b>suitable</b>\nbuild 92 to 177 ms, search 2.5 to 6 ms
@@ -157,6 +157,10 @@ endlegend
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-17 14:35:00.000Z - Diagram: A2 and A3 after the review
+
+Changed by the product owner in the review of PR #52: the box A2 says that A2 is assessed again after the spike dfch/biz.dfch.SpecMgr#310 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 3.0010); the box A3 says that in production SpecVwr needs a pinned specmgr installed beforehand, because the network is isolated and `uvx` cannot download (product owner, 2026-12-17; TXT 1d93c08a-effd-4bda-9277-385b80143147).
 
 ### 2026-12-17 12:30:00.000Z - Diagram of the assessment
 
