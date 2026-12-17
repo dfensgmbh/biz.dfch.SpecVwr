@@ -4,7 +4,7 @@ created: '2026-12-16T20:03:14.950+01:00'
 id: 1d93c08a-effd-4bda-9277-385b80143147
 status: draft
 type: txt
-updated: '2026-12-16T20:22:57.733+01:00'
+updated: '2026-12-17T13:02:29.136+01:00'
 version: 1.0.0
 ---
 
@@ -63,12 +63,12 @@ Remaining risk: low, medium or high; a proposal for the review of the project le
 | T07 | E2 | I | The docs path points outside the project (for example to the home folder); SpecVwr reads and shows other files. | 6.0080 | SpecVwr reads only docs of the supported types in the specmgr layout (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3) and shows an error when the setup is not usable (REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd); it reads only what the user can read anyway (6.0070) | 8.3 | low |
 | T08 | E1, E2 | T | SpecVwr changes or deletes a doc by mistake. | STRIDE; REQ c2f70569-d631-49ed-8d81-060b5e4334f4 | Open files read-only; no write code for the docs folder; code review | 8.28 | low |
 | T09 | E5 | E, T | The specmgr call runs a different program (a `specmgr` or `uvx` found first in the search path or, on Windows, in the current folder), or a file name with special characters changes the command. | 6.0080 (call of the specmgr CLI) | Start the process without a shell and with the arguments as a list; find the program by a full path; a pinned specmgr version; A3 stays optional | 8.28, 8.19 | medium |
-| T10 | E4 | I | Another local process calls the RPC `specvwr` of the OpenCode server and reads the docs. | STRIDE; TXT 57546c95-4db4-4221-abaf-336607ce7b5e (a private server needs `OPENCODE_PASSWORD`) | The RPC only reads and gives no more than the user can read (6.0070); it depends on the access protection of the OpenCode server | 8.5, 8.20 | low (open point Q3) |
-| T11 | E7 | T, E | A changed or harmful version of the SpecVwr package or of a dependency is installed. | 6.0080; 6.0100 | Pinned versions of all dependencies; CI gates (REQ 0eeae506-a7e9-4f41-8bf7-141aaa21c024); dependency scan; protected publishing rights on npm (task 43); security policy and fixes for the current and the previous version (REQ 73056625-a01a-4e1d-ba9e-a2287bfd9480, REQ a5b71ec1-7e00-44fb-9eda-b43ddbd2c2c5) | 5.21, 8.8, 8.25, 8.32 | medium |
+| T10 | E4 | I | Another local process calls the RPC `specvwr` of the OpenCode server and reads the docs. | STRIDE; TXT 57546c95-4db4-4221-abaf-336607ce7b5e (a private server needs `OPENCODE_PASSWORD`) | The RPC only reads and gives no more than the user can read (6.0070); it depends on the access protection of the OpenCode server; SpecVwr shows a warning at the start when the server listens on an address that is not local or has no password, and the user guide describes the access protection (product owner, 2026-12-17) | 8.5, 8.20 | low (open point Q3) |
+| T11 | E7 | T, E | A changed or harmful version of the SpecVwr package or of a dependency is installed. | 6.0080; 6.0100 | Pinned versions of all dependencies; CI gates (REQ 0eeae506-a7e9-4f41-8bf7-141aaa21c024); dependency scan; protected publishing rights on npm (task 43): an npm scope of the organisation, at least two owners, two-factor authentication, publishing only from CI with trusted publishing and provenance (product owner, 2026-12-17); security policy and fixes for the current and the previous version (REQ 73056625-a01a-4e1d-ba9e-a2287bfd9480, REQ a5b71ec1-7e00-44fb-9eda-b43ddbd2c2c5) | 5.21, 8.8, 8.25, 8.32 | medium |
 | T12 | E6 | I | Doc content goes to the clipboard, also through the terminal over SSH. | 6.0080; 6.0090 | SpecVwr copies only the UUID (REQ 0e5b76b5-a109-4b53-8339-e25586372c77), which is not sensitive (6.0090); OSC 52 from doc content is removed (T01) | 5.14 | low |
 | T13 | E8 | I | The logs contain doc titles or content; a log file in the current folder is committed to a repository. | 6.0060 | `.gitignore` entry for the log files (REQ 343d6750-6cfe-4491-bab9-51ffb6fa033d); log ids, counts and errors, not doc content (new, see Proposed Changes) | 8.15, 8.12 | low |
 | T14 | E8, E3 | T | Doc content with line breaks or escape sequences gets into a log line and makes false log entries, or runs in the terminal when the log is shown. | STRIDE | Clean values before they are logged, like T01 | 8.15, 8.28 | low |
-| T15 | E9 | I | The logs are read on the way to the log server or by the operator of the log server. | 6.0060; REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b | Off by default; only when the user switches it on; an encrypted connection (new, see Proposed Changes); no doc content in the logs (T13) | 8.15, 8.24, 5.14 | low |
+| T15 | E9 | I | The logs are read on the way to the log server or by the operator of the log server. | 6.0060; REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b | Off by default; only when the user switches it on; TLS 1.2 or higher with a check of the certificate; the address only in the configuration of the user, never in the repository; optional authentication headers (CISO, 2026-12-17; see Proposed Changes); no doc content in the logs (T13) | 8.15, 8.24, 5.14 | low |
 | T16 | all | R | Repudiation: SpecVwr only reads and has no actions that a user could deny later. | STRIDE | None needed; the logs are for diagnosis, not for evidence | 8.15 | none |
 
 ## Proposed Changes of the REQ Artifacts
@@ -85,15 +85,29 @@ Candidates for RSK artifacts (remaining risk medium): T09 and T11.
 
 ## Open Questions for the Product Owner
 
-1. Which protection level does SpecVwr have? The CISO's answers (user rights, no own data) point to a low level; the CISO decides.
-2. Must SpecVwr use the OpenCode server only with access protection, or is this the task of the user (T10)?
-3. Does the OpenCode server accept calls from other local processes without a password by default (T10)? To check in the documentation of OpenCode.
-4. Who has the rights to publish the package on npm, and is two-factor authentication required (T11, task 43)?
-5. Is an encrypted connection to the log server enough, or does the CISO require more (T15)?
+Answered by the product owner on 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0030 to 6.0070), before the session of 2026-12-21:
+
+1. Which protection level does SpecVwr have? The CISO's answers (user rights, no own data) point to a low level; the CISO decides. Answer: "normal" (Grundschutz), confirmed by the CISO in a meeting with the product owner on 2026-12-17 (QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0160).
+2. Must SpecVwr use the OpenCode server only with access protection, or is this the task of the user (T10)? Answer: the task of the user, described in the user guide; SpecVwr shows a warning at the start when the OpenCode server listens on an address that is not local or has no password. No own authentication in the first version.
+3. Does the OpenCode server accept calls from other local processes without a password by default (T10)? Not a decision of the product owner: the team checks it in the source and the documentation of OpenCode 2.5.1 before the session of 2026-12-21. Known: a private server (`opencode2 serve`) needs `OPENCODE_PASSWORD` (TXT 57546c95-4db4-4221-abaf-336607ce7b5e, Findings).
+4. Who has the rights to publish the package on npm, and is two-factor authentication required (T11, task 43)? Answer: an npm scope of the organisation with at least two owners, two-factor authentication required, and publishing only from CI with trusted publishing (OIDC) and provenance; no publish token on a workstation.
+5. Is an encrypted connection to the log server enough, or does the CISO require more (T15)? Answer of the CISO (2026-12-17, QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0170): TLS 1.2 or higher with a check of the certificate of the server; the address of the log server is set only in the configuration of the user, never in the repository; optional authentication headers; no content of docs in the logs.
+
+Further points from the review of the product owner, to discuss in the session of 2026-12-21 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0080):
+
+- The address of the log server, or the switch for the logging over the network, must never come from a `.env` file in the repository; otherwise a changed repository sends the logs to a server of an attacker. The spoofing of the log server is not yet a threat.
+- `uvx` can download from PyPI while SpecVwr runs (A3); the supply chain of Python and the install scripts of npm are not yet in T09 and T11.
+- T10 holds only for the same user of the operating system: another local account that reaches the port of the OpenCode server reads the docs with the rights of this user.
+- A renderer that loads remote images or PlantUML URLs breaks REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4; many lint calls in the background (denial of service); the output of `specmgr lint` and error messages must be cleaned before they are shown.
+- Controls: 8.19 fits T09 badly (better 8.28 with 8.7); T13 could add 8.11; T11 could add 8.4, 5.19 and 5.20.
 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-17 12:02:00.000Z - Answers of the product owner and the CISO
+
+The product owner reviewed the draft (PR #46; QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0030 to 6.0080) and recorded the answers himself: protection level "normal" and the connection to the log server, both confirmed by the CISO on 2026-12-17 (QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0160 and 6.0170); a warning for an unprotected OpenCode server (T10); the publishing rights on npm (T11). Question 3 is checked by the team. The further points of the review are listed for the session of 2026-12-21.
 
 ### 2026-12-16 19:22:48.000Z - Reviewed by the project lead
 

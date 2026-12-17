@@ -4,7 +4,7 @@ created: '2026-12-16T19:12:42.874+01:00'
 id: feat-45-task-17-threat-model
 status: planning
 type: feat
-updated: '2026-12-16T20:22:58.002+01:00'
+updated: '2026-12-17T13:02:34.561+01:00'
 version: 1.0.0
 ---
 
@@ -79,7 +79,7 @@ The work is done in the main folder on the branch of this feature, without a wor
 
 ### Current Status
 
-**As of 2026-12-16**: Phase 100 done (method: STRIDE with ISO/IEC 27001:2022 Annex A); Phases 100 and 200 done (TXT 1d93c08a-effd-4bda-9277-385b80143147, reviewed by Irene); the session with the product owner on Mon 21.12. (Phase 400) comes before Phase 300, so that the RSKs and REQs include his feedback.
+**As of 2026-12-16**: Phase 100 done (method: STRIDE with ISO/IEC 27001:2022 Annex A); Phases 100 and 200 done (TXT 1d93c08a-effd-4bda-9277-385b80143147, reviewed by Irene); the session with the product owner on Mon 21.12. (Phase 400) comes before Phase 300, so that the RSKs and REQs include his feedback. On 2026-12-17 the product owner answered the open questions 1, 2, 4 and 5 (1 and 5 confirmed by the CISO, recorded in QA f1070db2 as 6.0160 and 6.0170) and listed further points for the session (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0030 to 6.0080). Open before the session: question 3, checked by the team in the source of OpenCode 2.5.1.
 
 ### Updates
 
