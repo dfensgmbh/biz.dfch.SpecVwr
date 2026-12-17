@@ -46,7 +46,7 @@ be normal project work, not extra scope. -->
 - [ ] Task 20 (P1; HK h1.4 to h1.6, h2.1 to h2.4): Define the platform, the integration and deployment practices and the artifact management (version 1 from the public npm registry only, QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0100), and review them in the team with the product owner (team member)
 - [ ] Task 21 (P1; HK a4.1 to a4.5, g1.6): Make the work breakdown with estimates, types, dependencies, milestones and iteration goals, and define how the priority of the requirements sets the order of the work (QA 0.0063); estimate the work packages in a team with the product owner (team member, g1.6); the estimate includes the work from the CISO meeting of 2026-12-08 (logging with OpenTelemetry to a file and over the network, protection against Markdown injection, SECURITY.md and CONTRIBUTING.md, fixes for two versions), so that the checkpoint (task 42) decides with the full effort
 - [ ] Task 22 (P1; HK a5.1 to a5.4): Present the variants and the concept to the maintainer and the client
-- [ ] Task 23 (P1; HK b1.1 to b1.6, g5.1): Set up the development workstation (including an ergonomic desk and chair) and a Linux test machine, and record the setup
+- [x] Task 23 (P1; HK b1.1 to b1.6, g5.1): Set up the development workstation (including an ergonomic desk and chair) and a Linux test machine, and record the setup (WSL 2 as the Linux test machine; TXT bbf7604b-956e-4164-b4ab-d2d3d3931d77, done 2026-12-15)
 - [ ] Task 42 (P1; HK a4, a6): Checkpoint at the end of P1, after the proof of concept and the work breakdown (task 21): review the effort estimate against the quality targets with the product owner (99 % line coverage, seven viewpoints, all gates from iteration 1); the product owner decides before P2 whether a target changes (RSK 77136291-c264-4a44-9e09-e00e7d3a711f)
 - [ ] Task 24 (P2; HK h3.1, h3.2, g5.5): Set up the CI pipeline with just recipes and the selected gates (QA 7.0010: all gates of biz.dfch.SpecMgrDemo except Java, plus the diagram check, 99 % line coverage); the gates are active from the start of P2, so prepare them at the end of P1
 - [ ] Task 25 (P2; HK g6.1 to g6.4): Write the test concept: test environment, test types, test cases from the UC artifacts with expected results
@@ -72,6 +72,10 @@ be normal project work, not extra scope. -->
 ### 2026-12-16 11:00:00.000Z - Task 8 done
 
 On 2026-12-15, the project lead showed the client the as-is process (TXT 20ef9e72-3a6c-4779-83c7-86a83c0f15c3; the client agreed with the assumptions A1 to A5) and the to-be process with SpecVwr (TXT b2f03546-0ead-40e9-8dea-b175e5791c7c), and showed the as-is process again to point out the differences. The client was satisfied and had no further remarks (feature feat-26-task-8-as-is-and-to-be-process, GitHub issue #26). The to-be process was planned for 2026-12-28 and is done earlier.
+
+### 2026-12-15 21:15:00.000Z - Task 23 done
+
+The setup of the development workstation and of the Linux test machine (WSL 2) is recorded in TXT bbf7604b-956e-4164-b4ab-d2d3d3931d77 (feature feat-28-workstation-and-linux-test-machine, GitHub issue #28): hardware, tools on Windows and in WSL 2, the ergonomic workplace (two external monitors, keyboard, mouse, a desk to stand at work, an adjustable office chair, adapted screen contrast). For task 13: OpenCode is installed in WSL 2 (1.19.4), not on Windows.
 
 ### 2026-12-14 21:30:00.000Z - Rest of P0 planned again; nothing moves to P2
 
