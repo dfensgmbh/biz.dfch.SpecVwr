@@ -4,7 +4,7 @@ created: '2026-12-16T17:20:28.086+01:00'
 id: feat-41-task-5-system-context
 status: planning
 type: feat
-updated: '2026-12-16T18:10:27.043+01:00'
+updated: '2026-12-17T13:05:25.957+01:00'
 version: 1.0.0
 ---
 
@@ -20,8 +20,8 @@ Task 5 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3, P0, HK a1.
 
 - REQ-001: The diagram and the interfaces of TXT 096aa39b show the facts of the proof of concept: the server part and the TUI part of the plugin talk through RPC, per location; how the server part reads the docs folder; the optional call of the specmgr CLI.
 - REQ-002: What is not decided yet (DEC d2b567df-ca4d-499b-b1c5-b9420659df25 is a draft; the weighted scoring of task 14 decides B) is shown as a recommendation or an open point, not as a decision.
-- REQ-003: The rendered SVG in `docs/img/` matches the PlantUML block.
-- REQ-004: The system context is also a C4 system context view in the Structurizr DSL (Context viewpoint VP01, REQ 37f868d0-a671-4a02-8316-0a46c52b3007), exported locally without network and stored as a specmgr svg document; the PlantUML diagram stays (decided by Irene, 2026-12-16).
+- REQ-003: The rendered SVG in `docs/img/` matches the PlantUML block. Obsolete since 2026-12-17: the PlantUML diagram is removed (see REQ-004).
+- REQ-004: The system context is also a C4 system context view in the Structurizr DSL (Context viewpoint VP01, REQ 37f868d0-a671-4a02-8316-0a46c52b3007), exported locally without network and stored as a specmgr svg document; the PlantUML diagram stays (decided by Irene, 2026-12-16). Changed by the product owner on 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 7.0040 and 7.0050): the C4 view is the only context diagram; the model is at `architecture/workspace.dsl`, the export script is `scripts/export-architecture-view.sh`.
 
 ### Acceptance Criteria
 
@@ -35,7 +35,7 @@ Task 5 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3, P0, HK a1.
 #### Included
 
 - TXT 096aa39b: diagram, interfaces, system boundary, open points, update entry; the rendered SVG.
-- The Structurizr workspace `workspace.dsl` and the export script `bin/100.100-01-export-system-context.sh` in this feature folder; the exported SVG fb7905c6-9204-41bc-beaa-17cf869b8ff1 in `docs/svg/`; its annotation in `REUSE.toml`.
+- The Structurizr workspace and the export script, since 2026-12-17 at `architecture/workspace.dsl` and `scripts/export-architecture-view.sh` (before in this feature folder); the exported SVG fb7905c6-9204-41bc-beaa-17cf869b8ff1 in `docs/svg/`; its annotation in `REUSE.toml`.
 
 #### Explicitly Out Of Scope
 
@@ -84,11 +84,15 @@ C4 view (VP01), following the Structurizr mapping of the "Architecture Model" of
 
 ### Current Status
 
-**As of 2026-12-16**: Phases 100 and 200 done; Irene reviewed the result (OK). The pull request waits for the review of the product owner; merge it after PR #39 and feat-33 (Depends On). The review with the maintainer follows (task 21).
+**As of 2026-12-17**: Phases 100 and 200 done; Irene reviewed the result (OK). The product owner reviewed PR #42 and changed it himself (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 7.0030 to 7.0050): C4 view only; the model and the export script at permanent paths. Merge it after PR #39 and feat-33 (Depends On). The review with the maintainer follows (task 21).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-17 12:05:00.000Z - Review of the product owner
+
+Changed by the product owner (QA 1e1a7781, 0.0130): the PlantUML diagram of TXT 096aa39b and its SVG are removed, the C4 view is the only context diagram (7.0050); `workspace.dsl` moved to `architecture/workspace.dsl` and the export script to `scripts/export-architecture-view.sh`, which takes the view key as an argument (7.0040); the export with `plantuml/structurizr` is accepted, AGENTS.md follows in GitHub issue #50 (7.0030). The export from the new path was tested; a `--check` gate for the model comes with task 24.
 
 #### 2026-12-16 17:10:18.000Z - Pull request
 

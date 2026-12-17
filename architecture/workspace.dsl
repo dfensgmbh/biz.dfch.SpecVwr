@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+// SPDX-FileCopyrightText: 2026 Ronald Rink, https://d-fens.ch
 
 // Architecture model of SpecVwr (C4, Structurizr DSL; REQ
 // 37f868d0-a671-4a02-8316-0a46c52b3007). This version has the Context
@@ -7,7 +8,8 @@
 // 096aa39b-899c-4bbc-905a-3f3ed160b56d after the proof of concept (TXT
 // 57546c95-4db4-4221-abaf-336607ce7b5e). The other viewpoints follow with
 // task 19 of the project plan. Export only locally (never a Structurizr
-// cloud service or another public server); see README.md of this feature.
+// cloud service or another public server) with
+// scripts/export-architecture-view.sh.
 
 workspace "SpecVwr" "Architecture model of SpecVwr, a viewer for SpecMgr docs in OpenCode 2." {
 

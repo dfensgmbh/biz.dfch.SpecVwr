@@ -4,76 +4,23 @@ created: '2026-11-30T20:11:13.954+01:00'
 id: 096aa39b-899c-4bbc-905a-3f3ed160b56d
 status: draft
 type: txt
-updated: '2026-12-16T17:52:00.000+01:00'
+updated: '2026-12-17T13:04:57.961+01:00'
 version: 1.0.0
 ---
 
 # System Context of SpecVwr
 
-<!-- Context and boundary of the first version of SpecVwr (competency a1.3; task 5 of the project plan TSK f7468942-1f7e-4f56-ae74-a143c498b8e3). P0 version, made from the interview answers and the maintainer meeting of 2026-12-06; updated after the proof of concept (feature feat-41-task-5-system-context, GitHub issue #41) and then reviewed with the maintainer (task 21 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9). The PlantUML diagram is rendered locally (never on a public PlantUML server) to docs/img/ with scripts/render-diagrams.sh. -->
+<!-- Context and boundary of the first version of SpecVwr (competency a1.3; task 5 of the project plan TSK f7468942-1f7e-4f56-ae74-a143c498b8e3). P0 version, made from the interview answers and the maintainer meeting of 2026-12-06; updated after the proof of concept (feature feat-41-task-5-system-context, GitHub issue #41) and then reviewed with the maintainer (task 21 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9). The diagram is the C4 system context view of the architecture model (architecture/workspace.dsl), exported locally (never on a public server) with scripts/export-architecture-view.sh. -->
 
 This document shows the system context of the first version of SpecVwr: the users, the neighbour systems, the interfaces between them, and what is inside and outside the system boundary. It is made from the interviews (QA 850d1d09-40af-480b-b716-33295a157159), the maintainer meeting of 2026-12-06, the decisions in docs/dec/, and the results of the proof of concept (TXT 57546c95-4db4-4221-abaf-336607ce7b5e) and of the assessment of the variants (TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1). How SpecVwr reads the docs is recommended, not decided: DEC d2b567df-ca4d-499b-b1c5-b9420659df25 is still a draft. This version is reviewed with the maintainer.
 
 ## Context Diagram
 
-```plantuml
-@startuml
-title System Context of SpecVwr (first version, after the proof of concept)
-left to right direction
+The system context is the C4 system context view in the Structurizr DSL, the first view of the architecture model (REQ 37f868d0-a671-4a02-8316-0a46c52b3007, Context viewpoint VP01 of Rozanski and Woods). The workspace is `architecture/workspace.dsl`; the view is exported locally with `scripts/export-architecture-view.sh VP01-SystemContext <output.svg>` (Structurizr CLI and PlantUML in containers without network) and stored as SVG fb7905c6-9204-41bc-beaa-17cf869b8ff1 with the specmgr tool `adopt_svg`. A C4 system context view shows SpecVwr as one software system; its TUI part and server part are containers in the model and appear in the container view of the Functional viewpoint (VP02, task 19 of the project plan); until then, the section Interfaces names them. Dashed lines are optional relationships.
 
-actor "Business analyst" as BA
-actor "Architect" as AR
-actor "Tester" as TE
-actor "specmgr maintainer" as MA
+The relationships to `.env`, the log files and the log server start at SpecVwr, not at one of its parts: the proof of concept did not show which part does this (see Open Points).
 
-rectangle "Local computer (Linux or Windows)" {
-  rectangle "OpenCode 2 (TUI; tested with 2.5.1)" as OC
-  rectangle "SpecVwr (OpenCode 2 plugin)" as SV {
-    component "TUI part" as TUI
-    component "Server part" as SRV
-  }
-  folder "SpecMgr docs folder (Markdown and SVG docs)" as DOCS
-  file ".env (SPECMGR_DOCS_DIR)" as ENV
-  component "specmgr CLI (Python)" as CLI
-  component "SpecMgr MCP server" as SM
-  component "Clipboard" as CB
-  file "Log files (folder from an environment variable, else the current folder)" as LOG
-}
-
-cloud "AI model provider" as AI
-cloud "npm registry (public package)" as REG
-cloud "Log server (OTel, optional)" as LS
-
-BA --> TUI : uses with the keyboard
-AR --> TUI : uses with the keyboard
-TE --> TUI : uses with the keyboard
-OC --> TUI : hosts (TUI API)
-OC --> SRV : hosts (plugin API), loads it lazily
-OC ..> SRV : event filesystem.changed (candidate)
-TUI --> SRV : RPC specvwr, per location
-SRV --> DOCS : reads the docs (read-only), A1 (recommended)
-SRV ..> CLI : specmgr lint for one doc, in the background, optional (A3)
-CLI --> DOCS : reads and validates the docs
-SV --> ENV : reads SPECMGR_DOCS_DIR
-SM --> DOCS : creates and changes docs (only system)
-TUI --> CB : copies the UUID of a doc
-SV --> LOG : writes logs (OTel), if switched on
-SV ..> LS : sends logs (OTel), if switched on
-OC --> AI : chat content (no doc content from SpecVwr)
-REG --> OC : installs SpecVwr
-MA ..> DOCS : defines the doc format
-@enduml
-```
-
-Rendered image (generated from the block above with `scripts/render-diagrams.sh`; do not edit it by hand, render it again after each change of the block):
-
-![System context of SpecVwr](../../../img/096aa39b-899c-4bbc-905a-3f3ed160b56d-system-context-of-specvwr.svg)
-
-The arrows to `.env`, the log files and the log server start at SpecVwr, not at one of its parts: the proof of concept did not show which part does this (see Open Points).
-
-### C4 System Context View (Context Viewpoint VP01)
-
-The same context as a C4 system context view in the Structurizr DSL, the first view of the architecture model (REQ 37f868d0-a671-4a02-8316-0a46c52b3007, Context viewpoint VP01 of Rozanski and Woods). The workspace is `.specmgr/feat/feat-41-task-5-system-context/workspace.dsl`; it is exported locally with `.specmgr/feat/feat-41-task-5-system-context/bin/100.100-01-export-system-context.sh` (Structurizr CLI and PlantUML in containers without network) and stored as SVG fb7905c6-9204-41bc-beaa-17cf869b8ff1 with the specmgr tool `adopt_svg`. A C4 system context view shows SpecVwr as one software system; its TUI part and server part are containers in the model and appear in the container view of the Functional viewpoint (VP02, task 19 of the project plan). Dashed lines are optional relationships. Both diagrams show the same context; a change goes into both.
+Until 2026-12-17 this TXT also had the same context as a PlantUML diagram. The product owner decided to keep only the C4 view, so that one context is not kept in two diagrams (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 7.0050).
 
 ![C4 system context view of SpecVwr](../../../svg/en/fb/fb7905c6-9204-41bc-beaa-17cf869b8ff1-system-context-of-specvwr-c4-context-viewpoint-vp01.svg)
 
@@ -124,6 +71,10 @@ Outside the boundary (other systems are responsible):
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-17 12:04:00.000Z - C4 view only, model at a permanent path
+
+Changed by the product owner after the review of PR #42 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 7.0030 to 7.0050): the PlantUML diagram and its SVG are removed; the C4 system context view is the only context diagram. The architecture model moved from the feature folder to `architecture/workspace.dsl`, and the export script to `scripts/export-architecture-view.sh` (with the view key as an argument). The export through `plantuml/structurizr` is accepted by the code owner; AGENTS.md is changed in GitHub issue #50.
 
 ### 2026-12-16 16:52:00.000Z - C4 system context view (VP01)
 
