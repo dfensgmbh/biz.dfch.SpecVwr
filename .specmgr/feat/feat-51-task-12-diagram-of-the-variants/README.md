@@ -4,7 +4,7 @@ created: '2026-12-17T13:53:54.795+01:00'
 id: feat-51-task-12-diagram-of-the-variants
 status: planning
 type: feat
-updated: '2026-12-17T13:53:54.795+01:00'
+updated: '2026-12-17T13:57:30.259+01:00'
 version: 1.0.0
 ---
 
@@ -55,13 +55,13 @@ A WBS diagram (`@startwbs`) with one branch for each question (A, B, C). Colours
 #### Phase 100: Diagram
 
 - [x] Task 100.100: Write the diagram in TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1 and render it with `scripts/render-diagrams.sh`. Done on 2026-12-17 (requested by Irene as evidence of task 12).
-- [ ] Task 100.110: Open the pull request with the product owner as reviewer.
+- [x] Task 100.110: Open the pull request with the product owner as reviewer. Done on 2026-12-17: PR #52 (48a1afc).
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-17**: The diagram is written and rendered; the pull request is open.
+**As of 2026-12-17**: The diagram is written and rendered; PR #52 waits for the review of the product owner.
 
 ### Updates
 
@@ -74,4 +74,6 @@ Created for GitHub issue #51, requested by Irene on 2026-12-17. The diagram of 3
 ### Related PRs / Commits
 
 - GitHub issue #51
+- PR #52
+- 48a1afc docs(feat-51): add a diagram of the assessment of the variants
 - PR #40 (feat-37)
