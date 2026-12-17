@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-16T13:13:10.000+01:00'
+updated: '2026-12-17T13:03:13.588+01:00'
 version: 1.0.0
 ---
 
@@ -213,7 +213,8 @@ The maintainer confirmed these quality goals on 2026-12-06 (QA 0.0110).
 
 | Role | Person | Responsibilities |
 |---|---|---|
-| Client (key user; Auftraggeberin in the sense of HERMES 2022) | an employee of a customer of d-fens who will use SpecVwr; her job is business analyst | gives requirements, reviews prototypes and requirements, takes part in the acceptance, is informed at each milestone |
+| Auftraggeber in the sense of HERMES 2022 (two co-leads) | the client and a second person of the customer of d-fens, together | decide at the milestones; give their decisions to the product owner, who brings them into the project |
+| Client (key user; co-lead of the Auftraggeber) | an employee of a customer of d-fens who will use SpecVwr; her job is business analyst | gives requirements, reviews prototypes and requirements, takes part in the acceptance, is informed at each milestone |
 | Product owner | specmgr maintainer (architect) | sets the goals and priorities, decides on the scope within the available time, accepts the release |
 | Project lead, business analyst and requirements engineer, developer | Irene Hofstetter | plans and leads the project; elicits, analyses, documents and validates the requirements; designs, builds, tests and delivers SpecVwr; reports the progress |
 | Users | business analysts, architects, testers at the customer of d-fens | give feedback, use SpecVwr after the delivery |
@@ -224,7 +225,7 @@ The maintainer confirmed these quality goals on 2026-12-06 (QA 0.0110).
 | Maintainers after the project | d-fens employees | maintain SpecVwr after the handover (QA 7.0010) |
 | Superior of the project lead | line manager of the project lead (d-fens); not a project role | approves the working time of the project lead, decides on changes to the effort or the deadline, is informed at each milestone |
 
-The client is the person who will use SpecVwr (key user). She is the Auftraggeberin of the project in the sense of HERMES 2022: by HERMES, the Auftraggeber comes from the permanent organisation, which is the side of the customer (decided by Irene Hofstetter on 2026-12-09). She is informed at each milestone (decided by Irene Hofstetter on 2026-12-16). Other duties of the Auftraggeber are with other roles: the superior of the project lead approves the working time and decides on changes to the effort or the deadline; the product owner sets the goals and the scope and accepts the release. She and the other users work for a customer of d-fens, not for d-fens. Her job at the customer is business analyst, but she is not the business analyst of this project: the project lead does the business analysis and the requirements engineering for SpecVwr. The product owner is not the client. The superior of the project lead is not a project role: as line manager, the superior approves the working time of the project lead and decides on changes to the effort or the deadline (decided by Irene Hofstetter on 2026-12-09).
+The client is the person who will use SpecVwr (key user). The role of the Auftraggeber in the sense of HERMES 2022 is held by two co-leads together: the client and a second person of the customer of d-fens (decided by the product owner on 2026-12-17, QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0050). By HERMES, the Auftraggeber comes from the permanent organisation, which is the side of the customer (Irene Hofstetter, 2026-12-09). The second co-lead has no direct access to the systems of the project: the product owner is in contact with both co-leads, brings their decisions into the project and records them. The client is informed at each milestone (decided by Irene Hofstetter on 2026-12-16). Within the project, the product owner sets the goals and the scope and accepts the release; the superior of the project lead approves the working time of the project lead and decides on changes to the effort or the deadline. She and the other users work for a customer of d-fens, not for d-fens. Her job at the customer is business analyst, but she is not the business analyst of this project: the project lead does the business analysis and the requirements engineering for SpecVwr. The product owner is not the client. The superior of the project lead is not a project role: as line manager, the superior approves the working time of the project lead and decides on changes to the effort or the deadline (decided by Irene Hofstetter on 2026-12-09).
 
 The maintainer confirmed the role of product owner on 2026-12-06 (QA 0.0070). There is no backup reviewer (QA 0.0090): each pull request waits for the maintainer. The product owner accepts this risk (RSK 4d714447-4ab2-484f-9d81-995a01ad2046, strategy accept).
 
@@ -234,7 +235,7 @@ Org chart: the roles, their tasks and what goes between them (decided by Irene H
 
 ```plantuml
 @startuml
-title Roles in the SpecVwr Project (2026-12-16)
+title Roles in the SpecVwr Project (2026-12-17)
 top to bottom direction
 skinparam defaultTextAlignment left
 skinparam rectangle {
@@ -254,7 +255,10 @@ rectangle "d-fens" {
 }
 
 rectangle "Customer of d-fens" {
-  rectangle "**Client (key user, Auftraggeberin)**\nemployee of the customer who will use SpecVwr\njob: business analyst (not the business analyst of this project)\n- gives requirements\n- reviews prototypes and requirements\n- takes part in the acceptance\n- is informed at each milestone" as CL
+  rectangle "**Auftraggeber (HERMES 2022), two co-leads**" as AG {
+    rectangle "**Client (key user, co-lead)**\nemployee of the customer who will use SpecVwr\njob: business analyst (not the business analyst of this project)\n- gives requirements\n- reviews prototypes and requirements\n- takes part in the acceptance\n- is informed at each milestone" as CL
+    rectangle "**Second co-lead**\nperson of the customer\n- decides at the milestones, with the client\n- no direct access to the project systems" as CO
+  }
   rectangle "**Users**\nbusiness analysts, architects, testers\n- give feedback\n- use SpecVwr after the delivery" as US
 }
 
@@ -264,6 +268,8 @@ PO --> PL : goals, priorities, scope;\nreviews and approves pull requests
 PL --> PO : weekly report, pull requests,\ndecisions for review
 PL --> CL : walkthrough, prototypes,\nprogress (each milestone),\nacceptance test
 CL --> PL : requirements, feedback
+AG --> PO : decisions of the Auftraggeber
+PO --> AG : progress, decisions needed
 CISO --> PL : security requirements,\nreview of the security concept
 PL --> US : release notes, user guide
 PL --> MA : handover
@@ -284,7 +290,8 @@ HERMES 2022 as the frame (phases P0 to P4 with milestones, see Time) with three 
 |---|---|---|---|
 | Superior of the project lead | progress, used effort, risks for the deadline | short meeting or mail | at each milestone (see Time) |
 | Product owner (maintainer) | progress, open questions, decisions for review | weekly report as a SpecMgr TXT document, with a GitHub issue that links to the TXT and is assigned to the product owner; pull requests; DEC artifacts | every week (QA 0.0100) |
-| Client (key user, Auftraggeberin) | requirements and prototypes for review, progress, acceptance test | meeting or mail | requirements walkthrough in P0, at each milestone (see Time), end of each iteration, acceptance |
+| Client (key user, co-lead of the Auftraggeber) | requirements and prototypes for review, progress, acceptance test | meeting or mail | requirements walkthrough in P0, at each milestone (see Time), end of each iteration, acceptance |
+| Auftraggeber (both co-leads) | progress, decisions at the milestones | through the product owner, who records the decisions | at each milestone (see Time) and when a decision is needed |
 | Security advisor (CISO) | security requirements, security concept | meeting or mail | interview in P0, review of the security concept, security review before the release |
 | Users (business analysts, architects, testers) | release notes, user documentation | mail | at the release |
 
@@ -293,6 +300,10 @@ Escalation: when the deadline is at risk, the project lead informs the product o
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-17 12:03:00.000Z - Auftraggeber: two co-leads
+
+The role of the Auftraggeber in the sense of HERMES 2022 is held by two co-leads together: the client (key user) and a second person of the customer of d-fens; the product owner is in contact with both and brings their decisions into the project (decided by the product owner on 2026-12-17 in the review of PR #35, QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0050). Changed by the product owner: the Roles table, the text below it, the org chart (with the date 2026-12-17 in its title) and the Communication table.
 
 ### 2026-12-16 12:05:00.000Z - Client as Auftraggeberin
 

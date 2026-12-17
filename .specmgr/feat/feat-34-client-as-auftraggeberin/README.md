@@ -4,7 +4,7 @@ created: '2026-12-16T13:06:45.055+01:00'
 id: feat-34-client-as-auftraggeberin
 status: planning
 type: feat
-updated: '2026-12-16T13:14:51.392+01:00'
+updated: '2026-12-17T13:03:49.609+01:00'
 version: 1.0.0
 ---
 
@@ -64,11 +64,15 @@ PR #25 (feat-24) also changes the charter (the Gantt chart in the section Time a
 
 ### Current Status
 
-**As of 2026-12-16**: The charter is changed and checked by Irene; PR #35 is open. Next: the review by the product owner.
+**As of 2026-12-17**: The charter is changed and checked by Irene; PR #35 is reviewed by the product owner, who changed the role model himself: the Auftraggeber in the sense of HERMES 2022 is two co-leads, the client and a second person of the customer (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0050). Next: the merge of PR #35 after PR #25.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-17 12:03:00.000Z - Review of the product owner
+
+The product owner found that the client, named alone as the Auftraggeberin, had none of the duties of the role. Decided by the product owner (QA 1e1a7781, 0.0050): the client and a second person of the customer are co-leads and hold the role of the Auftraggeber together; the product owner is in contact with both and brings their decisions into the project. Changed in the charter (Roles table, text, org chart, Communication table) by the product owner (QA 0.0130).
 
 #### 2026-12-16 12:05:00.000Z - Created
 
