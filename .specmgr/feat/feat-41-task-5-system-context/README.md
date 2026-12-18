@@ -4,7 +4,7 @@ created: '2026-12-16T17:20:28.086+01:00'
 id: feat-41-task-5-system-context
 status: planning
 type: feat
-updated: '2026-12-17T13:05:25.957+01:00'
+updated: '2026-12-18T20:31:05.380+01:00'
 version: 1.0.0
 ---
 
@@ -80,15 +80,23 @@ C4 view (VP01), following the Structurizr mapping of the "Architecture Model" of
 
 - [x] Task 200.100: Run the gates, commit, push and open the pull request (closes #41). Done on 2026-12-16: the gates pass; pushed; pull request opened with the product owner as reviewer.
 
+#### Phase 300: Review with the maintainer
+
+- [x] Task 300.100: Review the system context with the product owner and record the result in TXT 096aa39b. Done on 2026-12-18: meeting of 2026-12-18, answers in QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6 (feat-57); interfaces I2, I4, I8 and I9 and the open points updated; the C4 view does not change.
+
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-17**: Phases 100 and 200 done; Irene reviewed the result (OK). The product owner reviewed PR #42 and changed it himself (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 7.0030 to 7.0050): C4 view only; the model and the export script at permanent paths. Merge it after PR #39 and feat-33 (Depends On). The review with the maintainer follows (task 21).
+**As of 2026-12-18**: Phases 100 to 300 done. The review with the maintainer was held on 2026-12-18 and is recorded in TXT 096aa39b. One point stays open: the source of the docs folder (spike A, GitHub issue #58). Merge after feat-33 (PR #54); tasks 5 of the project plan and 21 of TSK 99136108 are ticked in the follow-up unit after 2026-12-21 (comment of the product owner on PR #42, 2026-12-17 14:16Z).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-18 19:35:00.000Z - Review with the maintainer recorded
+
+The project lead recorded the review of 2026-12-18 in TXT 096aa39b (Task 300.100): the server part reads everything and writes the logs; containers on the same computer, RPC over 127.0.0.1; `filesystem.changed` and REQ d86aa7cc in Vnext; the current OpenCode version at the release; `SPECVWR_LOG_DIR`.
 
 #### 2026-12-17 12:05:00.000Z - Review of the product owner
 

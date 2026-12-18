@@ -4,7 +4,7 @@ created: '2026-11-30T20:11:13.954+01:00'
 id: 096aa39b-899c-4bbc-905a-3f3ed160b56d
 status: draft
 type: txt
-updated: '2026-12-17T13:04:57.961+01:00'
+updated: '2026-12-18T20:30:22.908+01:00'
 version: 1.0.0
 ---
 
@@ -12,13 +12,13 @@ version: 1.0.0
 
 <!-- Context and boundary of the first version of SpecVwr (competency a1.3; task 5 of the project plan TSK f7468942-1f7e-4f56-ae74-a143c498b8e3). P0 version, made from the interview answers and the maintainer meeting of 2026-12-06; updated after the proof of concept (feature feat-41-task-5-system-context, GitHub issue #41) and then reviewed with the maintainer (task 21 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9). The diagram is the C4 system context view of the architecture model (architecture/workspace.dsl), exported locally (never on a public server) with scripts/export-architecture-view.sh. -->
 
-This document shows the system context of the first version of SpecVwr: the users, the neighbour systems, the interfaces between them, and what is inside and outside the system boundary. It is made from the interviews (QA 850d1d09-40af-480b-b716-33295a157159), the maintainer meeting of 2026-12-06, the decisions in docs/dec/, and the results of the proof of concept (TXT 57546c95-4db4-4221-abaf-336607ce7b5e) and of the assessment of the variants (TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1). How SpecVwr reads the docs is recommended, not decided: DEC d2b567df-ca4d-499b-b1c5-b9420659df25 is still a draft. This version is reviewed with the maintainer.
+This document shows the system context of the first version of SpecVwr: the users, the neighbour systems, the interfaces between them, and what is inside and outside the system boundary. It is made from the interviews (QA 850d1d09-40af-480b-b716-33295a157159), the maintainer meeting of 2026-12-06, the decisions in docs/dec/, and the results of the proof of concept (TXT 57546c95-4db4-4221-abaf-336607ce7b5e) and of the assessment of the variants (TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1). How SpecVwr reads the docs is recommended, not decided: DEC d2b567df-ca4d-499b-b1c5-b9420659df25 is still a draft. This version was reviewed with the maintainer on 2026-12-18; the answers are in QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6.
 
 ## Context Diagram
 
 The system context is the C4 system context view in the Structurizr DSL, the first view of the architecture model (REQ 37f868d0-a671-4a02-8316-0a46c52b3007, Context viewpoint VP01 of Rozanski and Woods). The workspace is `architecture/workspace.dsl`; the view is exported locally with `scripts/export-architecture-view.sh VP01-SystemContext <output.svg>` (Structurizr CLI and PlantUML in containers without network) and stored as SVG fb7905c6-9204-41bc-beaa-17cf869b8ff1 with the specmgr tool `adopt_svg`. A C4 system context view shows SpecVwr as one software system; its TUI part and server part are containers in the model and appear in the container view of the Functional viewpoint (VP02, task 19 of the project plan); until then, the section Interfaces names them. Dashed lines are optional relationships.
 
-The relationships to `.env`, the log files and the log server start at SpecVwr, not at one of its parts: the proof of concept did not show which part does this (see Open Points).
+The relationships to `.env`, the log files and the log server start at SpecVwr in this view. In SpecVwr, the server part reads everything: the docs, the `.env` file and the configuration, and it writes the logs; the TUI part only shows what it gets through the RPC (product owner, review of 2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 7.0010). The container view (task 19 of the project plan) shows this with the parts.
 
 Until 2026-12-17 this TXT also had the same context as a PlantUML diagram. The product owner decided to keep only the C4 view, so that one context is not kept in two diagrams (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 7.0050).
 
@@ -29,16 +29,16 @@ Until 2026-12-17 this TXT also had the same context as a PlantUML diagram. The p
 | No. | From | To | What goes over the interface | Source |
 |---|---|---|---|---|
 | I1 | User | SpecVwr (TUI part) | keyboard input only; table, doc view, warnings, errors and markers in the terminal | QA 0.0020, 1.0020, 1.0030, 4.0030; REQ 9cd9aa50-cce0-443a-9399-2fbb57b739f7 |
-| I2 | OpenCode 2 | SpecVwr | plugin API (`Plugin.define`, `ctx.options`) for the server part and the TUI part, TUI API; the TUI part calls the server part through the RPC `specvwr`, which is registered per location (folder), so the TUI part passes its location; OpenCode loads the server part lazily, so the first call after a start can fail with `rpc.unavailable` and the TUI part retries; the event `filesystem.changed` is a candidate for the note when the docs on disk changed (REQ d86aa7cc-c7b5-451c-9745-06e0d4acf46d, draft). Tested with OpenCode 2.5.1 on Windows and in WSL 2 | QA 7.0010, 3.0060; REQ c61eb452-905b-4133-87f2-ce2aca714e52; TXT 57546c95-4db4-4221-abaf-336607ce7b5e |
+| I2 | OpenCode 2 | SpecVwr | plugin API (`Plugin.define`, `ctx.options`) for the server part and the TUI part, TUI API; the TUI part calls the server part through the RPC `specvwr`, which is registered per location (folder), so the TUI part passes its location; OpenCode loads the server part lazily, so the first call after a start can fail with `rpc.unavailable` and the TUI part retries; the event `filesystem.changed` and the note when the docs on disk changed are in Vnext, not in the first version (REQ d86aa7cc-c7b5-451c-9745-06e0d4acf46d; QA 9b4d0dec, 1.0020). SpecVwr supports the OpenCode version that is current at the release (QA 9b4d0dec, 3.0010). Tested with OpenCode 2.5.1 on Windows and in WSL 2 | QA 7.0010, 3.0060; QA 9b4d0dec, 1.0020, 3.0010; REQ c61eb452-905b-4133-87f2-ce2aca714e52; TXT 57546c95-4db4-4221-abaf-336607ce7b5e |
 | I3 | SpecVwr (server part) | docs folder | A1 (recommended): read the Markdown docs and the frontmatter of the SVG docs of the supported types, including the language folders; structured references and UUIDs in the free text. The proof of concept read and parsed 3,285 docs in about 190 ms on Windows and 25 ms in WSL 2 | QA 1.0010, 3.0010, 3.0040; REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3, REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994; TXT 57546c95-4db4-4221-abaf-336607ce7b5e, TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1 |
-| I4 | SpecVwr | .env | read SPECMGR_DOCS_DIR (default docs); an error when the setup is not usable | QA 3.0010; REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f, REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd |
+| I4 | SpecVwr (server part) | .env | read SPECMGR_DOCS_DIR (default docs); an error when the setup is not usable. Whether SpecVwr can take the docs folder from the SpecMgr MCP server instead is checked in spike A (task 45 of the project plan, GitHub issue #58) | QA 3.0010; QA 9b4d0dec, 1.0010, 7.0010; REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f, REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd |
 | I5 | SpecVwr (server part) | specmgr CLI | A3 (optional): one `specmgr lint` call for one doc, in the background; SpecVwr shows the doc at once and adds the result as a warning when it arrives (one call takes about 5.4 s on Windows, 12.5 s for the first call, and 1.3 s in WSL 2). SpecVwr sets `PYTHONUTF8=1`, calls specmgr in the parent folder of the docs folder, and needs specmgr with the extra `[mcp]`. A2 (read all docs through the CLI) is not suitable with specmgr 0.40.0 (GitHub issue #37). SpecVwr must not start a second SpecMgr instance (no MCP server as a child process) | QA 3.0060; DEC d2b567df-ca4d-499b-b1c5-b9420659df25; TXT 57546c95-4db4-4221-abaf-336607ce7b5e, TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1 |
 | I6 | SpecVwr (TUI part) | clipboard | the UUID of a doc | QA 1.0050; REQ 0e5b76b5-a109-4b53-8339-e25586372c77 |
 | I7 | npm registry | OpenCode | installation of the public SpecVwr package with a pinned version; version 1 is installed from the public npm registry only | QA 7.0020; QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0100; REQ 4234b4d7-8b63-487e-ade3-4afab3e52b82 |
-| I8 | SpecVwr | log files | the logs (OpenTelemetry) in the folder from an environment variable, else in the current working directory; one `.gitignore` entry keeps them out of a repository | QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0060; REQ aac19c4e-4b6b-4d52-adfd-07a739ccd5e0, REQ 83ba66d1-a64a-4537-96b7-93f862930d1b, REQ 343d6750-6cfe-4491-bab9-51ffb6fa033d |
-| I9 | SpecVwr | log server | the logs over the network (OTel export), only when the user switches this on; independent of I8 | QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0060; REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b |
+| I8 | SpecVwr (server part) | log files | the logs (OpenTelemetry) in the folder from the environment variable `SPECVWR_LOG_DIR` (QA 9b4d0dec, 6.0010), else in the current working directory; on by default (QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 6.0020); one `.gitignore` entry keeps them out of a repository | QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0060; REQ aac19c4e-4b6b-4d52-adfd-07a739ccd5e0, REQ 83ba66d1-a64a-4537-96b7-93f862930d1b, REQ 343d6750-6cfe-4491-bab9-51ffb6fa033d |
+| I9 | SpecVwr (server part) | log server | the logs over the network (OTel export), only when the user switches this on (off by default); independent of I8 | QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0060; REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b |
 
-There is no interface from SpecVwr to the AI model. The only interface to a system outside the local computer is I9, the optional log server (REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4).
+The TUI part and the server part can run in different containers on the same computer; the RPC between them still goes over 127.0.0.1 (product owner, 2026-12-18, QA 9b4d0dec, 7.0010). There is no interface from SpecVwr to the AI model. The only interface to a system outside the local computer is I9, the optional log server (REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4).
 
 ## System Boundary
 
@@ -62,15 +62,17 @@ Outside the boundary (other systems are responsible):
 ## Open Points
 
 - How SpecVwr reads the docs (DEC d2b567df-ca4d-499b-b1c5-b9420659df25, draft): A1 is recommended, A3 is optional (TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1); the weighted scoring with the maintainer on 2026-12-21 (task 14 of the project plan) decides the docs index (B1 or B2). A2 depends on the answer of the maintainer about a JSON command (GitHub issue #37).
-- Which part of SpecVwr (server part or TUI part) reads the .env file and writes the logs (I4, I8, I9).
-- The proof of concept took the docs folder from a plugin option (`docsDir`), not from the .env file; align this with REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f, together with where SpecVwr looks for the .env file.
-- Whether SpecVwr uses the event `filesystem.changed` for the note when the docs on disk changed (REQ d86aa7cc-c7b5-451c-9745-06e0d4acf46d, draft).
-- The lowest OpenCode 2 version that SpecVwr supports (REQ c61eb452-905b-4133-87f2-ce2aca714e52); the proof of concept used 2.5.1.
-- The name of the environment variable for the log folder, and which log output (file, network or both) is on by default (REQ 83ba66d1-a64a-4537-96b7-93f862930d1b, REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b).
+- Where SpecVwr takes the docs folder from: the proof of concept took it from a plugin option (`docsDir`); REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f says the `.env` file. If the plugin can talk to the SpecMgr MCP server, it takes the folder from there; spike A checks this on 2026-12-19 (QA 9b4d0dec, 1.0010; task 45 of the project plan, GitHub issue #58).
+
+Answered in the review of 2026-12-18 (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6): the server part reads everything and writes the logs (7.0010; I4, I8, I9); the event `filesystem.changed` and the note when the docs on disk changed are in Vnext (1.0020); SpecVwr supports the OpenCode version that is current at the release (3.0010; REQ c61eb452-905b-4133-87f2-ce2aca714e52); the log folder comes from `SPECVWR_LOG_DIR` (6.0010; REQ 83ba66d1-a64a-4537-96b7-93f862930d1b), the log file is on and the logging over the network is off by default (REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b).
 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-18 19:35:00.000Z - Reviewed with the maintainer
+
+Review of the system context with the product owner (the specmgr maintainer) on 2026-12-18, task 5 of the project plan and task 21 of TSK 99136108 (agenda: comment of the product owner on PR #42 of 2026-12-17 14:16Z; answers in QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, recorded by the project lead in the meeting). Recorded here by the project lead: the server part reads everything and writes the logs (I4, I8, I9); the TUI part and the server part can run in containers on the same computer, the RPC still goes over 127.0.0.1; `filesystem.changed` and REQ d86aa7cc are in Vnext; the current OpenCode version at the release; `SPECVWR_LOG_DIR`. Open: the source of the docs folder (spike A, issue #58). The C4 view does not change: it shows SpecVwr as one software system.
 
 ### 2026-12-17 12:04:00.000Z - C4 view only, model at a permanent path
 
