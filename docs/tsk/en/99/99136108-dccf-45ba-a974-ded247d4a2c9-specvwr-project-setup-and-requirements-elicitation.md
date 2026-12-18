@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-18T20:37:25.328+01:00'
+updated: '2026-12-18T21:01:00.645+01:00'
 version: 1.0.0
 ---
 
@@ -80,12 +80,12 @@ Next steps, in this order:
 
 1. Sat 2026-12-19: spike A, time box one day (task 45 of the project plan; issue #58; branch feat-58-spike-a-mcp-server, plan with the findings of the source check in its Design Notes). `filesystem.changed` is not in it (Vnext).
 2. Sun 2026-12-20: finish the W51 report: the result of spike A, the effort of the whole week (all work until Sunday counts; the report has the 42 h that the project lead gave in the afternoon of 2026-12-18; ask her for the total of the week), `just burndown 2026-W51` on `origin/dev`, the summary, the risks; PR #18 ready for review; issue and feature for W52.
-3. Before Mon 2026-12-21: update the draft of task 16 (PR #56) for Vnext: the fingerprints and the filter of new and changed docs (REQ c8844346, 21b5b56d) and the refresh key (REQ 7a88b78e) are not in the first version; also open question 3 of the draft. Prepare the sessions with PR #44 and PR #46.
+3. Before Mon 2026-12-21: prepare the sessions with PR #44 and PR #46. The draft of task 16 (PR #56) is already adapted for Vnext (16579a2).
 4. Mon 2026-12-21: scoring (task 14) and threat model (task 17) with the product owner; data model (task 16).
-5. After the answers of the product owner: UC abfa2eb2 (PR #62); after 2026-12-21: the unit "tick tasks 12, 13 and 5 of the project plan, update the Gantt chart".
-6. Clean-up: remove the worktrees of feat-30 and feat-38 (merged) and the local branches whose remote branch is gone; after the merge of #18, the stash and `backup/feat-14-2026-12-15`.
+5. After the answers of the product owner: UC abfa2eb2 and the proposed UC 72ed8ae2 for the first version with its sequence diagram (PR #62, 4fd6ef9); then the to-be process of task 8 of the project plan (TXT b2f03546-0ead-40e9-8dea-b175e5791c7c), which also has the refresh key and the marks and which the client saw on 2026-12-15: change it and show it to the client again; after 2026-12-21: the unit "tick tasks 12, 13 and 5 of the project plan, update the Gantt chart".
+6. Clean-up: after the merge of #18, the stash and `backup/feat-14-2026-12-15`. Done on 2026-12-18: the worktrees of feat-30 and feat-38 are removed and the ten local branches of merged PRs are deleted (each checked: PR merged, local branch behind its PR head).
 
-State at the end of the session: the main folder is on the W51 branch; everything is committed and pushed. Worktrees: feat-30 and feat-38 only (feat-31, feat-33 and feat-41 were moved to the main folder and their worktrees removed).
+State at the end of the session: the main folder is on the W51 branch; everything is committed and pushed. No other worktrees.
 
 Notes for the agent (learned on 2026-12-18):
 
