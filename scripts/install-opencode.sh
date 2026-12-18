@@ -13,6 +13,8 @@
 #                                         has another version
 #   scripts/install-opencode.sh --check   change nothing; exit 1 when the
 #                                         pinned version is not installed
+#   --reinstall                           install again, also when the
+#                                         pinned version is installed
 #   --no-wsl                              on Windows: do not run in WSL 2
 #
 # On Windows, the script installs with `npm install -g` (into
@@ -33,24 +35,35 @@
 # The package has a postinstall script (postinstall.mjs, reviewed on
 # 2026-12-16): it links the binary of the platform package (for example
 # @opencode/cli-windows-arm64) to bin/ and, if that fails, installs the
-# pinned platform package. npm 11 warns about install scripts that are
-# not allowed; the script allows them for @opencode/cli only.
+# pinned platform package. npm installs with --ignore-scripts, so no
+# install script of any package runs. Then the script runs postinstall.mjs
+# itself, but only when its SHA-256 is the one of the reviewed file
+# (POSTINSTALL_SHA256). Decided by the product owner on 2026-12-17 (QA
+# 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0010, option B).
 #
-# To update OpenCode, change OPENCODE_VERSION in a pull request.
+# In WSL 2, the Windows PATH is on the PATH; the script stops when npm or
+# node is a Windows program under /mnt/ (6.0010).
+#
+# To update OpenCode, change OPENCODE_VERSION in a pull request, review
+# the postinstall.mjs of the new version and change POSTINSTALL_SHA256.
 
 set -euo pipefail
 
 readonly OPENCODE_PACKAGE="@opencode/cli"
 readonly OPENCODE_VERSION="2.5.1"
+# SHA-256 of the postinstall.mjs of OPENCODE_VERSION, reviewed on 2026-12-16.
+readonly POSTINSTALL_SHA256="0e5498455f4fcb95bf03ee1185e77839eb2465f8c5e86fe0cb1443d17f7eeef5"
 
 mode="install"
 run_wsl=1
+reinstall=0
 for arg in "$@"; do
     case "$arg" in
         --check) mode="check" ;;
+        --reinstall) reinstall=1 ;;
         --no-wsl) run_wsl=0 ;;
         -h | --help)
-            sed -n '5,38p' "$0" | sed 's/^# \{0,1\}//'
+            sed -n '5,49p' "$0" | sed 's/^# \{0,1\}//'
             exit 0
             ;;
         *)
@@ -93,9 +106,29 @@ check_version() {
     return 1
 }
 
+# Run the postinstall.mjs of the package in folder $1, but only when it is
+# the reviewed file.
+run_postinstall() {
+    local file="$1/postinstall.mjs"
+    local sum
+    [[ -f "$file" ]] || {
+        log "postinstall.mjs not found in $1"
+        return 1
+    }
+    sum="$(sha256sum "$file" | cut -d ' ' -f 1)"
+    sum="${sum#\\}"
+    if [[ "$sum" != "$POSTINSTALL_SHA256" ]]; then
+        log "postinstall.mjs is not the reviewed file (SHA-256 $sum); not run"
+        return 1
+    fi
+    log "running the reviewed postinstall.mjs"
+    (cd "$1" && node ./postinstall.mjs)
+}
+
 install_windows() {
-    npm install -g --no-fund --no-audit --allow-scripts="$OPENCODE_PACKAGE" \
-        "$OPENCODE_PACKAGE@$OPENCODE_VERSION"
+    npm install -g --no-fund --no-audit --ignore-scripts \
+        "$OPENCODE_PACKAGE@$OPENCODE_VERSION" || return 1
+    run_postinstall "$(npm root -g)/$OPENCODE_PACKAGE"
 }
 
 install_linux() {
@@ -103,7 +136,8 @@ install_linux() {
     local bin_dir="$HOME/.local/bin"
     mkdir -p "$prefix" "$bin_dir"
     npm install --prefix "$prefix" --no-fund --no-audit --no-save \
-        --allow-scripts="$OPENCODE_PACKAGE" "$OPENCODE_PACKAGE@$OPENCODE_VERSION"
+        --ignore-scripts "$OPENCODE_PACKAGE@$OPENCODE_VERSION" || return 1
+    run_postinstall "$prefix/node_modules/$OPENCODE_PACKAGE" || return 1
     ln -sfn "$prefix/node_modules/.bin/opencode2" "$bin_dir/opencode2"
     case ":$PATH:" in
         *":$bin_dir:"*) ;;
@@ -123,18 +157,26 @@ case "$(uname -s)" in
         ;;
 esac
 
-command -v npm > /dev/null 2>&1 || {
-    log "npm is not installed; install Node.js first"
-    exit 1
-}
+for tool in npm node; do
+    tool_path="$(command -v "$tool" 2> /dev/null || true)"
+    if [[ -z "$tool_path" ]]; then
+        log "$tool is not installed; install Node.js first"
+        exit 1
+    fi
+    # In WSL 2, an npm or node under /mnt/ is the Windows one (6.0010).
+    if [[ "$platform" == "linux" && "$tool_path" == /mnt/* ]]; then
+        log "$tool is the Windows program $tool_path; install Node.js in WSL 2"
+        exit 1
+    fi
+done
 
 status=0
-if ! check_version; then
+if [[ "$reinstall" -eq 1 && "$mode" == "install" ]] || ! check_version; then
     if [[ "$mode" == "check" ]]; then
         status=1
     else
         log "installing $OPENCODE_PACKAGE@$OPENCODE_VERSION"
-        "install_$platform"
+        "install_$platform" || status=1
         hash -r
         check_version || status=1
     fi
@@ -154,6 +196,7 @@ if [[ "$platform" == "windows" && "$run_wsl" -eq 1 ]]; then
         script_win="$(cygpath -w "$(cd "$(dirname "$0")" && pwd)/$(basename "$0")")"
         args=()
         [[ "$mode" == "check" ]] && args+=(--check)
+        [[ "$reinstall" -eq 1 ]] && args+=(--reinstall)
         # A login shell, so that ~/.profile sets the PATH as in a terminal.
         # The `|| status=1` keeps the Windows result when WSL fails.
         MSYS_NO_PATHCONV=1 wsl.exe -e bash -lc \

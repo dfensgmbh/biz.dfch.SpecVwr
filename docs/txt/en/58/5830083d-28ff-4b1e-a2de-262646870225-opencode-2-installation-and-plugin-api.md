@@ -4,7 +4,7 @@ created: '2026-12-16T12:23:05.041+01:00'
 id: 5830083d-28ff-4b1e-a2de-262646870225
 status: draft
 type: txt
-updated: '2026-12-17T12:58:30.843+01:00'
+updated: '2026-12-18T13:09:46.738+01:00'
 version: 1.0.0
 ---
 
@@ -49,7 +49,8 @@ SpecVwr uses `scripts/install-opencode.sh` (`just install-opencode`), with a pin
 - Windows: `npm install -g` into `%APPDATA%\npm`, without administrator rights.
 - WSL 2: the global npm prefix is `/usr/local` and needs `sudo`, which the gate `check-sudo` does not permit. The script installs into `~/.local/opt/opencode-<version>` and links only `opencode2` into `~/.local/bin`; `opencode` stays OpenCode 1.19.4 (decided by Irene, 2026-12-16).
 - WSL 2 puts the Windows PATH on its PATH, so `command -v opencode2` in WSL 2 can find the Windows `opencode2` under `/mnt/c`. The script checks the Linux `opencode2` by its path.
-- `@opencode/cli` has a postinstall script (`postinstall.mjs`): it links the binary of the platform package (for example `@opencode/cli-windows-arm64`) to `bin/` and, if that fails, installs the pinned platform package into a temporary folder. npm 11 warns about install scripts that are not allowed; the script passes `--allow-scripts=@opencode/cli`. It is not confirmed that npm then blocks the install scripts of other packages (`strict-allow-scripts` is `false` by default in npm 11.20), and npm 9.2.0 in WSL 2 does not know the setting. Decided by the product owner on 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0010): the script installs with `--ignore-scripts` and runs the reviewed `postinstall.mjs` explicitly; the project lead makes this change and tests it on Windows and in WSL 2.
+- `@opencode/cli` has a postinstall script (`postinstall.mjs`): it links the binary of the platform package (for example `@opencode/cli-windows-arm64`) to `bin/` and, if that fails, installs the pinned platform package into a temporary folder (itself with `--ignore-scripts`). Decided by the product owner on 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0010, option B): npm installs with `--ignore-scripts`, so no install script of any package runs; then the script runs `postinstall.mjs` itself, but only when its SHA-256 is the one of the file reviewed on 2026-12-16 (`0e549845…f7eeef5`, the same on Windows and in WSL 2). When a new version changes `postinstall.mjs`, the script stops until the new file is reviewed and its hash is pinned. The earlier `--allow-scripts=@opencode/cli` is removed: it was not confirmed that npm then blocks the install scripts of other packages, and npm 9.2.0 in WSL 2 does not know the setting.
+- In WSL 2, `command -v npm` can also find the npm of Windows under `/mnt/c`. The script stops when `npm` or `node` is under `/mnt/` (6.0010).
 - There is no lockfile: only `@opencode/cli` is pinned (2.5.1); its dependencies and the platform package are resolved at install time.
 - Installed on 2026-12-16: OpenCode 2.5.1 on Windows (native ARM64) and in WSL 2 (native aarch64).
 
@@ -95,6 +96,10 @@ All checked on 2026-12-16:
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-18 12:15:00.000Z - Install scripts off, reviewed postinstall.mjs (6.0010)
+
+The script installs with `--ignore-scripts` and runs `postinstall.mjs` only when its SHA-256 is the one of the reviewed file; it stops when `npm` or `node` in WSL 2 is under `/mnt/` (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0010, option B). Tested on 2026-12-18 on Windows and in WSL 2: a reinstall (`--reinstall`, new option) and a fresh install in WSL 2 pass; a changed `postinstall.mjs` and a Windows npm under `/mnt/` stop the script with exit code 1.
 
 ### 2026-12-17 11:58:00.000Z - Review of the product owner
 
