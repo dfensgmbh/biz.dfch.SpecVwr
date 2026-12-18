@@ -4,7 +4,7 @@ created: '2026-12-18T17:08:13.727+01:00'
 id: feat-55-task-16-data-model
 status: planning
 type: feat
-updated: '2026-12-18T17:55:58.523+01:00'
+updated: '2026-12-18T17:58:55.910+01:00'
 version: 1.0.0
 ---
 
@@ -100,3 +100,4 @@ Created for GitHub issue #55, requested by Irene on 2026-12-18.
 ### Related PRs / Commits
 
 - GitHub issue #55
+- PR #56 (draft): 553c285
