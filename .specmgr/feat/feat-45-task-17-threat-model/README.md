@@ -4,7 +4,7 @@ created: '2026-12-16T19:12:42.874+01:00'
 id: feat-45-task-17-threat-model
 status: planning
 type: feat
-updated: '2026-12-17T13:02:34.561+01:00'
+updated: '2026-12-18T16:47:31.470+01:00'
 version: 1.0.0
 ---
 
@@ -84,6 +84,10 @@ The work is done in the main folder on the branch of this feature, without a wor
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-18T15:45:00.000Z - Question 3 answered
+
+Open question 3 of the threat model (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0050) is answered in TXT 1d93c08a from the source of OpenCode 2.5.1 (tag v2.5.1, commit d98c6c18) and a test with two local servers on Windows: every server has a password and checks it on every API route.
 
 #### 2026-12-16T18:12:30.000Z - Feature created
 
