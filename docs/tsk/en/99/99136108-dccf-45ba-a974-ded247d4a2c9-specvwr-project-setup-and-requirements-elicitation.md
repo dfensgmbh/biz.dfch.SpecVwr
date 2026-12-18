@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-17T16:51:38.588+01:00'
+updated: '2026-12-18T20:35:15.916+01:00'
 version: 1.0.0
 ---
 
@@ -64,6 +64,35 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-18 19:45:00.000Z - Handover: end of the session of 2026-12-18
+
+This entry replaces the next steps of the entry of 2026-12-17 15:25Z.
+
+Done on 2026-12-18 (all pushed):
+
+- Meeting with the product owner at the end of P0: QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6 (issue #57, branch feat-57-meeting-2026-12-18, no PR yet) with all answers and three clarifications. Read it before you continue.
+- One task list (issue #59, PR #60, reviewer product owner and code owner): the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) is the only task list; this list is closed on that branch; new tasks 44 and 45. A reference to a task always names its list ("task N of the project plan", "task N of TSK 99136108"): both lists use the numbers 1 to 23 for different tasks.
+- Vnext (issue #61, PR #62; REQ d86aa7cc on PR #54, f74a095): REQ 21b5b56d, c8844346, 7a88b78e and d86aa7cc have the status `proposed` and the tag `vnext`; REQ c61eb452 supports the current OpenCode version. PR #62 asks the product owner how UC abfa2eb2 changes.
+- System context review recorded in TXT 096aa39b (PR #42, c1aa2cd). Install script (PR #32, 94bc04e): ready. Threat model question 3 (PR #46, 1043513). Draft of task 16 of the project plan (issue #55, draft PR #56), reviewed by the project lead. W51 report updated (1f7d826).
+
+Next steps, in this order:
+
+1. Sat 2026-12-19: spike A, time box one day (task 45 of the project plan; issue #58; branch feat-58-spike-a-mcp-server, plan with the findings of the source check in its Design Notes). `filesystem.changed` is not in it (Vnext).
+2. Sun 2026-12-20: finish the W51 report: the result of spike A, the effort of the whole week (all work until Sunday counts; 42 h until 2026-12-18 noon), `just burndown 2026-W51` on `origin/dev`, the summary, the risks; PR #18 ready for review; issue and feature for W52.
+3. Before Mon 2026-12-21: update the draft of task 16 (PR #56) for Vnext: the fingerprints and the filter of new and changed docs (REQ c8844346, 21b5b56d) and the refresh key (REQ 7a88b78e) are not in the first version; also open question 3 of the draft. Prepare the sessions with PR #44 and PR #46.
+4. Mon 2026-12-21: scoring (task 14) and threat model (task 17) with the product owner; data model (task 16).
+5. After the answers of the product owner: UC abfa2eb2 (PR #62); after 2026-12-21: the unit "tick tasks 12, 13 and 5 of the project plan, update the Gantt chart".
+6. Clean-up: remove the worktrees of feat-30 and feat-38 (merged) and the local branches whose remote branch is gone; after the merge of #18, the stash and `backup/feat-14-2026-12-15`.
+
+State at the end of the session: the main folder is on the W51 branch; everything is committed and pushed. Worktrees: feat-30 and feat-38 only (feat-31, feat-33 and feat-41 were moved to the main folder and their worktrees removed).
+
+Notes for the agent (learned on 2026-12-18):
+
+- The specmgr MCP server works only on the main folder. Check out the branch of a work unit in the main folder, not in a worktree, before you change specmgr docs.
+- Mentions of AI go only into the local AI usage log, nowhere else (decided by the project lead on 2026-12-18).
+- Saturday is a normal working day; issue #5 only plans Monday to Friday.
+- Stop test processes only by their PID, never by the name of a program.
 
 ### 2026-12-17 15:25:00.000Z - Handover: end of the session of 2026-12-17
 
