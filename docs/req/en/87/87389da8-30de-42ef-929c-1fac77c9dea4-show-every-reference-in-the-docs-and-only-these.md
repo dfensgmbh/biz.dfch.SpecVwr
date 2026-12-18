@@ -1,0 +1,66 @@
+---
+classification: null
+created: '2026-12-16T12:47:20.582+01:00'
+id: 87389da8-30de-42ef-929c-1fac77c9dea4
+status: draft
+type: req
+updated: '2026-12-16T12:47:20.582+01:00'
+version: 1.0.0
+---
+
+# Show Every Reference in the Docs and Only These
+
+SpecVwr MUST show every reference to another doc that is in the docs, and MUST NOT show a reference that is not in the docs. A reference is a structured reference or a lower-case specmgr id in the free text (REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994, QA 850d1d09-40af-480b-b716-33295a157159, 1.0010).
+
+## Description
+
+A structured reference is an entry in the lists of `## Related Artifacts`. The answers of the product owner to the cases of the test set define what else counts (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0040 to 1.0080):
+
+- A reference of a doc to itself is not shown (1.0060).
+- A UUID in upper case or inside a word is not a reference; a link such as `.../<uuid>-slug.md` and a reference such as `REQ <uuid>:` are references (1.0070).
+- A UUID in a fenced code block is a reference like any other (1.0080).
+- A reference to an id that two docs have (not language variants of one doc) is shown with a warning and offers both docs (1.0040).
+- A doc outside the folder layout is shown with a warning, and references to it resolve to it (1.0050).
+
+The architect uses SpecVwr as the foundation of the architecture work and must be able to trust it completely: no glitches, no invented and no forgotten items. The tester needs the complete view (personas TXT 85c935ea-7d2f-422d-a057-5ed80e381a61, session of the project lead with the product owner on 2026-12-16).
+
+This applies to the outgoing references of a doc and to the docs that refer to a doc (incoming references). A reference to a doc that does not exist is shown with a warning, not left out.
+
+## Characteristics
+
+1. Functional Suitability
+
+## Level
+
+SRS
+
+## Priority
+
+20
+
+## Tags
+
+- references
+- completeness
+
+## Source
+
+TXT 85c935ea-7d2f-422d-a057-5ed80e381a61, personas of the architect and the tester (product owner, 2026-12-16); GitHub issue #33; text confirmed by the product owner on 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0010)
+
+## Related Artifacts
+
+### Requirements
+
+- REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994: Follow a Reference to the Referenced Doc
+- REQ d3310bd9-8c77-48d1-9073-6b05127dfb62: Show the Docs That Refer to a Doc
+- REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937: Show a Warning for a Missing Referenced Doc
+
+### Goals
+
+- GOL b81c9c0c-8f80-4265-b117-971533c5abb0: See the Relations Between Artifacts Quickly
+
+## Notes
+
+2026-12-16: added from the personas (feature feat-33-complete-references-and-drift). The priority is a proposal; the product owner confirms it.
+
+2026-12-17: the product owner agreed with the text that says "another doc" and "lower-case specmgr id", and confirmed the priority 20 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0010 and 1.0030; issue #33).
