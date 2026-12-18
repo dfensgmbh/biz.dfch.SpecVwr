@@ -1,0 +1,166 @@
+---
+classification: null
+created: '2026-12-18T17:09:43.116+01:00'
+id: 30490230-e764-49f3-acf1-45e597223d25
+status: draft
+type: txt
+updated: '2026-12-18T17:55:58.202+01:00'
+version: 1.0.0
+---
+
+# Data Model of the SpecVwr Docs Index
+
+<!-- Task 16 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK c1.5 to c1.7, c2.1), not task 16 of TSK 99136108. Feature feat-55-task-16-data-model, GitHub issue #55. DRAFT for the review of the project lead and for the session with the product owner on 2026-12-21. -->
+
+Status: draft of 2026-12-18, reviewed by the project lead on 2026-12-18; for the session with the product owner on 2026-12-21.
+
+## Purpose
+
+The docs index is what SpecVwr builds in memory from the docs folder at each start and on the refresh key (REQ 7a88b78e-a8f4-401a-bde3-1b4413540f61). The table, the search, the filters, the references and the warnings all read from it. The index is in memory only and is never written to the disk (decided by the product owner on 2026-12-07, task 12 of the project plan). This TXT describes the logical model once and its form for both variants of the index: B1 (own data structures in memory) and B2 (SQLite in memory); the scoring on 2026-12-21 (task 14 of the project plan, TXT b048e07f-429c-4cbb-81f0-70080b62c52c) decides between them.
+
+## Facts That Shape the Model
+
+- A doc has the same UUID in all its language variants, so the UUID alone is not a key of a variant. The proof of concept with the UUID as primary key lost docs: B2 kept 2,987 of 3,285 (TXT 57546c95-4db4-4221-abaf-336607ce7b5e, Findings).
+- The table shows one row per doc in the selected language, English by default; the language cell lists the languages of the doc; a missing language gives a warning, not a hidden row (REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0, DEC 47ea1248-18ba-4dc2-8bea-3ff50ca2addd).
+- Most references are UUIDs in the free text: 537 of 656 in the real folder, only 119 in `## Related Artifacts` (TXT d11e959d-9b19-4147-974f-eb2d8966d910). A UUID in the text is not always a doc: it can be in another repository, in a file that git ignores, or an example.
+- The table shows the number of incoming and outgoing references of each doc (REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd) and opens the docs that refer to a doc (REQ d3310bd9-8c77-48d1-9073-6b05127dfb62). The references must be complete and correct (REQ 87389da8-30de-42ef-929c-1fac77c9dea4, feat-33, PR #54).
+- A missing referenced doc gives a warning (REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937); a reference to a type that SpecVwr does not support (ADR, FEAT, SYSRS) gives a neutral marker, not a warning (REQ 8cc825b6-57c1-4282-9f0b-fc2d6f46982f, DEC 29aeb2a0-ddf1-4011-a7d2-ff08f049259a). So SpecVwr also reads the id and the type of the docs of the unsupported types, but shows no row for them (decided by the project lead in the review of 2026-12-18).
+- An invalid doc gives a warning and does not block the view (REQ e5afbfa8-8c8b-4a58-a047-e17275703744); a doc of an unknown type is shown as unsupported (REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9). The supported types are in REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3.
+- The user can filter the docs that are new or changed since SpecVwr was opened (REQ c8844346-90d4-4dd7-a1bb-ee6b0c509b73).
+- The search looks in the values of all columns or of one column, finds a part of a word and ignores the case; in the first version it does not look in the body of a doc (REQ 80be3836-6781-4659-b3c1-d66bb3f51cad).
+- All docs are shown regardless of their classification (REQ 3c3b3a6e-1b64-40d1-8651-a55c273ba772).
+- Size: up to 3,000 docs (QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 2.0010); the real folder has 414 KiB, 4.6 KiB per doc on average, the largest doc 61,430 bytes (TXT d11e959d).
+
+## Logical Model
+
+```plantuml
+@startuml
+hide circle
+skinparam linetype ortho
+
+entity "Doc" as doc {
+  * uuid : UUID <<key>>
+  --
+  * type : DocType
+  * supported : boolean <<computed>>
+}
+
+entity "Variant" as variant {
+  * uuid : UUID <<key, ref Doc>>
+  * language : ISO 639-1 <<key>>
+  --
+  * path : string
+  status : string
+  title : string
+  created : timestamp
+  updated : timestamp
+  version : string
+  classification : string
+  body : text
+  * fingerprintAtOpen : string <<computed>>
+  * fingerprintNow : string <<computed>>
+}
+
+entity "Reference" as ref {
+  * sourceUuid : UUID <<ref Variant>>
+  * sourceLanguage : ISO 639-1 <<ref Variant>>
+  * targetUuid : UUID
+  * place : RelatedArtifacts | FreeText
+  * line : integer
+}
+
+entity "Finding" as finding {
+  * uuid : UUID <<ref Variant>>
+  * language : ISO 639-1 <<ref Variant>>
+  * kind : FindingKind
+  * cell : string
+  --
+  * message : string
+}
+
+doc ||--|{ variant : "has 1..n"
+variant ||--o{ ref : "refers (outgoing)"
+ref }o..o| doc : "target, if it exists"
+variant ||--o{ finding : "has"
+
+note bottom of finding
+  Reference and Finding are computed by SpecVwr.
+  All other attributes without <<computed>> are read
+  from the file that specmgr wrote; SpecVwr never
+  changes them (DEC 55a9631b).
+end note
+@enduml
+```
+
+Rendered image (generated from the block above with `scripts/render-diagrams.sh`; do not edit it by hand, render it again after each change of the block):
+
+![Logical data model of the SpecVwr docs index](../../../img/30490230-e764-49f3-acf1-45e597223d25-data-model-of-the-specvwr-docs-index.svg)
+
+### Read From the Files or Computed
+
+SpecVwr only reads the docs and never changes them (DEC 55a9631b-a606-4bcb-9c98-964b47fb3053, REQ c2f70569-d631-49ed-8d81-060b5e4334f4). The model has two kinds of data:
+
+- Read from the files that specmgr wrote: the UUID, the type, the language (from the folder), the path, the frontmatter fields (status, created, updated, version, classification), the H1 title and the body.
+- Computed by SpecVwr when it reads the files: whether the type is supported, the fingerprints, the references (the UUIDs found in the body), and the findings (the warnings). They exist only in memory.
+
+### Entities
+
+| Entity | Key | Content | Source |
+|---|---|---|---|
+| Doc | `uuid` | The logical doc: its type and whether SpecVwr supports the type. The type is the type of the EN variant, or of the first variant when there is no EN variant; a variant with another type gets a finding "invalid doc" on its type cell (decided by the project lead in the review of 2026-12-18, after the rule of DEC 47ea1248-18ba-4dc2-8bea-3ff50ca2addd that EN is the fallback). A Doc of an unsupported type (ADR, FEAT, SYSRS) is kept without rows, only so that a reference to it gets the neutral marker. | REQ 12682c70, REQ 8cc825b6, REQ 76b86c66 |
+| Variant | `uuid` + `language` | One file of a doc in one language: the path, the frontmatter fields, the H1 title and the body (read from the file; the body is kept for the doc view, so that the doc view and the table show the same state, decided by the project lead in the review of 2026-12-18; the search does not look in it), and two fingerprints (at the first read and now) for the filter of new and changed docs (computed). Whether a variant is valid is not stored: it is invalid when it has a finding "invalid doc" (decided by the project lead in the review of 2026-12-18). | TXT 57546c95 (key), REQ 7dceb03d, REQ e5afbfa8, REQ c8844346, REQ 80be3836 |
+| Reference | `sourceUuid` + `sourceLanguage` + `targetUuid` + `place` + `line` | One UUID in a variant, with the place (`## Related Artifacts` or free text). The target is a UUID, not a foreign key: it may be missing. | TXT d11e959d, REQ 87389da8, REQ 19241fc9 |
+| Finding | `uuid` + `language` + `kind` + `cell` | A warning of a row: invalid doc, missing referenced doc, missing selected language, unknown type. The cell is mandatory, because each warning marks the cell with the problem (REQ e5afbfa8, REQ 19241fc9): the field that is wrong, the reference cell, the language cell or the type cell (decided by the project lead in the review of 2026-12-18). | REQ e5afbfa8, REQ 19241fc9, REQ 7dceb03d, REQ 76b86c66, DEC f2633a37-873f-4ed7-b7d6-eb3d68986061 |
+
+Derived, not stored: whether a variant is valid, the outgoing and incoming references of a doc, their numbers in the table, the row of a doc in the selected language (rule of DEC 47ea1248), and the marker of a reference (doc exists, missing, unsupported type).
+
+## B1: Own Data Structures in Memory
+
+- `docs: Map<uuid, Doc>` and `variants: Map<"uuid|language", Variant>`.
+- `outgoing: Map<"uuid|language", Reference[]>` and `incoming: Map<targetUuid, Reference[]>`, both built in one pass when the docs are read; the proof of concept built the index with incoming references in 10 ms on Windows and 4 ms in WSL 2 (3,285 docs, TXT 57546c95).
+- `findings: Map<"uuid|language", Finding[]>`.
+- Search: in the values of the columns only, not in the body (REQ 80be3836-6781-4659-b3c1-d66bb3f51cad). The lower-case values are stored once per variant; the proof of concept converted them for each query (TXT 57546c95, Limits). The conversion must also fold the case of umlauts (for example Ä to ä), because docs can be in German; `toLowerCase` of JavaScript does this, a fold of ASCII letters only does not.
+- Integrity is the task of the code: one builder fills all maps from one read, and the tests of the edge cases of feat-8 check that no reference or finding points to a variant that is not in the index.
+
+## B2: SQLite in Memory
+
+A normalised schema in `bun:sqlite` (`:memory:`), built in one transaction at each start and on the refresh key; no migration is needed, because the schema is built again each time (task 16 of the project plan).
+
+- `doc(uuid PRIMARY KEY, type NOT NULL, supported NOT NULL)`
+- `variant(uuid NOT NULL REFERENCES doc(uuid), language NOT NULL, path NOT NULL UNIQUE, status, title, created, updated, version, classification, body, fingerprint_at_open NOT NULL, fingerprint_now NOT NULL, PRIMARY KEY (uuid, language))`
+- `reference(source_uuid, source_language, target_uuid NOT NULL, place NOT NULL, line NOT NULL, FOREIGN KEY (source_uuid, source_language) REFERENCES variant(uuid, language))`; `target_uuid` has no foreign key, because a target may be missing; an index on `target_uuid` for the incoming references.
+- `finding(uuid, language, kind NOT NULL, cell NOT NULL, message NOT NULL, PRIMARY KEY (uuid, language, kind, cell), FOREIGN KEY (uuid, language) REFERENCES variant(uuid, language))`
+- `PRAGMA foreign_keys = ON`; after the import, a check that the number of variants equals the number of docs read (the loss of the proof of concept would then fail at once).
+- Search: in the values of the columns only (REQ 80be3836); no full-text index on the body.
+
+Risk of B2 for the search (criterion K2 of the scoring, TXT b048e07f-429c-4cbb-81f0-70080b62c52c): the search must find a part of a word ("conf" finds "Configuration", also "figur" inside it) and ignore the case (REQ 80be3836). FTS5 with its default tokenizer finds whole words and the start of a word only. FTS5 with the `trigram` tokenizer finds parts of words but needs SQLite 3.34 or later; not checked in `bun:sqlite`. `LIKE '%…%'` finds parts of words, but SQLite ignores the case only for ASCII letters, not for umlauts. B2 needs one of these with a check, or the case folding in the code as in B1.
+
+The proof of concept built the B2 index with FTS5 in 177 ms on Windows and 92 ms in WSL 2; `bun:sqlite` works only because OpenCode 2.5.1 runs plugins in Bun, a platform risk (criterion K4 of the scoring, TXT 57546c95). The searches of the proof of concept looked in the title and the body, not in the columns, so their times give only the order of magnitude for the search of REQ 80be3836.
+
+## Open Questions for the Product Owner
+
+1. Do the numbers ← and → in the table count each referring doc once, or each reference (a doc can name the same UUID several times)? Proposal: each doc once.
+2. Do the references of a doc count for all its language variants together, or only for the variant in the selected language? Proposal: the variant that the row shows.
+3. What is "changed" for the filter of new and changed docs (REQ c8844346): a new `updated` value in the frontmatter, or any change of the file? The same question applies to "the date of the last change" in line 2 of the table (REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd): the `updated` field or the date of the file. Proposal (decided by the project lead in the review of 2026-12-18): the filter uses a hash of the content of the file, so that every change counts, also a change by hand that does not set `updated`; the date in the table shows the `updated` field that specmgr wrote, because git changes the date of a file at each checkout.
+4. Is a UUID in a code block or in an example a reference? The real folder has one example UUID that gives a warning (TXT d11e959d). Proposal: yes, as today, so that no reference is lost (REQ 87389da8).
+
+## Updates
+
+<!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-18 16:50:00.000Z - Reviewed by the project lead
+
+The project lead reviewed the draft section by section and decided:
+
+- SpecVwr also reads the id and the type of unsupported docs, but shows no row for them.
+- `valid` is removed; a variant is invalid when it has a finding "invalid doc".
+- The cell of a finding is mandatory.
+- The type of a doc is the type of the EN variant; another type in a variant is a finding.
+- Attributes are marked as read from the file (written by specmgr, never changed) or computed by SpecVwr.
+- The search looks only in the columns (REQ 80be3836-6781-4659-b3c1-d66bb3f51cad); the body is kept for the doc view.
+- No FTS5 on the body; the search of B2 is recorded as a risk for the scoring.
+- The filter of changed docs uses a hash; the date in the table is the `updated` field.
+
+### 2026-12-18 16:10:00.000Z - Draft created
+
+Draft for task 16 of the project plan, for the review of the project lead and the session of 2026-12-21 (feature feat-55-task-16-data-model, issue #55), requested by Irene on 2026-12-18.
