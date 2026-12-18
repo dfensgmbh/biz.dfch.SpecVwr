@@ -4,7 +4,7 @@ created: '2026-12-18T20:26:34.582+01:00'
 id: feat-61-reqs-vnext-and-opencode-version
 status: planning
 type: feat
-updated: '2026-12-18T20:26:34.582+01:00'
+updated: '2026-12-18T20:28:30.525+01:00'
 version: 1.0.0
 ---
 
@@ -27,8 +27,8 @@ Change the REQs after the answers of the product owner in the meeting of 2026-12
 
 - [x] ACC-001: The three REQs on `dev` have the status `proposed`, the tag `vnext` and the note.
 - [x] ACC-002: REQ c61eb452 has the new text and a note.
-- [ ] ACC-003: REQ d86aa7cc is changed on the branch of feat-33.
-- [ ] ACC-004: The pull request tells the product owner about the move and asks about UC abfa2eb2.
+- [x] ACC-003: REQ d86aa7cc is changed on the branch of feat-33.
+- [x] ACC-004: The pull request tells the product owner about the move and asks about UC abfa2eb2.
 
 ### Scope
 
@@ -61,14 +61,14 @@ Change the REQs after the answers of the product owner in the meeting of 2026-12
 #### Phase 100: Change
 
 - [x] Task 100.100: Change REQ 21b5b56d, REQ c8844346, REQ 7a88b78e and REQ c61eb452. Done on 2026-12-18.
-- [ ] Task 100.110: Change REQ d86aa7cc on the branch of feat-33.
-- [ ] Task 100.120: Run the gates, commit, open the pull request with the product owner as reviewer and the message about Vnext.
+- [x] Task 100.110: Change REQ d86aa7cc on the branch of feat-33. Done on 2026-12-18: f74a095 (PR #54).
+- [x] Task 100.120: Run the gates, commit, open the pull request with the product owner as reviewer and the message about Vnext. Done on 2026-12-18.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-18**: the REQs on `dev` are changed; REQ d86aa7cc and the pull request follow.
+**As of 2026-12-18**: all four Vnext REQs and REQ c61eb452 are changed; the pull request waits for the review of the product owner and his answer on UC abfa2eb2.
 
 ### Updates
 
