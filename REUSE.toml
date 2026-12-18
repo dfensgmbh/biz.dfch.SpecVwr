@@ -23,6 +23,14 @@ path = "docs/img/**/*.svg"
 SPDX-FileCopyrightText = "2026 Irene Hofstetter, https://d-fens.ch"
 SPDX-License-Identifier = "AGPL-3.0-only"
 
+# The specmgr svg documents (exported from a model, for example the
+# Structurizr workspace of a feature, and stored with adopt_svg; specmgr
+# writes their metadata block; never edited by hand).
+[[annotations]]
+path = "docs/svg/**/*.svg"
+SPDX-FileCopyrightText = "2026 Irene Hofstetter, https://d-fens.ch"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
 # The Markdown files at the root of the repository.
 [[annotations]]
 path = ["README.md", "AGENTS.md", "CLAUDE.md"]
