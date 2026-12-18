@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-12T21:01:54.168+01:00'
 id: 7a88b78e-a8f4-401a-bde3-1b4413540f61
-status: draft
+status: proposed
 type: req
-updated: '2026-12-12T21:01:54.168+01:00'
+updated: '2026-12-18T20:25:29.496+01:00'
 version: 1.0.0
 ---
 
@@ -40,6 +40,7 @@ SRS
 
 - refresh
 - navigation
+- vnext
 
 ## Source
 
@@ -59,3 +60,10 @@ QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 1.0070 and 4.0010 (client)
 
 2026-12-12: added from the walkthrough finding 1.0070 (UC
 abfa2eb2-c1f0-4043-8edc-f91969ca891e).
+
+2026-12-18: moved to Vnext, the next version after the first one; status
+`proposed`, not yet confirmed (product owner, meeting of 2026-12-18, QA
+9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020 and its clarification: the
+refresh key also goes to Vnext). Marked with the tag `vnext` (decided by
+the project lead on 2026-12-18). Without this REQ, SpecVwr reads the docs
+only when it is opened.
