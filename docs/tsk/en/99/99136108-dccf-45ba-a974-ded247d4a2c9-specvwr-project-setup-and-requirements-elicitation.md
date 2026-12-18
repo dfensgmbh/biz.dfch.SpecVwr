@@ -4,62 +4,70 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-15T10:46:54.716+01:00'
+updated: '2026-12-18T20:14:14.399+01:00'
 version: 1.0.0
 ---
 
 # SpecVwr Project Setup and Requirements Elicitation
 
-<!-- Open and done tasks from the repository setup and the stakeholder
-interviews (QA 850d1d09-40af-480b-b716-33295a157159). Numbered so that they
-are easier to track. The newest entry under "Recent Updates" describes the
-current state and where to continue. -->
+<!-- CLOSED since 2026-12-18: the project plan (TSK
+f7468942-1f7e-4f56-ae74-a143c498b8e3) is the only task list of the project;
+new tasks go only there. The open tasks of this list moved to the project
+plan; the done tasks stay here as history, with their date and, where there
+is one, the task of the project plan that covers the same work. Both lists
+use the numbers 1 to 23 for different tasks, so a reference to a task always
+names its list: "task N of the project plan" or "task N of TSK 99136108"
+(decided by the product owner in the meeting of 2026-12-18, QA
+9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 0.0010 to 0.0030; GitHub issue #59).
+The "Recent Updates" below stay the handover log of the sessions.
+Before: open and done tasks from the repository setup and the stakeholder
+interviews (QA 850d1d09-40af-480b-b716-33295a157159). -->
 
-- [x] Task 1: Interview the specmgr maintainer and record the answers in the QA
+- [x] Task 1: Interview the specmgr maintainer and record the answers in the QA. Done by 2026-11-22 (ticked when this list was created, 2eb7e58); same work as task 1 of the project plan.
 
-- [x] Task 2: Delete the old GitHub token with organisation admin rights
+- [x] Task 2: Delete the old GitHub token with organisation admin rights. Done by 2026-11-22 (2eb7e58).
 
-- [x] Task 3: Turn off AI attribution in commits and pull requests
+- [x] Task 3: Turn off AI attribution in commits and pull requests. Done by 2026-11-22 (2eb7e58).
 
-- [ ] Task 4: Get approval from a second person and merge PR #1 (setup/specmgr into dev)
+- [x] Task 4: Get approval from a second person and merge PR #1 (setup/specmgr into dev). Done on 2026-12-12: the product owner approved PR #1 and merged it (aabf1bc).
 
-- [x] Task 5: Add the follow-up questions from the QA review to the QA (contradictions, technical risks, open points)
+- [x] Task 5: Add the follow-up questions from the QA review to the QA (contradictions, technical risks, open points). Done by 2026-11-22 (2eb7e58).
 
-- [x] Task 6: Set the interview date and update the introduction of the QA
+- [x] Task 6: Set the interview date and update the introduction of the QA. Done by 2026-11-22 (2eb7e58).
 
-- [x] Task 7: Name the users to interview (business analysts, architects, testers; QA 0.0040)
+- [x] Task 7: Name the users to interview (business analysts, architects, testers; QA 0.0040). Done on 2026-11-29 (handover of 2026-11-29; d1c8b80).
 
-- [ ] Task 8: Interview the users and record the answers in the QA
+- [x] Task 8: Interview the users and record the answers in the QA. Done on 2026-11-29: the client is the user (business analyst and key user, task 1 of the project plan); her interview is in QA 850d1d09-40af-480b-b716-33295a157159 (decided by the project lead on 2026-12-18; QA 9b4d0dec, 0.0010).
 
-- [x] Task 9: Add the commit and review rules from QA 7.0010 to AGENTS.md
+- [x] Task 9: Add the commit and review rules from QA 7.0010 to AGENTS.md. Done by 2026-11-22 (2eb7e58).
 
-- [x] Task 10: Add the missing entries to the local AI usage log
+- [x] Task 10: Add the missing entries to the local AI usage log. Done by 2026-11-22 (2eb7e58).
 
-- [x] Task 11: Get the maintainer's answers to the follow-up questions in the QA (1.0060, 1.0070, 1.0080, 2.0030, 3.0050, 3.0060, 4.0030, 5.0020, 5.0030, 6.0030)
+- [x] Task 11: Get the maintainer's answers to the follow-up questions in the QA (1.0060, 1.0070, 1.0080, 2.0030, 3.0050, 3.0060, 4.0030, 5.0020, 5.0030, 6.0030). Done on 2026-12-06 (meeting with the maintainer; 8af584b).
 
-- [x] Task 12: Confirm whether an OpenCode plugin can call MCP tools, in the OpenCode source code or with the OpenCode maintainers (TODO in QA 1.0040)
+- [x] Task 12: Confirm whether an OpenCode plugin can call MCP tools, in the OpenCode source code or with the OpenCode maintainers (TODO in QA 1.0040). Done on 2026-11-22 (c3dca6c); same work as task 2 of the project plan. Checked again on 2026-12-18 against OpenCode 2.5.1 for spike A (issue #58).
 
-- [x] Task 13: Select the SpecMgrDemo CI gates that apply to SpecVwr (TODO in QA 7.0010)
+- [x] Task 13: Select the SpecMgrDemo CI gates that apply to SpecVwr (TODO in QA 7.0010). Done on 2026-12-06 (8af584b).
 
-- [x] Task 14: Confirm the delivery as an npm package built with the OpenCode plugin API (TODO in QA 7.0020)
+- [x] Task 14: Confirm the delivery as an npm package built with the OpenCode plugin API (TODO in QA 7.0020). Done on 2026-12-06 (8af584b).
 
-- [x] Task 15: Confirm with the maintainer the commit scope for commits that belong to no feature (AGENTS.md uses no scope until then)
+- [x] Task 15: Confirm with the maintainer the commit scope for commits that belong to no feature (AGENTS.md uses no scope until then). Done on 2026-12-06 (8af584b).
 
-- [ ] Task 16: Record how SpecVwr reads the docs (Markdown files or specmgr CLI) as a decision (DEC d2b567df-ca4d-499b-b1c5-b9420659df25), after the proof of concept (tasks 12 to 14 of the project plan)
+- [ ] Task 16: Record how SpecVwr reads the docs (Markdown files or specmgr CLI) as a decision (DEC d2b567df-ca4d-499b-b1c5-b9420659df25), after the proof of concept (tasks 12 to 14 of the project plan). Moved to task 14 of the project plan on 2026-12-18.
 
-- [ ] Task 17: Turn the answered QA questions into goals, requirements and use cases (GOL, REQ, UC)
+- [x] Task 17: Turn the answered QA questions into goals, requirements and use cases (GOL, REQ, UC). Done on 2026-12-13 as task 9 of the project plan (the last five answers came with PR #13).
 
-- [x] Task 18: Request the code owner as reviewer of PR #1 in GitHub (`gh pr edit 1 --add-reviewer <login>`), so that the review shows in the reviewer's queue
+- [x] Task 18: Request the code owner as reviewer of PR #1 in GitHub (`gh pr edit 1 --add-reviewer <login>`), so that the review shows in the reviewer's queue. Done on 2026-12-05 (09aaf39).
 
-- [ ] Task 19: Add `scripts/render-diagrams.sh --check` as a CI gate (a `just` recipe and a CI job), so that a pull request with a missing or out-of-date diagram SVG fails; together with task 13 and task 24 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3); the script renders in a pinned container since 2026-12-13 (a338eba); the CI job and the just recipe come with the first part of task 24 (doc and process gates) on feat-14 (decided by Irene, 2026-12-13)
+- [x] Task 19: Add `scripts/render-diagrams.sh --check` as a CI gate (a `just` recipe and a CI job), so that a pull request with a missing or out-of-date diagram SVG fails; together with task 13 and task 24 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3); the script renders in a pinned container since 2026-12-13 (a338eba); the CI job and the just recipe come with the first part of task 24 (doc and process gates) on feat-14 (decided by Irene, 2026-12-13). Done on 2026-12-13: the recipe and the CI job `diagrams` (first part of task 24 of the project plan, PR #16).
 
-- [x] Task 20: Make a template for the weekly report (specmgr TXT) and write the first report with a GitHub issue assigned to the product owner (QA 0.0100, AGENTS.md); the first report, TXT 60951a8f-b40d-4bd5-b84b-7d57ca92eb8c with issue #3, is the template for the next ones; from 2026-W51, the template is TXT 1711a38c-507d-471f-94be-2d97d58aa70d (with the rules and the checklist before publishing)
+- [x] Task 20: Make a template for the weekly report (specmgr TXT) and write the first report with a GitHub issue assigned to the product owner (QA 0.0100, AGENTS.md); the first report, TXT 60951a8f-b40d-4bd5-b84b-7d57ca92eb8c with issue #3, is the template for the next ones; from 2026-W51, the template is TXT 1711a38c-507d-471f-94be-2d97d58aa70d (with the rules and the checklist before publishing). Done on 2026-12-06 (dee9f7e).
 
-- [ ] Task 21: Update the system context (TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d) after the proof of concept and review it with the maintainer (decided on 2026-12-06)
+- [ ] Task 21: Update the system context (TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d) after the proof of concept and review it with the maintainer (decided on 2026-12-06). Moved to task 5 of the project plan on 2026-12-18; the review was held on 2026-12-18 (QA 9b4d0dec).
 
-- [x] Task 22: The product owner confirms the probability and impact of RSK 4d714447-4ab2-484f-9d81-995a01ad2046 and RSK 77136291-c264-4a44-9e09-e00e7d3a711f
+- [x] Task 22: The product owner confirms the probability and impact of RSK 4d714447-4ab2-484f-9d81-995a01ad2046 and RSK 77136291-c264-4a44-9e09-e00e7d3a711f. Done on 2026-12-07 (7c22480).
 
-- [ ] Task 23: Before the specmgr pin goes above 0.40.0 (SpecMgr PR #308, open; UC and QA need `version: 2.0.0`, the other types `1.0.0`; a wrong version no longer parses, no migration tool): set `version: 2.0.0` in the 4 QA and 5 UC docs; make the generator of feat-8 write the version of each type and run `just reference-docs`; ask the product owner whether REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd ("supports the format version 1.0.0") becomes "supports the format version of each type" (decided by Irene, 2026-12-14)
+- [ ] Task 23: Before the specmgr pin goes above 0.40.0 (SpecMgr PR #308, open; UC and QA need `version: 2.0.0`, the other types `1.0.0`; a wrong version no longer parses, no migration tool): set `version: 2.0.0` in the 4 QA and 5 UC docs; make the generator of feat-8 write the version of each type and run `just reference-docs`; ask the product owner whether REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd ("supports the format version 1.0.0") becomes "supports the format version of each type" (decided by Irene, 2026-12-14). Moved to task 44 of the project plan on 2026-12-18.
 
 ## Recent Updates
 
