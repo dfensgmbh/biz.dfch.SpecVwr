@@ -155,7 +155,17 @@ feature feat-12-product-owner-answers; changed by the product owner on
 
 ## Where to continue
 
-Read the task list first: TSK 99136108-dccf-45ba-a974-ded247d4a2c9
-("SpecVwr Project Setup and Requirements Elicitation", `docs/tsk/`). Its
-newest update entry describes the current state, the open branch and pull
-request, and the next steps.
+1. Read the project plan first: TSK f7468942-1f7e-4f56-ae74-a143c498b8e3
+   ("SpecVwr Project Plan", `docs/tsk/`). It is the only task list of the
+   project: it shows what is open and whether the project is on track.
+   New tasks go only into the project plan.
+2. Then read the newest handover entry under "Recent Updates" in TSK
+   99136108-dccf-45ba-a974-ded247d4a2c9 ("SpecVwr Project Setup and
+   Requirements Elicitation"). It describes the current state, the open
+   branches and pull requests, and the next steps. Its task list is closed;
+   the entries stay the handover log.
+
+Both task lists use the numbers 1 to 23 for different tasks, so a
+reference to a task always names its list: "task N of the project plan"
+or "task N of TSK 99136108". Decided by the product owner on 2026-12-18
+(QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 0.0020).

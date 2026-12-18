@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-17T13:10:08.013+01:00'
+updated: '2026-12-18T20:18:20.605+01:00'
 version: 1.0.0
 ---
 
@@ -100,6 +100,7 @@ today is 2026-12-17 and is colored in Orange
 [T40 Time jump with mockup] as [T40] starts 2026-12-14 and ends 2027-01-01
 [T12 Variants: reading the docs, TUI table] as [T12] starts 2026-12-14 and ends 2027-01-01
 [T13 Proof of concept] as [T13] starts 2026-12-14 and ends 2027-01-01
+[T45 Spike A: SpecMgr MCP server] as [T45] starts 2026-12-19 and ends 2026-12-19
 [T14 Weighted scoring and DEC] as [T14] starts 2026-12-14 and ends 2027-01-01
 [T15 Analyse a docs folder] as [T15] starts 2026-12-14 and ends 2027-01-01
 [T16 Data model of the index] as [T16] starts 2026-12-14 and ends 2027-01-01
@@ -123,6 +124,7 @@ today is 2026-12-17 and is colored in Orange
 [I2] is colored in LightSteelBlue
 [I3] is colored in LightSteelBlue
 [T24 CI pipeline and gates] as [T24] starts 2027-01-04 and ends 2027-02-12
+[T44 Doc versions before the specmgr pin goes above 0.40.0] as [T44] starts 2027-01-04 and ends 2027-02-12
 [T25 Test concept] as [T25] starts 2027-01-04 and ends 2027-02-12
 [T26 Server part] as [T26] starts 2027-01-04 and ends 2027-02-12
 [T27 TUI part] as [T27] starts 2027-01-04 and ends 2027-02-12
@@ -336,6 +338,10 @@ Escalation: when the deadline is at risk, the project lead informs the product o
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-18 19:15:00.000Z - Gantt chart: tasks 44 and 45
+
+The Gantt chart shows the two new tasks of the project plan: T45 (spike A, Sat 2026-12-19) in P1 and T44 (the doc versions before the specmgr pin goes above 0.40.0, task 23 of TSK 99136108) in P2 (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 0.0020 and 0.0040; GitHub issue #59). The other dates and colours are unchanged.
 
 ### 2026-12-17 12:10:00.000Z - Gantt chart: done late
 
