@@ -4,7 +4,7 @@ created: '2026-12-07T15:15:51.484+01:00'
 id: f1070db2-2f12-4885-99ae-ad067904eb48
 status: draft
 type: qa
-updated: '2026-12-09T08:34:40.185+01:00'
+updated: '2026-12-17T13:02:04.819+01:00'
 version: 1.0.0
 ---
 
@@ -225,6 +225,26 @@ I delegate this to the PO
 
 I delegate this to the PO and I will be in contact with him directly
 
+<!-- Audience: CISO. From the threat model (TXT 1d93c08a-effd-4bda-9277-385b80143147, open question 1); asked by the product owner in a meeting with the CISO on 2026-12-17. -->
+
+> **6.0160**: Which protection level does SpecVwr have? Proposal: "normal"
+> (Grundschutz).
+
+Answer of the CISO, given to the product owner in a meeting on
+2026-12-17: "normal" (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0030).
+
+<!-- Audience: CISO. From the threat model (TXT 1d93c08a-effd-4bda-9277-385b80143147, open question 5, threat T15); asked by the product owner in a meeting with the CISO on 2026-12-17. -->
+
+> **6.0170**: Is an encrypted connection to the log server enough, or do
+> you require more? Proposal: TLS 1.2 or higher with a check of the
+> certificate of the server; the address of the log server is set only in
+> the configuration of the user, never in the repository; optional
+> authentication headers; no content of docs in the logs.
+
+Answer of the CISO, given to the product owner in a meeting on
+2026-12-17: as proposed (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d,
+6.0070, option B).
+
 ## Maintainability
 
 ## Flexibility
@@ -300,3 +320,7 @@ REQ c4c064eb-3d97-442d-9d6a-a98790091728: rejected by the product owner
 on 2026-12-09 (review of PR #1). The classification is also not shown in
 the formatted frontmatter (REQ 58c1fdb8-871a-4bd7-99d3-13e95d29474a, REQ
 76b86c66-157a-49ef-be04-1c20d3cdb1d9).
+
+Clarified by Irene with the CISO on 2026-12-16 (input for the threat
+model, task 17): 6.0040: the Grundschutz and the Cyber Security Weisung
+of the Kanton Bern correspond to ISO/IEC 27001 and its Annex A.
