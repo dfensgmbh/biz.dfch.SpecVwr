@@ -4,7 +4,7 @@ created: '2026-12-18T20:26:34.582+01:00'
 id: feat-61-reqs-vnext-and-opencode-version
 status: planning
 type: feat
-updated: '2026-12-18T20:57:21.246+01:00'
+updated: '2026-12-18T21:10:19.088+01:00'
 version: 1.0.0
 ---
 
@@ -73,6 +73,10 @@ Change the REQs after the answers of the product owner in the meeting of 2026-12
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-18 20:10:00.000Z - To-be process for the first version
+
+Second activity diagram in TXT b2f03546-0ead-40e9-8dea-b175e5791c7c (to-be process, task 8 of the project plan) for the first version, after UC 72ed8ae2, as a proposal for the product owner in PR #62 (requested by Irene on 2026-12-18). The first diagram, which the client saw, is unchanged.
 
 #### 2026-12-18 20:00:00.000Z - UC for the first version
 
