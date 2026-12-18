@@ -4,7 +4,7 @@ created: '2026-12-18T17:08:13.727+01:00'
 id: feat-55-task-16-data-model
 status: planning
 type: feat
-updated: '2026-12-18T17:58:55.910+01:00'
+updated: '2026-12-18T20:51:28.099+01:00'
 version: 1.0.0
 ---
 
@@ -88,6 +88,10 @@ Define the data model of the docs index of SpecVwr: the artifacts, the reference
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-18 19:55:00.000Z - First version without Vnext
+
+TXT 30490230 adapted to the decision of the product owner of 2026-12-18 (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020): no fingerprints and no refresh in the first version; the fingerprint design is kept in the section Vnext; open question 3 is only about the date in the table.
 
 #### 2026-12-18 16:50:00.000Z - Draft written and reviewed
 
