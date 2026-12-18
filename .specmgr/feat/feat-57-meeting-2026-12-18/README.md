@@ -4,7 +4,7 @@ created: '2026-12-18T18:17:44.504+01:00'
 id: feat-57-meeting-2026-12-18
 status: planning
 type: feat
-updated: '2026-12-18T18:17:44.504+01:00'
+updated: '2026-12-18T19:26:14.841+01:00'
 version: 1.0.0
 ---
 
@@ -57,18 +57,22 @@ One QA document with all open points for the meeting of the project lead with th
 #### Phase 100: Meeting
 
 - [x] Task 100.100: Write the QA with the open points. Done on 2026-12-18.
-- [ ] Task 100.110: Record the answers of the product owner in the QA.
+- [x] Task 100.110: Record the answers of the product owner in the QA. Done on 2026-12-18: the project lead wrote the answers in the meeting; the clarifications to 0.0040, 1.0020 and 7.0010 are added below the answers.
 - [ ] Task 100.120: Run the gates, commit, open the pull request with the product owner as reviewer.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-18**: the QA with the ten open points is written; the meeting follows.
+**As of 2026-12-18**: the meeting is held; all ten points are answered in QA 9b4d0dec, with three clarifications. Next: the pull request (Task 100.120). The changes that the answers lead to are made in their own work units.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-18 18:30:00.000Z - Answers recorded
+
+The project lead recorded the answers of the product owner in the meeting of 2026-12-18 and the clarifications afterwards: the tick corrections, the single task list and one work unit for both are accepted; the spike starts with a new check of QA 850d1d09, 1.0040 and can be split; the changes on disk and the refresh key move to Vnext; the current OpenCode version is supported; `SPECVWR_LOG_DIR`; the server part reads everything.
 
 #### 2026-12-18 17:20:00.000Z - Created
 

@@ -4,7 +4,7 @@ created: '2026-12-18T18:17:25.520+01:00'
 id: 9b4d0dec-48d9-4a7d-b383-fb94959b33e6
 status: draft
 type: qa
-updated: '2026-12-18T18:17:25.520+01:00'
+updated: '2026-12-18T19:26:03.495+01:00'
 version: 1.0.0
 ---
 
@@ -41,7 +41,7 @@ None. The sources are named in each question.
 >
 > Proposal: tick them; take each date from its evidence and name the source; ask the project lead for a date that has no evidence.
 
-TODO: answer pending
+yes
 
 <!-- Audience: product owner; issue #2, comments of 2026-12-18 (issuecomment-7839635783 and issuecomment-7846471859) -->
 
@@ -51,7 +51,7 @@ TODO: answer pending
 >
 > Proposal: (1) TSK 99136108 is closed: the done tasks are ticked with their date and the plan task where there is one; 16, 21 and 23 get "moved to task N of the project plan"; the handover log stays. (2) Task 23 of TSK 99136108 becomes task 44 of the project plan. (3) AGENTS.md, "Where to continue": first the project plan, then the newest handover entry (review of the code owner). (4) New tasks go only into the project plan; a reference to a task always names its list.
 
-TODO: answer pending
+yes
 
 <!-- Audience: product owner; issue #2 -->
 
@@ -61,7 +61,7 @@ TODO: answer pending
 >
 > Proposal: one work unit with its own issue and feature for both, because they change the same two documents.
 
-TODO: answer pending
+yes
 
 <!-- Audience: product owner; handover of 2026-12-17 (TSK 99136108) -->
 
@@ -71,7 +71,9 @@ TODO: answer pending
 >
 > Proposal: a time box, and a task in the project plan with a date, so that the burndown and the schedule (issue #5) count it.
 
-TODO: answer pending
+do we have all infos to do it? and if nothing is more urgent, we do it as soon as possible
+
+Clarification (product owner, 2026-12-18, recorded by the project lead): first check again the finding of QA 850d1d09-40af-480b-b716-33295a157159, 1.0040 (the plugin API cannot call a tool of an MCP server) against OpenCode 2.5.1. If the spike is too big, it is split into several spikes.
 
 <!-- Audience: product owner; PR #53 -->
 
@@ -79,7 +81,7 @@ TODO: answer pending
 >
 > Facts: PR #53 is from the product owner for issue #50; no reviewer is requested. AGENTS.md requires that a person other than the developer approves each pull request.
 
-TODO: answer pending
+i have reviewed it already. i will close it when pr42 for feat41 is closed. 
 
 ## Functional Suitability
 
@@ -91,7 +93,8 @@ TODO: answer pending
 >
 > Proposal: the `.env` file, as the REQ says, found in the project folder in which OpenCode runs, as SpecMgr does it; no plugin option in the first version, because a second way could point to another folder than SpecMgr. Question: where exactly does SpecMgr look for the `.env` file?
 
-TODO: answer pending
+
+if the plugin can talk to the mcp it can take it from there. this is what we want to claifiy with the spike
 
 <!-- Audience: product owner; review of the system context, point 3 (PR #42) -->
 
@@ -101,7 +104,10 @@ TODO: answer pending
 >
 > Proposal: yes, instead of an own watcher; the prototype (task 18 of the project plan) checks whether the event reports the changes in the docs folder. If not, the REQ stays a SHOULD and moves out of the first version.
 
-TODO: answer pending
+if we can use it from opencode, we use it. verify this in the spike too.
+the whole theme about the filesystem change while specvwr is open should not be in version1. check if there is a REQ for this. Put everything in this context of checking for newer files and asking to update into version2 and take it out of version1 plan.
+
+Clarification (product owner, 2026-12-18, recorded by the project lead): the name is Vnext (the next version), not version 2. Vnext gets REQ 21b5b56d-04bb-4a39-b468-e4cb5933cd02 (mark the new and changed docs), REQ c8844346-90d4-4dd7-a1bb-ee6b0c509b73 (filter the new and changed docs), REQ d86aa7cc-c7b5-451c-9745-06e0d4acf46d (note when the docs on disk changed) and REQ 7a88b78e-a8f4-401a-bde3-1b4413540f61 (read the docs again on the refresh key F5). The REQs for Vnext stay in the state proposed, not yet confirmed.
 
 ## Performance Efficiency
 
@@ -115,7 +121,7 @@ TODO: answer pending
 >
 > Proposal: keep 2.0 as the REQ says, and add a test with OpenCode 2.0.0 to the test concept (task 25 of the project plan). Alternative: raise the lowest version to 2.5.1, the only tested one; this changes the REQ.
 
-TODO: answer pending
+we always work with the current version. if while we do the project the current version changes, we will change too. we will go live with the version that is current when we release it. no reverse compatibilty needed. but if it makes it easier now, we can also fix a version now.
 
 ## Interaction Capability
 
@@ -131,7 +137,7 @@ TODO: answer pending
 >
 > Proposal: `SPECVWR_LOG_DIR`, with the prefix of the tool, like `SPECMGR_DOCS_DIR` of SpecMgr.
 
-TODO: answer pending
+accepted
 
 ## Maintainability
 
@@ -143,7 +149,9 @@ TODO: answer pending
 >
 > Proposal: the server part does both. Then the access to the files and to the network is in one place, and the TUI part only shows data; the cleaning against Markdown injection also stays in one place.
 
-TODO: answer pending
+TUI and server will not neceseraly be on the same machine. everything must be read by the server.
+
+Clarification (product owner, 2026-12-18, recorded by the project lead): "not on the same machine" means containers on the same computer; the RPC still goes over 127.0.0.1. Nothing changes for the system context and the threat model.
 
 ## Flexibility
 
