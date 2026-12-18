@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-18T20:35:15.916+01:00'
+updated: '2026-12-18T20:37:25.328+01:00'
 version: 1.0.0
 ---
 
@@ -79,7 +79,7 @@ Done on 2026-12-18 (all pushed):
 Next steps, in this order:
 
 1. Sat 2026-12-19: spike A, time box one day (task 45 of the project plan; issue #58; branch feat-58-spike-a-mcp-server, plan with the findings of the source check in its Design Notes). `filesystem.changed` is not in it (Vnext).
-2. Sun 2026-12-20: finish the W51 report: the result of spike A, the effort of the whole week (all work until Sunday counts; 42 h until 2026-12-18 noon), `just burndown 2026-W51` on `origin/dev`, the summary, the risks; PR #18 ready for review; issue and feature for W52.
+2. Sun 2026-12-20: finish the W51 report: the result of spike A, the effort of the whole week (all work until Sunday counts; the report has the 42 h that the project lead gave in the afternoon of 2026-12-18; ask her for the total of the week), `just burndown 2026-W51` on `origin/dev`, the summary, the risks; PR #18 ready for review; issue and feature for W52.
 3. Before Mon 2026-12-21: update the draft of task 16 (PR #56) for Vnext: the fingerprints and the filter of new and changed docs (REQ c8844346, 21b5b56d) and the refresh key (REQ 7a88b78e) are not in the first version; also open question 3 of the draft. Prepare the sessions with PR #44 and PR #46.
 4. Mon 2026-12-21: scoring (task 14) and threat model (task 17) with the product owner; data model (task 16).
 5. After the answers of the product owner: UC abfa2eb2 (PR #62); after 2026-12-21: the unit "tick tasks 12, 13 and 5 of the project plan, update the Gantt chart".
