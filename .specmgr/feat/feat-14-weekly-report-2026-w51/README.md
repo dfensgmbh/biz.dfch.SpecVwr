@@ -4,7 +4,7 @@ created: '2026-12-13T00:44:37.515+01:00'
 id: feat-14-weekly-report-2026-w51
 status: planning
 type: feat
-updated: '2026-12-15T18:27:34.449+01:00'
+updated: '2026-12-15T19:43:43.119+01:00'
 version: 1.0.0
 ---
 
@@ -37,8 +37,11 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 - The work of the week from the handover in TSK 99136108-dccf-45ba-a974-ded247d4a2c9 (entry of 2026-12-12 23:50): the review of PR #13, issue #4 and the links in issue #2; more work is added to the task list when it starts.
 - Phase 130: the first part of task 24 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) and task 19 of TSK 99136108: the gates for the docs, the commits and the workflows, a first `justfile`, the CI workflow and `CODEOWNERS` (decided by Irene on 2026-12-13, rows 1 to 15 of the gate design). Gate scripts in `scripts/gates/`; each recipe calls its script directly; `just` is `rust-just` 1.59.0 (uv tool); each CI job runs one recipe; each tool is pinned.
 
+- Exception to the rule "Work units" of AGENTS.md (decided by the product owner on 2026-12-15, after the merge of PR #16): the work that is already planned in this feature is completed on this branch, in a second pull request. This is task 100.105 (burndown chart) and task 140.110 (task 12, comparison of the variants), with the report of the week. Each new work unit gets its own issue, feature and branch, starting with the CI jobs for the burndown gates.
+
 #### Explicitly Out Of Scope
 
+- New work units after 2026-12-15 (AGENTS.md, "Work units"), for example the CI jobs for `just burndown-check` and `just test-burndown`.
 - The answers of the product owner to the five questions of PR #1 (feat-12-product-owner-answers, PR #13).
 - The gates for the code (lint, tests, coverage, mutation, architecture, SBOM, licences, vulnerabilities, traceability); they follow after the proof of concept (task 13 of the project plan).
 - Branch protection and the required checks; after the merge, with the agreement of the product owner.
@@ -54,6 +57,7 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 #### Phase 100: Weekly Report
 
 - [ ] Task 100.100: Add an entry to the report each day from 2026-12-14. The work of 2026-12-13 counts as work of 2026-12-14 (decided by Irene, 2026-12-13).
+- [ ] Task 100.105: Burndown chart of the project plan in the report, from 2026-W51 (decided by Irene on 2026-12-15; W51 report, "Decisions This Week"). The values from 2026-W49 in a data file, a PlantUML `@startchart` block with the ideal line to 2027-02-20, and a check that the block is up to date; the SVG goes through `scripts/render-diagrams.sh`. Changed by Irene on 2026-12-15: the script is written for her, and she reviews it. Done on 2026-12-15, not committed: `scripts/burndown.py` (subcommands `add`, `chart`, `check`), 20 unit tests in `scripts/tests/test_burndown.py`, the recipes `burndown`, `burndown-check` (gate) and `test-burndown`, `docs/data/burndown.csv` (W49 = 35 from dee9f7e of PR #1, W50 = 32 from ae598ca on `dev`, W51 = 30 provisional), the chart between the markers under "Milestones" of the W51 report and its SVG. Tested: all gates of the changed files pass; a changed value in the data file makes `burndown-check` fail. Reviewed by Irene on 2026-12-15; fixes of the review: a task ticked with `[X]` counts as done (2 more tests, 22 in total), `__pycache__/` in `.gitignore`, the docstring tells how to get `refs/pr/1`. Open: the value of W51 at the end of the week (`just burndown 2026-W51`); the CI jobs for `burndown-check` and `test-burndown` (CI change, review of the code owner) do not go into PR #16, which the product owner reviews now, but into a separate change for his review (decided by Irene on 2026-12-15).
 - [ ] Task 100.110: Tick the checklist of the report and complete it.
 - [ ] Task 100.120: Commit the report and update issue #14 (summary, requests to the product owner).
 
@@ -97,6 +101,10 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-15 19:00:00.000Z - PR #16 merged, branch rebased, exception for the rest of the week
+
+The product owner merged PR #16 into `dev` (squash, a75778d; approved at 18:11Z) with his tasks 130.200 (REUSE) and 130.210 (review findings), and the new rule "Work units" in AGENTS.md. The deletion of the branch closed PR #17 (feat-8) without a merge; feat-8 needs a rebase onto `dev` and a new pull request. The local commit of the burndown plan (e0efb4e, not pushed) is rebased onto `dev` (8f15344). The product owner decided that the work already planned in this feature is completed on this branch in a second pull request (see Scope).
 
 #### 2026-12-13 21:20:00.000Z - Diagrams rendered in a pinned container
 

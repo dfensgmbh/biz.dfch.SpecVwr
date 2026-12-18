@@ -29,6 +29,12 @@ path = ["README.md", "AGENTS.md", "CLAUDE.md"]
 SPDX-FileCopyrightText = "2026 Irene Hofstetter, https://d-fens.ch"
 SPDX-License-Identifier = "AGPL-3.0-only"
 
+# The data of the burndown chart; CSV cannot hold a comment.
+[[annotations]]
+path = "docs/data/**/*.csv"
+SPDX-FileCopyrightText = "2026 Irene Hofstetter, https://d-fens.ch"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
 # The test set of feat-8: generated docs and the setup cases; a header
 # would change what the tests see.
 [[annotations]]

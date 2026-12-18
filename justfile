@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+# SPDX-FileCopyrightText: 2026 Ronald Rink, https://d-fens.ch
 
 # The one entry point for the gates, locally and in CI. Each CI job runs
 # one recipe of this file (QA 850d1d09-40af-480b-b716-33295a157159,
@@ -38,6 +39,30 @@ diagrams:
 # Render the diagrams again and remove orphaned SVGs (not a gate).
 render-diagrams:
     scripts/render-diagrams.sh
+
+# Counts the open tasks of the project plan (P0 to P3) for the week,
+# writes the row into docs/data/burndown.csv and the chart into each
+# report with burndown markers, and renders the SVGs. The plan is read
+# at the end of the week on rev, by default origin/dev, where the work
+# units are merged (review of PR #18, 2026-12-17); rev="" reads the plan
+# in the working tree.
+
+# Burndown: add the value of a week and update the charts (not a gate).
+burndown week rev="origin/dev":
+    uv run --script scripts/burndown.py add --week "{{ week }}" --rev "{{ rev }}"
+    uv run --script scripts/burndown.py chart
+    scripts/render-diagrams.sh
+
+# Builds each burndown chart again from docs/data/burndown.csv and
+# compares it with the report; no git history, no network.
+
+# Gate: the burndown charts in the reports agree with the data file.
+burndown-check:
+    uv run --script scripts/burndown.py check
+
+# Test: the unit tests of scripts/burndown.py.
+test-burndown:
+    uv run --no-project --python ">=3.12" python -B -m unittest discover -s scripts/tests
 
 # Each `uses:` in .github/workflows/ has a full commit SHA and a version
 # comment; a container action needs a digest.

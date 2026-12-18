@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-15T10:46:54.716+01:00'
+updated: '2026-12-18T21:11:33.634+01:00'
 version: 1.0.0
 ---
 
@@ -21,7 +21,7 @@ current state and where to continue. -->
 
 - [x] Task 3: Turn off AI attribution in commits and pull requests
 
-- [ ] Task 4: Get approval from a second person and merge PR #1 (setup/specmgr into dev)
+- [x] Task 4: Get approval from a second person and merge PR #1 (setup/specmgr into dev); approved and merged by the product owner on 2026-12-12
 
 - [x] Task 5: Add the follow-up questions from the QA review to the QA (contradictions, technical risks, open points)
 
@@ -64,6 +64,457 @@ current state and where to continue. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-18 19:45:00.000Z - Handover: end of the session of 2026-12-18
+
+This entry replaces the next steps of the entry of 2026-12-17 15:25Z.
+
+Done on 2026-12-18 (all pushed):
+
+- Meeting with the product owner at the end of P0: QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6 (issue #57, branch feat-57-meeting-2026-12-18, no PR yet) with all answers and three clarifications. Read it before you continue.
+- One task list (issue #59, PR #60, reviewer product owner and code owner): the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) is the only task list; this list is closed on that branch; new tasks 44 and 45. A reference to a task always names its list ("task N of the project plan", "task N of TSK 99136108"): both lists use the numbers 1 to 23 for different tasks.
+- Vnext (issue #61, PR #62; REQ d86aa7cc on PR #54, f74a095): REQ 21b5b56d, c8844346, 7a88b78e and d86aa7cc have the status `proposed` and the tag `vnext`; REQ c61eb452 supports the current OpenCode version. PR #62 asks the product owner how UC abfa2eb2 changes.
+- System context review recorded in TXT 096aa39b (PR #42, c1aa2cd). Install script (PR #32, 94bc04e): ready. Threat model question 3 (PR #46, 1043513). Draft of task 16 of the project plan (issue #55, draft PR #56), reviewed by the project lead. W51 report updated (1f7d826).
+
+Next steps, in this order:
+
+1. Sat 2026-12-19: spike A, time box one day (task 45 of the project plan; issue #58; branch feat-58-spike-a-mcp-server, plan with the findings of the source check in its Design Notes). `filesystem.changed` is not in it (Vnext).
+2. Sun 2026-12-20: finish the W51 report: the result of spike A, the effort of the whole week (all work until Sunday counts; the report has the 42 h that the project lead gave in the afternoon of 2026-12-18; ask her for the total of the week), `just burndown 2026-W51` on `origin/dev`, the summary, the risks; PR #18 ready for review; issue and feature for W52.
+3. Before Mon 2026-12-21: prepare the sessions with PR #44 and PR #46. The draft of task 16 (PR #56) is already adapted for Vnext (16579a2).
+4. Mon 2026-12-21: scoring (task 14) and threat model (task 17) with the product owner; data model (task 16).
+5. After the answers of the product owner: UC abfa2eb2 and the proposed UC 72ed8ae2 for the first version with its sequence diagram (PR #62, 4fd6ef9); the to-be process of task 8 of the project plan (TXT b2f03546-0ead-40e9-8dea-b175e5791c7c) has a second diagram for the first version as a proposal (ab864ce, PR #62); after the decision, keep the one that applies and show the changed process to the client again (she saw the first diagram on 2026-12-15); after 2026-12-21: the unit "tick tasks 12, 13 and 5 of the project plan, update the Gantt chart".
+6. Clean-up: after the merge of #18, the stash and `backup/feat-14-2026-12-15`. Done on 2026-12-18: the worktrees of feat-30 and feat-38 are removed and the ten local branches of merged PRs are deleted (each checked: PR merged, local branch behind its PR head).
+
+State at the end of the session: the main folder is on the W51 branch; everything is committed and pushed. No other worktrees.
+
+Notes for the agent (learned on 2026-12-18):
+
+- The specmgr MCP server works only on the main folder. Check out the branch of a work unit in the main folder, not in a worktree, before you change specmgr docs.
+- Mentions of AI go only into the local AI usage log, nowhere else (decided by the project lead on 2026-12-18).
+- Saturday is a normal working day; issue #5 only plans Monday to Friday.
+- Stop test processes only by their PID, never by the name of a program.
+
+### 2026-12-17 15:25:00.000Z - Handover: end of the session of 2026-12-17
+
+This entry replaces the next steps of the entry of 13:05Z and of the earlier entries.
+
+What the product owner did on 2026-12-17 afternoon (all pulled; local branches and the worktree of feat-41 are up to date):
+
+- Merged #52 (diagram of task 12) after he changed the boxes A2 (assessed again after the spike dfch/biz.dfch.SpecMgr#310) and A3 (in production a pinned specmgr installed beforehand; no download through `uvx`).
+- #18 (this branch): merged `dev` in (`REUSE.toml`: both entries kept); the recipe `burndown` reads `origin/dev` by default, W51 = 27; code review of the burndown tooling: approved after this change (comment of 14:18Z).
+- #32: TXT 5830083d corrected (the official plugin guide exists), the recipe `install-opencode` moved to the end of the `justfile`. #42: only the C4 view stays; the model is at `architecture/workspace.dsl`, the export script at `scripts/export-architecture-view.sh`. #44: weights K1 22 %, K2 34 %, K3 17 %, K4 22 %, K5 5 %, a sensitivity check (+/- 5 points) and a tie rule (less than 0.2 apart: more points in K1 wins). #46: answers to the open questions 1, 2, 4 and 5 (protection level "normal" and TLS for the log server, both confirmed by the CISO); the production network is isolated, so `uvx` cannot download at run time.
+- New: issue #48 (the RPC of the proof of concept does not check the path; first step of task 18), issue #49 (gate of the test set; task 24 in P2), issue #50 with PR #53 (AGENTS.md for the architecture model; no reviewer requested), and the spike dfch/biz.dfch.SpecMgr#310, assigned to Irene.
+- Issue #2, decision of the Auftraggeber (both co-leads) at the end of P0: the results of P0 are accepted; P1 continues with the current plan; the goals, the scope and the acceptance of the release are delegated to the product owner, the decisions at the milestones stay with the Auftraggeber.
+- PR #42: review of the system context with the product owner (task 21) on Fri 18.12., 30 minutes; agenda: the five open points in his comment of 14:16Z.
+
+Done in this session: feat-33 (issue #33): REQ 87389da8 with the text of QA 1e1a7781 1.0010 and the rules of 1.0040 to 1.0080 in its description, REQ d86aa7cc with SHOULD (1.0020), priority 20 (1.0030); PR #54 with the product owner as reviewer (30795b9, 073fcc0). The worktree of feat-33 is fast-forwarded to `dev`.
+
+Next steps, in this order:
+
+1. Fri 18.12.: the review of the system context with the product owner (PR #42 comment of 14:16Z); record the result in TXT 096aa39b on the branch of feat-41 (worktree `../biz.dfch.SpecVwr-feat-41`).
+2. Fri 18.12.: finish the W51 report (#18): the decision of the Auftraggeber, the review of 18.12., the new issues #48, #49, #50 and dfch/biz.dfch.SpecMgr#310, PR #54, the note that tasks 12 and 13 show as late in the Gantt chart only because they are ticked after 21.12. (comment of the product owner on #18, 14:18Z); `just burndown 2026-W51` (now on `origin/dev`); summary, hours, plan for next week; PR #18 ready for review; issue and feature for W52.
+3. #32: the script installs with `--ignore-scripts` and runs the reviewed `postinstall.mjs` explicitly, and rejects an npm under `/mnt/` in WSL 2 (QA 1e1a7781 6.0010); pull the branch first; test on Windows and in WSL 2.
+4. Before Mon 21.12.: threat model question 3 (does the OpenCode server accept local calls without a password?), checked in the source of OpenCode 2.5.1 (QA 1e1a7781 6.0050); prepare the sessions with the new state of #44 and #46.
+5. Ask the product owner when the spike dfch/biz.dfch.SpecMgr#310 is due and how much time it gets (not in the project plan), and whether Irene reviews PR #53.
+6. Later: #48 as the first step of task 18 (test on Windows and in WSL 2). After 21.12.: the unit "tick 12 and 13, Gantt", with the example UUID 9f3a1c22 in QA a3dbc7a1 (1.0080) and the entry for the new session dates in the project plan (0.0090); then the delegation in the project charter.
+7. Clean-up: remove the worktrees of feat-30 and feat-38 (merged) and the local branches whose remote branch is gone; after the merge of #18, the stash and `backup/feat-14-2026-12-15`.
+
+State at the end of the session: the main folder is on the W51 branch; everything is committed and pushed. Worktrees: feat-30, feat-33 (PR #54), feat-38, feat-41 (PR #42). The evidence journal (task 12 diagram, task 13 screenshots, the acceptance of P0) is written by the EFZ agent; the screenshots are with Irene, outside the repository.
+
+Notes for the agent (learned on 2026-12-17):
+
+- Fetch before you push to a branch: the product owner merges PRs and deletes their branches, and he pushes fixes to open PR branches. A push to a deleted branch creates it again without a PR.
+- The product owner writes his decisions in QA 1e1a7781 and as comments on the PRs and on issue #2; read both before you continue on a branch.
+- `just validate` lints only files that git tracks; stage new docs before you run it.
+
+### 2026-12-17 13:05:00.000Z - Handover: review of the product owner, diagram of the variants (PR #52)
+
+This entry replaces next step 3 (reviews) of the entry of 16:15Z: the product owner reviewed all open PRs on 2026-12-17. The other next steps stay.
+
+- Review of the product owner (PR #47, merged): QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d has the questions of the review of the open PRs and of the issues #5, #33 and #37, with his answers. Read it before you continue on any PR branch. He pushes the fixes to the PR branches himself and approves them (QA 0.0130, an exception to the review rule); each PR has a note of 11:53Z.
+- Merged on 2026-12-17 by the product owner: #21, #22, #25, #27, #29, #35, #36, #39 (task 13), #40 (task 12), #47. Closed issues: #8, #24, #26, #28, #30, #34, #38. Issue #37 stays open until the spike of the maintainer on a JSON output (dfch/biz.dfch.SpecMgr#310, QA 1e1a7781 3.0010).
+- Merge order (QA 1e1a7781 0.0010): feat-33, then #42, then #44 and #46 after the session of 21.12., then the work unit "tick tasks 12 and 13 and update the Gantt chart", and #18 last.
+- Do not push to #32, #42, #44 and #46 until the fixes of the product owner are in; then pull before you continue. Stays with Irene on #32: `--ignore-scripts` with an explicit run of the reviewed `postinstall.mjs`, and reject an npm under `/mnt/` in WSL 2 (QA 1e1a7781 6.0010), tested on Windows and in WSL 2.
+- Note on #18 (this branch): reset TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1 to `dev` (`git checkout origin/dev -- <file>`, QA 1e1a7781 0.0030, option A); the rest stays under the exception of 2026-12-15, no further exceptions for W52; record in the report that the scoring and the threat model are on Mon 21.12. (0.0090).
+- Review changes of #40 that affect later work: A1 is measured for the parsing only; a conformance test against specmgr is needed in P2; A2 is rejected on preliminary data (TXT 6eeeb7ec).
+- New work unit (requested by Irene as evidence of task 12): issue #51, feature feat-51-task-12-diagram-of-the-variants, PR #52 with the product owner as reviewer. A PlantUML WBS diagram in TXT 6eeeb7ec shows A1 to C4 with the assessment and the main numbers. It was first pushed to the feat-37 branch after the merge of #40, which recreated the deleted branch; that branch, its worktree and the local branch are deleted.
+- Irene ran the proof of concept again on Windows and in WSL 2 with the test set of 2026-12-16 (feat-8 generator, `--total 3000 --seed 42 --de 0.1 --dangling 0.02 --cases`, 3,285 docs) and took screenshots for the evidence journal; the test set is deleted. The EFZ agent writes the journal entry.
+- The handover entry of 17:16:33Z had lost its heading in 1dcdffa; restored (67de315).
+
+Next steps, in this order:
+
+1. On this branch (#18): reset TXT 6eeeb7ec to `dev`; record the move of the scoring and the threat model to Mon 21.12. in the W51 report; add today's merges, issue #51 and PR #52 to the report.
+2. #32: the two changes that stay with Irene (see above), after the fixes of the product owner are in.
+3. Fri 18.12.: end of P0, as in the entry of 16:15Z (burndown, W51 report, PR #18 ready for review, issue #23, issue and feature for W52).
+4. Mon 21.12.: the sessions as in the entry of 19:34Z; pull #44 and #46 first (the product owner changes the weights of TXT b048e07f to option B, adds a tie rule and a sensitivity check of +/- 5 %, and adds the answers of the CISO to the threat model).
+5. Clean-up: remove the worktree of feat-38 (#39 merged) and the other worktrees after their merges.
+
+State at the end of the session: the main folder is on the W51 branch; everything is committed and pushed. Worktrees: feat-30, feat-33, feat-38, feat-41 (feat-30 and feat-38 are merged).
+
+### 2026-12-16 19:34:34.000Z - Handover: session of 21.12. prepared (PR #44, #46)
+
+This entry replaces next step 2 of the entry of 16:15Z (prepare the session of Mon 21.12.); the other next steps of that entry stay.
+
+- Task 14 (issue #43, feature feat-43-task-14-weighted-scoring, draft PR #44, product owner as reviewer): TXT b048e07f-429c-4cbb-81f0-70080b62c52c has the must criteria M1 to M6 (A2 and C4 excluded), the criteria and weights from Irene's talk with the maintainer on 2026-12-16 (K1 maintainability 20 %, K2 functionality 30 %, K3 effort until the deadline 15 %, K4 dependencies and platform risk 20 %, K5 performance reserve 15 %), the scale 1 to 5 and the scoring sheet. Decided by Irene: all three groups (A, B, C) are scored; one DEC for each group (A in DEC d2b567df-ca4d-499b-b1c5-b9420659df25, new DECs for B and C); the TXT is not sent before the session. Phase 100 done; Phase 200 (scoring on 21.12.) and Phase 300 (DECs) are open.
+- Task 17 (issue #45, feature feat-45-task-17-threat-model, draft PR #46, product owner as reviewer): TXT 1d93c08a-effd-4bda-9277-385b80143147 is the threat model: STRIDE for each element of the system context (chosen by Irene), the measures refer to ISO/IEC 27001:2022 Annex A (all numbers checked by Irene); 16 threats, medium remaining risk for T09 (specmgr CLI call) and T11 (supply chain); proposed REQ changes and five open questions for the product owner. The CISO said on 2026-12-16 that the rules of 6.0040 correspond to ISO/IEC 27001 and its Annex A (QA f1070db2-2f12-4885-99ae-ad067904eb48, More Information). Irene reviewed it without changes. Phases 100 and 200 done; Phase 400 (session with the product owner) comes before Phase 300 (RSKs and REQs).
+- Both units were done in the main folder by switching branches, without a worktree (decided by Irene).
+- No answers yet on the PRs #21 to #42 and on the issues #33, #5 and #37 (checked at 17:25Z).
+- efz-validation-2027: journal entries g4.2, g4.3 (task 14, 0f76e50) and g3.1, g3.2, g3.3 (task 17, 0450cc5) committed and pushed.
+
+Next steps, in this order:
+
+1. Mon 21.12., session with the maintainer: the scoring of the groups A, B and C with TXT b048e07f (feat-43 Phase 200); check that the weights do not decide the result before the scoring (Irene's reflection). Then the DECs (Phase 300).
+2. Mon 21.12., session with the product owner: explain the measures of the threat model and ask the five open questions (feat-45 Phase 400); then the RSKs for T09 and T11 and the REQ changes (Phase 300).
+3. The other next steps of the entry of 16:15Z (reviews, Fri 18.12. end of P0 and the W51 report, evidence journal, clean-up).
+
+State at the end of the session: the main folder is on the W51 branch; everything is committed and pushed (also efz-validation-2027). The W51 report has the work of 2026-12-16 evening (tasks 5, 14 and 17). feat-43 and feat-45 have no worktree; to continue one of them, switch the main folder to its branch (`git switch feat-43-task-14-weighted-scoring` or `git switch feat-45-task-17-threat-model`); the specmgr MCP server then edits that branch. Switch back to the W51 branch for the handover and the report.
+
+Notes for the agent (learned on 2026-12-16 evening, session 2):
+
+- Where the result of the scoring goes (the scoring sheet in TXT b048e07f, the DECs, or both) is not decided; ask Irene in the session of 21.12.
+- For the evidence journal, give Irene numbered options for the reason, the alternatives and the reflection, each from the facts of the work; she picks, changes or answers "offen". Write only what she picked.
+- Irene edits docs herself between the turns. Before you record a review, read the file and `git status`; record her edits as hers.
+- Leave out details of the work process that do not help the reader (for example failed attempts to get a source); Irene asked for this. If unsure, ask before you write them into a doc or the journal.
+- Downloaded files belong in their own folder outside the repository; move them out at once if they land in the repository folder, and delete them when they are no longer needed.
+
+### 2026-12-16 17:16:33.000Z - Handover: task 5 done (PR #42)
+
+This entry replaces next step 1 (task 5) of the entry of 16:15Z; the other next steps stay, so next step 2 (prepare the session of Mon 21.12.: scoring, task 14, and threat model, task 17) is now first.
+
+- Task 5 (issue #41, feature feat-41-task-5-system-context, worktree `../biz.dfch.SpecVwr-feat-41`, PR #42, product owner as reviewer): TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d is updated after the proof of concept (TUI part and server part through RPC per location, A1 recommended, A3 optional, `filesystem.changed` as a candidate, cleaning of the table cells, new open points). New: the same context as a C4 system context view in the Structurizr DSL (Context viewpoint VP01, REQ 37f868d0-a671-4a02-8316-0a46c52b3007), the first view of the architecture model of task 19; the PlantUML diagram stays (decided by Irene). Irene reviewed the result (OK).
+- C4 view: workspace `.specmgr/feat/feat-41-task-5-system-context/workspace.dsl`, export script `bin/100.100-01-export-system-context.sh` in the same folder, SVG fb7905c6-9204-41bc-beaa-17cf869b8ff1 in `docs/svg/` (stored with the specmgr tool `adopt_svg`), `REUSE.toml` covers `docs/svg/`. Method from specmgr feat-267 (Architecture Model, section 8.1) and feat-250 (C4 skills), both on branches of biz.dfch.SpecMgr. Facts for task 19: the Structurizr CLI 2026.10.26 cannot export SVG offline (only with `-url`); export to PlantUML (`plantuml/structurizr`, keeps the styles; `plantuml/c4plantuml` drops them) and render with `plantuml/plantuml:1.2026.10`; a relationship style is `style dashed`, not `dashed true`; define the relationships of the software systems before those of the containers.
+- Merge order: PR #42 after PR #39 (TXT 57546c95) and feat-33 (REQ d86aa7cc), else two references stay open until then.
+- Issue #5: task 5 ticked. Issue #2: comment that the system context is ready for the review with the maintainer (task 21). Task 5 is ticked in the project plan after the review, with 12 and 13.
+- efz-validation-2027: journal entry a1.3 (task 5) committed and pushed (7819638).
+- Open for the product owner, new: PR #42.
+
+Notes for the agent (learned on 2026-12-16 evening):
+
+- The specmgr MCP server works on the folder in which the session started. After `/cd` into a worktree and a restart of the session, it reads and writes the worktree; a doc of another branch (for example this TSK on the W51 branch in the main folder) must then be edited with the file tools. Check the location with a doc that exists in one folder only.
+- For a small doc-only work unit, a branch switch in the main folder is enough and lets the specmgr tools do the edits; use a worktree when several units are open at the same time (agreed with Irene).
+- `CLAUDE.local.md` is only in the main folder; a session in a worktree does not load it. Follow its rules anyway, or copy it into the worktree (it is excluded through `.git/info/exclude`).
+- Look up ids (feature ids too) before you write them; a feat-33 id written from memory was wrong.
+
+### 2026-12-16 16:15:00.000Z - Handover: end of the session of 2026-12-16 (afternoon)
+
+This entry is the starting point for the next session. It replaces the next steps of all older entries; the older entries of 2026-12-16 have the details. Read also the newest entries of the AI usage log (local, `docs/txt/en/3b/`) and of the evidence journal (efz-validation-2027) before you ask Irene for facts.
+
+State (no other agent works in the repository; everything is committed and pushed, except feat-33):
+
+| Work unit | Issue | PR | Folder | State |
+|---|---|---|---|---|
+| feat-8 test set | #8 | #21 | – | waits for review; five questions to the product owner open |
+| feat-14 W51 report | #14 | #18 (draft) | main folder | report and handovers; ready for review on Fri 18.12. |
+| feat-19 reuse-lint | #19 | #22 | – | waits for review |
+| feat-24 Gantt progress | #24 | #25 | – | waits for review; changes the charter |
+| feat-26 task 8 | #26 | #27 | – | done; waits for review; changes the project plan |
+| feat-28 task 23 | #28 | #29 | – | done; waits for review; changes the project plan |
+| feat-30 task 7 personas | #30 | #36 | `../biz.dfch.SpecVwr-feat-30` | done; waits for review (the product owner confirms the personas there); changes the project plan |
+| feat-31 OpenCode 2 | #31 | #32 | – | waits for review (code owner: `justfile`) |
+| feat-33 references and drift | #33 | – | `../biz.dfch.SpecVwr-feat-33` | two draft REQs (87389da8, d86aa7cc) NOT committed; issue #33 assigned to the product owner; after his answer (text, priority 20): commit, open the PR |
+| feat-34 Auftraggeberin | #34 | #35 | – | waits for review; changes the charter |
+| feat-37 task 12 variants | #37 | #40 | `../biz.dfch.SpecVwr-feat-37` | done: all variants assessed; recommendation A1, B1 or B2 (the scoring decides), C1 with own cleaning of the cells; question to the maintainer about a JSON command (not urgent) |
+| feat-38 task 13 proof of concept | #38 | #39 | `../biz.dfch.SpecVwr-feat-38` | done: all five questions answered on Windows and in WSL 2; results in TXT 57546c95-4db4-4221-abaf-336607ce7b5e |
+
+- Issue #5: 7, 8, 12, 13 and 23 are ticked. The P1 schedule check is posted (comments 7772005471 and 7772142890): the product owner says whether he keeps the fallback (task 20 to P2) as a reserve, and confirms the session dates (14 and 17 on Mon 21.12., 20 on 29.12., 21 on 30.12., 42 on 31.12.). With tasks 12 and 13 done, P1 is on plan again.
+- Issue #2 (comment of 13:00Z) asks the product owner to review the PRs before Friday; PR #39 and #40 are newer. Expected conflicts: #27, #29, #36 (project plan); #25, #35 (charter). Fix them on the branch that is merged second; keep all entries, newest first.
+- Project plan: tasks 7, 8 and 23 are ticked on their branches; 12 and 13 are NOT ticked yet (decided by Irene). After the reviews, one small work unit ticks 12 and 13 and updates the Gantt chart (T7, T8, T12, T13, T23 green, new `today`).
+- Proof of concept: start `opencode2` in `poc/try` (feat-38 worktree); `/specvwr <docsDir>` shows the table. After a change of the server part: `opencode2 service restart` (Windows and WSL 2 each have their own service). Test without the TUI: a private server `opencode2 serve --hostname 127.0.0.1 --port 47811` with `OPENCODE_PASSWORD` set, then `opencode2 api --server http://127.0.0.1:47811 rpc.call --param rpcID=specvwr --param method=docs --param directory=<the poc/try folder>` with the body `{"input": {...}}`. The first call after the start fails (lazy loading). Stop the server with `taskkill` (PID from `netstat -ano`). The OpenCode log on Windows is `C:/Users/irene/.local/share/opencode/log/opencode.log`; it logs only failed HTTP calls.
+- Test set (not committed, feat-8 REQ-008): `C:/Users/irene/AppData/Local/Temp/tmp.TS43J1qLow/set/docs`, and `~/specvwr-poc-testset/docs` in WSL 2 (3,285 docs). Rebuild with `--total 3000 --seed 42 --de 0.1 --dangling 0.02 --cases` (TXT 57546c95). Keep it until the scoring on 21.12. Look for an existing set before you generate a new one, and ask Irene.
+- efz-validation-2027: the journal entries of 2026-12-16 are committed and pushed (b7ea423): g1.2 (personas), a6 (schedule check), a3 and g4.1 (task 12), a3.5 and g4.5 (proof of concept). The results follow after the reviews.
+
+Next steps, in this order (walk Irene through them one at a time: facts, a concrete suggestion, a recommendation, then wait for her answer):
+
+1. Task 5 (system context, the last open task of P0, due Thu 17.12.): its own work unit (issue, feature, worktree from `origin/dev`). The P0 version is in TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d (PlantUML). Update it with the facts of the proof of concept (TXT 57546c95): SpecVwr is a plugin inside OpenCode 2 with a server part and a TUI part that talk through RPC (per location); the server part reads the docs folder (A1) and may call the specmgr CLI (A3, optional, with `PYTHONUTF8=1`); the event `filesystem.changed` is a candidate for REQ d86aa7cc (draft). Render with `scripts/render-diagrams.sh` and check with `--check`. The review with the maintainer follows (task 21 of this list; issue #2).
+2. Prepare the session of Mon 21.12.: the weighted scoring (task 14: criteria and weights as a proposal for the maintainer, from TXT 6eeeb7ec and TXT 57546c95) and the threat model (task 17: the sources of the CISO, QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0040; the main threat is Markdown injection, REQ 6d2bb968; the proof of concept showed that the table needs its own cleaning of the cells).
+3. Reviews: check the PRs and the issues #33, #5 and #37 for answers; fix the conflicts after each merge; after the answer on #33: commit the REQs of feat-33 and open the PR; after the merges: the work unit "tick 12 and 13, Gantt follow-up".
+4. Fri 18.12.: end of P0; `just burndown 2026-W51`; finish the W51 report (summary, milestones, RSK 77136291 with the schedule check, the hours from Irene, Plan for Next Week); PR #18 ready for review; then issue #23; issue and feature for W52 (report only).
+5. Evidence journal: after the reviews, add the results; HK questionnaire: b1, b1.4, g1.2, a6, a3, g4.1, a3.5, g4.5; still "offen": c1.1 (4V) and the burndown entry.
+6. After the merge of #18: delete the stash "work of 2026-12-15 before the rebase onto dev" and the branch `backup/feat-14-2026-12-15`. After all merges: remove the worktrees (`git worktree remove`).
+
+Notes for the agent (learned on 2026-12-16 afternoon):
+
+- The specmgr MCP server writes into the main folder. For a worktree, create the doc with the MCP tool and move it into the worktree at once (as for feat-30, feat-33, feat-37 and feat-38).
+- The tool layer can turn a double backslash into a single one. Do not write Windows paths or regex escapes with backslashes through heredocs or Python strings; use forward slashes, `cygpath -m`, or build a backslash with `chr(92)`. Check new code for hidden control characters. For long texts, write a file with the Write tool first.
+- Never complete a UUID from its first 8 characters by guessing; look it up (for example `ls docs/gol/en/*/fcb3a8e1*`).
+- Timestamps: take the time from `date -u` or from Python `datetime.now(timezone.utc)` when you write the entry; some entries of today had future times and needed a fix.
+- Commit, push and commits in efz-validation-2027 only when Irene says so clearly; one "yes" to several questions is not a permission for all of them.
+- When you guess the cause of a problem in the user interface, say that it is a guess, and ask Irene early for a screenshot or a text copy of the screen.
+
+### 2026-12-16 15:23:00.000Z - Handover: task 13 proof of concept done (PR #39)
+
+This entry replaces next step 2 (task 13) of the entry of 13:00Z; the other next steps stay.
+
+- Task 13 (issue #38, feature feat-38-task-13-proof-of-concept, worktree `../biz.dfch.SpecVwr-feat-38`, PR #39, product owner as reviewer): all five questions of TXT 6eeeb7ec answered on Windows and in WSL 2; results in TXT 57546c95-4db4-4221-abaf-336607ce7b5e. Code in `poc/specvwr-poc/` (server part, RPC `specvwr` with `docs`, `rows`, `measure`; TUI table `/specvwr <docsDir>`). Start `opencode2` in `poc/try`; after a change of the server part, run `opencode2 service restart` (Windows and WSL 2 have their own service). Task 13 is not ticked in the project plan yet (after the review, to avoid more conflicts).
+- Test set (not committed, feat-8 REQ-008): `C:/Users/irene/AppData/Local/Temp/tmp.TS43J1qLow/set/docs` and `~/specvwr-poc-testset/docs` in WSL 2; rebuild with the command in TXT 57546c95. Keep until the scoring on 21.12.
+- Task 12 done in content (feat-37, PR #40, 40ba7e4): A3 background only and optional, B1 and B2 suitable, recommendation A1, scoring decides B, C1 with own cleaning; 12 and 13 ticked in issue #5. Ticks of 12 and 13 in the project plan and the Gantt follow-up (T7, T8, T12, T13, T23 green) after the reviews, as one small work unit (decided by Irene).
+- Next for Irene: task 5 (system context, last open task of P0; can now use the RPC and the location facts); prepare the scoring (14) and the threat model (17) for Mon 21.12.; the W51 report on Fri 18.12.
+- Open for the product owner, new: PR #39, PR #40; issue #37 (JSON command, not urgent).
+
+### 2026-12-16 13:16:00.000Z - Handover: W51 entries, issue #5, P1 schedule check
+
+This entry replaces the next steps 3 (W51 entries of feat-30 and feat-33) and 5 (schedule talk) of the entry of 13:00Z; the other next steps stay.
+
+- W51 report: the entries of feat-30 (personas) and feat-33 (new REQs) are added (2978d8e), and the decision of the P1 schedule check.
+- Issue #5: tasks 7, 8 and 23 are ticked in the checklist.
+- P1 schedule check posted on issue #5 for the product owner (https://github.com/dfensgmbh/biz.dfch.SpecVwr/issues/5#issuecomment-7772005471): about 1 day behind (12 and 13). Decided by Irene: task 13 measures only A1 and the one `specmgr lint` call of A3 (about half a day). Rejected by Irene: static mockups instead of the prototype (18), fewer viewpoints in P1 (19), the data model inside the realisation concept (16). Open for the product owner: the fallback "task 20 moves to the first week of P2" (likely needed) and the session dates (14 on Mon 21.12., 17 on 21.12. or 22.12., 20 on 29.12. or P2, 21 on 30.12., 42 on 31.12.). Irene talks with him when she sees him. After his answer: update issue #5 (schedule table), the project plan and RSK 77136291 as a work unit of their own.
+- Addition (13:21Z): Irene chose four more measures (issue #5, https://github.com/dfensgmbh/biz.dfch.SpecVwr/issues/5#issuecomment-7772142890): the prototype (18) is built on the code of the proof of concept; the data model (16) stays its own document and the realisation concept (19) refers to it; the assessment of A1 and A2 (12) is written now in a time box of 2 h, A3 and B1/B2 after the proof of concept; the scoring (14) and the threat model (17) in one session on Mon 21.12. The fallback (task 20 to P2) is then probably not needed; the product owner says whether he keeps it as a reserve.
+- Task 12 (13:27Z): its own work unit now (issue #37, feature feat-37-task-12-assessment-of-the-variants, worktree `../biz.dfch.SpecVwr-feat-37`, pushed, no PR yet). Section C taken over from 739d048 (3b75cdd); A1 assessed as suitable, A2 as not suitable with specmgr 0.40.0 (85d9623). The maintainer is asked on issue #37 whether he adds a JSON command to the specmgr CLI (not urgent). Phase 200 (A3, B1, B2, recommendation, PR) follows after the proof of concept.
+- Next for Irene without the product owner: task 13 (proof of concept, steps in next step 2 of the entry of 13:00Z), as its own work unit.
+
+### 2026-12-16 13:00:00.000Z - Handover: end of the session of 2026-12-16 (midday)
+
+This entry is the starting point for the next session. It replaces the next steps of all older entries; the entry of 12:40Z below has the details of the work of today.
+
+State (everything committed and pushed; the main folder is clean on `feat-14-weekly-report-2026-w51`):
+
+| Work unit | Issue | PR | Branch head | State |
+|---|---|---|---|---|
+| feat-8 test set | #8 | #21 | – | waits for review; five questions to the product owner open |
+| feat-14 W51 report | #14 | #18 (draft) | this branch | report and handovers; ready for review on Fri 18.12. |
+| feat-19 reuse-lint on Windows | #19 | #22 | – | waits for review (closes the feature plan) |
+| feat-24 Gantt progress | #24 | #25 | – | waits for review; changes the charter |
+| feat-26 task 8 | #26 | #27 | bc57388 | all done; waits for review; changes the project plan |
+| feat-28 task 23 | #28 | #29 | 02a88a2 | all done; waits for review; changes the project plan |
+| feat-30 task 7 personas | #30 | #36 | worktree `../biz.dfch.SpecVwr-feat-30` | parallel session; waits for review; changes the project plan |
+| feat-31 OpenCode 2 | #31 | #32 | f692927 | all done; waits for review (also as code owner: `justfile`) |
+| feat-33 references and drift | #33 | – | worktree `../biz.dfch.SpecVwr-feat-33` | two draft REQs NOT committed; waits for the answer of the product owner on #33 |
+| feat-34 Auftraggeberin | #34 | #35 | 7e915c7 | all done; waits for review; changes the charter |
+
+- On 2026-12-16 13:00Z, the product owner was asked on issue #2 to review the eight PRs and #33 before Friday, and to merge #27, #29 and #36 one after the other (https://github.com/dfensgmbh/biz.dfch.SpecVwr/issues/2#issuecomment-7771438460).
+- Conflicts to expect: #27, #29 and #36 (project plan: a tick and an entry at the top of Updates); #25 and #35 (charter: Updates). Fix: keep all entries, newest first; fix on the branch of the PR that is merged second.
+- Tools: OpenCode 2.5.1 on Windows (`opencode2`, also `opencode`) and in WSL 2 (`opencode2`; `opencode` stays 1.19.4). `just install-opencode --check` shows the state.
+- efz-validation-2027: the evidence journal is committed and pushed (16ad479).
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. Check issue #2 and the eight PRs for a review. Fix conflicts after each merge. After the merge of #27 and #29: follow-up of the Gantt chart (T8, T23 green; new `today`), as its own work unit. After the answer on #33: commit the two REQs of feat-33 in its worktree and open the PR.
+2. Task 13 (proof of concept), suggested by the AI and not yet decided by Irene: its own work unit (issue, feature, branch from `dev`), in steps that Irene can check: (1) a "hello" TUI plugin with `Plugin.define({ id, setup })` that shows one line in OpenCode 2, on Windows and in WSL 2, to confirm the v2 plugin API (the facts in TXT 5830083d come from community sources; the official guide returned 404); (2) the server part reads 10 docs and the TUI part shows them through RPC; (3) the measurements of task 12 with the test set of feat-8 (3,000 docs). Pin `@opencode/plugin` and `@opencode/client` in the `package.json` of the proof of concept. Open questions: the five questions of TXT 6eeeb7ec (A3, control characters in TextTable), how the TUI part gets the docs from the server part, the gap "no resolved configuration for TUI plugins". Then Irene's assessment of A1 to A3 and B1, B2, and the recommendation of task 12.
+3. Thu 17.12.: measurements on Windows and WSL 2; system context (task 5, the last open task of P0); add the entries of feat-30 (personas, PR #36) and feat-33 to the W51 report (ask Irene what was decided in that session).
+4. Fri 18.12.: end of P0; `just burndown 2026-W51`; the W51 report (summary, milestones, RSK 77136291 with the P1 schedule check of 2026-12-15: 15 of 18 P1 tasks open, about 10 working days); PR #18 ready for review; then issue #23 (CI jobs of the burndown gates); issue and feature for W52 (report only).
+5. Schedule risk P1 (no decision yet): Irene talks with the product owner soon about which P1 tasks become smaller (RSK 77136291, DEC 59fa2ac3).
+6. Evidence journal (efz-validation-2027): after the reviews of #29, #32 and #35, add the results; fill in b1 and b1.4 in the HK questionnaire; still "offen": c1.1 (4V) and the burndown entry; b1.3 stays partly covered (no written d-fens guideline).
+7. Before the specmgr pin goes above 0.40.0: task 23 of this list.
+8. After the merge of #18: delete the stash "work of 2026-12-15 before the rebase onto dev" and the branch `backup/feat-14-2026-12-15`.
+
+Notes for the agent (learned on 2026-12-16):
+
+- Read the evidence journal and the AI usage log before asking Irene for facts; both often have the answer (for example the client's view of the to-be process, the work of a parallel session).
+- Several agents can work at the same time. Check `git worktree list` and the newest entries of the AI usage log at the start. The specmgr MCP server writes into the main folder; move new files into the right worktree at once.
+- Git Bash changes paths in arguments: use `MSYS_NO_PATHCONV=1` for `git show <ref>:<path>` and for `wsl.exe` calls with Linux paths.
+- WSL 2 has the Windows PATH on its PATH (`/mnt/c/...`); check Linux tools by their full path. OpenCode 1 in WSL 2 is on the PATH only in an interactive shell (`bash -ic`).
+- npm packages can be renamed between major versions (OpenCode 1 `opencode-ai`, OpenCode 2 `@opencode/cli`); search the registry and the README before saying that a version does not exist.
+- Update timestamps: use the current UTC time (`date -u`), never a time in the future; the newest entry must stay at the top.
+- The CRLF warnings of git on files written by specmgr are harmless (git stores LF).
+- A diagram preview as PNG: render it with the pinned container into a folder from `mktemp -d`, look at it, delete it.
+
+### 2026-12-16 12:40:00.000Z - Handover: PR #29, #32, #35, task 8 recorded, OpenCode 2
+
+This entry replaces the next steps of the handover of 2026-12-15 21:30Z. New on 2026-12-16 (all pushed):
+
+- Task 4 ticked: the product owner approved and merged PR #1 on 2026-12-12.
+- feat-28 (issue #28): setup steps added to TXT bbf7604b (Windows 11 Home preinstalled; network and connection test; Windows defaults for the firewall and the virus protection, because d-fens has no written guideline; peripheral devices tested by Irene). PR #29 is open, product owner as reviewer. The section "Current Status" of the feat-28 plan still says "no pull request yet"; correct it on the branch if the review asks for a change.
+- feat-26 (PR #27): the client saw the to-be process on 2026-12-15 and had no further remarks (from the evidence journal, confirmed by Irene); task 8 ticked in the project plan, ACC-004 and tasks 110.120 and 110.130 done (bc57388).
+- feat-31 (issue #31, PR #32): OpenCode 2 is released as `@opencode/cli` (2.5.1; first release 2.0.0 on 2026-09-11). The check of the old package `opencode-ai` showed no version 2, which was wrong at first. `scripts/install-opencode.sh` (`just install-opencode`) installs 2.5.1 on Windows and in WSL 2 (`opencode2`); OpenCode 1.19.4 stays in WSL 2 (`opencode`). Irene started the terminal UI on both. Research in TXT 5830083d: the v2 plugin API (`Plugin.define({ id, setup })`, `@opencode/plugin`, `@opencode/client`) comes from community sources; the official guide was not found (404).
+- feat-34 (issue #34, PR #35): the project charter names the client as the Auftraggeberin in the sense of HERMES 2022 and says that she is informed at each milestone (decided by Irene; the product owner as Auftraggeber was considered and not chosen). Org chart rendered again.
+- W51 report: entries of 2026-12-16 in Done This Week and Decisions This Week.
+- In a parallel session on 2026-12-16 (worktrees `../biz.dfch.SpecVwr-feat-30` and `../biz.dfch.SpecVwr-feat-33`; see the AI usage log, entry of 12:20Z): task 7 (personas) is done with the product owner, TXT 85c935ea, task 7 ticked in the project plan (feat-30, issue #30, PR #36, product owner as reviewer). feat-33 (issue #33): two draft REQs (87389da8, d86aa7cc) for complete references and a warning when the docs on disk changed, NOT committed, in the worktree of feat-33; the product owner is asked on issue #33 to confirm text and priority. The W51 report does not have these entries yet.
+- Evidence journal (efz-validation-2027, not committed): new entry b1.4 (OpenCode 2); additions to the entries b1 (task 23), b4 (task 8) and a1.1 (Auftraggeberin).
+
+Merge conflicts to expect: PR #27, PR #29 and PR #36 all change the project plan (a tick and an entry at the top of the Updates); PR #25 and PR #35 both change the charter. Keep all entries, newest first.
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. Reviews by the product owner: PR #21, #22, #25, #27, #29, #32, #35, #36 (and #18 on Fri), and his answer on issue #33 (then commit the two REQs of feat-33). Eight pull requests wait; suggest to Irene to tell him before the end of P0. After the merge of #27 and #29: the follow-up of the Gantt chart (T8 and T23 green, new `today`), as its own work unit.
+2. Task 13 (proof of concept) with OpenCode 2.5.1: the five questions of TXT 6eeeb7ec, including A3 and the control characters in TextTable; the open points of TXT 5830083d (how the TUI part gets the docs from the server part; pinned `@opencode/plugin` and `@opencode/client`); then Irene's assessment of A1 to A3 and B1, B2, and the recommendation of task 12.
+3. Thu 17.12.: measurements on Windows and WSL 2; system context (task 5, the last open task of P0). Task 7 (personas) is already done (PR #36). Add the entries of feat-30 and feat-33 to the W51 report.
+4. Fri 18.12.: end of P0; `just burndown 2026-W51`, the W51 report (summary, milestones, RSK 77136291 with the P1 schedule check of 2026-12-15), PR #18 ready for review; then issue #23; issue and feature for W52 (report only).
+5. Schedule risk P1 (no decision yet): talk with the product owner soon about which P1 tasks become smaller (RSK 77136291, DEC 59fa2ac3).
+6. Evidence journal: commit in efz-validation-2027 only when Irene asks; after the reviews of PR #29, #32 and #35, add the results; fill in b1 and b1.4 in the HK questionnaire; still open from before: c1.1 (4V) and the burndown entry.
+7. Several agents work at the same time: the main folder is used for feat-14 and for switching between branches; feat-30 and feat-33 have their own worktrees. The specmgr MCP server writes into the main folder; move new files into the right worktree at once.
+8. Local only: the stash "work of 2026-12-15 before the rebase onto dev" and the branch `backup/feat-14-2026-12-15`; delete them after the merge of PR #18.
+
+### 2026-12-15 21:30:00.000Z - Handover: Gantt progress, task 8 and task 23
+
+This entry adds to the handover of 19:30Z below; its next steps stay
+valid unless this entry changes them. New since 19:30Z (all pushed):
+
+- feat-24 (issue #24, PR #25, product owner as reviewer): the Gantt
+  chart in the project charter (TXT d7a57676) shows the progress: done
+  tasks completed and green, late tasks red, `today is 2026-12-15`,
+  legend below the image. Rule decided by Irene: late means open after
+  the FIRST planned day; a task that was planned again stays red. Red
+  now: T7, T8, T23. After the merge of the PRs of task 8 and task 23,
+  T8 and T23 turn green in a follow-up change of the chart (update the
+  `today` date then too); change the chart whenever a task is ticked or
+  becomes late (legend in the charter).
+- feat-26 (issue #26, PR #27, product owner as reviewer): the client
+  agreed with A1 to A5 of the as-is process on 2026-12-15 (told by
+  Irene; recorded in TXT 20ef9e72). To-be process in TXT
+  b2f03546-0ead-40e9-8dea-b175e5791c7c, checked by Irene. Open: task
+  110.120, the client sees the to-be process; then tick task 8 in the
+  project plan (task 110.130).
+- feat-28 (issue #28, branch `feat-28-workstation-and-linux-test-machine`,
+  74936c8, NO pull request yet): TXT
+  bbf7604b-956e-4164-b4ab-d2d3d3931d77 records the workstation, the
+  ergonomic workplace (as Irene described it) and WSL 2 as the Linux
+  test machine; task 23 is ticked in the project plan on that branch.
+  Next: Irene checks the TXT, then open the PR (task 100.120).
+- Findings for task 13 (Wed 16.12.): OpenCode is installed in WSL 2
+  (1.19.4, `~/.opencode/bin`, on the PATH only in an interactive shell:
+  use `wsl.exe -e bash -ic ...`), but NOT on Windows; install it on
+  Windows first. The UCs require OpenCode 2.0 or later, the installed
+  version is 1.19.4: check which version the plugin API needs. The
+  workstation and WSL 2 are ARM64, the CI runners x86-64.
+- Schedule check of 2026-12-15 (no document yet): P0 is on track (only
+  task 5 open, planned for Fri 18.12.). P1 is the risk: 15 of 18 tasks
+  open (14 after the merge of feat-28) with about 10 working days until
+  2027-01-01 (holidays 24, 25, 31 December). Suggested to Irene: talk
+  with the product owner soon about which P1 tasks become smaller (RSK
+  77136291, DEC 59fa2ac3), not only at the checkpoint (task 42); no
+  decision yet.
+- W51 report (feat-14): entries of 2026-12-15 in Done This Week and
+  Decisions This Week.
+- Evidence journal (efz-validation-2027): two new entries of
+  2026-12-15 (b4, task 8; b1 and g5.1, task 23) with points "offen".
+
+Next steps, in this order (walk Irene through them one at a time):
+
+1. Irene checks TXT bbf7604b; then open the PR of feat-28 with the
+   product owner as reviewer ("Closes #28").
+2. Reviews by the product owner: PR #21, #22, #25, #27 (and #18 on
+   Fri). After the merge of #27 and of the feat-28 PR: follow-up of
+   the chart (T8, T23), as a change on its own work unit.
+3. Show the to-be process to the client (feat-26, task 110.120).
+4. Wed 16.12.: install OpenCode on Windows; then task 13 as in the
+   handover of 19:30Z, step 2.
+5. Thu 17.12. and Fri 18.12.: as in the handover of 19:30Z, steps 3
+   and 4. In the W51 report: the summary, the milestones and the
+   status of RSK 77136291 with the P1 schedule check above.
+6. Evidence journal, open for Irene: task 8: alternatives and
+   reflection; task 23: which parts of the technical setup she set up
+   herself, reason, alternatives (own Linux machine, VM) and reflection;
+   still from before: c1.1 (4V) and the burndown entry.
+
+### 2026-12-15 19:30:00.000Z - Handover: work units, PR #18, #21 and #22
+
+The entry of 18:10Z is out of date. State at the end of 2026-12-15:
+
+- The product owner merged PR #16 (squash a75778d) with REUSE 3.3 (REQ
+  c123cdb2, gate `reuse-lint`), review fixes of the gates and the new
+  rule "Work units" in AGENTS.md: every work unit has its own issue,
+  feature, branch and pull request; the branch of the weekly report
+  holds only the report; every commit has a feature id as scope; pull
+  requests are merged with "Squash and merge".
+- feat-14: the local commits are on `dev` again (rebased, no force
+  push). The product owner decided an exception: the work already
+  planned in feat-14 (burndown, task 100.105; task 12, task 140.110;
+  the report) is completed on this branch in draft PR #18 ("Closes
+  #14"). Pushed: the burndown script with SPDX headers, section C of
+  task 12 (C1 chosen, C4 dropped, A3 kept), the 4V placement of the
+  analysis (reviewed by Irene), and `dev` merged in after PR #20.
+- feat-19 (issue #19): `just reuse-lint` failed on Windows (no
+  encoding module); fixed in PR #20, approved and merged by the product
+  owner (400c45d). Follow-up PR #22 closes the feature plan.
+- feat-8 (issue #8): PR #17 was closed without a merge when the
+  branch of PR #16 was deleted. `dev` is merged into the branch
+  (8441169, no rebase, decided by Irene), with REUSE headers and an
+  annotation for `tests/fixtures/**`; PR #21 replaces PR #17. The five
+  questions to the product owner are still open (linked in PR #21).
+- Issue #23: CI jobs for the burndown gates; feature and branch after
+  the merge of PR #18.
+- Local only: the stash "work of 2026-12-15 before the rebase onto dev"
+  and the branch `backup/feat-14-2026-12-15`; delete them after the
+  merge of PR #18.
+
+Next steps, in this order:
+
+1. Review of PR #21 and PR #22 by the product owner; the answers to
+   the five questions go into `CASES.md` and the affected REQs (on
+   feat-8).
+2. Wed 16.12.: task 13 (proof of concept): the five questions of TXT
+   6eeeb7ec, including A3 and the control characters in TextTable;
+   then Irene's assessment of A1 to A3 and B1, B2, and the
+   recommendation of task 12.
+3. Thu 17.12.: measurements on Windows and WSL 2; system context (task
+   5); personas with the product owner (task 7).
+4. Fri 18.12.: end of P0 (see the entry of 09:55Z); the value of W51
+   (`just burndown 2026-W51`), the W51 report, PR #18 ready for review;
+   then issue #23; issue and feature for W52 (report only).
+5. For the EFZ journal: reason, alternatives and reflection for c1.1
+   (4V) and the burndown entry are "offen".
+
+### 2026-12-15 18:10:00.000Z - Burndown script reviewed
+
+Irene reviewed `scripts/burndown.py` with the AI (task 100.105 of
+feat-14). The script is not her code (see the change of 16:00Z); the
+note of 13:20Z ("Irene writes the script herself") is out of date.
+Checked: 22 unit tests, `just burndown-check` and `just diagrams` pass;
+the values W49 = 35 (dee9f7e, `refs/pr/1`), W50 = 32 (ae598ca, the last
+commit on `origin/dev` in W50; the note of 13:20Z names aabf1bc, the
+plan is the same) and W51 = 30 were counted again and agree. Fixes
+from the review (not committed): a task ticked with `[X]` counts as
+done, `__pycache__/` in `.gitignore`, the docstring tells how to get
+`refs/pr/1` (`git fetch origin pull/1/head:refs/pr/1`).
+
+Decided by Irene: the CI jobs for `just burndown-check` and
+`just test-burndown` do not go into PR #16, which the product owner
+reviews now; they go into a separate change for his review (where: to
+be decided).
+
+Next steps: Irene reviews the task 12 draft (TXT 6eeeb7ec); then the
+plan of the handover of 09:55Z.
+
+### 2026-12-15 13:20:00.000Z - Burndown chart planned for 2026-W52
+
+Decided by Irene on 2026-12-15 (W51 report, "Decisions This Week"):
+from 2026-W52, each weekly report has a burndown chart of the project
+plan up to release 1.0.0 (2027-02-20). Until task 21: open tasks of P0
+to P3 (tasks that end in P4, now 36 and 37, are not counted; the phase
+is read from the plan of each week); after task 21: remaining estimated
+hours. One value per week from 2026-W49, with an ideal line to
+2027-02-20. Planned with Irene:
+
+- Chart: a PlantUML `@startchart` block in the weekly report (tested
+  with the pinned image 1.2026.10); the SVG comes from
+  `scripts/render-diagrams.sh`, the gate is `just diagrams`.
+- Data: a data file (for example `docs/burndown.csv`: week, value,
+  commit, source); `just burndown` adds the row of the week and writes
+  the block; `just burndown --check` uses the file only (no network).
+- Values so far: W49 = 35 (commit dee9f7e from `refs/pull/1/head`, not
+  in dev because PR #1 was squash-merged), W50 = 32 (aabf1bc), now 30
+  (4967e4b).
+- Irene writes the script herself (evidence for HK h3.2); the AI only
+  helps to plan, review and test it.
+
+Changed by Irene at 13:45Z: the first chart is already in the W51
+report; Irene writes the script this week (the AI gave her a
+suggestion for the design, no code). The work is task 100.105 of
+feat-14.
+
+Changed by Irene at 16:00Z: the AI writes the script, Irene reviews
+it. Done, not committed: `scripts/burndown.py`, its tests, three
+recipes, `docs/data/burndown.csv` and the first chart in the W51 report
+(task 100.105 of feat-14). Note: the local branch `dev` is behind
+`origin/dev`; use `--rev origin/dev` for past weeks.
+
+Points for Irene's review (in a new session): (1) the script writes
+into the W51 report, only between the markers that were placed with
+specmgr edit; the frontmatter `updated` does not change (chosen by the
+AI, Irene did not decide it yet); (2) the counting rule in
+`count_open` and the ideal line over 12 weeks (2026 has a W53); (3) the
+end of a week is Sunday 23:59:59 +01:00, correct until 2027-03-27.
+Open question: add CI jobs for `burndown-check` and `test-burndown` in
+this PR (CI change, review of the code owner)? After the review: commit
+on feat-14 (scope `feat-14`), without the unrelated change in TXT
+d11e959d. `refs/pr/1` exists only in the local clone (needed only to
+count W49 again).
+
+Next steps: Irene reviews the script; on Fri 18.12., `just burndown
+2026-W51` sets the final value of W51 before the report is committed;
+decide about the CI jobs. After the first chart,
+remind Irene to record a6.2 (estimate against actual, with the hours)
+and a6.3 (corrective measures) in the evidence journal.
 
 ### 2026-12-15 09:55:00.000Z - Handover: plan for the rest of P0, task 12 draft, as-is process
 
