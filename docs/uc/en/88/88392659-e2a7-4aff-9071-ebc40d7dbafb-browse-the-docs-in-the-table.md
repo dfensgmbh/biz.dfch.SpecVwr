@@ -4,7 +4,7 @@ created: '2026-11-30T20:10:13.773+01:00'
 id: 88392659-e2a7-4aff-9071-ebc40d7dbafb
 status: draft
 type: uc
-updated: '2026-12-13T00:22:39.617+01:00'
+updated: '2026-12-20T15:12:56.892+01:00'
 version: 1.0.0
 ---
 
@@ -26,7 +26,7 @@ User Goal
 
 ### Preconditions
 
-- OpenCode 2.0 or later runs in a terminal of at least 113 columns and 19 rows, with the SpecVwr plugin installed (REQ c61eb452-905b-4133-87f2-ce2aca714e52, REQ a01a22dc-2a00-4301-b8ce-287302ffc76a).
+- The current OpenCode 2 version runs in a terminal of at least 113 columns and 19 rows, with the SpecVwr plugin installed (REQ c61eb452-905b-4133-87f2-ce2aca714e52, REQ a01a22dc-2a00-4301-b8ce-287302ffc76a).
 - The project has a SpecMgr docs folder (SPECMGR_DOCS_DIR or docs).
 
 ### Success End Condition

@@ -23,15 +23,30 @@ path = "docs/img/**/*.svg"
 SPDX-FileCopyrightText = "2026 Irene Hofstetter, https://d-fens.ch"
 SPDX-License-Identifier = "AGPL-3.0-only"
 
+# The specmgr svg documents (exported from a model, for example the
+# architecture model in architecture/workspace.dsl, and stored with
+# adopt_svg; specmgr writes their metadata block; never edited by hand).
+[[annotations]]
+path = "docs/svg/**/*.svg"
+SPDX-FileCopyrightText = "2026 Irene Hofstetter, https://d-fens.ch"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
 # The Markdown files at the root of the repository.
 [[annotations]]
 path = ["README.md", "AGENTS.md", "CLAUDE.md"]
 SPDX-FileCopyrightText = "2026 Irene Hofstetter, https://d-fens.ch"
 SPDX-License-Identifier = "AGPL-3.0-only"
 
+# The test set of feat-8: generated docs and the setup cases; a header
+# would change what the tests see.
+[[annotations]]
+path = "tests/fixtures/**"
+SPDX-FileCopyrightText = "2026 Irene Hofstetter, https://d-fens.ch"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
 # JSON cannot hold a comment.
 [[annotations]]
-path = [".mcp.json", ".claude/settings.json"]
+path = [".mcp.json", ".claude/settings.json", "poc/**/package.json"]
 SPDX-FileCopyrightText = "2026 Irene Hofstetter, https://d-fens.ch"
 SPDX-License-Identifier = "AGPL-3.0-only"
 
