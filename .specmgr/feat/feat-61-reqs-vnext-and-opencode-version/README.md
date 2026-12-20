@@ -4,7 +4,7 @@ created: '2026-12-18T20:26:34.582+01:00'
 id: feat-61-reqs-vnext-and-opencode-version
 status: review
 type: feat
-updated: '2026-12-20T15:13:47.715+01:00'
+updated: '2026-12-20T15:14:44.236+01:00'
 version: 1.0.0
 ---
 
@@ -28,7 +28,7 @@ Change the REQs after the answers of the product owner in the meeting of 2026-12
 - [x] ACC-001: The four Vnext REQs have the tag `vnext`, the status `draft` and the note.
 - [x] ACC-002: REQ c61eb452 has the new text and a note.
 - [x] ACC-003: DEC 31b07d53 has the row for the version of a REQ (review of the code owner).
-- [x] ACC-004: No doc on `dev` says "OpenCode 2.0 or later"; task 13 of the project plan has no reading of the docs after a change in the first version.
+- [x] ACC-004: No REQ, UC or sequence diagram says "OpenCode 2.0 or later" (TXT bbf7604b quotes the old text of UC 88392659 as a record of 2026-12; it stays); task 13 of the project plan has no reading of the docs after a change in the first version.
 
 ### Scope
 
