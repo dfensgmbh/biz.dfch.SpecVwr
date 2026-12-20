@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-20T16:46:55.130+01:00'
 id: feat-68-agents-md-in-codeowners
-status: planning
+status: review
 type: feat
-updated: '2026-12-20T16:46:55.130+01:00'
+updated: '2026-12-20T16:48:56.819+01:00'
 version: 1.0.0
 ---
 
