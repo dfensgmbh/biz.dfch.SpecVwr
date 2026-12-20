@@ -4,7 +4,7 @@ created: '2026-12-18T17:08:13.727+01:00'
 id: feat-55-task-16-data-model
 status: progress
 type: feat
-updated: '2026-12-20T15:53:45.875+01:00'
+updated: '2026-12-20T15:58:53.082+01:00'
 version: 1.0.0
 ---
 
@@ -87,7 +87,7 @@ Define the data model of the docs index of SpecVwr: the artifacts, the reference
 
 **As of 2026-12-18**: the draft is in TXT 30490230-e764-49f3-acf1-45e597223d25, reviewed by the project lead; the draft pull request is open. Next: the session with the product owner on 2026-12-21 (Phase 200). REQ 87389da8 (feat-33, PR #54) and TXT b048e07f (feat-43, PR #44) are cited and resolve after those pull requests are merged.
 
-**As of 2026-12-20**: the product owner reviewed PR #56 and changed TXT 30490230 himself after his answers 1.0040 to 1.0080 (duplicate ids, docs outside the folder layout, the rules of a reference, UUID only): the key of a Variant is its path, a Reference has a column, a Finding has a detail, B2 has an import plan, and open question 4 is answered. Three open questions stay for the session of 2026-12-21. PR #54 is merged; TXT b048e07f resolves after PR #44.
+**As of 2026-12-20**: the product owner reviewed PR #56 and changed TXT 30490230 himself after his answers 1.0040 to 1.0080 (duplicate ids, docs outside the folder layout, the rules of a reference, UUID only): the key of a Variant is its path, a Reference has a column, a Finding has a detail, B2 has an import plan, and open question 4 is answered. The product owner also answered the open questions (each referring doc once; the references of the variant that the row shows; the `updated` field; the decisions of the project lead of 2026-12-18; the language `en` outside the folder layout). Only B1 or B2 stays for the session of 2026-12-21 (ACC-004). PR #54 is merged; TXT b048e07f resolves after PR #44.
 
 ### Updates
 

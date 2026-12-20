@@ -4,7 +4,7 @@ created: '2026-12-18T17:09:43.116+01:00'
 id: 30490230-e764-49f3-acf1-45e597223d25
 status: draft
 type: txt
-updated: '2026-12-20T15:53:36.601+01:00'
+updated: '2026-12-20T15:58:52.990+01:00'
 version: 1.0.0
 ---
 
@@ -155,9 +155,13 @@ The proof of concept built the B2 index with FTS5 in 177 ms on Windows and 92 ms
 
 ## Open Questions for the Product Owner
 
-1. Do the numbers ← and → in the table count each referring doc once, or each reference (a doc can name the same UUID several times)? Proposal: each doc once.
-2. Do the references of a doc count for all its language variants together, or only for the variant in the selected language? Proposal: the variant that the row shows.
-3. Which date shows "the date of the last change" in line 2 of the table (REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd): the `updated` field or the date of the file? Proposal (decided by the project lead in the review of 2026-12-18): the `updated` field that specmgr wrote, because git changes the date of a file at each checkout. (What "changed" means for the filter of new and changed docs is a question for Vnext, see the section Vnext.)
+Answered by the product owner on 2026-12-20 in the review of PR #56, before the session of 2026-12-21; only the choice of B1 or B2 (task 14 of the project plan) stays for the session.
+
+1. Do the numbers ← and → in the table count each referring doc once, or each reference (a doc can name the same UUID several times)? Proposal: each doc once. Answer: each doc once; the detail view can list every place of a reference.
+2. Do the references of a doc count for all its language variants together, or only for the variant in the selected language? Proposal: the variant that the row shows. Answer: the variant that the row shows, because a reference that is only in another language variant is not in the text that the user sees (REQ 87389da8).
+3. Which date shows "the date of the last change" in line 2 of the table (REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd): the `updated` field or the date of the file? Proposal (decided by the project lead in the review of 2026-12-18): the `updated` field that specmgr wrote, because git changes the date of a file at each checkout. (What "changed" means for the filter of new and changed docs is a question for Vnext, see the section Vnext.) Answer: the `updated` field.
+4. Does the product owner accept the decisions of the project lead in the review of 2026-12-18: a doc of an unsupported type with a UUID is read without a row, only for the neutral marker of REQ 8cc825b6; the type of a doc is the type of its EN variant, else of its first variant, and a variant with another type gets a finding "invalid doc"? Answer: yes, both.
+5. Does a doc outside the folder layout get the language `en` (the default language), with a finding "outside the folder layout"? Proposed by the product owner on 2026-12-20 for 1.0050. Answer: yes; when the doc is moved into the layout, its language comes from the folder.
 
 ## Vnext
 
@@ -177,6 +181,7 @@ The product owner reviewed PR #56 and changed the model himself, after his answe
 - A Finding has a detail in its key, so that two missing referenced docs of one doc give two findings.
 - B2 has a proposal for the import when SpecVwr is opened.
 - Open question 4 (a UUID in a code block) is answered by 1.0080 and removed; the Vnext REQs have the tag `vnext` (DEC 31b07d53).
+- The product owner answered the open questions 1 to 3 as proposed, accepted the decisions of the project lead of 2026-12-18 (question 4) and the language `en` for a doc outside the folder layout (question 5). Only B1 or B2 stays for the session.
 
 Diagram rendered again.
 
