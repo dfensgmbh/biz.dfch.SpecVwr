@@ -4,8 +4,29 @@
 // OpenCode 2 configuration to try the proof of concept (task 13, feat-38).
 // Start `opencode2` in this folder; the relative paths resolve from here.
 // docsDir: the docs folder of this repository (decided by Irene, 2026-12-16).
+//
+// Spike A (feat-58): the SpecMgr MCP server, pinned as in .mcp.json, runs in
+// the root of this repository, so it finds docs/ and .specmgr/ as it does for
+// the other tools. The flag mcp_apps is switched on here only, never in the
+// global config or with OPENCODE_FLAGS (decided by Irene, 2026-12-20).
 {
   "plugins": [
     { "package": "../specvwr-poc", "options": { "docsDir": "../../docs" } }
-  ]
+  ],
+  "mcp": {
+    "servers": {
+      "specmgr": {
+        "type": "local",
+        "command": ["uvx", "--from", "biz-dfch-specmgr[mcp]==0.40.0", "specmgr", "mcp"],
+        "cwd": "../..",
+        // 2026-12-20: with the default "auto", the probe of OpenCode 2.5.1
+        // failed with specmgr 0.40.0 ("unknown message ID"); the error
+        // message names 2026-07-28.
+        "protocol": "2026-07-28"
+      }
+    }
+  },
+  "experimental": {
+    "mcp_apps": true
+  }
 }
