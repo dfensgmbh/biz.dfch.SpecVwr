@@ -4,7 +4,7 @@ created: '2026-12-16T12:23:05.041+01:00'
 id: 5830083d-28ff-4b1e-a2de-262646870225
 status: draft
 type: txt
-updated: '2026-12-18T13:09:46.738+01:00'
+updated: '2026-12-20T15:40:20.566+01:00'
 version: 1.0.0
 ---
 
@@ -32,7 +32,7 @@ Findings:
 - `@opencode/cli` has a build for each platform as an optional dependency, among them `@opencode/cli-windows-arm64`, `@opencode/cli-windows-x64`, `@opencode/cli-linux-arm64` and `@opencode/cli-linux-x64`. The workstation and WSL 2 are ARM64; the GitHub CI runners are x86-64.
 - The npm package `opencode2` is NOT OpenCode: it is a security placeholder (`0.0.1-security`) of npm. Never install it.
 - The terminal UI of OpenCode 2 is part of `@opencode/cli`; there is no separate package for it.
-- The project lead and the client use OpenCode 1.19.4. SpecVwr supports only OpenCode 2.0 or later (REQ c61eb452-905b-4133-87f2-ce2aca714e52, decided by the product owner on 2026-12-11), so the client needs OpenCode 2 to use SpecVwr.
+- The project lead and the client use OpenCode 1.19.4. SpecVwr supports the OpenCode 2 version that is current when it is released, without backward compatibility (REQ c61eb452-905b-4133-87f2-ce2aca714e52; product owner, 2026-12-11 and 2026-12-18), so the client needs OpenCode 2 to use SpecVwr. The version that the project works with is pinned in `scripts/install-opencode.sh`; a work unit raises it when a new version is released (product owner, 2026-12-20).
 
 ## Ways to Install
 
@@ -51,7 +51,9 @@ SpecVwr uses `scripts/install-opencode.sh` (`just install-opencode`), with a pin
 - WSL 2 puts the Windows PATH on its PATH, so `command -v opencode2` in WSL 2 can find the Windows `opencode2` under `/mnt/c`. The script checks the Linux `opencode2` by its path.
 - `@opencode/cli` has a postinstall script (`postinstall.mjs`): it links the binary of the platform package (for example `@opencode/cli-windows-arm64`) to `bin/` and, if that fails, installs the pinned platform package into a temporary folder (itself with `--ignore-scripts`). Decided by the product owner on 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0010, option B): npm installs with `--ignore-scripts`, so no install script of any package runs; then the script runs `postinstall.mjs` itself, but only when its SHA-256 is the one of the file reviewed on 2026-12-16 (`0e549845…f7eeef5`, the same on Windows and in WSL 2). When a new version changes `postinstall.mjs`, the script stops until the new file is reviewed and its hash is pinned. The earlier `--allow-scripts=@opencode/cli` is removed: it was not confirmed that npm then blocks the install scripts of other packages, and npm 9.2.0 in WSL 2 does not know the setting.
 - In WSL 2, `command -v npm` can also find the npm of Windows under `/mnt/c`. The script stops when `npm` or `node` is under `/mnt/` (6.0010).
-- There is no lockfile: only `@opencode/cli` is pinned (2.5.1); its dependencies and the platform package are resolved at install time.
+- There is no lockfile: only `@opencode/cli` is pinned (2.5.1); its dependencies and the platform package are resolved at install time and checked only by the integrity hash of the npm registry. Accepted by the product owner on 2026-12-20 for the workstation; the supply chain of the production install is a point of the threat model (feat-45).
+- After a version change, the old folder `~/.local/opt/opencode-<old version>` stays in WSL 2; delete it by hand.
+- In WSL 2, the script finds node and npm through `bash -lc`. A node that nvm sets up in `.bashrc` is not found; node from the packages of the distribution (apt) is tested.
 - Installed on 2026-12-16: OpenCode 2.5.1 on Windows (native ARM64) and in WSL 2 (native aarch64).
 
 ## Plugin API of OpenCode 2

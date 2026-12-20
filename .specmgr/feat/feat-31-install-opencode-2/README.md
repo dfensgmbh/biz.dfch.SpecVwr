@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-16T12:22:23.564+01:00'
 id: feat-31-install-opencode-2
-status: planning
+status: review
 type: feat
-updated: '2026-12-18T13:12:06.264+01:00'
+updated: '2026-12-20T15:40:41.931+01:00'
 version: 1.0.0
 ---
 
@@ -62,7 +62,7 @@ Install OpenCode 2 (`@opencode/cli`, pinned to 2.5.1) with its terminal UI on th
 - The pinned version is a variable at the top of the script; an update of OpenCode is a change of this variable in a pull request.
 - `opencode2` on npm is a security placeholder (`0.0.1-security`), not OpenCode; the script installs only `@opencode/cli`.
 - WSL 2 puts the Windows PATH on its PATH. A check with `command -v opencode2` in WSL 2 finds the Windows `opencode2` under `/mnt/c`; the script checks `~/.local/bin/opencode2` by its path (found in the first run on 2026-12-16).
-- `@opencode/cli` has a postinstall script (`postinstall.mjs`, reviewed on 2026-12-16): it links the binary of the platform package to `bin/` and, if that fails, installs the pinned platform package. npm 11 warns about install scripts that are not allowed; the script allows them for `@opencode/cli` only (`--allow-scripts=@opencode/cli`).
+- `@opencode/cli` has a postinstall script (`postinstall.mjs`, reviewed on 2026-12-16): it links the binary of the platform package to `bin/` and, if that fails, installs the pinned platform package. npm installs with `--ignore-scripts`; the script runs `postinstall.mjs` itself, only when its SHA-256 is the pinned one (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0010, option B). The earlier `--allow-scripts=@opencode/cli` is removed.
 - On Windows, `npm install -g` also installs the command `opencode` as OpenCode 2; OpenCode 1 is not installed on Windows.
 
 ### Task List
@@ -86,11 +86,17 @@ Install OpenCode 2 (`@opencode/cli`, pinned to 2.5.1) with its terminal UI on th
 
 ### Current Status
 
-**As of 2026-12-18**: the changes of QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d 6.0010 (option B) are made and tested on Windows and in WSL 2 (Phase 110); TXT 5830083d is updated. The gates pass and the change is pushed to PR #32. Next: the approval and the merge by the product owner.
+**As of 2026-12-18**: the changes of QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d 6.0010 (option B) are made and tested on Windows and in WSL 2 (Phase 110); TXT 5830083d is updated. The gates pass and the change is pushed to PR #32.
+
+**As of 2026-12-20**: the product owner reviewed PR #32, made the changes of his review himself, approved and merged it. The raise of the pinned version from 2.5.1 to the current 2.6.6 is a work unit of its own (new review of `postinstall.mjs` and its hash).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-20 14:45:00.000Z - Review of the product owner
+
+Decisions of the product owner in the review of PR #32: merge with the pinned version 2.5.1, the tested one; a new issue raises it to 2.6.6, the current version (REQ c61eb452: a work unit raises the version). The platform package is checked only by the integrity hash of the npm registry; accepted for the workstation, the supply chain of the production install is a point of the threat model (feat-45). TXT 5830083d: the version rule of REQ c61eb452 instead of "2.0 or later", and the known limits (old folders after a version change, node from nvm). The design notes no longer name `--allow-scripts`.
 
 #### 2026-12-18 12:15:00.000Z - Install scripts off, reviewed postinstall.mjs
 
