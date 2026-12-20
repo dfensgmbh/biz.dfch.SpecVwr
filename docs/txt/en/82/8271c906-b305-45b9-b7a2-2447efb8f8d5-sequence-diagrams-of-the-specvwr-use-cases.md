@@ -4,7 +4,7 @@ created: '2026-12-12T21:18:43.321+01:00'
 id: 8271c906-b305-45b9-b7a2-2447efb8f8d5
 status: draft
 type: txt
-updated: '2026-12-13T00:33:01.993+01:00'
+updated: '2026-12-18T20:57:20.982+01:00'
 version: 1.0.0
 ---
 
@@ -317,9 +317,69 @@ end note
 
 ![Sequence diagram: Check New Artifacts After an Interview](../../../img/8271c906-b305-45b9-b7a2-2447efb8f8d5-sequence-diagrams-of-the-specvwr-use-cases-5.svg)
 
+## UC 72ed8ae2: Check New Artifacts After an Interview in the First Version
+
+UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934. Proposal of 2026-12-18 for the first version, without the refresh key and the marks and filter of new and changed docs, which are in Vnext (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020); the product owner decides in PR #62.
+
+```plantuml
+@startuml Check New Artifacts After an Interview in the First Version
+
+actor "The business analyst" as p1
+actor "SpecMgr MCP server" as p2
+participant SpecVwr
+
+note left of p1
+  The business analyst has created or changed artifacts with the SpecMgr MCP server.
+end note
+
+' Attribution (was UNATTRIBUTED trigger): the business analyst acts; receiver fixed to the system.
+p1 -> SpecVwr: An interview or a follow-up interview is finished, or new artifacts were created during the interview.
+p1 -> SpecVwr: The business analyst opens SpecVwr; if SpecVwr is already open, the business analyst closes it and opens it again.
+SpecVwr -> SpecVwr: SpecVwr reads the docs and shows the table.
+p1 -> SpecVwr: The business analyst sorts the table by the date of the last change, newest first, and finds the new artifacts at the top.
+alt The business analyst finds the new artifacts in another way
+p1 -> SpecVwr: The business analyst uses a filter on the date of the last change, or searches for the name of an artifact.
+note right
+  Continue with step 4.
+end note
+end
+p1 -> SpecVwr: The business analyst reads a new artifact.
+p1 -> SpecVwr: The business analyst follows its references to the existing artifacts.
+alt A reference points to a missing artifact
+SpecVwr -> SpecVwr: SpecVwr shows a warning.
+' Correction of ext 5a step 2: the business analyst works alone; a self-message.
+p1 -> p1: The business analyst notes the missing artifact.
+note right
+  Continue with step 6.
+end note
+end
+' Correction of step 6: work of the business analyst outside SpecVwr; a self-message.
+p1 -> p1: The business analyst compares the artifacts and notes contradictions.
+alt The business analyst has the feeling that something is amiss
+p1 -> SpecVwr: The business analyst sets the filter “only rows with warnings”.
+SpecVwr -> SpecVwr: SpecVwr shows only the rows with warnings, including the rows of an “unsupported type”, and the number of warnings.
+note right
+  Continue with step 4.
+end note
+end
+' Correction of step 7: a repetition by the business analyst; a self-message.
+p1 -> p1: The business analyst repeats steps 4 to 6 for each new artifact.
+
+note left of p1
+  The business analyst knows how the new artifacts relate to the existing ones and has found the contradictions that the references show.
+end note
+@enduml
+```
+
+![Sequence diagram: Check New Artifacts After an Interview in the First Version](../../../img/8271c906-b305-45b9-b7a2-2447efb8f8d5-sequence-diagrams-of-the-specvwr-use-cases-6.svg)
+
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-18 20:00:00.000Z - UC 72ed8ae2 for the first version
+
+Added the sequence diagram of UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934 (Check New Artifacts After an Interview in the First Version), made from the skeleton of `get_uc_sequence_skeleton` with the same corrections as for UC abfa2eb2 (the trigger attributed to the business analyst; comparing, noting and repeating as self-messages; "Continue with step N" as notes). Proposal for the product owner in GitHub issue #66, split from PR #62 by the product owner on 2026-12-20 (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020).
 
 ### 2026-12-12 23:40:00.000Z - Answers of the product owner
 
