@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-13T00:44:37.515+01:00'
 id: feat-14-weekly-report-2026-w51
-status: planning
+status: progress
 type: feat
-updated: '2026-12-15T19:43:43.119+01:00'
+updated: '2026-12-20T16:08:12.105+01:00'
 version: 1.0.0
 ---
 
@@ -57,7 +57,7 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 #### Phase 100: Weekly Report
 
 - [ ] Task 100.100: Add an entry to the report each day from 2026-12-14. The work of 2026-12-13 counts as work of 2026-12-14 (decided by Irene, 2026-12-13).
-- [ ] Task 100.105: Burndown chart of the project plan in the report, from 2026-W51 (decided by Irene on 2026-12-15; W51 report, "Decisions This Week"). The values from 2026-W49 in a data file, a PlantUML `@startchart` block with the ideal line to 2027-02-20, and a check that the block is up to date; the SVG goes through `scripts/render-diagrams.sh`. Changed by Irene on 2026-12-15: the script is written for her, and she reviews it. Done on 2026-12-15, not committed: `scripts/burndown.py` (subcommands `add`, `chart`, `check`), 20 unit tests in `scripts/tests/test_burndown.py`, the recipes `burndown`, `burndown-check` (gate) and `test-burndown`, `docs/data/burndown.csv` (W49 = 35 from dee9f7e of PR #1, W50 = 32 from ae598ca on `dev`, W51 = 30 provisional), the chart between the markers under "Milestones" of the W51 report and its SVG. Tested: all gates of the changed files pass; a changed value in the data file makes `burndown-check` fail. Reviewed by Irene on 2026-12-15; fixes of the review: a task ticked with `[X]` counts as done (2 more tests, 22 in total), `__pycache__/` in `.gitignore`, the docstring tells how to get `refs/pr/1`. Open: the value of W51 at the end of the week (`just burndown 2026-W51`); the CI jobs for `burndown-check` and `test-burndown` (CI change, review of the code owner) do not go into PR #16, which the product owner reviews now, but into a separate change for his review (decided by Irene on 2026-12-15).
+- [ ] Task 100.105: Burndown chart of the project plan in the report, from 2026-W51 (decided by Irene on 2026-12-15; W51 report, "Decisions This Week"). The values from 2026-W49 in a data file, a PlantUML `@startchart` block with the ideal line to 2027-02-20, and a check that the block is up to date; the SVG goes through `scripts/render-diagrams.sh`. Changed by Irene on 2026-12-15: the script is written for her, and she reviews it. Done on 2026-12-15, not committed: `scripts/burndown.py` (subcommands `add`, `chart`, `check`), 20 unit tests in `scripts/tests/test_burndown.py`, the recipes `burndown`, `burndown-check` (gate) and `test-burndown`, `docs/data/burndown.csv` (W49 = 35 from dee9f7e of PR #1, W50 = 32 from ae598ca on `dev`, W51 = 30 provisional), the chart between the markers under "Milestones" of the W51 report and its SVG. Tested: all gates of the changed files pass; a changed value in the data file makes `burndown-check` fail. Reviewed by Irene on 2026-12-15; fixes of the review: a task ticked with `[X]` counts as done (2 more tests, 22 in total), `__pycache__/` in `.gitignore`, the docstring tells how to get `refs/pr/1`. Changed on 2026-12-17 (a0ff6db, review of the product owner): `just burndown` counts on `origin/dev` by default; W51 = 27 on `dev` (d9e9656). On 2026-12-20, PR #60 brought tasks 44 to 46 to `dev`; the value of W51 is the count on `dev` at Sun 2026-12-20 23:59 (about 30; decided by the product owner on 2026-12-20). Open: the value of W51 at the end of the week (`just burndown 2026-W51` after 23:59); the CI jobs for `burndown-check` and `test-burndown` (CI change, review of the code owner) do not go into PR #16, which the product owner reviews now, but into a separate change for his review (decided by Irene on 2026-12-15).
 - [ ] Task 100.110: Tick the checklist of the report and complete it.
 - [ ] Task 100.120: Commit the report and update issue #14 (summary, requests to the product owner).
 
@@ -85,7 +85,7 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 #### Phase 140: Analysis of the Docs and Comparison of the Variants
 
 - [x] Task 140.100: Task 15 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): analyse a real SpecMgr docs folder (types, references, languages, invalid artifacts, missing references). The real folder is the `docs/` folder of this repository (QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 2.0010: the reference set is the real docs of the project repository plus generated docs, no data of a customer); only the files tracked by git. Planned for 2026-12-14 in issue #5, started on 2026-12-14. Result: TXT d11e959d-9b19-4147-974f-eb2d8966d910 ("Analysis of the SpecVwr Docs Folder"), made with `scripts/analyse-docs.py` (decided by Irene, 2026-12-14; the script needs the review of the code owner). Done on 2026-12-14: Irene reviewed the TXT (three comments worked in; conclusion 1 on the UUIDs in the free text confirmed by the product owner); task 15 ticked in the project plan.
-- [ ] Task 140.110: Task 12 of the project plan: compare the variants for reading the docs, for the docs index and for the TUI table, with potentials and risks. Planned for 2026-12-14 and 2026-12-15 in issue #5. Draft of 2026-12-14: TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1 ("Comparison of the Variants for SpecVwr") with the inputs, first measurements (one specmgr CLI start 3.0 s; `specmgr lint` of 3,000 docs 296 s; reading the files 0.38 s) and the open points; the TUI table is not researched yet. Open: Irene's assessment and recommendation.
+- [ ] Task 140.110: Task 12 of the project plan: compare the variants for reading the docs, for the docs index and for the TUI table, with potentials and risks. Planned for 2026-12-14 and 2026-12-15 in issue #5. Draft of 2026-12-14: TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1 ("Comparison of the Variants for SpecVwr") with the inputs, first measurements (one specmgr CLI start 3.0 s; `specmgr lint` of 3,000 docs 296 s; reading the files 0.38 s) and the open points; the TUI table is not researched yet. Open: Irene's assessment and recommendation. Moved on 2026-12-17: the work of task 12 is merged with PR #40 (feat-37) and PR #52 (feat-51); this branch reset TXT 6eeeb7ec to `dev` (4aa6703; QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0030). Nothing of task 12 stays on this branch; the tick of task 12 of the project plan follows after 2026-12-21.
 
 #### Phase 120: Review and Next Week
 
@@ -101,6 +101,10 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-20 15:15:00.000Z - Review of the product owner
+
+The product owner reviewed PR #18 and changed the report himself: the facts and decisions of 2026-12-20, the status of P0 (content done, the tick of task 5 follows), the burndown rule for W51 (the value on `dev` at Sun 23:59, with tasks 44 to 46), the tick of the burndown request, and a checklist item to cite pull requests instead of branch commits from W52. `dev` is merged into this branch; the conflict in TSK 99136108 is resolved with the version of `dev`. Decided: the handover entries of W51 stay on this branch as an exception; the handover log ends with W51 (issue #70). Still open for the project lead: the summary, 2026-12-19 and spike A, the final effort and burndown value, the risks, the new requests, the plan for next week, the checklist, the issue and the feature for W52; then the pull request is ready for review.
 
 #### 2026-12-15 19:00:00.000Z - PR #16 merged, branch rebased, exception for the rest of the week
 
