@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-16T17:20:28.086+01:00'
 id: feat-41-task-5-system-context
-status: planning
+status: review
 type: feat
-updated: '2026-12-18T20:31:05.380+01:00'
+updated: '2026-12-20T15:24:58.033+01:00'
 version: 1.0.0
 ---
 
@@ -49,8 +49,10 @@ Task 5 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3, P0, HK a1.
 #### Depends On
 
 - feat-38-task-13-proof-of-concept (PR #39) and feat-37-task-12-assessment-of-the-variants (PR #40): the facts.
-- feat-33-complete-references-and-drift (issue #33): the draft REQ d86aa7cc-c7b5-451c-9745-06e0d4acf46d, not committed yet.
-- Merge order: TXT 57546c95-4db4-4221-abaf-336607ce7b5e (PR #39) and REQ d86aa7cc (feat-33) are not on `dev` yet; `list_references` reports them as not found until those branches are merged. Merge this pull request after PR #39 and feat-33, or accept the two open references until then.
+- feat-33-complete-references-and-drift (PR #54, merged 2026-12-20): REQ d86aa7cc-c7b5-451c-9745-06e0d4acf46d.
+- feat-57-meeting-2026-12-18 (PR #65, merged 2026-12-20): QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, the review of 2026-12-18.
+- feat-61-reqs-vnext-and-opencode-version (PR #62, merged 2026-12-20): REQ d86aa7cc in Vnext, REQ c61eb452.
+- All references of this pull request are on `dev`. PR #53 (feat-50) is merged right after this pull request.
 
 #### Blocks
 
@@ -58,7 +60,7 @@ Task 5 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3, P0, HK a1.
 
 ### Design Notes
 
-The TXTs 57546c95 and 6eeeb7ec are on the branches of PR #39 and #40, not on `dev` yet; the system context refers to them by their UUID.
+The system context refers to the TXTs 57546c95 (PR #39) and 6eeeb7ec (PR #40) by their UUID; both are on `dev`.
 
 C4 view (VP01), following the Structurizr mapping of the "Architecture Model" of the specmgr repository (document 30983f27-f5aa-4d42-972e-5593f0c3ba09 of biz.dfch.SpecMgr, section 8.1, branch feat-267-arch-rvw: <https://github.com/dfch/biz.dfch.SpecMgr/blob/feat-267-arch-rvw/docs/txt/en/30/30983f27-f5aa-4d42-972e-5593f0c3ba09-architecture-model-viewpoints-perspectives-and-structurizr-m.md>) and the C4 skills of specmgr feat-250 (branch feat-250-c4-structurizr-skills of biz.dfch.SpecMgr):
 
@@ -88,11 +90,15 @@ C4 view (VP01), following the Structurizr mapping of the "Architecture Model" of
 
 ### Current Status
 
-**As of 2026-12-18**: Phases 100 to 300 done. The review with the maintainer was held on 2026-12-18 and is recorded in TXT 096aa39b. One point stays open: the source of the docs folder (spike A, GitHub issue #58). Merge after feat-33 (PR #54); tasks 5 of the project plan and 21 of TSK 99136108 are ticked in the follow-up unit after 2026-12-21 (comment of the product owner on PR #42, 2026-12-17 14:16Z).
+**As of 2026-12-20**: Phases 100 to 300 done. The review with the maintainer was held on 2026-12-18 and is recorded in TXT 096aa39b; the product owner reviewed the pull request on 2026-12-20, made the changes of his review himself, approved and merged it. One point stays open: the source of the docs folder (spike A, task 45 of the project plan, GitHub issue #58); its result changes I4 in its own work unit. Task 5 of the project plan is ticked in the follow-up unit after 2026-12-21 (comment of the product owner on PR #42, 2026-12-17 14:16Z).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-20 14:30:00.000Z - Review of the product owner
+
+Changes of the product owner in the review of PR #42: the C4 view VP01 no longer shows the event `filesystem.changed` (Vnext, QA 9b4d0dec 1.0020) and says that the log file is on by default (QA a3dbc7a1 6.0020); the view is exported again with `scripts/export-architecture-view.sh` and stored with `adopt_svg` (SVG fb7905c6). TXT 096aa39b: the note on the C4 view, and for I5 that a pinned specmgr is installed beforehand in production. REUSE.toml: the comment names the architecture model. `dev` is merged into this branch. Decided: merge now, before spike A; the source of the docs folder stays an open point.
 
 #### 2026-12-18 19:35:00.000Z - Review with the maintainer recorded
 

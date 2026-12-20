@@ -69,14 +69,14 @@ workspace "SpecVwr" "Architecture model of SpecVwr, a viewer for SpecMgr docs in
         businessAnalyst -> specvwr "Uses with the keyboard" "OpenCode TUI"
         architect -> specvwr "Uses with the keyboard" "OpenCode TUI"
         tester -> specvwr "Uses with the keyboard" "OpenCode TUI"
-        opencode -> specvwr "Hosts; loads the server part lazily; event filesystem.changed (candidate)" "Plugin API, TUI API, RPC"
+        opencode -> specvwr "Hosts; loads the server part lazily" "Plugin API, TUI API, RPC"
         specvwr -> docsFolder "Reads the docs (read-only), A1 (recommended)" "File system"
         specvwr -> specmgrCli "Calls specmgr lint for one doc, in the background, optional (A3)" "Process, PYTHONUTF8=1" {
             tags "Optional"
         }
         specvwr -> envFile "Reads SPECMGR_DOCS_DIR" "File system"
         specvwr -> clipboard "Copies the UUID of a doc" "Operating system"
-        specvwr -> logFiles "Writes logs, if switched on" "OTel, file"
+        specvwr -> logFiles "Writes the log file (on by default)" "OTel, file"
         specvwr -> logServer "Sends logs, if switched on" "OTel, network" {
             tags "Optional"
         }
@@ -95,9 +95,8 @@ workspace "SpecVwr" "Architecture model of SpecVwr, a viewer for SpecMgr docs in
         tester -> specvwr.tui "Uses with the keyboard" "OpenCode TUI"
         opencode -> specvwr.tui "Hosts" "TUI API"
         opencode -> specvwr.server "Hosts; loads it lazily" "Plugin API"
-        opencode -> specvwr.server "Event filesystem.changed (candidate)" "Event" {
-            tags "Optional"
-        }
+        // The event filesystem.changed of OpenCode is in Vnext (QA
+        // 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020), not in this model.
         specvwr.tui -> specvwr.server "Asks for the docs, per location" "RPC specvwr"
         specvwr.server -> docsFolder "Reads the docs (read-only), A1 (recommended)" "File system"
         specvwr.server -> specmgrCli "Calls specmgr lint for one doc, in the background, optional (A3)" "Process, PYTHONUTF8=1" {
