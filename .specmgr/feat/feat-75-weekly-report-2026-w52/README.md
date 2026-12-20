@@ -1,0 +1,77 @@
+---
+classification: null
+created: '2026-12-20T18:07:31.646+01:00'
+id: feat-75-weekly-report-2026-w52
+status: planning
+type: feat
+updated: '2026-12-20T18:07:31.646+01:00'
+version: 1.0.0
+---
+
+# Feature: Weekly Report 2026-W52
+
+## Plan
+
+### Overview
+
+The weekly report 2026-W52 (2026-12-21 to 2026-12-27, phase P1) for the product owner (QA 850d1d09-40af-480b-b716-33295a157159, 0.0100). The branch holds the report and nothing else; the work of the week goes on the branches of its own work units, and the report links to their issues and pull requests (AGENTS.md, "Weekly report"; decided by the product owner on 2026-12-15). GitHub issue #75.
+
+### Requirements
+
+- REQ-001: The weekly report 2026-W52 is a specmgr TXT that follows the template TXT 1711a38c-507d-471f-94be-2d97d58aa70d: a source for every statement, an entry each day, the checklist ticked before publishing.
+- REQ-002: The report cites a commit by its pull request or by the squash commit on `dev`, not by a commit of a branch (decided by the product owner on 2026-12-20, review of PR #18).
+- REQ-003: The burndown value of W52 is the count of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) on `dev` at Sun 2026-12-27 23:59, taken with `just burndown 2026-W52` after that time (decided by the product owner on 2026-12-20).
+- REQ-004: The state of the project is in the project plan and in the feature plans of the open work units; the report does not repeat a handover log (issue #70, decided by the product owner on 2026-12-20).
+- REQ-005: The issue and the feature for the weekly report 2026-W53 are opened as soon as the report 2026-W52 is committed.
+
+### Acceptance Criteria
+
+- [ ] ACC-001: The report 2026-W52 is complete, its checklist is ticked, and it is committed on this branch.
+- [ ] ACC-002: Issue #75 links to the report and is assigned to the product owner; the pull request of this feature is open with the product owner as reviewer.
+- [ ] ACC-003: The issue and the feature for 2026-W53 exist.
+- [ ] ACC-004: The product owner approves the pull request of this feature.
+
+### Scope
+
+#### Included
+
+- The weekly report 2026-W52 and its burndown chart.
+
+#### Explicitly Out Of Scope
+
+- The work of the week (spike B, the sessions of tasks 14 and 17, the data model, the prototype, the realisation concept and the new work units of the reviews of 2026-12-20): each one has its own issue, feature, branch and pull request.
+- The end of the handover log in TSK 99136108-dccf-45ba-a974-ded247d4a2c9 and the change of AGENTS.md "Where to continue" (issue #70, own work unit).
+
+### Dependencies
+
+#### Depends On
+
+- The weekly report 2026-W51 (feat-14-weekly-report-2026-w51, PR #18): the final burndown value of W51 and the plan for 2026-12-21 to 2026-12-27.
+
+### Task List
+
+#### Phase 100: Report
+
+- [ ] Task 100.100: Create the report TXT from the template TXT 1711a38c-507d-471f-94be-2d97d58aa70d.
+- [ ] Task 100.110: Add an entry each day, with the pull requests and issues of the work units.
+- [ ] Task 100.120: At the end of the week: the effort, the burndown value after Sun 2026-12-27 23:59, the risks, the requests, the plan for 2026-W53, the summary and the checklist.
+- [ ] Task 100.130: Run the gates, commit, open the pull request with the product owner as reviewer, and link the report in issue #75.
+- [ ] Task 100.140: Open the issue and the feature for the weekly report 2026-W53.
+
+## Progress
+
+### Current Status
+
+**As of 2026-12-20**: issue #75 and this feature are created, right after the report 2026-W51 was committed (PR #18); the report TXT follows in task 100.100.
+
+### Updates
+
+<!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-20 17:10:00.000Z - Created
+
+Created for GitHub issue #75 after the report 2026-W51 was committed and PR #18 was marked as ready for review, as AGENTS.md ("Weekly report") asks; Irene agreed on 2026-12-20.
+
+### Related PRs / Commits
+
+- GitHub issue #75
