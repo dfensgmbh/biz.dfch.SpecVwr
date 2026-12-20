@@ -4,7 +4,7 @@ created: '2026-11-30T19:47:24.854+01:00'
 id: f7468942-1f7e-4f56-ae74-a143c498b8e3
 status: draft
 type: tsk
-updated: '2026-12-18T20:18:23.955+01:00'
+updated: '2026-12-20T14:40:02.311+01:00'
 version: 1.0.0
 ---
 
@@ -45,7 +45,8 @@ owner in the meeting of 2026-12-18, QA
 - [x] Task 11 (P0; HK a2.1 to a2.3): Compare HERMES, Scrum and Kanban for this project, select a process model, tailor it and record it as a DEC (DEC d1e56d63-ef11-4b24-b226-8b2be1047175, accepted 2026-12-06)
 - [ ] Task 12 (P1; HK a3.3, a3.4, g4.1): Compare the variants for reading the docs (parse the Markdown files or call the specmgr CLI; a second SpecMgr instance is not permitted, QA 3.0060), for the docs index (own data structures in memory, or SQLite in memory with full-text search; the index is in memory only and is never written to the disk, decided by the product owner on 2026-12-07; the proof of concept of task 13 measures both) and for the TUI table, with potentials and risks
 - [ ] Task 13 (P1; HK a3.5, g4.5): Build a proof of concept (spike): a minimal OpenCode v2 plugin that reads the docs in its server part and gives them to its TUI part through RPC, on Windows and Linux; measure both variants of task 12 and the search for UUIDs in the free text with some thousand docs (QA 1.0010, 3.0060), and check how SpecVwr reads the frontmatter of SVG docs (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3); check how and when SpecVwr reads the docs again after a change (on open, on a key, or when files change; QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 1.0070)
-- [ ] Task 45 (P1; HK open): Spike A, time box one day on Sat 2026-12-19: find out whether SpecVwr can call the SpecMgr MCP server that OpenCode runs, without the AI model (the experimental `experimental.mcp.app.call` of OpenCode 2.5.1), and take the docs folder and maybe the docs from it; report with a recommendation (product owner, 2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 0.0040 and 1.0010; GitHub issue #58, feature feat-58-spike-a-mcp-server)
+- [ ] Task 45 (P1; HK open): Spike A, time box one day on Mon 2026-12-21 (planned for Sat 2026-12-19, not done by 2026-12-20): find out whether SpecVwr can call the SpecMgr MCP server that OpenCode runs, without the AI model (the experimental `experimental.mcp.app.call` of OpenCode 2.5.1), and take the docs folder and maybe the docs from it; report with a recommendation (product owner, 2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 0.0040 and 1.0010; GitHub issue #58, feature feat-58-spike-a-mcp-server). The event `filesystem.changed` is not checked in this spike, but in Vnext (product owner, 2026-12-20, review of PR #60)
+- [ ] Task 46 (P1; HK open): Spike B, time box one day on Tue 2026-12-22: the rest of the spike dfch/biz.dfch.SpecMgr#310 (JSON output of specmgr) after spike A, split as the product owner allowed; assigned to the project lead; GitHub issue #37 (task 12) stays open until it is done (product owner, 2026-12-18 and 2026-12-20, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 0.0040; QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 3.0010)
 - [ ] Task 14 (P1; HK g4.2, g4.3): Make a weighted scoring (Nutzwertanalyse) of the variants with the maintainer and record the decision as a DEC (task 16 of TSK 99136108, which moved here on 2026-12-18; DEC d2b567df-ca4d-499b-b1c5-b9420659df25)
 - [x] Task 15 (P1; HK c1.1 to c1.4, c4.1 to c4.5): Analyse a real SpecMgr docs folder: types, references, languages, invalid artifacts and missing references (TXT d11e959d-9b19-4147-974f-eb2d8966d910, done 2026-12-14)
 - [ ] Task 16 (P1; HK c1.5 to c1.7, c2.1): Define the data model of the docs index (artifacts, references, language variants) and select how the index is kept in memory; for SQLite in memory, a normalised schema with referential integrity and a plan for the import of the docs at each start (no schema changes between versions are necessary, because the index is built again at each start)
@@ -78,6 +79,10 @@ owner in the meeting of 2026-12-18, QA
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-20 13:50:00.000Z - Review of the product owner: spikes A and B
+
+Decided by the product owner in the review of PR #60 on 2026-12-20: spike A (task 45) was not done on Sat 2026-12-19 and moves to Mon 2026-12-21; it does not check the event `filesystem.changed`, which is checked in Vnext. New task 46: spike B, the rest of dfch/biz.dfch.SpecMgr#310, on Tue 2026-12-22 (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 0.0040). The burndown counts task 46 from the week in which it reaches `dev`.
 
 ### 2026-12-18 19:15:00.000Z - The only task list
 

@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-18T20:18:50.083+01:00'
 id: feat-59-one-task-list
-status: planning
+status: review
 type: feat
-updated: '2026-12-18T20:18:50.083+01:00'
+updated: '2026-12-20T14:40:52.249+01:00'
 version: 1.0.0
 ---
 
@@ -28,7 +28,7 @@ Make the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) the only task l
 - [x] ACC-001: TSK 99136108 has 23 tasks, each once: 20 done with date, 3 moved.
 - [x] ACC-002: The project plan has tasks 1 to 45, each once.
 - [x] ACC-003: `just validate`, `just diagrams`, `just reuse-lint` and `just commit-check` pass.
-- [ ] ACC-004: The code owner reviewed the change of AGENTS.md.
+- [x] ACC-004: The code owner reviewed the change of AGENTS.md. Done on 2026-12-20.
 
 ### Scope
 
@@ -38,14 +38,15 @@ Make the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) the only task l
 
 #### Explicitly Out Of Scope
 
-- Ticking tasks 5, 12, 13 and 21: the follow-up unit after 2026-12-21 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0010).
+- Ticking tasks 5, 12 and 13 of the project plan (task 21 of TSK 99136108 is task 5 of the project plan): the follow-up unit after 2026-12-21 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0010).
+- The text of task 13 of the project plan about reading the docs again after a change (Vnext, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020): changed in PR #62 (feat-61).
 - The HK of tasks 44 and 45: open.
 
 ### Dependencies
 
 #### Depends On
 
-- None.
+- QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6 on `dev` (feat-57, PR #65).
 
 #### Blocks
 
@@ -64,16 +65,27 @@ Make the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) the only task l
 - [x] Task 100.110: Change the project plan and the Gantt chart. Done on 2026-12-18.
 - [x] Task 100.120: Change AGENTS.md. Done on 2026-12-18.
 - [x] Task 100.130: Run the gates, commit, open the pull request with the product owner and code owner as reviewer. Done on 2026-12-18.
+- [x] Task 100.140: Review of the product owner and code owner. Done on 2026-12-20: the changes of the review are made by the product owner on the branch.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-18**: the change is made; the pull request waits for the review of the product owner and code owner.
+**As of 2026-12-20**: the product owner and code owner reviewed the pull request and made the changes of his review himself; it is approved and merged after PR #65 (QA 9b4d0dec).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-20 13:50:00.000Z - Review of the product owner
+
+Decisions of the product owner in the review of PR #60:
+
+- Spike A (task 45 of the project plan) was not done on Sat 2026-12-19; it moves to Mon 2026-12-21. It does not check the event `filesystem.changed`; that is checked in Vnext.
+- New task 46 of the project plan: spike B, the rest of dfch/biz.dfch.SpecMgr#310, on Tue 2026-12-22; the Gantt chart shows T45 and T46 with the new dates.
+- The tick of task 8 of TSK 99136108 is confirmed; only the client was interviewed.
+- The AGENTS.md change is reviewed by the code owner (ACC-004).
+- The out-of-scope list names the list of each task; the change of task 13 of the project plan for Vnext goes to PR #62.
 
 #### 2026-12-18 19:20:00.000Z - Created and done
 

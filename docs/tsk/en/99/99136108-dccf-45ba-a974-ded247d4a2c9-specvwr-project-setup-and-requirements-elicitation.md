@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-18T20:14:14.399+01:00'
+updated: '2026-12-20T14:40:22.161+01:00'
 version: 1.0.0
 ---
 
@@ -37,7 +37,7 @@ interviews (QA 850d1d09-40af-480b-b716-33295a157159). -->
 
 - [x] Task 7: Name the users to interview (business analysts, architects, testers; QA 0.0040). Done on 2026-11-29 (handover of 2026-11-29; d1c8b80).
 
-- [x] Task 8: Interview the users and record the answers in the QA. Done on 2026-11-29: the client is the user (business analyst and key user, task 1 of the project plan); her interview is in QA 850d1d09-40af-480b-b716-33295a157159 (decided by the project lead on 2026-12-18; QA 9b4d0dec, 0.0010).
+- [x] Task 8: Interview the users and record the answers in the QA. Done on 2026-11-29: the client is the user (business analyst and key user, task 1 of the project plan); her interview is in QA 850d1d09-40af-480b-b716-33295a157159 (decided by the project lead on 2026-12-18; QA 9b4d0dec, 0.0010). Only the client was interviewed; the product owner confirmed the tick on 2026-12-20 (review of PR #60).
 
 - [x] Task 9: Add the commit and review rules from QA 7.0010 to AGENTS.md. Done by 2026-11-22 (2eb7e58).
 
