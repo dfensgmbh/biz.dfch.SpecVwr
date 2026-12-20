@@ -4,7 +4,7 @@ created: '2026-11-30T20:10:44.555+01:00'
 id: abfa2eb2-c1f0-4043-8edc-f91969ca891e
 status: draft
 type: uc
-updated: '2026-12-13T00:32:14.416+01:00'
+updated: '2026-12-20T16:29:06.965+01:00'
 version: 1.0.0
 ---
 
@@ -18,7 +18,7 @@ During or after an interview, the business analyst has created new SpecMgr artif
 
 ### Scope
 
-SpecVwr (OpenCode v2 plugin, terminal user interface)
+SpecVwr (OpenCode v2 plugin, terminal user interface), Vnext
 
 ### Level
 
@@ -95,6 +95,7 @@ High
 
 ### Notes
 
+- Vnext: this UC needs the refresh key and the marks and filter of new and changed docs, which are in Vnext (product owner, 2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020). In the first version, UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934 (Check New Artifacts After an Interview in the First Version) replaces it (product owner, 2026-12-20, PR #67).
 - Sequence diagram: TXT 8271c906-b305-45b9-b7a2-2447efb8f8d5 (Sequence Diagrams of the SpecVwr Use Cases).
 - Goal: GOL b81c9c0c-8f80-4265-b117-971533c5abb0.
 - Requirements: REQ 7a88b78e-a8f4-401a-bde3-1b4413540f61, REQ 21b5b56d-04bb-4a39-b468-e4cb5933cd02, REQ c8844346-90d4-4dd7-a1bb-ee6b0c509b73, REQ 472493f8-07c9-43b9-8dba-c187a2362bf1, REQ 80be3836-6781-4659-b3c1-d66bb3f51cad, REQ 840cc1d4-081c-48ed-92a7-0e1a77a441a8, REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937, REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994.
