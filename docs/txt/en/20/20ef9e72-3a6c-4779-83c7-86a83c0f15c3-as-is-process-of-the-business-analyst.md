@@ -4,15 +4,15 @@ created: '2026-12-14T22:25:42.613+01:00'
 id: 20ef9e72-3a6c-4779-83c7-86a83c0f15c3
 status: draft
 type: txt
-updated: '2026-12-14T22:32:47.270+01:00'
+updated: '2026-12-15T20:56:58.811+01:00'
 version: 1.0.0
 ---
 
 # As-Is Process of the Business Analyst
 
-<!-- Task 8 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK b4.1 to b4.4), as-is part. UML activity diagram in PlantUML instead of BPMN (decided by the project lead, 2026-12-12). The to-be process with SpecVwr follows on 2026-12-28. DRAFT: the client checks it (task 8). -->
+<!-- Task 8 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK b4.1 to b4.4), as-is part. UML activity diagram in PlantUML instead of BPMN (decided by the project lead, 2026-12-12). The to-be process with SpecVwr is in TXT b2f03546-0ead-40e9-8dea-b175e5791c7c. Checked by the client on 2026-12-15. -->
 
-Status: draft of 2026-12-14, checked by the project lead on 2026-12-14 against her observations of the shadowing; not yet checked by the client. This TXT models how a business analyst (the users of SpecVwr) works today with SpecMgr docs, without SpecVwr: the elicitation process from the interview to the artifacts that the architects use. Roles are swimlanes; tools and outputs are notes. Steps without a source are marked as assumptions (A1 to A5); the client confirms or corrects them when she checks the as-is process (task 8).
+Status: draft of 2026-12-14, checked by the project lead on 2026-12-14 against her observations of the shadowing; checked by the client on 2026-12-15, who agreed with the assumptions A1 to A5 as written. This TXT models how a business analyst (the users of SpecVwr) works today with SpecMgr docs, without SpecVwr: the elicitation process from the interview to the artifacts that the architects use. Roles are swimlanes; tools and outputs are notes. Steps without a source are marked as assumptions (A1 to A5); the client confirms or corrects them when she checks the as-is process (task 8).
 
 ## Diagram
 
@@ -97,7 +97,7 @@ Rendered image (generated from the block above with `scripts/render-diagrams.sh`
 
 ## Assumptions for the Client
 
-The client checks these points when she checks the as-is process (task 8):
+The client checks these points when she checks the as-is process (task 8). The project lead showed them to the client on 2026-12-15; the client agreed with all five as written (for A1: she searches for the UUID in the code editor).
 
 - A1: To find a doc that a reference names, she searches for its UUID in the code editor. Or does she ask the AI agent in OpenCode?
 - A2: She changes the artifacts with the AI agent in OpenCode and SpecMgr, not by hand in the editor.
@@ -113,6 +113,10 @@ The client checks these points when she checks the as-is process (task 8):
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-15 21:00:00.000Z - Assumptions confirmed by the client
+
+The project lead showed the as-is process and the assumptions A1 to A5 to the client on 2026-12-15, to make sure that the project is on track and that SpecVwr will help the client in her daily work. The client agreed with A1 to A5 as written. The to-be process is in TXT b2f03546-0ead-40e9-8dea-b175e5791c7c (feature feat-26-task-8-as-is-and-to-be-process, GitHub issue #26).
 
 ### 2026-12-14 21:50:00.000Z - Checked by the project lead
 

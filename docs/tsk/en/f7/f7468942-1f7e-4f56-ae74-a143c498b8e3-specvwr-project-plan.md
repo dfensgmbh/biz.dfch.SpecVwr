@@ -4,7 +4,7 @@ created: '2026-11-30T19:47:24.854+01:00'
 id: f7468942-1f7e-4f56-ae74-a143c498b8e3
 status: draft
 type: tsk
-updated: '2026-12-14T22:32:50.127+01:00'
+updated: '2026-12-20T15:12:59.994+01:00'
 version: 1.0.0
 ---
 
@@ -17,27 +17,37 @@ initiation and elicitation (until 2026-12-18), P1 research and concept
 2027-02-20, fixed deadline with priority 1), P4 operation and support
 (2027-02-22 to 2027-06-11). Each task names the competencies (HK) of the
 Informatiker/-in EFZ 2021 validation, Applikationsentwicklung, for which it
-gives evidence. Task list for the setup and the interviews: TSK
-99136108-dccf-45ba-a974-ded247d4a2c9. Keep the dossier work small: it must
-be normal project work, not extra scope. -->
+gives evidence. Keep the dossier work small: it must be normal project
+work, not extra scope. Since 2026-12-18 this project plan is the only task
+list of the project: new tasks go only here; the setup task list TSK
+99136108-dccf-45ba-a974-ded247d4a2c9 is closed, its open tasks moved here
+(task 16 to task 14, task 21 to task 5, task 23 to task 44), and its
+"Recent Updates" stay the handover log. Both lists use the numbers 1 to 23
+for different tasks, so a reference to a task always names its list: "task
+N of the project plan" or "task N of TSK 99136108" (decided by the product
+owner in the meeting of 2026-12-18, QA
+9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 0.0010 to 0.0030; GitHub issue
+#59). -->
 
-- [x] Task 1 (P0; HK a1.2, g1.1): Interview the specmgr maintainer and the client (key user) (QA 850d1d09-40af-480b-b716-33295a157159)
-- [x] Task 2 (P1; HK a3.1, a3.2): Research the OpenCode v2 plugin API: MCP calls and RPC between the server part and the TUI part (notes in QA 1.0040 and 3.0060)
+- [x] Task 1 (P0; HK a1.2, g1.1): Interview the specmgr maintainer and the client (key user) (QA 850d1d09-40af-480b-b716-33295a157159; done 2026-11-29: the maintainer by 2026-11-22, task 1 of TSK 99136108, the client on 2026-11-29; ticked when this plan was created, 15a32d0)
+- [x] Task 2 (P1; HK a3.1, a3.2): Research the OpenCode v2 plugin API: MCP calls and RPC between the server part and the TUI part (notes in QA 1.0040 and 3.0060; done 2026-11-29, the date of the research note in QA 3.0060; same work as task 12 of TSK 99136108; ticked when this plan was created, 15a32d0; QA 1.0040 checked again on 2026-12-18 for spike A, task 45)
 - [x] Task 3 (P0; HK a1.2, b3.1, c3.1, g3.1): Interview the CISO about the classified docs, the local-only rule and the security requirements (meeting held on 2026-12-08, answers in QA f1070db2-2f12-4885-99ae-ad067904eb48 and QA 850d1d09-40af-480b-b716-33295a157159, done 2026-12-08)
 - [x] Task 4 (P0; HK a1.1): Write the project charter as GOL artifacts: goals, cost, time, quality, scope, roles and method (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, done 2026-12-07)
-- [ ] Task 5 (P0; HK a1.3, h1.1): Draw the system context diagram with the interfaces to OpenCode, the SpecMgr docs and the file system; P0 version in TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d (2026-12-07), updated after the proof of concept and then reviewed with the maintainer (task 21 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9)
+- [ ] Task 5 (P0; HK a1.3, h1.1): Draw the system context diagram with the interfaces to OpenCode, the SpecMgr docs and the file system; P0 version in TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d (2026-12-07), updated after the proof of concept and then reviewed with the maintainer (task 21 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9, which moved here on 2026-12-18; review held on 2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6)
 - [x] Task 6 (P0; HK a1.4): Record the goal conflicts and their resolution (scope against deadline, diagram against table, languages) as DEC artifacts (DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9, DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b, DEC 47ea1248-18ba-4dc2-8bea-3ff50ca2addd, done 2026-12-07)
-- [ ] Task 7 (P1; HK g1.2): Develop personas for the business analyst, the architect and the tester in a team with the product owner (team member, see the Roles of the project charter)
-- [ ] Task 8 (P1; HK b4.1 to b4.4): Model the elicitation process of the business analysts (users) as-is and to-be with SpecVwr as UML activity diagrams in PlantUML (SVG), with triggers, results, roles as swimlanes, tools and outputs; give the diagrams to the client when she checks the as-is process
+- [x] Task 7 (P1; HK g1.2): Develop personas for the business analyst, the architect and the tester in a team with the product owner (team member, see the Roles of the project charter; TXT 85c935ea-7d2f-422d-a057-5ed80e381a61, done 2026-12-16)
+- [x] Task 8 (P1; HK b4.1 to b4.4): Model the elicitation process of the business analysts (users) as-is and to-be with SpecVwr as UML activity diagrams in PlantUML (SVG), with triggers, results, roles as swimlanes, tools and outputs; give the diagrams to the client when she checks the as-is process (TXT 20ef9e72-3a6c-4779-83c7-86a83c0f15c3 and TXT b2f03546-0ead-40e9-8dea-b175e5791c7c, done 2026-12-15)
 - [x] Task 39 (P1; HK a1.2, b4.1, b4.2): Observe the client in a real SpecMgr session after an interview (shadowing) and record the observations (TXT 848751d0-747b-499b-be16-07df1f32af06, done 2026-12-09)
 - [ ] Task 40 (P1; HK a1.2, g2.5): Walk the client and the maintainer through a screen mockup with a time jump ("imagine it is June 2027 …") and record the answers
-- [x] Task 41 (P0; HK a1.7): Define the requirements management rules on the basis of the specmgr templates, record them as a DEC or SOP (the RFC 2119 keyword in the statement, for example MUST or SHOULD, decides whether a requirement is in the first version, the priority does not; QA 850d1d09-40af-480b-b716-33295a157159, 0.0063; since specmgr 0.39.0 the section Level holds the ISO 29148 kind SRS or StRS, not the keyword) and update the GOL, REQ and UC artifacts to match
+- [x] Task 41 (P0; HK a1.7): Define the requirements management rules on the basis of the specmgr templates, record them as a DEC or SOP (the RFC 2119 keyword in the statement, for example MUST or SHOULD, decides whether a requirement is in the first version, the priority does not; QA 850d1d09-40af-480b-b716-33295a157159, 0.0063; since specmgr 0.39.0 the section Level holds the ISO 29148 kind SRS or StRS, not the keyword) and update the GOL, REQ and UC artifacts to match (done 2026-12-10: DEC 31b07d53-07e5-4054-bfcb-d7aaa1fb39c9 accepted, 19b7d0c)
 - [x] Task 9 (P0; HK a1.5, a1.7, g1.1, g1.4, g1.5): Turn the answered QA questions into REQ and UC artifacts with id, source, priority and criticality (the last five answers in PR #13, done 2026-12-13; criticality through the risks, DEC 31b07d53-07e5-4054-bfcb-d7aaa1fb39c9)
 - [x] Task 10 (P0; HK a1.6, g1.3, g1.7, g1.8): Review the REQ and UC artifacts in a walkthrough with the maintainer and the client, and record the findings (QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7; open points decided by the product owner; done 2026-12-11)
 - [x] Task 11 (P0; HK a2.1 to a2.3): Compare HERMES, Scrum and Kanban for this project, select a process model, tailor it and record it as a DEC (DEC d1e56d63-ef11-4b24-b226-8b2be1047175, accepted 2026-12-06)
 - [ ] Task 12 (P1; HK a3.3, a3.4, g4.1): Compare the variants for reading the docs (parse the Markdown files or call the specmgr CLI; a second SpecMgr instance is not permitted, QA 3.0060), for the docs index (own data structures in memory, or SQLite in memory with full-text search; the index is in memory only and is never written to the disk, decided by the product owner on 2026-12-07; the proof of concept of task 13 measures both) and for the TUI table, with potentials and risks
-- [ ] Task 13 (P1; HK a3.5, g4.5): Build a proof of concept (spike): a minimal OpenCode v2 plugin that reads the docs in its server part and gives them to its TUI part through RPC, on Windows and Linux; measure both variants of task 12 and the search for UUIDs in the free text with some thousand docs (QA 1.0010, 3.0060), and check how SpecVwr reads the frontmatter of SVG docs (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3); check how and when SpecVwr reads the docs again after a change (on open, on a key, or when files change; QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 1.0070)
-- [ ] Task 14 (P1; HK g4.2, g4.3): Make a weighted scoring (Nutzwertanalyse) of the variants with the maintainer and record the decision as a DEC (TSK 99136108 task 16)
+- [ ] Task 13 (P1; HK a3.5, g4.5): Build a proof of concept (spike): a minimal OpenCode v2 plugin that reads the docs in its server part and gives them to its TUI part through RPC, on Windows and Linux; measure both variants of task 12 and the search for UUIDs in the free text with some thousand docs (QA 1.0010, 3.0060), and check how SpecVwr reads the frontmatter of SVG docs (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3); in the first version, SpecVwr reads the docs only when it is opened: reading the docs again after a change (refresh key, changed files) is in Vnext (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020; changed by the product owner on 2026-12-20, PR #62)
+- [ ] Task 45 (P1; HK open): Spike A, time box one day on Mon 2026-12-21 (planned for Sat 2026-12-19, not done by 2026-12-20): find out whether SpecVwr can call the SpecMgr MCP server that OpenCode runs, without the AI model (the experimental `experimental.mcp.app.call` of OpenCode 2.5.1), and take the docs folder and maybe the docs from it; report with a recommendation (product owner, 2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 0.0040 and 1.0010; GitHub issue #58, feature feat-58-spike-a-mcp-server). The event `filesystem.changed` is not checked in this spike, but in Vnext (product owner, 2026-12-20, review of PR #60)
+- [ ] Task 46 (P1; HK open): Spike B, time box one day on Tue 2026-12-22: the rest of the spike dfch/biz.dfch.SpecMgr#310 (JSON output of specmgr) after spike A, split as the product owner allowed; assigned to the project lead; GitHub issue #37 (task 12) stays open until it is done (product owner, 2026-12-18 and 2026-12-20, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 0.0040; QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 3.0010)
+- [ ] Task 14 (P1; HK g4.2, g4.3): Make a weighted scoring (Nutzwertanalyse) of the variants with the maintainer and record the decision as a DEC (task 16 of TSK 99136108, which moved here on 2026-12-18; DEC d2b567df-ca4d-499b-b1c5-b9420659df25)
 - [x] Task 15 (P1; HK c1.1 to c1.4, c4.1 to c4.5): Analyse a real SpecMgr docs folder: types, references, languages, invalid artifacts and missing references (TXT d11e959d-9b19-4147-974f-eb2d8966d910, done 2026-12-14)
 - [ ] Task 16 (P1; HK c1.5 to c1.7, c2.1): Define the data model of the docs index (artifacts, references, language variants) and select how the index is kept in memory; for SQLite in memory, a normalised schema with referential integrity and a plan for the import of the docs at each start (no schema changes between versions are necessary, because the index is built again at each start)
 - [ ] Task 17 (P1; HK g3.1 to g3.5, c3.2 to c3.4): Make a threat model with the sources that the CISO named (Grundschutz and Cyber Security Weisung of the Kanton Bern, QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0040) and further community sources (the CISO finds OWASP not a good fit, 6.0080); the main threat is Markdown injection in the renderer (REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65); record the risks as RSK artifacts, update the REQ artifacts, explain the security measures to the product owner as team member (g3.4) and review them with him
@@ -46,9 +56,10 @@ be normal project work, not extra scope. -->
 - [ ] Task 20 (P1; HK h1.4 to h1.6, h2.1 to h2.4): Define the platform, the integration and deployment practices and the artifact management (version 1 from the public npm registry only, QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0100), and review them in the team with the product owner (team member)
 - [ ] Task 21 (P1; HK a4.1 to a4.5, g1.6): Make the work breakdown with estimates, types, dependencies, milestones and iteration goals, and define how the priority of the requirements sets the order of the work (QA 0.0063); estimate the work packages in a team with the product owner (team member, g1.6); the estimate includes the work from the CISO meeting of 2026-12-08 (logging with OpenTelemetry to a file and over the network, protection against Markdown injection, SECURITY.md and CONTRIBUTING.md, fixes for two versions), so that the checkpoint (task 42) decides with the full effort
 - [ ] Task 22 (P1; HK a5.1 to a5.4): Present the variants and the concept to the maintainer and the client
-- [ ] Task 23 (P1; HK b1.1 to b1.6, g5.1): Set up the development workstation (including an ergonomic desk and chair) and a Linux test machine, and record the setup
+- [x] Task 23 (P1; HK b1.1 to b1.6, g5.1): Set up the development workstation (including an ergonomic desk and chair) and a Linux test machine, and record the setup (WSL 2 as the Linux test machine; TXT bbf7604b-956e-4164-b4ab-d2d3d3931d77, done 2026-12-15)
 - [ ] Task 42 (P1; HK a4, a6): Checkpoint at the end of P1, after the proof of concept and the work breakdown (task 21): review the effort estimate against the quality targets with the product owner (99 % line coverage, seven viewpoints, all gates from iteration 1); the product owner decides before P2 whether a target changes (RSK 77136291-c264-4a44-9e09-e00e7d3a711f)
 - [ ] Task 24 (P2; HK h3.1, h3.2, g5.5): Set up the CI pipeline with just recipes and the selected gates (QA 7.0010: all gates of biz.dfch.SpecMgrDemo except Java, plus the diagram check, 99 % line coverage); the gates are active from the start of P2, so prepare them at the end of P1
+- [ ] Task 44 (P2; HK open): Before the specmgr pin goes above 0.40.0 (SpecMgr PR #308; UC and QA need `version: 2.0.0`, the other types `1.0.0`; a wrong version no longer parses, no migration tool): set `version: 2.0.0` in the QA and UC docs; make the generator of feat-8 write the version of each type and run `just reference-docs`; ask the product owner whether REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd ("supports the format version 1.0.0") becomes "supports the format version of each type" (task 23 of TSK 99136108, decided by Irene on 2026-12-14; moved here on 2026-12-18)
 - [ ] Task 25 (P2; HK g6.1 to g6.4): Write the test concept: test environment, test types, test cases from the UC artifacts with expected results
 - [ ] Task 26 (P2; HK g5.2, g5.4, g5.6; c2.2, c2.6, c2.7 if the index uses SQLite): Implement the server part: read the docs, build the index in memory, provide the RPC methods, show warnings for invalid artifacts; for SQLite in memory, implement the schema, import the docs into it and check the imported data for completeness and integrity against the files
 - [ ] Task 27 (P2; HK g2.6, g5.3, g5.4): Implement the TUI part: table with filter, search, sort, paging, references that the user can select, in both directions (incoming references: REQ d3310bd9-8c77-48d1-9073-6b05127dfb62), languages, artifact view and copy of the UUID, keyboard-only
@@ -68,6 +79,33 @@ be normal project work, not extra scope. -->
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-20 13:50:00.000Z - Review of the product owner: spikes A and B
+
+Decided by the product owner in the review of PR #60 on 2026-12-20: spike A (task 45) was not done on Sat 2026-12-19 and moves to Mon 2026-12-21; it does not check the event `filesystem.changed`, which is checked in Vnext. New task 46: spike B, the rest of dfch/biz.dfch.SpecMgr#310, on Tue 2026-12-22 (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 0.0040). The burndown counts task 46 from the week in which it reaches `dev`.
+
+### 2026-12-18 19:15:00.000Z - The only task list
+
+Decided by the product owner in the meeting of 2026-12-18 (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 0.0010 to 0.0030; GitHub issue #59): this project plan is the only task list of the project. TSK 99136108-dccf-45ba-a974-ded247d4a2c9 is closed; its open tasks moved here: task 16 to task 14, task 21 to task 5, task 23 to the new task 44. New task 45: spike A on Sat 2026-12-19 (QA 9b4d0dec, 0.0040; issue #58). Tasks 1, 2 and 41 have their done date. A reference to a task names its list. The burndown counts the new tasks 44 and 45 from the week in which they reach `dev`.
+
+### 2026-12-16 12:00:00.000Z - Task 7 done: personas
+
+The project lead developed the personas of the business analyst, the
+architect and the tester in a session with the product owner on
+2026-12-16 (TXT 85c935ea-7d2f-422d-a057-5ed80e381a61, feature
+feat-30-task-7-personas, GitHub issue #30). The business analyst is the
+primary persona. The product owner confirms the personas in the review
+of the pull request. The check against the requirements found one gap
+(complete references, note when the docs on disk changed): GitHub issue
+#33.
+
+### 2026-12-16 11:00:00.000Z - Task 8 done
+
+On 2026-12-15, the project lead showed the client the as-is process (TXT 20ef9e72-3a6c-4779-83c7-86a83c0f15c3; the client agreed with the assumptions A1 to A5) and the to-be process with SpecVwr (TXT b2f03546-0ead-40e9-8dea-b175e5791c7c), and showed the as-is process again to point out the differences. The client was satisfied and had no further remarks (feature feat-26-task-8-as-is-and-to-be-process, GitHub issue #26). The to-be process was planned for 2026-12-28 and is done earlier.
+
+### 2026-12-15 21:15:00.000Z - Task 23 done
+
+The setup of the development workstation and of the Linux test machine (WSL 2) is recorded in TXT bbf7604b-956e-4164-b4ab-d2d3d3931d77 (feature feat-28-workstation-and-linux-test-machine, GitHub issue #28): hardware, tools on Windows and in WSL 2, the ergonomic workplace (two external monitors, keyboard, mouse, a desk to stand at work, an adjustable office chair, adapted screen contrast). For task 13: OpenCode is installed in WSL 2 (1.19.4), not on Windows.
 
 ### 2026-12-14 21:30:00.000Z - Rest of P0 planned again; nothing moves to P2
 
