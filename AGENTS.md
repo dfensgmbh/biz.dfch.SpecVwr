@@ -24,8 +24,9 @@ Instructions for AI coding agents working in this repository.
   (<https://www.conventionalcommits.org/>). The scope is the specmgr feature
   id without the slug (`feat-<NNN>`), for example
   `feat(feat-12): add the artifact table`.
-- A change to the CI configuration, the `justfile`, the gate scripts or the
-  decisions (`docs/dec/`) needs the review of the code owner.
+- A change to the CI configuration, the `justfile`, the gate scripts, the
+  decisions (`docs/dec/`) or the rules for agents (`AGENTS.md`,
+  `CLAUDE.md`) needs the review of the code owner (`.github/CODEOWNERS`).
 - Do not add AI attribution to commit messages or pull requests: no
   `Co-Authored-By` trailer for an AI tool, no "Generated with" line.
 - Install the pre-commit hooks once per clone (`.pre-commit-config.yaml`,
