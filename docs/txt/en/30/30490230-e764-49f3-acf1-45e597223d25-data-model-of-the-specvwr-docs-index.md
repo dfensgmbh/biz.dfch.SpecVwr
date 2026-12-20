@@ -4,15 +4,15 @@ created: '2026-12-18T17:09:43.116+01:00'
 id: 30490230-e764-49f3-acf1-45e597223d25
 status: draft
 type: txt
-updated: '2026-12-18T20:51:27.875+01:00'
+updated: '2026-12-20T15:53:36.601+01:00'
 version: 1.0.0
 ---
 
 # Data Model of the SpecVwr Docs Index
 
-<!-- Task 16 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK c1.5 to c1.7, c2.1), not task 16 of TSK 99136108. Feature feat-55-task-16-data-model, GitHub issue #55. DRAFT for the review of the project lead and for the session with the product owner on 2026-12-21. -->
+<!-- Task 16 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK c1.5 to c1.7, c2.1), not task 16 of TSK 99136108. Feature feat-55-task-16-data-model, GitHub issue #55. Draft, reviewed by the project lead on 2026-12-18 and changed by the product owner on 2026-12-20; for the session with the product owner on 2026-12-21. -->
 
-Status: draft of 2026-12-18, reviewed by the project lead on 2026-12-18; for the session with the product owner on 2026-12-21.
+Status: draft of 2026-12-18, reviewed by the project lead on 2026-12-18, changed by the product owner on 2026-12-20 (see Updates); for the session with the product owner on 2026-12-21.
 
 ## Purpose
 
@@ -46,10 +46,10 @@ entity "Doc" as doc {
 }
 
 entity "Variant" as variant {
-  * uuid : UUID <<key, ref Doc>>
-  * language : ISO 639-1 <<key>>
+  * path : string <<key>>
   --
-  * path : string
+  * uuid : UUID <<ref Doc>>
+  * language : ISO 639-1
   status : string
   title : string
   created : timestamp
@@ -60,18 +60,18 @@ entity "Variant" as variant {
 }
 
 entity "Reference" as ref {
-  * sourceUuid : UUID <<ref Variant>>
-  * sourceLanguage : ISO 639-1 <<ref Variant>>
+  * sourcePath : string <<ref Variant>>
   * targetUuid : UUID
   * place : RelatedArtifacts | FreeText
   * line : integer
+  * column : integer
 }
 
 entity "Finding" as finding {
-  * uuid : UUID <<ref Variant>>
-  * language : ISO 639-1 <<ref Variant>>
+  * path : string <<ref Variant>>
   * kind : FindingKind
   * cell : string
+  * detail : string
   --
   * message : string
 }
@@ -98,25 +98,36 @@ Rendered image (generated from the block above with `scripts/render-diagrams.sh`
 
 SpecVwr only reads the docs and never changes them (DEC 55a9631b-a606-4bcb-9c98-964b47fb3053, REQ c2f70569-d631-49ed-8d81-060b5e4334f4). The model has two kinds of data:
 
-- Read from the files that specmgr wrote: the UUID, the type, the language (from the folder), the path, the frontmatter fields (status, created, updated, version, classification), the H1 title and the body.
-- Computed by SpecVwr when it reads the files: whether the type is supported, the references (the UUIDs found in the body), and the findings (the warnings). They exist only in memory.
+- Read from the files that specmgr wrote: the UUID, the type, the language (from the folder; `en`, the default language, for a doc outside the folder layout), the path, the frontmatter fields (status, created, updated, version, classification), the H1 title and the body.
+- Computed by SpecVwr when it reads the files: whether the type is supported, the references (see below), and the findings (the warnings). They exist only in memory.
+
+What is a reference (REQ 87389da8-30de-42ef-929c-1fac77c9dea4; QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0040 to 1.0080; product owner, 2026-12-20, review of PR #54):
+
+- An entry in the lists of `## Related Artifacts`, or a UUID in lower case in the free text, also in a link such as `.../<uuid>-slug.md` and in a fenced code block (1.0070, 1.0080).
+- Not a reference: a UUID in upper case, a UUID inside a word (a letter, digit or `-` directly before or after it), and a UUID of the doc itself (1.0060, 1.0070).
+- Only a UUID is a specmgr id: a FEAT id (`feat-<NNN>-<slug>`) in the free text is not a reference in the first version. A FEAT has no UUID, so SpecVwr does not read FEAT documents; the neutral marker of REQ 8cc825b6 applies to the unsupported types with a UUID (for example ADR, SYSRS).
+
+Duplicate ids and docs outside the folder layout (QA 1e1a7781, 1.0040 and 1.0050):
+
+- Two different files with the same UUID and language (not language variants of one doc) are both kept and both shown, each with a finding "duplicate id"; a reference to this UUID offers both docs. Therefore the key of a Variant is its path, not the UUID and the language.
+- A doc outside the folder layout is kept with the language `en`, shown with a finding "outside the folder layout" on its path, and references to it resolve to it.
 
 ### Entities
 
 | Entity | Key | Content | Source |
 |---|---|---|---|
 | Doc | `uuid` | The logical doc: its type and whether SpecVwr supports the type. The type is the type of the EN variant, or of the first variant when there is no EN variant; a variant with another type gets a finding "invalid doc" on its type cell (decided by the project lead in the review of 2026-12-18, after the rule of DEC 47ea1248-18ba-4dc2-8bea-3ff50ca2addd that EN is the fallback). A Doc of an unsupported type (ADR, FEAT, SYSRS) is kept without rows, only so that a reference to it gets the neutral marker. | REQ 12682c70, REQ 8cc825b6, REQ 76b86c66 |
-| Variant | `uuid` + `language` | One file of a doc in one language: the path, the frontmatter fields, the H1 title and the body (read from the file; the body is kept for the doc view, so that the doc view and the table show the same state, decided by the project lead in the review of 2026-12-18; the search does not look in it). Whether a variant is valid is not stored: it is invalid when it has a finding "invalid doc" (decided by the project lead in the review of 2026-12-18). | TXT 57546c95 (key), REQ 7dceb03d, REQ e5afbfa8, REQ 80be3836 |
-| Reference | `sourceUuid` + `sourceLanguage` + `targetUuid` + `place` + `line` | One UUID in a variant, with the place (`## Related Artifacts` or free text). The target is a UUID, not a foreign key: it may be missing. | TXT d11e959d, REQ 87389da8, REQ 19241fc9 |
-| Finding | `uuid` + `language` + `kind` + `cell` | A warning of a row: invalid doc, missing referenced doc, missing selected language, unknown type. The cell is mandatory, because each warning marks the cell with the problem (REQ e5afbfa8, REQ 19241fc9): the field that is wrong, the reference cell, the language cell or the type cell (decided by the project lead in the review of 2026-12-18). | REQ e5afbfa8, REQ 19241fc9, REQ 7dceb03d, REQ 76b86c66, DEC f2633a37-873f-4ed7-b7d6-eb3d68986061 |
+| Variant | `path` (`uuid` + `language` is not unique: duplicate ids, 1.0040) | One file of a doc in one language: the path, the frontmatter fields, the H1 title and the body (read from the file; the body is kept for the doc view, so that the doc view and the table show the same state, decided by the project lead in the review of 2026-12-18; the search does not look in it). Whether a variant is valid is not stored: it is invalid when it has a finding "invalid doc" (decided by the project lead in the review of 2026-12-18). | TXT 57546c95 (key), REQ 7dceb03d, REQ e5afbfa8, REQ 80be3836 |
+| Reference | `sourcePath` + `targetUuid` + `place` + `line` + `column` (the same UUID twice on one line gives two references) | One UUID in a variant, by the rules above, with the place (`## Related Artifacts` or free text). The target is a UUID, not a foreign key: it may be missing. | TXT d11e959d, REQ 87389da8, REQ 19241fc9 |
+| Finding | `path` + `kind` + `cell` + `detail` (the detail tells two findings of the same kind in one cell apart, for example the UUID of each missing referenced doc) | A warning of a row: invalid doc, missing referenced doc, missing selected language, unknown type, duplicate id, outside the folder layout. The cell is mandatory, because each warning marks the cell with the problem (REQ e5afbfa8, REQ 19241fc9): the field that is wrong, the reference cell, the language cell or the type cell (decided by the project lead in the review of 2026-12-18). | REQ e5afbfa8, REQ 19241fc9, REQ 7dceb03d, REQ 76b86c66, DEC f2633a37-873f-4ed7-b7d6-eb3d68986061 |
 
 Derived, not stored: whether a variant is valid, the outgoing and incoming references of a doc, their numbers in the table, the row of a doc in the selected language (rule of DEC 47ea1248), and the marker of a reference (doc exists, missing, unsupported type).
 
 ## B1: Own Data Structures in Memory
 
-- `docs: Map<uuid, Doc>` and `variants: Map<"uuid|language", Variant>`.
-- `outgoing: Map<"uuid|language", Reference[]>` and `incoming: Map<targetUuid, Reference[]>`, both built in one pass when the docs are read; the proof of concept built the index with incoming references in 10 ms on Windows and 4 ms in WSL 2 (3,285 docs, TXT 57546c95).
-- `findings: Map<"uuid|language", Finding[]>`.
+- `docs: Map<uuid, Doc>`, `variants: Map<path, Variant>` and `byId: Map<"uuid|language", Variant[]>` (more than one entry is a duplicate id).
+- `outgoing: Map<path, Reference[]>` and `incoming: Map<targetUuid, Reference[]>`, both built in one pass when the docs are read; the proof of concept built the index with incoming references in 10 ms on Windows and 4 ms in WSL 2 (3,285 docs, TXT 57546c95).
+- `findings: Map<path, Finding[]>`.
 - Search: in the values of the columns only, not in the body (REQ 80be3836-6781-4659-b3c1-d66bb3f51cad). The lower-case values are stored once per variant; the proof of concept converted them for each query (TXT 57546c95, Limits). The conversion must also fold the case of umlauts (for example Ä to ä), because docs can be in German; `toLowerCase` of JavaScript does this, a fold of ASCII letters only does not.
 - Integrity is the task of the code: one builder fills all maps from one read, and the tests of the edge cases of feat-8 check that no reference or finding points to a variant that is not in the index.
 
@@ -125,10 +136,17 @@ Derived, not stored: whether a variant is valid, the outgoing and incoming refer
 A normalised schema in `bun:sqlite` (`:memory:`), built in one transaction when SpecVwr is opened; no migration is needed, because the schema is built again each time (task 16 of the project plan).
 
 - `doc(uuid PRIMARY KEY, type NOT NULL, supported NOT NULL)`
-- `variant(uuid NOT NULL REFERENCES doc(uuid), language NOT NULL, path NOT NULL UNIQUE, status, title, created, updated, version, classification, body, PRIMARY KEY (uuid, language))`
-- `reference(source_uuid, source_language, target_uuid NOT NULL, place NOT NULL, line NOT NULL, FOREIGN KEY (source_uuid, source_language) REFERENCES variant(uuid, language))`; `target_uuid` has no foreign key, because a target may be missing; an index on `target_uuid` for the incoming references.
-- `finding(uuid, language, kind NOT NULL, cell NOT NULL, message NOT NULL, PRIMARY KEY (uuid, language, kind, cell), FOREIGN KEY (uuid, language) REFERENCES variant(uuid, language))`
-- `PRAGMA foreign_keys = ON`; after the import, a check that the number of variants equals the number of docs read (the loss of the proof of concept would then fail at once).
+- `variant(path PRIMARY KEY, uuid NOT NULL REFERENCES doc(uuid), language NOT NULL, status, title, created, updated, version, classification, body)`; an index (not unique) on `(uuid, language)`, because two files can have the same id (1.0040).
+- `reference(source_path NOT NULL REFERENCES variant(path), target_uuid NOT NULL, place NOT NULL, line NOT NULL, column NOT NULL, PRIMARY KEY (source_path, target_uuid, place, line, column))`; `target_uuid` has no foreign key, because a target may be missing; an index on `target_uuid` for the incoming references.
+- `finding(path NOT NULL REFERENCES variant(path), kind NOT NULL, cell NOT NULL, detail NOT NULL, message NOT NULL, PRIMARY KEY (path, kind, cell, detail))`
+- `PRAGMA foreign_keys = ON`; after the import, a check that the number of variants equals the number of files read (the loss of the proof of concept would then fail at once).
+
+Import when SpecVwr is opened (proposal for B2; B1 fills its maps in the same order):
+
+1. Walk the docs folder once and read each file of a supported or unsupported type with a UUID; a file that cannot be parsed is still a variant with what can be read and a finding "invalid doc" (REQ e5afbfa8).
+2. In one transaction: insert all docs and variants; a file outside the folder layout gets the language `en` and a finding "outside the folder layout"; then find the duplicate ids with the index on `(uuid, language)` and add a finding "duplicate id" to each of them.
+3. Extract the references of each variant by the rules above and insert them; then add a finding "missing referenced doc" for each target that is not in `doc` (one finding per target, `detail` = the target UUID).
+4. Add the findings "missing selected language" and "unknown type"; commit; check the count of variants.
 - Search: in the values of the columns only (REQ 80be3836); no full-text index on the body.
 
 Risk of B2 for the search (criterion K2 of the scoring, TXT b048e07f-429c-4cbb-81f0-70080b62c52c): the search must find a part of a word ("conf" finds "Configuration", also "figur" inside it) and ignore the case (REQ 80be3836). FTS5 with its default tokenizer finds whole words and the start of a word only. FTS5 with the `trigram` tokenizer finds parts of words but needs SQLite 3.34 or later; not checked in `bun:sqlite`. `LIKE '%…%'` finds parts of words, but SQLite ignores the case only for ASCII letters, not for umlauts. B2 needs one of these with a check, or the case folding in the code as in B1.
@@ -143,12 +161,24 @@ The proof of concept built the B2 index with FTS5 in 177 ms on Windows and 92 ms
 
 ## Vnext
 
-Not in the first version (product owner, 2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020): the refresh key (REQ 7a88b78e), the marks and the filter of new and changed docs (REQ 21b5b56d, REQ c8844346) and the note when the docs on disk changed (REQ d86aa7cc), all with the status `proposed`. Kept from the review of the project lead on 2026-12-18 for Vnext: Variant gets two computed fingerprints, a hash of the content of the file at the first read and at the last read; a doc is new or changed when they differ or the first is missing, so that every change counts, also a change by hand that does not set `updated`. The refresh builds the index again and keeps the fingerprints of the first read. Whether the event `filesystem.changed` of OpenCode can be used is checked in Vnext.
-4. Is a UUID in a code block or in an example a reference? The real folder has one example UUID that gives a warning (TXT d11e959d). Proposal: yes, as today, so that no reference is lost (REQ 87389da8).
+Not in the first version (product owner, 2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020): the refresh key (REQ 7a88b78e), the marks and the filter of new and changed docs (REQ 21b5b56d, REQ c8844346) and the note when the docs on disk changed (REQ d86aa7cc), all with the tag `vnext` (DEC 31b07d53-07e5-4054-bfcb-d7aaa1fb39c9; product owner, 2026-12-20). Kept from the review of the project lead on 2026-12-18 for Vnext: Variant gets two computed fingerprints, a hash of the content of the file at the first read and at the last read; a doc is new or changed when they differ or the first is missing, so that every change counts, also a change by hand that does not set `updated`. The refresh builds the index again and keeps the fingerprints of the first read. Whether the event `filesystem.changed` of OpenCode can be used is checked in Vnext.
 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-20 15:05:00.000Z - Changed by the product owner before the session
+
+The product owner reviewed PR #56 and changed the model himself, after his answers of 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0040 to 1.0080) and his decision of 2026-12-20 in the review of PR #54 (only a UUID is a specmgr id):
+
+- The key of a Variant is its path, so that two files with the same UUID and language are both kept and shown with a finding "duplicate id" (1.0040); before, B2 failed on the primary key and B1 lost the first file.
+- A doc outside the folder layout gets the language `en` and a finding "outside the folder layout" (1.0050).
+- The rules of a reference are written down (1.0060 to 1.0080; UUID only, no FEAT id); a Reference has a column, so that the same UUID twice on one line counts twice.
+- A Finding has a detail in its key, so that two missing referenced docs of one doc give two findings.
+- B2 has a proposal for the import when SpecVwr is opened.
+- Open question 4 (a UUID in a code block) is answered by 1.0080 and removed; the Vnext REQs have the tag `vnext` (DEC 31b07d53).
+
+Diagram rendered again.
 
 ### 2026-12-18 19:55:00.000Z - First version without Vnext
 

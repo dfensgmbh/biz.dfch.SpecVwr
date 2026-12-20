@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-18T17:08:13.727+01:00'
 id: feat-55-task-16-data-model
-status: planning
+status: progress
 type: feat
-updated: '2026-12-18T20:51:28.099+01:00'
+updated: '2026-12-20T15:53:45.875+01:00'
 version: 1.0.0
 ---
 
@@ -27,9 +27,9 @@ Define the data model of the docs index of SpecVwr: the artifacts, the reference
 
 ### Acceptance Criteria
 
-- [ ] ACC-001: The TXT with the data model and its diagram exists; `scripts/render-diagrams.sh --check` passes.
+- [x] ACC-001: The TXT with the data model and its diagram exists; `scripts/render-diagrams.sh --check` passes.
 - [ ] ACC-002: Each entity and attribute names its source (REQ, DEC, QA or TXT).
-- [ ] ACC-003: The project lead reviewed the draft before the session of 2026-12-21.
+- [x] ACC-003: The project lead reviewed the draft before the session of 2026-12-21. Done on 2026-12-18; the product owner changed it on 2026-12-20.
 - [ ] ACC-004: The product owner reviewed the data model in the session of 2026-12-21, and the selected variant (B1 or B2) is recorded.
 - [ ] ACC-005: `just validate`, `just reuse-lint`, `just diagrams` and `just commit-check` pass.
 
@@ -52,7 +52,9 @@ Define the data model of the docs index of SpecVwr: the artifacts, the reference
 
 - Task 15 of the project plan (analysis of a docs folder, TXT d11e959d-9b19-4147-974f-eb2d8966d910), done.
 - Task 13 of the project plan (proof of concept, TXT 57546c95-4db4-4221-abaf-336607ce7b5e), done.
-- feat-33 (REQ 87389da8 and REQ d86aa7cc, PR #54), open.
+- feat-33 (REQ 87389da8 and REQ d86aa7cc, PR #54), merged on 2026-12-20.
+- feat-57 (QA 9b4d0dec, PR #65) and feat-61 (the Vnext REQs, PR #62), merged on 2026-12-20.
+- feat-43 (TXT b048e07f, PR #44, draft): the scoring of B1 and B2 on 2026-12-21.
 
 #### Blocks
 
@@ -84,6 +86,8 @@ Define the data model of the docs index of SpecVwr: the artifacts, the reference
 ### Current Status
 
 **As of 2026-12-18**: the draft is in TXT 30490230-e764-49f3-acf1-45e597223d25, reviewed by the project lead; the draft pull request is open. Next: the session with the product owner on 2026-12-21 (Phase 200). REQ 87389da8 (feat-33, PR #54) and TXT b048e07f (feat-43, PR #44) are cited and resolve after those pull requests are merged.
+
+**As of 2026-12-20**: the product owner reviewed PR #56 and changed TXT 30490230 himself after his answers 1.0040 to 1.0080 (duplicate ids, docs outside the folder layout, the rules of a reference, UUID only): the key of a Variant is its path, a Reference has a column, a Finding has a detail, B2 has an import plan, and open question 4 is answered. Three open questions stay for the session of 2026-12-21. PR #54 is merged; TXT b048e07f resolves after PR #44.
 
 ### Updates
 
