@@ -4,7 +4,7 @@ created: '2026-12-18T18:17:25.520+01:00'
 id: 9b4d0dec-48d9-4a7d-b383-fb94959b33e6
 status: draft
 type: qa
-updated: '2026-12-18T19:26:03.495+01:00'
+updated: '2026-12-20T14:37:59.225+01:00'
 version: 1.0.0
 ---
 
@@ -108,6 +108,8 @@ if we can use it from opencode, we use it. verify this in the spike too.
 the whole theme about the filesystem change while specvwr is open should not be in version1. check if there is a REQ for this. Put everything in this context of checking for newer files and asking to update into version2 and take it out of version1 plan.
 
 Clarification (product owner, 2026-12-18, recorded by the project lead): the name is Vnext (the next version), not version 2. Vnext gets REQ 21b5b56d-04bb-4a39-b468-e4cb5933cd02 (mark the new and changed docs), REQ c8844346-90d4-4dd7-a1bb-ee6b0c509b73 (filter the new and changed docs), REQ d86aa7cc-c7b5-451c-9745-06e0d4acf46d (note when the docs on disk changed) and REQ 7a88b78e-a8f4-401a-bde3-1b4413540f61 (read the docs again on the refresh key F5). The REQs for Vnext stay in the state proposed, not yet confirmed.
+
+Change (product owner, 2026-12-20, review of PR #60): the event `filesystem.changed` is not checked in spike A (issue #58); it is checked in Vnext, together with REQ d86aa7cc. In the review of PR #54 (2026-12-20), the product owner also decided that for the Vnext REQs the status shows the maturity and the tag `vnext` shows the version: they keep the status `draft` instead of `proposed`.
 
 ## Performance Efficiency
 
