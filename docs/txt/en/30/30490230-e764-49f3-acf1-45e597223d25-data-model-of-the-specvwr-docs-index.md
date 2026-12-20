@@ -4,7 +4,7 @@ created: '2026-12-18T17:09:43.116+01:00'
 id: 30490230-e764-49f3-acf1-45e597223d25
 status: draft
 type: txt
-updated: '2026-12-20T15:58:52.990+01:00'
+updated: '2026-12-20T16:30:58.221+01:00'
 version: 1.0.0
 ---
 
@@ -16,7 +16,7 @@ Status: draft of 2026-12-18, reviewed by the project lead on 2026-12-18, changed
 
 ## Purpose
 
-The docs index is what SpecVwr builds in memory from the docs folder when SpecVwr is opened. In the first version there is no refresh: the refresh key (REQ 7a88b78e-a8f4-401a-bde3-1b4413540f61) is in Vnext (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020). The table, the search, the filters, the references and the warnings all read from it. The index is in memory only and is never written to the disk (decided by the product owner on 2026-12-07, task 12 of the project plan). This TXT describes the logical model once and its form for both variants of the index: B1 (own data structures in memory) and B2 (SQLite in memory); the scoring on 2026-12-21 (task 14 of the project plan, TXT b048e07f-429c-4cbb-81f0-70080b62c52c) decides between them.
+The docs index is what SpecVwr builds in memory from the docs folder when SpecVwr is opened: each time the user opens the SpecVwr view, also when OpenCode keeps the server part of SpecVwr loaded (UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934, step 1; product owner, 2026-12-20, PR #67). In the first version there is no refresh: the refresh key (REQ 7a88b78e-a8f4-401a-bde3-1b4413540f61) is in Vnext (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020). The table, the search, the filters, the references and the warnings all read from it. The index is in memory only and is never written to the disk (decided by the product owner on 2026-12-07, task 12 of the project plan). This TXT describes the logical model once and its form for both variants of the index: B1 (own data structures in memory) and B2 (SQLite in memory); the scoring on 2026-12-21 (task 14 of the project plan, TXT b048e07f-429c-4cbb-81f0-70080b62c52c) decides between them.
 
 ## Facts That Shape the Model
 
