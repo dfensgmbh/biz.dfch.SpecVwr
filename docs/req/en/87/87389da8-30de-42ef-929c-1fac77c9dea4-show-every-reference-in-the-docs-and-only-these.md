@@ -4,13 +4,13 @@ created: '2026-12-16T12:47:20.582+01:00'
 id: 87389da8-30de-42ef-929c-1fac77c9dea4
 status: draft
 type: req
-updated: '2026-12-16T12:47:20.582+01:00'
+updated: '2026-12-20T14:29:32.121+01:00'
 version: 1.0.0
 ---
 
 # Show Every Reference in the Docs and Only These
 
-SpecVwr MUST show every reference to another doc that is in the docs, and MUST NOT show a reference that is not in the docs. A reference is a structured reference or a lower-case specmgr id in the free text (REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994, QA 850d1d09-40af-480b-b716-33295a157159, 1.0010).
+SpecVwr MUST show every reference to another doc that is in the docs, and MUST NOT show a reference that is not in the docs. A reference is a structured reference or a lower-case specmgr id (a UUID) in the free text (REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994, QA 850d1d09-40af-480b-b716-33295a157159, 1.0010).
 
 ## Description
 
@@ -54,6 +54,7 @@ TXT 85c935ea-7d2f-422d-a057-5ed80e381a61, personas of the architect and the test
 - REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994: Follow a Reference to the Referenced Doc
 - REQ d3310bd9-8c77-48d1-9073-6b05127dfb62: Show the Docs That Refer to a Doc
 - REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937: Show a Warning for a Missing Referenced Doc
+- REQ e5afbfa8-8c8b-4a58-a047-e17275703744: Show a Warning for an Invalid Doc
 
 ### Goals
 
@@ -64,3 +65,5 @@ TXT 85c935ea-7d2f-422d-a057-5ed80e381a61, personas of the architect and the test
 2026-12-16: added from the personas (feature feat-33-complete-references-and-drift). The priority is a proposal; the product owner confirms it.
 
 2026-12-17: the product owner agreed with the text that says "another doc" and "lower-case specmgr id", and confirmed the priority 20 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0010 and 1.0030; issue #33).
+
+2026-12-20: the product owner decided in the review of PR #54: in the first version, only a UUID in the free text is a specmgr id; a FEAT id (`feat-<NNN>-<slug>`) in the free text is not a reference. The statement cites the full UUID of QA 850d1d09-40af-480b-b716-33295a157159 instead of the short form of the answer, so that the citation is itself a reference.
