@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-20T16:40:28.916+01:00'
 id: feat-70-end-handover-log
-status: planning
+status: review
 type: feat
-updated: '2026-12-20T16:40:28.916+01:00'
+updated: '2026-12-20T16:41:27.617+01:00'
 version: 1.0.0
 ---
 
@@ -24,7 +24,7 @@ The handover log in TSK 99136108-dccf-45ba-a974-ded247d4a2c9 ends with 2026-W51.
 ### Acceptance Criteria
 
 - [x] ACC-001: AGENTS.md and TSK 99136108 meet REQ-001 and REQ-002; `just validate` and `just commit-check` pass.
-- [ ] ACC-002: The code owner approved the change of AGENTS.md.
+- [x] ACC-002: The code owner approved the change of AGENTS.md. Done on 2026-12-20: the product owner and code owner wrote it himself (PR #71).
 
 ### Scope
 
@@ -75,3 +75,4 @@ Created by the product owner for GitHub issue #70, after his review of PR #18.
 ### Related PRs / Commits
 
 - GitHub issue #70
+- PR #71
