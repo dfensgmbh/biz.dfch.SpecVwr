@@ -4,7 +4,7 @@ created: '2026-12-18T20:26:34.582+01:00'
 id: feat-61-reqs-vnext-and-opencode-version
 status: planning
 type: feat
-updated: '2026-12-18T21:10:19.088+01:00'
+updated: '2026-12-18T20:28:30.525+01:00'
 version: 1.0.0
 ---
 
@@ -38,7 +38,7 @@ Change the REQs after the answers of the product owner in the meeting of 2026-12
 
 #### Explicitly Out Of Scope
 
-- UC abfa2eb2-c1f0-4043-8edc-f91969ca891e itself: it changes after the answer of the product owner. Included as a proposal: the new UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934 for the first version and its sequence diagram in TXT 8271c906-b305-45b9-b7a2-2447efb8f8d5 (requested by Irene on 2026-12-18).
+- UC abfa2eb2-c1f0-4043-8edc-f91969ca891e and the sequence diagrams: they change after the answer of the product owner.
 - The rule of DEC 31b07d53 and QA 850d1d09, 0.0063 (the RFC 2119 keyword decides what is in the first version): unchanged (option b, decided by the project lead on 2026-12-18); the tag `vnext` marks the exception.
 - The system context and the data model: in their own work units (feat-41, feat-55).
 
@@ -73,14 +73,6 @@ Change the REQs after the answers of the product owner in the meeting of 2026-12
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
-
-#### 2026-12-18 20:10:00.000Z - To-be process for the first version
-
-Second activity diagram in TXT b2f03546-0ead-40e9-8dea-b175e5791c7c (to-be process, task 8 of the project plan) for the first version, after UC 72ed8ae2, as a proposal for the product owner in PR #62 (requested by Irene on 2026-12-18). The first diagram, which the client saw, is unchanged.
-
-#### 2026-12-18 20:00:00.000Z - UC for the first version
-
-New UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934 "Check New Artifacts After an Interview in the First Version" with its sequence diagram (TXT 8271c906), as a proposal for the product owner together with the question in PR #62 (requested by Irene on 2026-12-18): the business analyst opens SpecVwr again and sorts by the date of the last change (extension 4a of UC abfa2eb2) instead of the refresh key and the filter of new and changed rows.
 
 #### 2026-12-18 19:30:00.000Z - Created
 
