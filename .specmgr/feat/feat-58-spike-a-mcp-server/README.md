@@ -4,7 +4,7 @@ created: '2026-12-18T19:35:54.774+01:00'
 id: feat-58-spike-a-mcp-server
 status: review
 type: feat
-updated: '2026-12-20T16:43:42.737+01:00'
+updated: '2026-12-20T21:48:23.279+01:00'
 version: 1.0.0
 ---
 
@@ -28,7 +28,7 @@ Find out whether SpecVwr can call the SpecMgr MCP server that OpenCode runs, wit
 
 - [x] ACC-001: A TXT reports the answers to REQ-001 to REQ-004 with the evidence (source references and test runs) and a recommendation. Done on 2026-12-20: TXT 7abbcc52-a11b-41d8-9a4f-296feaf528dc.
 - [x] ACC-002: The test runs are made on Windows and in WSL 2 with OpenCode 2.5.1, the version pinned in the install script of feat-31 (REQ c61eb452).
-- [ ] ACC-003: `just validate`, `just reuse-lint` and `just commit-check` pass.
+- [x] ACC-003: `just validate`, `just reuse-lint` and `just commit-check` pass. Done on 2026-12-20 (CI of PR #72).
 
 ### Scope
 
@@ -102,6 +102,8 @@ Find out whether SpecVwr can call the SpecMgr MCP server that OpenCode runs, wit
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-20, evening**: the product owner reviewed PR #72 and made the changes of his review himself, then merged it. Decided: no MCP Apps API; the reader "A1 light" with four rules (TXT 7abbcc52, section Recommendation); REQ e5afbfa8 lists the invalid docs of the first version; REQ e445fab2 says where the docs folder comes from, after a check of the source of specmgr 0.40.0 and OpenCode 2.5.1, with two known limits; the system context (I4) has no open point; task 45 is ticked and task 46 (spike B) builds the reader. Issues in dfch/biz.dfch.SpecMgr: a comment on #279 (non-UTF-8 file) and #313 (the order of the .env search).
 
 **As of 2026-12-20**: the spike was not done on Sat 2026-12-19; the product owner moved it to Mon 2026-12-21 (review of PR #60), and Irene decided on 2026-12-20 to do it the same day, before the W51 report. Tasks 100.100 to 100.140 are done: the report is TXT 7abbcc52-a11b-41d8-9a4f-296feaf528dc with the recommendation A (direct read of the files, no `mcp_apps`). Task 100.150 is done: the gates pass, and PR #72 waits for the review of the product owner. ACC-003 is ticked after the gates of the CI.
 

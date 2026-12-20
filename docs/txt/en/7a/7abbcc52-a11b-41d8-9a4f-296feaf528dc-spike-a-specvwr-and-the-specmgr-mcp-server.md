@@ -4,7 +4,7 @@ created: '2026-12-20T16:30:40.481+01:00'
 id: 7abbcc52-a11b-41d8-9a4f-296feaf528dc
 status: draft
 type: txt
-updated: '2026-12-20T16:40:49.769+01:00'
+updated: '2026-12-20T21:47:00.303+01:00'
 version: 1.0.0
 ---
 
@@ -68,7 +68,16 @@ Technically yes, but not in a usable way. The `list_<type>` tools give one page 
 
 ## Recommendation
 
-Recommendation A (decided by the project lead on 2026-12-20): SpecVwr reads the docs directly from the files (variant A1) and takes the docs folder from its own option, as in the proof of concept. SpecVwr does not use `experimental.mcp.app.call`, `experimental.mcp.app.resource` or the flag `mcp_apps`.
+Recommendation A (project lead, 2026-12-20): SpecVwr reads the docs directly from the files (variant A1) and takes the docs folder from its own option, as in the proof of concept. SpecVwr does not use `experimental.mcp.app.call`, `experimental.mcp.app.resource` or the flag `mcp_apps`.
+
+Decision of the product owner (2026-12-20, review of PR #72): SpecVwr does not use the MCP Apps API, as recommended. It reads the files directly, but only a fixed part of the format ("A1 light"), so that it does not repeat the parsing and the validation of specmgr and a change of the schemas in specmgr does not break it:
+
+1. Read the frontmatter with a safe YAML parser (threat T05 of TXT 1d93c08a-effd-4bda-9277-385b80143147) and take a static set of fields: `id`, `type`, `status`, `created`, `updated`, `version`.
+2. The title is the first H1 outside a fenced code block.
+3. References: every `<TYPE> <uuid>` (for example `REQ 87389da8-30de-42ef-929c-1fac77c9dea4`) is a typed reference; every other UUID in lower case is an untyped reference; the entries of `## Related Artifacts` are typed references (REQ 87389da8-30de-42ef-929c-1fac77c9dea4, unchanged).
+4. The types that SpecVwr recognises are a static list in the first version (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3); in Vnext, SpecVwr learns them from SpecMgr (from a stable interface, not from the experimental MCP Apps API).
+
+SpecVwr shows a doc as invalid only for the problems it finds while it reads it (REQ e5afbfa8-8c8b-4a58-a047-e17275703744, changed on 2026-12-20); the schema is checked by specmgr. The docs folder is `SPECMGR_DOCS_DIR` from the environment, else from the first .env file upward from the location directory of OpenCode (the working directory that OpenCode gives a local MCP server), else `docs`, resolved against the location directory, as SpecMgr does it; there is no plugin option (REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f, note of 2026-12-20, with the known limits; checked in the source of specmgr 0.40.0 and OpenCode 2.5.1). Spike B (task 46 of the project plan) builds and measures this reader with its checks in the proof of concept; the JSON output of specmgr (dfch/biz.dfch.SpecMgr#310) is not needed for the first version.
 
 Reasons:
 
@@ -88,11 +97,16 @@ These points are for the product owner; they are outside the scope of the spike,
 - SpecMgr: the `list_<type>` tools fail as a whole on one file that is not UTF-8 (possible issue for dfch/biz.dfch.SpecMgr).
 - OpenCode 2.5.1 did not always connect to SpecMgr 0.40.0 with the default protocol `auto` ("Received a response for an unknown message ID"); the spike config sets `"protocol": "2026-07-28"`. The global OpenCode config has the same problem.
 - OpenCode 2.6.6 is available; GitHub issue #69 raises the pin of the install script (REQ c61eb452-905b-4133-87f2-ce2aca714e52). Issue #69 asks whether spike A needs a feature of 2.6.6: with recommendation A it does not, because SpecVwr uses no MCP Apps API. The spike was not repeated with 2.6.6; the findings on the slash commands (`mode: "global"`) and on the protocol `auto` can be different there.
-- Spike B (task 46 of the project plan, the JSON output of specmgr, dfch/biz.dfch.SpecMgr#310) is still planned for Tue 2026-12-22.
+- Spike B (task 46 of the project plan) is planned for Tue 2026-12-22; after the decision of 2026-12-20 it builds the reader "A1 light" instead of the JSON output of specmgr.
+- The direct read took 3,576 ms on Windows in this spike, against 302 to 436 ms on 2026-12-16. Spike B measures it again without other SpecMgr servers in the background (decided by the product owner on 2026-12-20).
 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-20 17:30:00.000Z - Decision of the product owner
+
+The product owner reviewed PR #72: no MCP Apps API; the reader "A1 light" with four rules instead of a full copy of the parsing and the validation of specmgr; the invalid docs of the first version are listed in REQ e5afbfa8; the docs folder comes from the .env file in the folder from which OpenCode was started (REQ e445fab2), not from a plugin option; spike B builds and measures the reader.
 
 ### 2026-12-20 15:30:00.000Z - Created
 
