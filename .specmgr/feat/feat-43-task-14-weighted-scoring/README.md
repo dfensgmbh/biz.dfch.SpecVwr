@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-16T18:35:44.266+01:00'
 id: feat-43-task-14-weighted-scoring
-status: planning
+status: progress
 type: feat
-updated: '2026-12-17T13:30:32.338+01:00'
+updated: '2026-12-20T15:48:20.601+01:00'
 version: 1.0.0
 ---
 
@@ -46,6 +46,7 @@ Task 14 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3, P1, HK g4
 
 - feat-37-task-12-assessment-of-the-variants (PR #40).
 - feat-38-task-13-proof-of-concept (PR #39).
+- Group A only: spike A (task 45 of the project plan, issue #58) and spike B (task 46, dfch/biz.dfch.SpecMgr#310).
 
 #### Blocks
 
@@ -75,6 +76,8 @@ The work is done in the main folder on the branch of this feature, without a wor
 ### Current Status
 
 **As of 2026-12-17**: Phase 100 done (TXT b048e07f-429c-4cbb-81f0-70080b62c52c, reviewed by Irene). The maintainer reviewed the proposal on 2026-12-17 and changed it himself (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0120): A2 excluded with specmgr 0.40.0 and assessed again after the spike dfch/biz.dfch.SpecMgr#310; a reason for C4; weights K1 22 %, K2 34 %, K3 17 %, K4 22 %, K5 5 % (the freed points of K5 spread in proportion, decided by the maintainer on 2026-12-17); the criteria per group, a sensitivity check and a tie rule. Phase 200 (the scoring with the maintainer on Mon 21.12.) is next.
+
+**As of 2026-12-20**: the maintainer reviewed PR #44 again and changed TXT b048e07f himself: weights as fractions (sums 1.00 to 5.00, the tie threshold 0.2 on this range), K5 at 0 in the sensitivity run is intended, `bun:sqlite` confirmed for K4, M5 with each next and previous page, the pinned specmgr of A3 in production. Groups B and C are scored on Mon 2026-12-21; group A after spikes A and B (for example Wed 2026-12-23). The pull request stays a draft until the scoring and the DECs are done.
 
 ### Updates
 
