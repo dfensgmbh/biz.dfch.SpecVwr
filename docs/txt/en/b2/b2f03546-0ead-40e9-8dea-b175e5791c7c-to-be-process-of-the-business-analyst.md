@@ -4,7 +4,7 @@ created: '2026-12-15T20:55:57.007+01:00'
 id: b2f03546-0ead-40e9-8dea-b175e5791c7c
 status: draft
 type: txt
-updated: '2026-12-18T21:08:19.699+01:00'
+updated: '2026-12-20T16:29:07.082+01:00'
 version: 1.0.0
 ---
 
@@ -93,9 +93,9 @@ Rendered image (generated from the block above with `scripts/render-diagrams.sh`
 
 ![To-be process of the business analyst](../../../img/b2f03546-0ead-40e9-8dea-b175e5791c7c-to-be-process-of-the-business-analyst-1.svg)
 
-## Diagram for the First Version (Proposal)
+## Diagram for the First Version
 
-The diagram above has the refresh key and the marks and the filter of new and changed docs. The product owner moved them to Vnext, the next version (2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020). This diagram is the proposal of the project lead of 2026-12-18 for the first version, after UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934 (Check New Artifacts After an Interview in the First Version); the product owner decides in PR #62. The diagram above stays until then; the client saw it on 2026-12-15 and sees the changed process again after the decision.
+The diagram above has the refresh key and the marks and the filter of new and changed docs. The product owner moved them to Vnext, the next version (2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020); the diagram above stays as the process of Vnext. This diagram is the process of the first version, after UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934 (Check New Artifacts After an Interview in the First Version); proposed by the project lead on 2026-12-18, decided by the product owner on 2026-12-20 (PR #67). The client saw the diagram above on 2026-12-15; the project lead shows her this diagram and the difference before the end of P1 (task 42 of the project plan), so that the release is accepted against the process she knows.
 
 ```plantuml
 @startuml

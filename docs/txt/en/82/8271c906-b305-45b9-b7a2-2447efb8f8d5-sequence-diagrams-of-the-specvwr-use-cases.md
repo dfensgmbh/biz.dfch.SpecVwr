@@ -4,7 +4,7 @@ created: '2026-12-12T21:18:43.321+01:00'
 id: 8271c906-b305-45b9-b7a2-2447efb8f8d5
 status: draft
 type: txt
-updated: '2026-12-20T15:12:57.035+01:00'
+updated: '2026-12-20T16:28:50.214+01:00'
 version: 1.0.0
 ---
 
@@ -319,13 +319,12 @@ end note
 
 ## UC 72ed8ae2: Check New Artifacts After an Interview in the First Version
 
-UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934. Proposal of 2026-12-18 for the first version, without the refresh key and the marks and filter of new and changed docs, which are in Vnext (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020); the product owner decides in PR #62.
+UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934, the UC of the first version, without the refresh key and the marks and filter of new and changed docs, which are in Vnext (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020); it replaces UC abfa2eb2 in the first version (product owner, 2026-12-20, PR #67).
 
 ```plantuml
 @startuml Check New Artifacts After an Interview in the First Version
 
 actor "The business analyst" as p1
-actor "SpecMgr MCP server" as p2
 participant SpecVwr
 
 note left of p1

@@ -4,7 +4,7 @@ created: '2026-12-18T20:54:32.083+01:00'
 id: 72ed8ae2-4177-4c99-b3b6-0f1479ef1934
 status: draft
 type: uc
-updated: '2026-12-18T20:54:40.627+01:00'
+updated: '2026-12-20T16:29:06.665+01:00'
 version: 1.0.0
 ---
 
@@ -94,9 +94,9 @@ High
 
 ### Notes
 
-- Proposal of the project lead of 2026-12-18 for the first version, for the decision of the product owner (PR #62): this UC replaces UC abfa2eb2-c1f0-4043-8edc-f91969ca891e in the first version, because steps 2 to 4 of UC abfa2eb2 (refresh key, marks, filter of new and changed rows) are in Vnext (product owner, 2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020). The steps of this UC come from UC abfa2eb2: step 3 and extension 3a from its extension 4a, steps 4 to 7 and the extensions 5a and 6a from its steps 5 to 8 and its extensions 6a and 7a.
-- Step 1: in the first version, SpecVwr reads the docs only when it is opened (REQ 7a88b78e-a8f4-401a-bde3-1b4413540f61, the refresh key, is in Vnext).
-- Step 3: the date of the last change is the `updated` field that specmgr writes (proposal in TXT 30490230-e764-49f3-acf1-45e597223d25, open question 3); the SpecMgr MCP server sets it when it creates or changes an artifact.
+- Proposed by the project lead on 2026-12-18 and decided by the product owner on 2026-12-20 (PR #67, issue #66): this UC replaces UC abfa2eb2-c1f0-4043-8edc-f91969ca891e in the first version, because steps 2 to 4 of UC abfa2eb2 (refresh key, marks, filter of new and changed rows) are in Vnext (product owner, 2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020). The steps of this UC come from UC abfa2eb2: step 3 and extension 3a from its extension 4a, steps 4 to 7 and the extensions 5a and 6a from its steps 5 to 8 and its extensions 6a and 7a. UC abfa2eb2 stays unchanged as the UC of Vnext.
+- Step 1: in the first version, SpecVwr reads the docs only when it is opened (REQ 7a88b78e-a8f4-401a-bde3-1b4413540f61, the refresh key, is in Vnext). Each time the user opens the SpecVwr view, SpecVwr reads the docs and builds the index again, also when OpenCode keeps the server part of SpecVwr loaded; closing and opening SpecVwr does not need a restart of OpenCode (product owner, 2026-12-20, PR #67). The prototype (task 18 of the project plan) checks it.
+- Step 3: the date of the last change is the `updated` field that specmgr writes (product owner, 2026-12-20, TXT 30490230-e764-49f3-acf1-45e597223d25, open question 3); the SpecMgr MCP server sets it when it creates or changes an artifact.
 - Sequence diagram: TXT 8271c906-b305-45b9-b7a2-2447efb8f8d5 (Sequence Diagrams of the SpecVwr Use Cases).
 - Goal: GOL b81c9c0c-8f80-4265-b117-971533c5abb0.
 - Requirements: REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd, REQ 15c537b0-6922-4690-9eb8-0af7ce4b037c, REQ 472493f8-07c9-43b9-8dba-c187a2362bf1, REQ 80be3836-6781-4659-b3c1-d66bb3f51cad, REQ 840cc1d4-081c-48ed-92a7-0e1a77a441a8, REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937, REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994.

@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-20T15:11:05.744+01:00'
 id: feat-66-uc-check-new-artifacts-first-version
-status: planning
+status: review
 type: feat
-updated: '2026-12-20T15:11:05.744+01:00'
+updated: '2026-12-20T16:29:40.698+01:00'
 version: 1.0.0
 ---
 
@@ -25,8 +25,8 @@ The product owner moved the refresh key and the marks and filter of new and chan
 ### Acceptance Criteria
 
 - [x] ACC-001: The UC and the two diagrams exist, with their SVGs; `just validate`, `just diagrams` and `just commit-check` pass.
-- [ ] ACC-002: The product owner decided whether UC 72ed8ae2 replaces UC abfa2eb2-c1f0-4043-8edc-f91969ca891e in the first version, and whether UC abfa2eb2 becomes the Vnext UC.
-- [ ] ACC-003: The product owner decided whether the second to-be process is shown to the client.
+- [x] ACC-002: The product owner decided whether UC 72ed8ae2 replaces UC abfa2eb2-c1f0-4043-8edc-f91969ca891e in the first version, and whether UC abfa2eb2 becomes the Vnext UC. Done on 2026-12-20: yes and yes; UC abfa2eb2 stays unchanged with the scope Vnext.
+- [x] ACC-003: The product owner decided whether the second to-be process is shown to the client. Done on 2026-12-20: yes, before the end of P1 (task 42 of the project plan).
 
 ### Scope
 
@@ -63,17 +63,24 @@ The product owner moved the refresh key and the marks and filter of new and chan
 
 #### Phase 200: Decision
 
-- [ ] Task 200.100: The product owner reviews the UC and decides ACC-002 and ACC-003.
+- [x] Task 200.100: The product owner reviews the UC and decides ACC-002 and ACC-003. Done on 2026-12-20.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-20**: the proposal is on this branch; the pull request waits for the decisions of the product owner (ACC-002, ACC-003).
+**As of 2026-12-20**: the product owner decided ACC-002 and ACC-003, made the changes himself and merged the pull request.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-20 15:30:00.000Z - Decisions of the product owner
+
+- UC 72ed8ae2 replaces UC abfa2eb2 in the first version; UC abfa2eb2 stays unchanged as the UC of Vnext (scope "Vnext" and a note).
+- The client sees the to-be process of the first version and the difference before the end of P1 (task 42 of the project plan).
+- Each time the user opens the SpecVwr view, SpecVwr reads the docs again, also when OpenCode keeps the server part loaded (UC 72ed8ae2, step 1); the prototype checks it (task 18 of the project plan). The same note goes into the data model (TXT 30490230, feat-55).
+- The texts name PR #67 instead of PR #62; the unused actor of the sequence diagram is removed; the `updated` field is decided (TXT 30490230, question 3).
 
 #### 2026-12-20 14:00:00.000Z - Created
 
