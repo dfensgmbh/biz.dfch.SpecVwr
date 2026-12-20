@@ -166,11 +166,14 @@ feature feat-12-product-owner-answers; changed by the product owner on
    ("SpecVwr Project Plan", `docs/tsk/`). It is the only task list of the
    project: it shows what is open and whether the project is on track.
    New tasks go only into the project plan.
-2. Then read the newest handover entry under "Recent Updates" in TSK
-   99136108-dccf-45ba-a974-ded247d4a2c9 ("SpecVwr Project Setup and
-   Requirements Elicitation"). It describes the current state, the open
-   branches and pull requests, and the next steps. Its task list is closed;
-   the entries stay the handover log.
+2. Then read the feature plans of the open work units
+   (`.specmgr/feat/<id>/README.md`; the open pull requests and their
+   branches name them): "Current Status" and the newest entry under
+   "Updates" describe the state, the open points and the next steps. Keep
+   them up to date in each work unit; there is no separate handover log.
+   The handover log in TSK 99136108-dccf-45ba-a974-ded247d4a2c9 ended
+   with 2026-W51 and stays as history (decided by the product owner on
+   2026-12-20, GitHub issue #70).
 
 Both task lists use the numbers 1 to 23 for different tasks, so a
 reference to a task always names its list: "task N of the project plan"
