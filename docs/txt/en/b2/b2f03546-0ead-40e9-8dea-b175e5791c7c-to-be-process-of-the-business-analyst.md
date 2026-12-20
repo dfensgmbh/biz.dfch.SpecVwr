@@ -4,7 +4,7 @@ created: '2026-12-15T20:55:57.007+01:00'
 id: b2f03546-0ead-40e9-8dea-b175e5791c7c
 status: draft
 type: txt
-updated: '2026-12-17T12:55:10.745+01:00'
+updated: '2026-12-20T16:29:07.082+01:00'
 version: 1.0.0
 ---
 
@@ -91,7 +91,91 @@ stop
 
 Rendered image (generated from the block above with `scripts/render-diagrams.sh`; do not edit it by hand, render it again after each change of the block):
 
-![To-be process of the business analyst](../../../img/b2f03546-0ead-40e9-8dea-b175e5791c7c-to-be-process-of-the-business-analyst.svg)
+![To-be process of the business analyst](../../../img/b2f03546-0ead-40e9-8dea-b175e5791c7c-to-be-process-of-the-business-analyst-1.svg)
+
+## Diagram for the First Version
+
+The diagram above has the refresh key and the marks and the filter of new and changed docs. The product owner moved them to Vnext, the next version (2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020); the diagram above stays as the process of Vnext. This diagram is the process of the first version, after UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934 (Check New Artifacts After an Interview in the First Version); proposed by the project lead on 2026-12-18, decided by the product owner on 2026-12-20 (PR #67). The client saw the diagram above on 2026-12-15; the project lead shows her this diagram and the difference before the end of P1 (task 42 of the project plan), so that the release is accepted against the process she knows.
+
+```plantuml
+@startuml
+title To-Be in the First Version: Elicitation Process of the Business Analyst (with SpecVwr, without Vnext)
+skinparam shadowing false
+
+|Business analyst|
+start
+:Plan an interview or a follow-up interview;
+note right
+  Trigger: a new topic, or new questions
+  to existing artifacts
+end note
+|Stakeholder|
+:Answer the questions in the interview;
+|Business analyst|
+:Create SpecMgr artifacts during or after the interview;
+note right
+  Tool: OpenCode with the SpecMgr MCP server
+  Output: new docs in the docs folder
+  (unchanged)
+end note
+:Open SpecVwr in OpenCode;
+note right
+  Tool: SpecVwr (OpenCode plugin, keyboard only)
+  SpecVwr reads the docs when it is opened;
+  if it is already open, close it and open it again.
+  No refresh key and no marks for new and
+  changed docs in the first version (Vnext)
+end note
+:Sort the table by the date of the last change,
+newest first, and find the new artifacts at the top;
+note right
+  Or: a filter on the date of the last change,
+  or a search for the name.
+  The date is the updated field of specmgr.
+  The table shows the titles, not only the UUIDs.
+end note
+repeat
+  :Read a new artifact in SpecVwr;
+  :Follow its references to the existing artifacts,
+  and see the docs that refer to it (incoming references);
+  note right
+    No search for the UUID in the editor:
+    the reference cells and the incoming
+    references cell (←) of the row
+  end note
+  :Compare the artifacts and note contradictions;
+repeat while (More new artifacts?) is (yes) not (no)
+if (Something seems amiss?) then (yes)
+  :Set the filter "only rows with warnings";
+  note right
+    Missing references, invalid docs
+    and docs of an unsupported type
+  end note
+else (no)
+endif
+if (Contradiction or gap found?) then (yes)
+  :Change the artifacts;
+  note right
+    Tool: the AI agent in OpenCode with
+    SpecMgr (unchanged, A2); then close
+    SpecVwr and open it again
+  end note
+else (no)
+endif
+|Architect|
+:Use the artifacts for the architecture work;
+note right
+  Result: the specification
+  (SpecMgr docs) for the architects;
+  the architects can use SpecVwr too
+end note
+stop
+@enduml
+```
+
+Rendered image (generated from the block above with `scripts/render-diagrams.sh`; do not edit it by hand, render it again after each change of the block):
+
+![To-be process of the business analyst in the first version](../../../img/b2f03546-0ead-40e9-8dea-b175e5791c7c-to-be-process-of-the-business-analyst-2.svg)
 
 ## Sources of the Steps
 
@@ -124,6 +208,10 @@ Unchanged: the interview, the creation of the artifacts with the SpecMgr MCP ser
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-18 20:10:00.000Z - Proposal for the first version
+
+Added a second diagram for the first version, without the refresh key and the marks and filter of new and changed docs, which the product owner moved to Vnext (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020); after UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934; requested by Irene on 2026-12-18 as a proposal for the product owner (GitHub issue #66, split from PR #62 by the product owner on 2026-12-20). The first diagram is unchanged; its SVG is now numbered 1, because the TXT has two diagrams.
 
 ### 2026-12-17 11:55:00.000Z - Status line corrected
 
