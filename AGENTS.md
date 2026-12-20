@@ -135,7 +135,8 @@ feature feat-12-product-owner-answers; changed by the product owner on
   locally in a container without network, through PlantUML (format
   `plantuml/structurizr`, which keeps the styles) and then the local
   PlantUML: `scripts/export-architecture-view.sh <view-key> <output.svg>`.
-  Store the SVG as a specmgr svg document in `docs/svg/` with the specmgr
+  The export needs Docker (on Windows: Docker Engine in WSL 2); the Java
+  fallback of the PlantUML diagrams does not cover it. Store the SVG as a specmgr svg document in `docs/svg/` with the specmgr
   tool `adopt_svg`. The system context is the C4 view VP01, not a
   PlantUML diagram. Never use a Structurizr cloud service or another
   public server. A gate that checks the exported views against the model

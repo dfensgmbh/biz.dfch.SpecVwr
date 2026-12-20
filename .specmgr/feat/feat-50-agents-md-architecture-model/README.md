@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-17T15:26:41.519+01:00'
 id: feat-50-agents-md-architecture-model
-status: planning
+status: review
 type: feat
-updated: '2026-12-17T15:26:41.519+01:00'
+updated: '2026-12-20T15:26:17.599+01:00'
 version: 1.0.0
 ---
 
@@ -24,8 +24,8 @@ AGENTS.md describes the export of the architecture model (C4, Structurizr DSL) "
 
 ### Acceptance Criteria
 
-- [ ] ACC-001: The paragraph on the architecture model in AGENTS.md meets REQ-001 to REQ-003.
-- [ ] ACC-002: The code owner approves the pull request; it is merged right after PR #42, so that AGENTS.md never names paths that are not on `dev`.
+- [x] ACC-001: The paragraph on the architecture model in AGENTS.md meets REQ-001 to REQ-003.
+- [x] ACC-002: The code owner approves the pull request; it is merged right after PR #42, so that AGENTS.md never names paths that are not on `dev`. Done on 2026-12-20: the product owner and code owner wrote and reviewed the change; `dev` has no rule that needs a second approval.
 
 ### Scope
 
@@ -57,17 +57,21 @@ Decided by the product owner on 2026-12-17 (review of the open items, item 10): 
 #### Phase 100: Change
 
 - [x] Task 100.100: Change AGENTS.md (REQ-001 to REQ-003). Done on 2026-12-17.
-- [ ] Task 100.110: Open the pull request; merge it right after PR #42.
+- [x] Task 100.110: Open the pull request; merge it right after PR #42. Done on 2026-12-20: PR #53.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-17**: AGENTS.md is changed; the pull request waits for PR #42.
+**As of 2026-12-20**: AGENTS.md is changed; the pull request is merged right after PR #42.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-20 14:35:00.000Z - Review
+
+The product owner reviewed PR #53 together with PR #42 on 2026-12-20. AGENTS.md now says that the export of the architecture model needs Docker, because the Java fallback of the PlantUML diagrams does not cover the Structurizr CLI. AGENTS.md is not in CODEOWNERS; that is a work unit of its own.
 
 #### 2026-12-17 14:27:00.000Z - Created
 
@@ -76,3 +80,4 @@ Created for GitHub issue #50 by the product owner (review of the open items, ite
 ### Related PRs / Commits
 
 - GitHub issue #50
+- PR #53
