@@ -4,7 +4,7 @@ created: '2026-12-18T19:35:54.774+01:00'
 id: feat-58-spike-a-mcp-server
 status: review
 type: feat
-updated: '2026-12-20T16:43:42.737+01:00'
+updated: '2026-12-20T18:50:50.824+01:00'
 version: 1.0.0
 ---
 
@@ -108,6 +108,10 @@ Find out whether SpecVwr can call the SpecMgr MCP server that OpenCode runs, wit
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-20 17:45:00.000Z - End of the session
+
+PR #72 waits for the review of the product owner (ACC-003 after the CI, approval). The test runs used temporary folders outside the repository; they stay until the review, in case a run must be repeated, and are deleted after the merge: on Windows `%TEMP%\feat58-testset` (test set), `%TEMP%\feat58-try` (OpenCode config), `%TEMP%\feat58-bisect`, `%TEMP%\feat58-keymap` and `%TEMP%\oc-src` (source of OpenCode v2.5.1); in WSL 2 `~/feat58-testset` and `~/feat58-try`. To repeat a run: start `opencode2` in `feat58-try`, open a session (`/sessions` or a short prompt), then choose `/specvwr-mcp-all` from the slash list. The open points of TXT 7abbcc52-a11b-41d8-9a4f-296feaf528dc ("Open Points") wait for the product owner; the new risk is proposed in the W51 report (PR #18).
 
 #### 2026-12-20 15:30:00.000Z - Tasks 100.110 to 100.140 done
 
