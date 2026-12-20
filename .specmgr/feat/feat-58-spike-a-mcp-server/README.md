@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-18T19:35:54.774+01:00'
 id: feat-58-spike-a-mcp-server
-status: planning
+status: review
 type: feat
-updated: '2026-12-20T16:30:54.049+01:00'
+updated: '2026-12-20T16:43:42.737+01:00'
 version: 1.0.0
 ---
 
@@ -97,13 +97,13 @@ Find out whether SpecVwr can call the SpecMgr MCP server that OpenCode runs, wit
 - [x] Task 100.120: Check whether a tool of the SpecMgr MCP server gives the docs folder; if not, name what is missing.
 - [x] Task 100.130: Read the test set through the MCP server and measure it on Windows and in WSL 2.
 - [x] Task 100.140: Write the report TXT with the answers, the risk, the fallback and a recommendation.
-- [ ] Task 100.150: Run the gates, commit, open the pull request with the product owner as reviewer.
+- [x] Task 100.150: Run the gates, commit, open the pull request with the product owner as reviewer.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-20**: the spike was not done on Sat 2026-12-19; the product owner moved it to Mon 2026-12-21 (review of PR #60), and Irene decided on 2026-12-20 to do it the same day, before the W51 report. Tasks 100.100 to 100.140 are done: the report is TXT 7abbcc52-a11b-41d8-9a4f-296feaf528dc with the recommendation A (direct read of the files, no `mcp_apps`). Next is task 100.150 (gates, commit, pull request).
+**As of 2026-12-20**: the spike was not done on Sat 2026-12-19; the product owner moved it to Mon 2026-12-21 (review of PR #60), and Irene decided on 2026-12-20 to do it the same day, before the W51 report. Tasks 100.100 to 100.140 are done: the report is TXT 7abbcc52-a11b-41d8-9a4f-296feaf528dc with the recommendation A (direct read of the files, no `mcp_apps`). Task 100.150 is done: the gates pass, and PR #72 waits for the review of the product owner. ACC-003 is ticked after the gates of the CI.
 
 ### Updates
 
@@ -124,3 +124,4 @@ Created for GitHub issue #58, requested by Irene on 2026-12-18 after the meeting
 ### Related PRs / Commits
 
 - GitHub issue #58
+- PR #72
