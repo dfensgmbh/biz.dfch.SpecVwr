@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-12T21:01:54.168+01:00'
 id: 7a88b78e-a8f4-401a-bde3-1b4413540f61
-status: proposed
+status: draft
 type: req
-updated: '2026-12-18T20:25:29.496+01:00'
+updated: '2026-12-20T15:12:48.050+01:00'
 version: 1.0.0
 ---
 
@@ -67,3 +67,5 @@ abfa2eb2-c1f0-4043-8edc-f91969ca891e).
 refresh key also goes to Vnext). Marked with the tag `vnext` (decided by
 the project lead on 2026-12-18). Without this REQ, SpecVwr reads the docs
 only when it is opened.
+
+2026-12-20: the status is `draft` again: the status shows how mature the REQ is, the tag `vnext` shows the version, and the keyword MUST stays (product owner, reviews of PR #54 and PR #62; DEC 31b07d53-07e5-4054-bfcb-d7aaa1fb39c9).

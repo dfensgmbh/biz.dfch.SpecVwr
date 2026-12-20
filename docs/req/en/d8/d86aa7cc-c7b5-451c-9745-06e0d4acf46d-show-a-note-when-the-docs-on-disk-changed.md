@@ -4,7 +4,7 @@ created: '2026-12-16T12:47:20.688+01:00'
 id: d86aa7cc-c7b5-451c-9745-06e0d4acf46d
 status: draft
 type: req
-updated: '2026-12-16T12:47:20.688+01:00'
+updated: '2026-12-20T15:12:48.317+01:00'
 version: 1.0.0
 ---
 
@@ -35,6 +35,7 @@ SRS
 
 - refresh
 - completeness
+- vnext
 
 ## Source
 
@@ -58,3 +59,5 @@ TXT 85c935ea-7d2f-422d-a057-5ed80e381a61, persona of the architect (product owne
 2026-12-16: a note and F5 are enough; the table does not change on its own when a file changes (session of the project lead with the product owner on 2026-12-16; QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 1.0070 stays valid).
 
 2026-12-17: the product owner changed MUST to SHOULD (no watcher at this time) and confirmed the priority 20 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0020 and 1.0030; issue #33). This is the first REQ with SHOULD.
+
+2026-12-20: moved to Vnext, the next version after the first one, with the tag `vnext`; the status stays `draft` and the keyword stays SHOULD (product owner, meeting of 2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020: the whole topic of changes on disk while SpecVwr is open is not in the first version; reviews of PR #54 and PR #62 on 2026-12-20; DEC 31b07d53-07e5-4054-bfcb-d7aaa1fb39c9). Whether the event `filesystem.changed` of OpenCode can be used is checked in Vnext, not in spike A.

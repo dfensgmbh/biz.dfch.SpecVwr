@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-12T21:02:02.855+01:00'
 id: c8844346-90d4-4dd7-a1bb-ee6b0c509b73
-status: proposed
+status: draft
 type: req
-updated: '2026-12-18T20:25:17.112+01:00'
+updated: '2026-12-20T15:12:47.968+01:00'
 version: 1.0.0
 ---
 
@@ -62,3 +62,5 @@ abfa2eb2-c1f0-4043-8edc-f91969ca891e).
 `proposed`, not yet confirmed (product owner, meeting of 2026-12-18, QA
 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020). Marked with the tag
 `vnext` (decided by the project lead on 2026-12-18).
+
+2026-12-20: the status is `draft` again: the status shows how mature the REQ is, the tag `vnext` shows the version, and the keyword MUST stays (product owner, reviews of PR #54 and PR #62; DEC 31b07d53-07e5-4054-bfcb-d7aaa1fb39c9).

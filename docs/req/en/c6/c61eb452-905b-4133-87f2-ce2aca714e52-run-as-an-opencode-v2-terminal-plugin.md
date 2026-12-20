@@ -4,7 +4,7 @@ created: '2026-11-30T20:09:56.963+01:00'
 id: c61eb452-905b-4133-87f2-ce2aca714e52
 status: draft
 type: req
-updated: '2026-12-18T20:25:29.715+01:00'
+updated: '2026-12-20T15:13:03.028+01:00'
 version: 1.0.0
 ---
 
@@ -21,7 +21,10 @@ OpenCode version that is current when it is released; there is no
 backward compatibility with older OpenCode 2 versions. When the current
 OpenCode version changes during the project, the project changes to it
 too (product owner, 2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6,
-3.0010). The desktop interface is not part of the first version.
+3.0010). The version that the project works with is pinned in one place,
+the install script of feat-31 (`scripts/install-opencode.sh`), and a work
+unit raises it when a new OpenCode version is released; this REQ names
+no version number (product owner, 2026-12-20, review of PR #62). The desktop interface is not part of the first version.
 
 ## Characteristics
 
