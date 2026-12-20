@@ -4,7 +4,7 @@ created: '2026-12-09T13:50:14.068+01:00'
 id: 31b07d53-07e5-4054-bfcb-d7aaa1fb39c9
 status: accepted
 type: dec
-updated: '2026-12-10T08:09:58.462+01:00'
+updated: '2026-12-20T15:12:31.794+01:00'
 version: 1.0.0
 ---
 
@@ -98,6 +98,7 @@ Where each property is defined:
 | Relations (traceability) | specmgr: the section Related Artifacts of a REQ and a GOL (requirements, decisions, goals, risks), and the list of requirements in the Notes of a UC; the specmgr tools `list_references` and `find_related` show them |
 | Classification | specmgr: the frontmatter field `classification`, set with the tool `set_classification`; SpecVwr does not show it (REQ 3c3b3a6e-1b64-40d1-8651-a55c273ba772) |
 | Meaning of the priority | QA 850d1d09-40af-480b-b716-33295a157159, 0.0063: a MUST requirement is a MUST regardless of its priority, and the priority does not decide whether a requirement is in the first version. How the priority orders the work is decided in task 21 of TSK f7468942-1f7e-4f56-ae74-a143c498b8e3 |
+| Version (first version or Vnext) | the tag `vnext` in the section Tags of a REQ: a REQ with the tag is in Vnext, the next version after the first one, whatever its keyword and its priority; a REQ without the tag is in the first version. The keyword says how strong the need is, the status says how mature the REQ is (product owner, 2026-12-20, reviews of PR #54 and PR #62; QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020) |
 | Criticality | specmgr: the probability and the impact of a risk (RSK); a REQ or GOL refers to its risks in Related Artifacts, Risks |
 | Status | specmgr: the allowed status values in the frontmatter |
 | Version and author | git: the history and the author of each commit; the frontmatter field `updated` gives the date of the last change. The frontmatter field `version` is the specmgr schema version, not the version of the requirement |
@@ -106,6 +107,14 @@ Where each property is defined:
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-20 14:10:00.000Z - Version of a REQ
+
+Changed by the product owner in the review of PR #62 (feat-61): the
+table has a row for the version of a REQ. The tag `vnext` decides whether
+a REQ is in Vnext; the keyword and the status keep their meaning, and a
+REQ in Vnext keeps its keyword (for example MUST). Before, no rule said
+which REQs are in the first version.
 
 ### 2026-12-10 08:30:00.000Z - Accepted
 

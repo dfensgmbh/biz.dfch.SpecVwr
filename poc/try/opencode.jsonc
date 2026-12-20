@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+
+// OpenCode 2 configuration to try the proof of concept (task 13, feat-38).
+// Start `opencode2` in this folder; the relative paths resolve from here.
+// docsDir: the docs folder of this repository (decided by Irene, 2026-12-16).
+{
+  "plugins": [
+    { "package": "../specvwr-poc", "options": { "docsDir": "../../docs" } }
+  ]
+}

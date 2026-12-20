@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-15T19:54:12.038+01:00'
 id: feat-19-reuse-lint-windows
-status: planning
+status: done
 type: feat
-updated: '2026-12-15T19:55:27.022+01:00'
+updated: '2026-12-15T20:20:55.242+01:00'
 version: 1.0.0
 ---
 
@@ -23,7 +23,7 @@ The gate `just reuse-lint` (`scripts/gates/reuse-lint.sh`, PR #16) fails on Wind
 ### Acceptance Criteria
 
 - [x] ACC-001: `just reuse-lint` passes on Windows on the current `dev`.
-- [ ] ACC-002: The CI job `reuse-lint` passes in the pull request.
+- [x] ACC-002: The CI job `reuse-lint` passes in the pull request.
 
 ### Scope
 
@@ -54,13 +54,13 @@ reuse can detect the encoding with `python-magic` (needs libmagic, not available
 #### Phase 100: Fix
 
 - [x] Task 100.100: Install reuse with the extra `charset-normalizer` in `scripts/gates/reuse-lint.sh`; run `just reuse-lint` on Windows. Done on 2026-12-15: compliant (143/143 files) on Windows; `validate`, `check-sudo` and `test-gates` pass. Note: the version of `charset-normalizer` is not pinned (uv takes the newest that reuse 6.3.0 allows).
-- [ ] Task 100.110: Open the pull request with the product owner as reviewer (code owner of `scripts/`).
+- [x] Task 100.110: Open the pull request with the product owner as reviewer (code owner of `scripts/`). Done: PR #20, approved and merged by the product owner on 2026-12-15 (400c45d); all ten CI jobs pass.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-15**: Issue #19, this feature and the branch `feat-19-reuse-lint-windows` exist (decided by the project lead on 2026-12-15: fix the gate in a small feature, the product owner reviews it).
+**As of 2026-12-15**: Done. PR #20 is merged into `dev` (400c45d) and issue #19 is closed; `just reuse-lint` passes on Windows and in CI. The fix was made in a small feature reviewed by the product owner (decided by the project lead on 2026-12-15).
 
 ### Updates
 
@@ -73,3 +73,4 @@ Created for GitHub issue #19.
 ### Related PRs / Commits
 
 - GitHub issue #19
+- PR #20 (squash 400c45d)

@@ -78,9 +78,32 @@ secret-scan:
 reuse-lint:
     scripts/gates/reuse-lint.sh
 
+# Generates tests/fixtures/reference-docs/ again and compares it byte for
+# byte with the committed files; lints each case and compares the result
+# with the column "Lint" of CASES.md (feat-8).
+
+# Gate: the committed test set is complete and correct.
+check-reference-docs:
+    uv run --quiet --script scripts/gates/check-reference-docs.py
+
+# Make tests/fixtures/reference-docs/ again after a change of the
+# generator (not a gate); check the diff before the commit.
+reference-docs:
+    uv run --quiet --script scripts/gates/check-reference-docs.py --update
+
 # Runs the own gates (check-pins, check-sudo, commit-check) on the good
 # and bad examples in scripts/gates/fixtures/.
 
 # Test: each own gate passes on good and fails on bad examples.
 test-gates:
     scripts/gates/test-gates.sh
+
+# Tools for the development workstation (not gates).
+
+# OpenCode 2 (@opencode/cli) in the pinned version of the script, on
+# Windows and in WSL 2; keeps OpenCode 1 in WSL 2 (feat-31). Add --check
+# to change nothing, --no-wsl to skip WSL 2.
+
+# Install OpenCode 2 (not a gate).
+install-opencode *args:
+    scripts/install-opencode.sh {{ args }}

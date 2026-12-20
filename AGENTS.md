@@ -130,12 +130,19 @@ feature feat-12-product-owner-answers; changed by the product owner on
   `REUSE.toml`. `just reuse-lint` checks it.
 - Exception for the architecture model: it is a C4 model in the
   Structurizr DSL with all seven viewpoints of Rozanski and Woods (REQ
-  37f868d0-a671-4a02-8316-0a46c52b3007). Its views are exported to SVG
-  with the Structurizr CLI, which runs locally in a container (directly
-  to SVG, or to C4-PlantUML and then with the local PlantUML). Never use
-  a Structurizr cloud service or another public server.
-- Make every other chart and diagram with PlantUML (for example the system
-  context, sequence diagrams, BPMN-like process models and Gantt charts).
+  37f868d0-a671-4a02-8316-0a46c52b3007), in `architecture/workspace.dsl`.
+  Its views are exported to SVG with the Structurizr CLI, which runs
+  locally in a container without network, through PlantUML (format
+  `plantuml/structurizr`, which keeps the styles) and then the local
+  PlantUML: `scripts/export-architecture-view.sh <view-key> <output.svg>`.
+  The export needs Docker (on Windows: Docker Engine in WSL 2); the Java
+  fallback of the PlantUML diagrams does not cover it. Store the SVG as a specmgr svg document in `docs/svg/` with the specmgr
+  tool `adopt_svg`. The system context is the C4 view VP01, not a
+  PlantUML diagram. Never use a Structurizr cloud service or another
+  public server. A gate that checks the exported views against the model
+  comes with task 24 (CI pipeline) of the project plan.
+- Make every other chart and diagram with PlantUML (for example sequence
+  diagrams, BPMN-like process models and Gantt charts).
   Do not use other tools or formats (no Mermaid, no hand-made images).
   Images in the repository are SVG only; never commit PNG or other raster
   images. An agent may render a temporary PNG preview to check a diagram,
@@ -155,7 +162,17 @@ feature feat-12-product-owner-answers; changed by the product owner on
 
 ## Where to continue
 
-Read the task list first: TSK 99136108-dccf-45ba-a974-ded247d4a2c9
-("SpecVwr Project Setup and Requirements Elicitation", `docs/tsk/`). Its
-newest update entry describes the current state, the open branch and pull
-request, and the next steps.
+1. Read the project plan first: TSK f7468942-1f7e-4f56-ae74-a143c498b8e3
+   ("SpecVwr Project Plan", `docs/tsk/`). It is the only task list of the
+   project: it shows what is open and whether the project is on track.
+   New tasks go only into the project plan.
+2. Then read the newest handover entry under "Recent Updates" in TSK
+   99136108-dccf-45ba-a974-ded247d4a2c9 ("SpecVwr Project Setup and
+   Requirements Elicitation"). It describes the current state, the open
+   branches and pull requests, and the next steps. Its task list is closed;
+   the entries stay the handover log.
+
+Both task lists use the numbers 1 to 23 for different tasks, so a
+reference to a task always names its list: "task N of the project plan"
+or "task N of TSK 99136108". Decided by the product owner on 2026-12-18
+(QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 0.0020).
