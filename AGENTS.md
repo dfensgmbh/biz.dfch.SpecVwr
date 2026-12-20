@@ -24,8 +24,9 @@ Instructions for AI coding agents working in this repository.
   (<https://www.conventionalcommits.org/>). The scope is the specmgr feature
   id without the slug (`feat-<NNN>`), for example
   `feat(feat-12): add the artifact table`.
-- A change to the CI configuration, the `justfile`, the gate scripts or the
-  decisions (`docs/dec/`) needs the review of the code owner.
+- A change to the CI configuration, the `justfile`, the gate scripts, the
+  decisions (`docs/dec/`) or the rules for agents (`AGENTS.md`,
+  `CLAUDE.md`) needs the review of the code owner (`.github/CODEOWNERS`).
 - Do not add AI attribution to commit messages or pull requests: no
   `Co-Authored-By` trailer for an AI tool, no "Generated with" line.
 - Install the pre-commit hooks once per clone (`.pre-commit-config.yaml`,
@@ -105,6 +106,13 @@ feature feat-12-product-owner-answers; changed by the product owner on
 - Manage requirements, decisions and tasks with the specmgr MCP server
   (`.mcp.json`). Do not edit specmgr documents by hand when a specmgr tool
   can do the change.
+- In the text of a REQ or a DEC, cite another doc by its type and its full
+  UUID, for example `QA 850d1d09-40af-480b-b716-33295a157159`, so that the
+  citation is itself a reference that SpecVwr shows (REQ
+  87389da8-30de-42ef-929c-1fac77c9dea4). A short form such as
+  `QA 850d1d09` is allowed in prose such as weekly reports, issues and pull
+  requests; there it is not a reference (decided by the product owner on
+  2026-12-20, GitHub issue #63).
 - Record every AI contribution in the local AI usage log, a specmgr TXT
   document in `docs/txt/` ("AI Usage in the SpecVwr Project"). The log is
   ignored by git and must never be committed. Add new entries at the top of
@@ -166,11 +174,14 @@ feature feat-12-product-owner-answers; changed by the product owner on
    ("SpecVwr Project Plan", `docs/tsk/`). It is the only task list of the
    project: it shows what is open and whether the project is on track.
    New tasks go only into the project plan.
-2. Then read the newest handover entry under "Recent Updates" in TSK
-   99136108-dccf-45ba-a974-ded247d4a2c9 ("SpecVwr Project Setup and
-   Requirements Elicitation"). It describes the current state, the open
-   branches and pull requests, and the next steps. Its task list is closed;
-   the entries stay the handover log.
+2. Then read the feature plans of the open work units
+   (`.specmgr/feat/<id>/README.md`; the open pull requests and their
+   branches name them): "Current Status" and the newest entry under
+   "Updates" describe the state, the open points and the next steps. Keep
+   them up to date in each work unit; there is no separate handover log.
+   The handover log in TSK 99136108-dccf-45ba-a974-ded247d4a2c9 ended
+   with 2026-W51 and stays as history (decided by the product owner on
+   2026-12-20, GitHub issue #70).
 
 Both task lists use the numbers 1 to 23 for different tasks, so a
 reference to a task always names its list: "task N of the project plan"
