@@ -106,6 +106,13 @@ feature feat-12-product-owner-answers; changed by the product owner on
 - Manage requirements, decisions and tasks with the specmgr MCP server
   (`.mcp.json`). Do not edit specmgr documents by hand when a specmgr tool
   can do the change.
+- In the text of a REQ or a DEC, cite another doc by its type and its full
+  UUID, for example `QA 850d1d09-40af-480b-b716-33295a157159`, so that the
+  citation is itself a reference that SpecVwr shows (REQ
+  87389da8-30de-42ef-929c-1fac77c9dea4). A short form such as
+  `QA 850d1d09` is allowed in prose such as weekly reports, issues and pull
+  requests; there it is not a reference (decided by the product owner on
+  2026-12-20, GitHub issue #63).
 - Record every AI contribution in the local AI usage log, a specmgr TXT
   document in `docs/txt/` ("AI Usage in the SpecVwr Project"). The log is
   ignored by git and must never be committed. Add new entries at the top of
