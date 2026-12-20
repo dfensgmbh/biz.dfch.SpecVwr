@@ -6,6 +6,8 @@
 // `/specvwr [docsDir]` (cleaned) or `/specvwr-raw [docsDir]` (raw, test only) loads all docs through the RPC "specvwr" and shows
 // them in an OpenTUI TextTable, one page fits the terminal (PageDown, PageUp). The
 // injection cases of feat-8 come first. The header shows the times.
+// Spike A (feat-58): the slash command `/specvwr-mcp` calls the SpecMgr MCP
+// server through the client of OpenCode (see mcpTest below).
 
 import { TextTableRenderable } from "@opentui/core"
 import { extend } from "@opentui/solid"
@@ -107,13 +109,163 @@ export default Plugin.define({
       }
     }
 
+    // Spike A (feat-58, task 100.110): `/specvwr-mcp` calls the SpecMgr MCP
+    // server through the client of OpenCode, without the AI model: the tool
+    // list_req through experimental.mcp.app.call and the resource
+    // specmgr://config through experimental.mcp.app.resource. Both need the
+    // flag mcp_apps and a session, so the command works only in a session.
+    // The results are shown only on this page, never in the session.
+    const [mcpLines, setMcpLines] = createSignal<readonly string[]>(["Open a session, then type /specvwr-mcp."])
+    context.ui.router.register({
+      name: "specvwr-mcp",
+      render: () => (
+        <box flexDirection="column" paddingLeft={1} paddingRight={1}>
+          <text>SpecVwr PoC - spike A - SpecMgr MCP server through the client - Esc goes back</text>
+          {mcpLines().map((line) => (
+            <text>{clean(line).text}</text>
+          ))}
+        </box>
+      ),
+    })
+
+    const short = (value: unknown) => {
+      const text = typeof value === "string" ? value : JSON.stringify(value)
+      return text.length > 300 ? `${text.slice(0, 300)}... (${text.length} chars)` : text
+    }
+    const failure = (error: unknown) => (error instanceof Error ? error.message : JSON.stringify(error))
+
+    const mcpTest = async () => {
+      const route = context.ui.router.current()
+      if (route.type !== "session") {
+        context.ui.router.navigate({ type: "plugin", name: "specvwr-mcp" })
+        setMcpLines([`No session: the route is "${route.type}". Open a session, then type /specvwr-mcp.`])
+        return
+      }
+      const sessionID = route.sessionID
+      const location = { directory: context.location?.directory ?? process.cwd() }
+      const app = (context.client as any).experimental.mcp.app
+      context.ui.router.navigate({ type: "plugin", name: "specvwr-mcp" })
+      const lines: string[] = [`session ${sessionID}, location ${location.directory}`]
+      setMcpLines([...lines, "calling list_req ..."])
+
+      let start = performance.now()
+      try {
+        const response = await app.call({ server: "specmgr", sessionID, name: "list_req", arguments: {}, location })
+        const ms = Math.round(performance.now() - start)
+        const result = response?.data ?? response
+        const content = Array.isArray(result?.content) ? result.content : []
+        const text = content.flatMap((part: any) => (part?.type === "text" ? [String(part.text)] : [])).join("\n")
+        lines.push(`list_req: ${ms} ms, isError ${result?.isError === true}, ${content.length} content blocks, ${text.length} chars of text, structuredContent ${result?.structuredContent === undefined ? "no" : "yes"}`)
+        lines.push(`list_req text: ${short(text)}`)
+        if (result?.structuredContent !== undefined) lines.push(`list_req structured: ${short(result.structuredContent)}`)
+      } catch (error) {
+        lines.push(`list_req failed after ${Math.round(performance.now() - start)} ms: ${failure(error)}`)
+      }
+      setMcpLines([...lines, "reading specmgr://config ..."])
+
+      start = performance.now()
+      try {
+        const response = await app.resource({ server: "specmgr", sessionID, uri: "specmgr://config", location })
+        const ms = Math.round(performance.now() - start)
+        lines.push(`specmgr://config: ${ms} ms`)
+        // The whole text of the resource, in pieces of 150 characters, to
+        // find the docs folder (REQ-002 of feat-58).
+        const contents = (response?.data ?? response)?.contents
+        const text = Array.isArray(contents)
+          ? contents.map((part: any) => (typeof part?.text === "string" ? part.text : JSON.stringify(part))).join("\n")
+          : JSON.stringify(response?.data ?? response)
+        for (let i = 0; i < text.length; i += 150) lines.push(`  ${text.slice(i, i + 150)}`)
+      } catch (error) {
+        lines.push(`specmgr://config failed after ${Math.round(performance.now() - start)} ms: ${failure(error)}`)
+      }
+      setMcpLines(lines)
+    }
+
+    // Spike A (feat-58, task 100.130): `/specvwr-mcp-all` reads the summaries
+    // of all docs through the SpecMgr MCP server: list_<type> for each type
+    // and language, page by page (specmgr allows at most 100 per page), one
+    // call after the other. It shows the counts and the times only.
+    const TYPES = ["req", "uc", "tsk", "qa", "prb", "gol", "rsk", "dec", "sop", "vcr", "sysrs", "txt", "set", "svg"]
+    const LANGUAGES = ["en", "de"]
+    const mcpAll = async () => {
+      const route = context.ui.router.current()
+      if (route.type !== "session") {
+        context.ui.router.navigate({ type: "plugin", name: "specvwr-mcp" })
+        setMcpLines([`No session: the route is "${route.type}". Open a session, then type /specvwr-mcp-all.`])
+        return
+      }
+      const sessionID = route.sessionID
+      const location = { directory: context.location?.directory ?? process.cwd() }
+      const app = (context.client as any).experimental.mcp.app
+      context.ui.router.navigate({ type: "plugin", name: "specvwr-mcp" })
+      const lines: string[] = [`session ${sessionID}, location ${location.directory}`]
+      const perType: string[] = []
+      let calls = 0
+      let docs = 0
+      let errors = 0
+      let slowest = 0
+      const start = performance.now()
+      for (const type of TYPES) {
+        for (const language of LANGUAGES) {
+          let offset = 0
+          let count = 0
+          for (;;) {
+            setMcpLines([...lines, `reading ${type}/${language} offset ${offset} ... (${calls} calls, ${docs} docs)`])
+            const t = performance.now()
+            let result: any
+            try {
+              const response = await app.call({ server: "specmgr", sessionID, name: `list_${type}`, arguments: { max_results: 100, offset, language }, location })
+              result = response?.data ?? response
+            } catch (error) {
+              result = { isError: true, content: [{ type: "text", text: failure(error) }] }
+            }
+            const ms = performance.now() - t
+            slowest = Math.max(slowest, ms)
+            calls++
+            if (result?.isError) {
+              errors++
+              const text = (result.content ?? []).map((part: any) => part?.text ?? "").join(" ")
+              perType.push(`${type}/${language}: error at offset ${offset}: ${short(text)}`)
+              break
+            }
+            const page = result?.structuredContent ?? {}
+            const rows = Array.isArray(page.results) ? page.results.length : 0
+            count += rows
+            if (typeof page.error_count === "number" && page.error_count > 0 && offset === 0) perType.push(`${type}/${language}: error_count ${page.error_count}`)
+            if (!page.truncated || rows === 0) break
+            offset += rows
+          }
+          docs += count
+          if (count > 0) perType.push(`${type}/${language}: ${count}`)
+        }
+      }
+      const total = Math.round(performance.now() - start)
+      lines.push(`all types: ${docs} docs, ${calls} calls, ${errors} errors, ${total} ms in total, ${Math.round(total / Math.max(1, calls))} ms per call on average, slowest call ${Math.round(slowest)} ms`)
+      // Five entries per line: the page cannot be wider than the terminal.
+      for (let i = 0; i < perType.length; i += 5) lines.push(`  ${perType.slice(i, i + 5).join(", ")}`)
+      setMcpLines(lines)
+    }
+
     const onPage = () => context.ui.router.current().type === "plugin"
+    // Slash commands in their own layer with the mode "global" (2026-12-20,
+    // spike A): a layer has the mode "base" by default, and the open slash
+    // list switches to the mode "autocomplete", so the list did not show the
+    // commands of a base layer (OpenCode 2.5.1, packages/tui/src/component/
+    // prompt/autocomplete.tsx:117; plugin API: "Use global to opt out").
+    context.keymap.layer(() => ({
+      mode: "global",
+      commands: [
+        { id: "specvwr.open", title: "SpecVwr PoC: show the docs", slash: { name: "specvwr", arguments: true }, run: (input) => void load(input?.trim() || undefined, false) },
+        { id: "specvwr.raw", title: "SpecVwr PoC: show the docs without cleaning (test)", slash: { name: "specvwr-raw", arguments: true }, run: (input) => void load(input?.trim() || undefined, true) },
+        { id: "specvwr.mcp", title: "SpecVwr PoC: call the SpecMgr MCP server (spike A)", slash: { name: "specvwr-mcp" }, run: () => void mcpTest() },
+        { id: "specvwr.mcpAll", title: "SpecVwr PoC: read all docs through the SpecMgr MCP server (spike A)", slash: { name: "specvwr-mcp-all" }, run: () => void mcpAll() },
+      ],
+    }))
+    // The keys of the pages stay in the mode "base".
     // High priority: OpenCode binds PageDown and PageUp itself (2026-12-16).
     context.keymap.layer(() => ({
       priority: 100,
       commands: [
-        { id: "specvwr.open", title: "SpecVwr PoC: show the docs", slash: { name: "specvwr", arguments: true }, run: (input) => void load(input?.trim() || undefined, false) },
-        { id: "specvwr.raw", title: "SpecVwr PoC: show the docs without cleaning (test)", slash: { name: "specvwr-raw", arguments: true }, run: (input) => void load(input?.trim() || undefined, true) },
         { id: "specvwr.next2", title: "SpecVwr PoC: next page", bind: "right", enabled: onPage, run: () => setPage(Math.min(page() + 1, pages() - 1)) },
         { id: "specvwr.prev2", title: "SpecVwr PoC: previous page", bind: "left", enabled: onPage, run: () => setPage(Math.max(page() - 1, 0)) },
         { id: "specvwr.back", title: "SpecVwr PoC: back", bind: "escape", enabled: onPage, run: () => context.ui.router.navigate({ type: "home" }) },
