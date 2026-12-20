@@ -4,7 +4,7 @@ created: '2026-12-16T20:03:14.950+01:00'
 id: 1d93c08a-effd-4bda-9277-385b80143147
 status: draft
 type: txt
-updated: '2026-12-18T16:46:57.411+01:00'
+updated: '2026-12-20T15:51:41.588+01:00'
 version: 1.0.0
 ---
 
@@ -32,7 +32,9 @@ From the answers of the CISO (QA f1070db2-2f12-4885-99ae-ad067904eb48):
 - SpecVwr does not show the classification and treats all docs the same (6.0050, 6.0070).
 - The UUID of a doc is not sensitive (6.0090).
 - Version 1 is installed from the public npm registry only (6.0100).
-- Out of scope: OpenCode itself, the AI model provider, the SpecMgr MCP server, the operating system and the terminal program; they are outside the system boundary (TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d).
+- Out of scope: OpenCode itself, the AI model provider, the SpecMgr MCP server, the operating system and the terminal program; they are outside the system boundary (TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d). Spike A (task 45 of the project plan, GitHub issue #58) checks whether SpecVwr calls the SpecMgr MCP server; if it does, the call becomes a new interface and this model gets an element for it.
+- A process of the same user of the operating system is trusted: it can read what the user can read, also the password of the OpenCode server; SpecVwr cannot protect against it (product owner, 2026-12-20, review of PR #46).
+- Settings that send data out of the computer or write outside the project (the log folder `SPECVWR_LOG_DIR`, the switch and the address of the log server) come only from the environment of the process or the configuration of the user, never from a `.env` file in the repository; the docs folder `SPECMGR_DOCS_DIR` stays in `.env` (product owner, 2026-12-20, review of PR #46).
 
 ## Elements and Trust Boundaries
 
@@ -41,7 +43,7 @@ From the answers of the CISO (QA f1070db2-2f12-4885-99ae-ad067904eb48):
 | E1 | Doc content in the docs folder (I3): frontmatter, title, body, file names | Untrusted input: anyone who can change a doc in the repository (for example through a pull request) controls it |
 | E2 | Docs path (I4): `SPECMGR_DOCS_DIR` in `.env`, or the plugin option | Configuration of the user or of the repository |
 | E3 | Display in the terminal: table and doc view (I1) | Output to the terminal program of the user |
-| E4 | RPC `specvwr` between the TUI part and the server part (I2) | Inside OpenCode, local |
+| E4 | RPC `specvwr` between the TUI part and the server part (I2) | Inside OpenCode, local; the TUI part and the server part can run in containers on the same computer, the RPC goes over 127.0.0.1 (product owner, 2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 7.0010) |
 | E5 | specmgr CLI call (I5, A3, optional) | A child process |
 | E6 | Clipboard (I6) | Output to the operating system |
 | E7 | SpecVwr package and its dependencies from npm (I7) | Supply chain |
@@ -62,14 +64,20 @@ Remaining risk: low, medium or high; a proposal for the review of the project le
 | T06 | E1 | D | Very large docs, very many docs or content that makes the parsing slow (for example long lines for the search of UUIDs) block SpecVwr. | STRIDE; TXT d11e959d-9b19-4147-974f-eb2d8966d910 (largest doc 61,430 bytes) | Limits for the length of a shown value (the proof of concept cuts titles to 120 characters); linear search of UUIDs; tests with the large set of feat-8 | 8.6, 8.29 | low |
 | T07 | E2 | I | The docs path points outside the project (for example to the home folder); SpecVwr reads and shows other files. | 6.0080 | SpecVwr reads only docs of the supported types in the specmgr layout (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3) and shows an error when the setup is not usable (REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd); it reads only what the user can read anyway (6.0070) | 8.3 | low |
 | T08 | E1, E2 | T | SpecVwr changes or deletes a doc by mistake. | STRIDE; REQ c2f70569-d631-49ed-8d81-060b5e4334f4 | Open files read-only; no write code for the docs folder; code review | 8.28 | low |
-| T09 | E5 | E, T | The specmgr call runs a different program (a `specmgr` or `uvx` found first in the search path or, on Windows, in the current folder), or a file name with special characters changes the command. | 6.0080 (call of the specmgr CLI) | Start the process without a shell and with the arguments as a list; find the program by a full path; a pinned specmgr version; A3 stays optional | 8.28, 8.19 | medium |
+| T09 | E5 | E, T | The specmgr call runs a different program (a `specmgr` or `uvx` found first in the search path or, on Windows, in the current folder), or a file name with special characters changes the command. | 6.0080 (call of the specmgr CLI) | Start the process without a shell and with the arguments as a list; find the program by a full path; a pinned specmgr version, installed beforehand (in production, `uvx` cannot download behind the network isolation); A3 stays optional | 8.28, 8.7 | medium |
 | T10 | E4 | I | Another local process calls the RPC `specvwr` of the OpenCode server and reads the docs. | STRIDE; TXT 57546c95-4db4-4221-abaf-336607ce7b5e (a private server needs `OPENCODE_PASSWORD`); question 3 (each server of OpenCode 2.5.1 has a password and listens on 127.0.0.1 by default) | The RPC only reads and gives no more than the user can read (6.0070); it depends on the access protection of the OpenCode server; SpecVwr shows a warning at the start when the server listens on an address that is not local or has no password, and the user guide describes the access protection (product owner, 2026-12-17) | 8.5, 8.20 | low (open point Q3) |
-| T11 | E7 | T, E | A changed or harmful version of the SpecVwr package or of a dependency is installed. | 6.0080; 6.0100 | Pinned versions of all dependencies; CI gates (REQ 0eeae506-a7e9-4f41-8bf7-141aaa21c024); dependency scan; protected publishing rights on npm (task 43): an npm scope of the organisation, at least two owners, two-factor authentication, publishing only from CI with trusted publishing and provenance (product owner, 2026-12-17); security policy and fixes for the current and the previous version (REQ 73056625-a01a-4e1d-ba9e-a2287bfd9480, REQ a5b71ec1-7e00-44fb-9eda-b43ddbd2c2c5) | 5.21, 8.8, 8.25, 8.32 | medium |
+| T11 | E7 | T, E | A changed or harmful version of the SpecVwr package or of a dependency is installed; this includes the install scripts of npm packages and the Python packages of specmgr (A3) at install time. | 6.0080; 6.0100; product owner, 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0080) | Pinned versions of all dependencies; CI gates (REQ 0eeae506-a7e9-4f41-8bf7-141aaa21c024); dependency scan; protected publishing rights on npm (task 43): an npm scope of the organisation, at least two owners, two-factor authentication, publishing only from CI with trusted publishing and provenance (product owner, 2026-12-17); security policy and fixes for the current and the previous version (REQ 73056625-a01a-4e1d-ba9e-a2287bfd9480, REQ a5b71ec1-7e00-44fb-9eda-b43ddbd2c2c5); install without the install scripts of npm, or only with a reviewed and pinned script (as `scripts/install-opencode.sh` does for OpenCode, feat-31); a pinned specmgr version | 5.19, 5.20, 5.21, 8.4, 8.8, 8.25, 8.32 | medium |
 | T12 | E6 | I | Doc content goes to the clipboard, also through the terminal over SSH. | 6.0080; 6.0090 | SpecVwr copies only the UUID (REQ 0e5b76b5-a109-4b53-8339-e25586372c77), which is not sensitive (6.0090); OSC 52 from doc content is removed (T01) | 5.14 | low |
-| T13 | E8 | I | The logs contain doc titles or content; a log file in the current folder is committed to a repository. | 6.0060 | `.gitignore` entry for the log files (REQ 343d6750-6cfe-4491-bab9-51ffb6fa033d); log ids, counts and errors, not doc content (new, see Proposed Changes) | 8.15, 8.12 | low |
+| T13 | E8 | I | The logs contain doc titles or content; a log file in the current folder is committed to a repository. | 6.0060 | `.gitignore` entry for the log files (REQ 343d6750-6cfe-4491-bab9-51ffb6fa033d); log ids, counts and errors, not doc content (new, see Proposed Changes) | 8.11, 8.15, 8.12 | low |
 | T14 | E8, E3 | T | Doc content with line breaks or escape sequences gets into a log line and makes false log entries, or runs in the terminal when the log is shown. | STRIDE | Clean values before they are logged, like T01 | 8.15, 8.28 | low |
 | T15 | E9 | I | The logs are read on the way to the log server or by the operator of the log server. | 6.0060; REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b | Off by default; only when the user switches it on; TLS 1.2 or higher with a check of the certificate; the address only in the configuration of the user, never in the repository; optional authentication headers (CISO, 2026-12-17; see Proposed Changes); no doc content in the logs (T13) | 8.15, 8.24, 5.14 | low |
 | T16 | all | R | Repudiation: SpecVwr only reads and has no actions that a user could deny later. | STRIDE | None needed; the logs are for diagnosis, not for evidence | 8.15 | none |
+| T17 | E9 | S, I | A `.env` file in a changed repository switches on the logging over the network or sets the address of the log server; the logs go to a server of an attacker. | Product owner, 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0080) | The switch and the address come only from the environment of the process or the configuration of the user, never from a `.env` file in the repository (product owner, 2026-12-20; CISO, QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0170); off by default; in production, the firewall allows only certain servers; TLS with a check of the certificate (T15) | 8.15, 8.20, 8.24 | low |
+| T18 | E8 | T | A `.env` file in a changed repository sets `SPECVWR_LOG_DIR` to a folder of the attacker's choice; SpecVwr writes or overwrites files there. | Product owner, 2026-12-20 (review of PR #46); QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 6.0010 | `SPECVWR_LOG_DIR` comes only from the environment of the process or the configuration of the user (product owner, 2026-12-20); SpecVwr writes only its own log files and never overwrites a file that it did not create | 8.3, 8.15 | low |
+| T19 | E4 | I | Another account of the operating system on the same computer reaches the port of the OpenCode server and reads the docs with the rights of the user. | Product owner, 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0080) | Each OpenCode server has a password (set or 32 random bytes) and checks it on every API route (question 3); the warning of T10 when there is no password; the user guide describes it for computers that several people use | 8.5, 8.20 | low |
+| T20 | E1, E3 | I | A doc contains a remote image or a PlantUML URL; a renderer that loads it sends data out of the computer and breaks REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4. | Product owner, 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0080) | SpecVwr never loads a remote resource: images and diagrams are shown as text, a URL is not opened (T03) | 5.14, 8.20 | low |
+| T21 | E5 | D | Many calls of `specmgr lint` in the background (A3), for example when the user moves fast through the table, block the computer. | Product owner, 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0080) | At most one call at a time, a call only for the doc that the user opened, a call that is no longer needed is stopped; A3 stays optional | 8.6 | low |
+| T22 | E5, E3 | T | The output of `specmgr lint` or an error message contains doc content with escape sequences or control characters, and the terminal executes them. | Product owner, 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0080) | The same cleaning as T01 for every text that SpecVwr shows, also for the output of specmgr and for error messages | 8.28 | low |
 
 ## Proposed Changes of the REQ Artifacts
 
@@ -77,7 +85,10 @@ For Phase 300 of feat-45, after the review:
 
 - REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65: name the table cells (not only the doc view), the kinds of characters that are removed (T01, T02), the links (T03), the raw Markdown (T04) and the mark for a changed value.
 - REQ aac19c4e-4b6b-4d52-adfd-07a739ccd5e0 or a new REQ: no doc content in the logs, and clean values before they are logged (T13, T14).
-- REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b: an encrypted connection to the log server (T15).
+- REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b: an encrypted connection to the log server (T15); the switch and the address come only from the environment of the process or the configuration of the user, never from a `.env` file in the repository (T17).
+- REQ 83ba66d1-a64a-4537-96b7-93f862930d1b: `SPECVWR_LOG_DIR` comes only from the environment of the process or the configuration of the user (T18).
+- REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65 or REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4: no remote resource is loaded (T20); the output of specmgr and error messages are cleaned too (T22).
+- The new REQ for the specmgr call (T09) also limits the calls in the background (T21).
 - A new REQ for the specmgr call, if A3 is chosen: no shell, full path, pinned version (T09).
 - A new REQ for the safe parsing of the frontmatter (T05).
 
@@ -93,7 +104,7 @@ Answered by the product owner on 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4
 4. Who has the rights to publish the package on npm, and is two-factor authentication required (T11, task 43)? Answer: an npm scope of the organisation with at least two owners, two-factor authentication required, and publishing only from CI with trusted publishing (OIDC) and provenance; no publish token on a workstation.
 5. Is an encrypted connection to the log server enough, or does the CISO require more (T15)? Answer of the CISO (2026-12-17, QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0170): TLS 1.2 or higher with a check of the certificate of the server; the address of the log server is set only in the configuration of the user, never in the repository; optional authentication headers; no content of docs in the logs.
 
-Further points from the review of the product owner, to discuss in the session of 2026-12-21 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0080):
+Further points from the review of the product owner, to discuss in the session of 2026-12-21 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0080). On 2026-12-20, the product owner decided that all of them become threats in the table: T17 (log server from `.env`), T11 and T09 (supply chain at install time), T19 (another account), T20 (remote resources), T21 (many lint calls), T22 (output of specmgr and error messages), and T18 for `SPECVWR_LOG_DIR`; the controls below are taken over.
 
 - The address of the log server, or the switch for the logging over the network, must never come from a `.env` file in the repository; otherwise a changed repository sends the logs to a server of an attacker. The spoofing of the log server is not yet a threat. Answer of the product owner (2026-12-17): in production, the network is isolated, and firewall rules allow connections only to certain servers; logs cannot reach a server that the firewall does not allow. This lowers the risk; the rule that the address comes only from the configuration of the user stays (CISO, 6.0170).
 - `uvx` can download from PyPI while SpecVwr runs (A3); the supply chain of Python and the install scripts of npm are not yet in T09 and T11. Answer of the product owner (2026-12-17): in production, the network is isolated, so `uvx` cannot download at run time. Consequence for A3: in production, SpecVwr cannot start specmgr through `uvx` with a download; specmgr must be installed in a pinned version beforehand, or A3 is not available (A3 is optional, TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1). The supply chain of Python and npm at install time stays a point for T11.
@@ -104,6 +115,10 @@ Further points from the review of the product owner, to discuss in the session o
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-20 15:00:00.000Z - Review of the product owner before the session
+
+The product owner reviewed PR #46 and changed the TXT himself: the further points of 6.0080 are threats T17 and T19 to T22, the supply chain at install time is in T09 and T11, and T18 is new for `SPECVWR_LOG_DIR`; the controls of 6.0080 are taken over (T09: 8.28 and 8.7 instead of 8.19; T11: 8.4, 5.19, 5.20; T13: 8.11). Decided: settings that send data out or write outside the project never come from a `.env` file in the repository; a process of the same user is trusted; T09 and T11 (medium) become RSK artifacts in Phase 300. E4 names the containers on the same computer (7.0010); the scope names spike A. The risk levels of the new threats are proposals for the session of 2026-12-21.
 
 ### 2026-12-18 15:45:00.000Z - Question 3 answered
 
