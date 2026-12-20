@@ -1,13 +1,19 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
+# SPDX-FileCopyrightText: 2026 Ronald Rink, https://d-fens.ch
 
-# A change to the CI configuration, the justfile, the gate scripts or the
-# decisions needs the review of the code owner (AGENTS.md; QA
-# 850d1d09-40af-480b-b716-33295a157159, 7.0010). The code owner is the
-# product owner. GitHub asks for this review automatically; it is
-# required once branch protection requires the review of a code owner.
+# A change to the CI configuration, the justfile, the gate scripts, the
+# decisions or the rules for agents needs the review of the code owner
+# (AGENTS.md; QA 850d1d09-40af-480b-b716-33295a157159, 7.0010; AGENTS.md
+# and CLAUDE.md added by the product owner on 2026-12-20, GitHub issue
+# #68). The code owner is the product owner. GitHub asks for this review
+# automatically; it is required once branch protection requires the
+# review of a code owner. A second code owner is chosen when branch
+# protection is turned on (product owner, 2026-12-20).
 /.github/                @dfch
 /justfile                @dfch
 /scripts/                @dfch
 /.pre-commit-config.yaml @dfch
 /docs/dec/               @dfch
+/AGENTS.md               @dfch
+/CLAUDE.md               @dfch

@@ -4,7 +4,7 @@ created: '2026-11-22T18:45:17.755+01:00'
 id: 99136108-dccf-45ba-a974-ded247d4a2c9
 status: draft
 type: tsk
-updated: '2026-12-20T14:40:22.161+01:00'
+updated: '2026-12-20T16:40:20.363+01:00'
 version: 1.0.0
 ---
 
@@ -19,7 +19,10 @@ use the numbers 1 to 23 for different tasks, so a reference to a task always
 names its list: "task N of the project plan" or "task N of TSK 99136108"
 (decided by the product owner in the meeting of 2026-12-18, QA
 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 0.0010 to 0.0030; GitHub issue #59).
-The "Recent Updates" below stay the handover log of the sessions.
+The "Recent Updates" below were the handover log of the sessions until
+2026-W51; the log is closed: from 2026-W52, the state is in the project plan
+and in the feature plans of the open work units (decided by the product
+owner on 2026-12-20, GitHub issue #70). No new entries.
 Before: open and done tasks from the repository setup and the stakeholder
 interviews (QA 850d1d09-40af-480b-b716-33295a157159). -->
 
