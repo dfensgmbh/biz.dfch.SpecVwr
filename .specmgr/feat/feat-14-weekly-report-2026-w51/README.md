@@ -4,7 +4,7 @@ created: '2026-12-13T00:44:37.515+01:00'
 id: feat-14-weekly-report-2026-w51
 status: review
 type: feat
-updated: '2026-12-20T18:26:35.689+01:00'
+updated: '2026-12-20T18:38:25.048+01:00'
 version: 1.0.0
 ---
 
@@ -104,7 +104,7 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 
 #### 2026-12-20 17:25:00.000Z - Report complete, PR #18 ready for review
 
-Irene filled in the open points of the review with her answers: 2026-12-19 (no work on SpecVwr) and the result of spike A (PR #72), 48 h of effort, the provisional burndown value 30, the status of the risks and the proposal of a new risk (OpenCode updates change the plugin API), the requests, the plan for next week as it was before the move of spike A, the status "on track" of the end of P1, the summary and the checklist (571ec64). `dev` is merged in (dba8d63); PR #18 is ready for review; issue #14 has a comment with the summary and the requests; issue #75 and feat-75 exist for W52. The pull requests #67, #73 and #74 that the product owner merged later on 2026-12-20 are added to the report. Open: the final burndown value after 23:59, and the approval of the product owner (ACC-004).
+Irene filled in the open points of the review with her answers: 2026-12-19 (no work on SpecVwr) and the result of spike A (PR #72), 48 h of effort, the provisional burndown value 30, the status of the risks and the proposal of a new risk (OpenCode updates change the plugin API), the requests, the plan for next week as it was before the move of spike A, the status "on track" of the end of P1, the summary and the checklist (571ec64). `dev` is merged in (dba8d63); PR #18 is ready for review; issue #14 has a comment with the summary and the requests; issue #75 and feat-75 exist for W52. The pull requests #67, #71, #73 and #74 that the product owner merged later on 2026-12-20 are added to the report. Open: the final burndown value after 23:59, and the approval of the product owner (ACC-004).
 
 #### 2026-12-20 15:15:00.000Z - Review of the product owner
 
