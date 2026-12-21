@@ -4,7 +4,7 @@ created: '2026-12-16T12:23:05.041+01:00'
 id: 5830083d-28ff-4b1e-a2de-262646870225
 status: draft
 type: txt
-updated: '2026-12-21T14:09:10.712+01:00'
+updated: '2026-12-21T15:47:24.304+01:00'
 version: 1.0.0
 ---
 
@@ -99,6 +99,10 @@ All checked on 2026-12-16:
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-21 14:45:00.000Z - Install script tested again with 2.6.6
+
+The four cases of the test of 2026-12-18 are tested again with 2.6.6 on Windows and in WSL 2: a new install and a fresh install pass; a changed `postinstall.mjs` and a Windows npm under `/mnt/` stop the script with exit code 1 (GitHub issue #69).
 
 ### 2026-12-21 13:15:00.000Z - OpenCode 2.6.6
 

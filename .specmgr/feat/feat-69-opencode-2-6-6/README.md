@@ -4,7 +4,7 @@ created: '2026-12-21T14:09:30.029+01:00'
 id: feat-69-opencode-2-6-6
 status: planning
 type: feat
-updated: '2026-12-21T14:23:24.069+01:00'
+updated: '2026-12-21T15:47:24.168+01:00'
 version: 1.0.0
 ---
 
@@ -27,6 +27,7 @@ version: 1.0.0
 - [x] ACC-001: REQ-001 and REQ-002 are met. Done on 2026-12-21: the only change of `postinstall.mjs` is a check of the CPU features; the list of files and `package.json` (`scripts`, `bin`, platform packages) are unchanged.
 - [x] ACC-002: `just install-opencode` installs 2.6.6 on Windows and in WSL 2; `opencode2 --version` and `opencode2 debug agents` in `poc/try` work on both. Done on 2026-12-21.
 - [x] ACC-003: Irene starts the TUI with the proof of concept (`/specvwr`) on Windows and in WSL 2 once with 2.6.6. Done on 2026-12-21: no error on both, both on 2.6.6 (told by Irene).
+- [x] ACC-005: The four cases of the install script are tested again with 2.6.6 on Windows and in WSL 2: a new install and a fresh install pass; a changed `postinstall.mjs` and a Windows npm in WSL 2 stop the script with exit code 1. Done on 2026-12-21 (told by Irene).
 - [ ] ACC-004: `just check-sudo`, `just check-pins` and `just commit-check` pass; the code owner reviews the change of `scripts/` and approves the pull request.
 
 ### Scope
@@ -62,17 +63,22 @@ version: 1.0.0
 - [x] Task 100.100: Compare the `postinstall.mjs` of 2.6.6 with the file of 2.5.1; pin the version and the SHA-256. Done on 2026-12-21.
 - [x] Task 100.110: Install and test on Windows and in WSL 2; update TXT 5830083d. Done on 2026-12-21.
 - [x] Task 100.120: Irene starts the TUI with the proof of concept on both (ACC-003). Done on 2026-12-21, after `opencode2 service restart`, in `poc/try`.
+- [x] Task 100.125: Irene tests the four cases of the install script again with 2.6.6 on both (ACC-005). Done on 2026-12-21.
 - [ ] Task 100.130: Run the gates and open the pull request with the code owner as reviewer.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-21**: 2.6.6 is pinned, installed and tested on Windows and in WSL 2, also with the TUI and the proof of concept. Next: the review of the code owner.
+**As of 2026-12-21**: 2.6.6 is pinned, installed with `just install-opencode` and tested on Windows and in WSL 2: the four cases of the install script, the TUI and the proof of concept. Next: the review of the code owner (PR #84).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-21 14:45:00.000Z - Four cases of the install script tested with 2.6.6
+
+Irene tested the four cases again on Windows and in WSL 2 (as on 2026-12-18 for 2.5.1): a new install and a fresh install pass; a changed `postinstall.mjs` and a Windows npm in WSL 2 stop the script with exit code 1. She confirmed that 2.6.6 was installed with `just install-opencode`. `scripts/install-opencode.sh --check` gives exit code 0 on both (2.6.6; OpenCode 1.19.4 in `~/.opencode/bin` not touched). The `postinstall.mjs` diff was checked again against both files from the npm registry (the file of 2.5.1 has the reviewed SHA-256).
 
 #### 2026-12-21 13:40:00.000Z - TUI tested with 2.6.6
 
