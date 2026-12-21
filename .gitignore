@@ -74,6 +74,8 @@ web_modules/
 !.env.example
 # test projects of the setup cases (feat-8); they contain no secrets
 !/tests/fixtures/setup/*/.env
+# the docs folder of the proof of concept (spike B, feat-83); no secrets
+!/poc/try/.env
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache

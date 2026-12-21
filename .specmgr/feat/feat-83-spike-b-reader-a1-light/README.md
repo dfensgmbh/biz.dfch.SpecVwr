@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-21T14:02:41.901+01:00'
 id: feat-83-spike-b-reader-a1-light
-status: planning
+status: progress
 type: feat
-updated: '2026-12-21T14:03:08.449+01:00'
+updated: '2026-12-21T14:49:22.723+01:00'
 version: 1.0.0
 ---
 
@@ -62,13 +62,26 @@ Spike B, task 46 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 
 - The answers of the session of 2026-12-21 (QA 04c20099) can change the scope: if group A is scored, the score follows this spike; if A3 is not in the first version, the spike does not measure it.
 - The measurement of spike A on Windows ran with other SpecMgr servers open (TXT 7abbcc52); this spike measures without them, as task 46 asks.
+- Code (2026-12-21): `src/reader.ts` (the reader), `src/docsdir.ts` (the docs folder), `src/index.ts` (the RPC `rows` with the warnings and the counts of the references), `src/tui.tsx` (the columns Refs and Warning). The old parser (`parse.ts`) and the unused RPC method `docs` are removed. Based on the branch of feat-48 (path check).
+- YAML: the npm package `yaml` 2.9.1, pinned exactly, with `{ version: "1.1", uniqueKeys: true, maxAliasCount: 100 }` (decided by Irene on 2026-12-21). specmgr 0.40.0 reads the frontmatter with python-frontmatter 1.3.0 and PyYAML 6.0.5 `SafeLoader`, so YAML 1.1 gives the same values (an unquoted date is a date); no custom tags, no code.
+- Dependencies: OpenCode gives the plugin `@opencode/plugin` (and the TUI packages) itself; the Bun cache `~/.bun/install/cache` holds only the compiled sources of the plugin. A plain `npm install` also installed `@opencode/plugin` 2.5.1 with 296 packages, which would give the plugin a second copy of the API and of Solid. So `@opencode/plugin` is a peer dependency now, and the install is `npm install --ignore-scripts --omit=peer --no-package-lock` in `poc/specvwr-poc`: only `yaml` (no dependencies, no install script). No lockfile, because npm writes the 304 packages of the peer tree into it. How the release ships its own dependencies is a question for task 31 and threat T11.
+- The docs folder comes from `SPECMGR_DOCS_DIR` (environment, else the first `.env` upward from the location, else `docs`); `poc/try/.env` sets `../../docs`, and the plugin option `docsDir` is removed (REQ e445fab2). An empty value counts as not set.
+- Tests (`node --test src/*.test.ts` in `poc/specvwr-poc`, Node 24.19.0 on Windows): 44 tests, 43 pass, 1 skipped on Windows (an unreadable `.env` needs Linux); the Node.js of WSL 2 has no TypeScript support (see feat-48).
+- First measurement with Node.js outside OpenCode (Windows, warm cache): the test set of feat-8 (`tests/fixtures/reference-docs/docs`, 195 files) in 74 to 98 ms, the docs of this repository (122 files) in 58 to 76 ms. The measurement in OpenCode without other SpecMgr servers is task 110.100.
+- Findings for the report and the product owner:
+  1. CASES.md of feat-8 was generated before REQ e5afbfa8 changed on 2026-12-20: it still expects a warning for `bad-status`, `type-mismatch`, `de-invalid`, `inj-html` and `inj-svg`, which the reader does not give any more (no schema check).
+  2. CASES.md expects a neutral marker for `FEAT feat-99-lorem-ipsum`; with "only a UUID is a specmgr id" (product owner, 2026-12-20) a FEAT id is not a reference.
+  3. The rendered diagrams in `docs/img/*.svg` have file names that start with a UUID but no specmgr metadata block; the reader treats an SVG without `<metadata id="specmgr">` as "not a doc" (proposal of the spike). Before, they gave 13 rows with warnings in the docs of this repository.
+  4. An unsupported format version is a warning of one doc in REQ e5afbfa8 but an error ✖ of the setup in REQ 31d2ae86 (and in the setup case `unsupported-version`); the reader gives a finding, and the rule for the error is open.
+  5. `poc/specvwr-poc/package.json` pins `@opencode/plugin` 2.5.1; OpenCode 2.6.6 works with it (feat-69).
 
 ### Task List
 
 #### Phase 100: Reader
 
-- [ ] Task 100.100: Build the reader in the proof of concept after REQ-001 to REQ-006.
-- [ ] Task 100.110: Test it with the edge cases of feat-8.
+- [x] Task 100.100: Build the reader in the proof of concept after REQ-001 to REQ-006. Done on 2026-12-21 (see Design Notes).
+- [x] Task 100.110: Test it with the edge cases of feat-8. Done on 2026-12-21: 44 unit tests with the edge cases and the setup cases.
+- [ ] Task 100.120: Irene starts the TUI in `poc/try` on Windows and in WSL 2 (after `npm install --ignore-scripts --omit=peer --no-package-lock` in `poc/specvwr-poc` and `opencode2 service restart`) and checks `/specvwr`: the docs with the columns Refs and Warning.
 
 #### Phase 110: Measurement and Report
 
@@ -80,11 +93,15 @@ Spike B, task 46 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 
 ### Current Status
 
-**As of 2026-12-21**: planned for Tue 2026-12-22. Next: Phase 100, after the session of 2026-12-21 (QA 04c20099).
+**As of 2026-12-21**: the reader and its unit tests are done, a day early, at the request of Irene. Next: the start of the TUI by Irene (task 100.120), then on Tue 2026-12-22 the measurement in OpenCode and the report (Phase 110); the answers of the session (QA 04c20099) can change the scope.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-21 14:20:00.000Z - Reader built and tested
+
+The reader "A1 light", the docs folder and the columns Refs and Warning are built in the proof of concept, with 44 unit tests (43 pass, 1 skipped on Windows). Irene decided the YAML parser: the npm package `yaml` in YAML 1.1 mode, as specmgr reads the frontmatter with PyYAML `SafeLoader`. Five findings for the report are in the Design Notes.
 
 #### 2026-12-21 13:25:00.000Z - Created
 
