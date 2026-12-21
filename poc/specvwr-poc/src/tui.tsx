@@ -106,7 +106,15 @@ export default Plugin.define({
           setInfo(`server ${result.ms} ms, total ${Math.round(performance.now() - start)} ms`)
           return
         } catch (error) {
-          setInfo(`RPC failed: ${error instanceof Error ? error.message : JSON.stringify(error)}`)
+          // A failed call clears the table, so that no old rows stay on the
+          // screen (GitHub issue #48, test of 2026-12-21). Only the error
+          // rpc.unavailable (the server part is still loading) is retried; a
+          // rejected path is not.
+          const text = error instanceof Error ? error.message : JSON.stringify(error)
+          setRows([])
+          setPage(0)
+          setInfo(`RPC failed: ${text}`)
+          if (!/unavailable/i.test(`${text} ${JSON.stringify(error)}`)) return
           await new Promise((r) => setTimeout(r, 1000))
         }
       }

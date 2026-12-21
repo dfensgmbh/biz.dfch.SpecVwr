@@ -9,7 +9,7 @@ import { mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { after, before, test } from "node:test"
-import { inDocsDir, isInside, PathOutsideDocsDir } from "./paths.ts"
+import { FolderNotFound, inDocsDir, isInside, PathOutsideDocsDir } from "./paths.ts"
 
 let work = ""
 let docs = ""
@@ -77,6 +77,12 @@ test("inDocsDir: a link inside the docs folder that points outside is rejected",
   await assert.rejects(inDocsDir(docs, docs, "link"), PathOutsideDocsDir)
 })
 
-test("inDocsDir: a folder that does not exist is an error", async () => {
-  await assert.rejects(inDocsDir(docs, docs, "missing"), { code: "ENOENT" })
+test("inDocsDir: a folder inside that does not exist is FolderNotFound", async () => {
+  await assert.rejects(inDocsDir(docs, docs, "missing"), FolderNotFound)
+})
+
+test("inDocsDir: a path outside that does not exist is PathOutsideDocsDir, not ENOENT", async () => {
+  // From poc/try, "../..." is poc/... (a folder named "..."), seen on 2026-12-21.
+  await assert.rejects(inDocsDir(docs, join(work, "project", "try"), "../..."), PathOutsideDocsDir)
+  await assert.rejects(inDocsDir(docs, docs, "../missing"), PathOutsideDocsDir)
 })
