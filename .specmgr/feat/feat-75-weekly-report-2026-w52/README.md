@@ -4,7 +4,7 @@ created: '2026-12-20T18:07:31.646+01:00'
 id: feat-75-weekly-report-2026-w52
 status: planning
 type: feat
-updated: '2026-12-20T18:07:31.646+01:00'
+updated: '2026-12-21T13:25:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -52,7 +52,7 @@ The weekly report 2026-W52 (2026-12-21 to 2026-12-27, phase P1) for the product 
 
 #### Phase 100: Report
 
-- [ ] Task 100.100: Create the report TXT from the template TXT 1711a38c-507d-471f-94be-2d97d58aa70d.
+- [x] Task 100.100: Create the report TXT from the template TXT 1711a38c-507d-471f-94be-2d97d58aa70d. Done on 2026-12-21: TXT 82ee9da6-f4e8-438a-9525-e9cdb09e3add.
 - [ ] Task 100.110: Add an entry each day, with the pull requests and issues of the work units.
 - [ ] Task 100.120: At the end of the week: the effort, the burndown value after Sun 2026-12-27 23:59, the risks, the requests, the plan for 2026-W53, the summary and the checklist.
 - [ ] Task 100.130: Run the gates, commit, open the pull request with the product owner as reviewer, and link the report in issue #75.
@@ -62,11 +62,15 @@ The weekly report 2026-W52 (2026-12-21 to 2026-12-27, phase P1) for the product 
 
 ### Current Status
 
-**As of 2026-12-20**: issue #75 and this feature are created, right after the report 2026-W51 was committed (PR #18); the report TXT follows in task 100.100.
+**As of 2026-12-21**: the report TXT 82ee9da6-f4e8-438a-9525-e9cdb09e3add is created, with the entry of 2026-12-21 (the client accepts the to-be process of the first version, issue #76). Next: an entry each day (task 100.110).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-21 12:25:00.000Z - Report created
+
+The report TXT 82ee9da6-f4e8-438a-9525-e9cdb09e3add is created from the template, with the checklist item on references from 2026-W52 and the first entry: on 2026-12-21, the client accepts the to-be process of the first version (task 42 of the project plan, issue #76, feature feat-76-task-42-checkpoint-p1).
 
 #### 2026-12-20 17:10:00.000Z - Created
 
