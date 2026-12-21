@@ -4,7 +4,7 @@ created: '2026-12-13T00:44:37.515+01:00'
 id: feat-14-weekly-report-2026-w51
 status: review
 type: feat
-updated: '2026-12-20T18:38:25.048+01:00'
+updated: '2026-12-21T12:51:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -24,7 +24,7 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 
 ### Acceptance Criteria
 
-- [x] ACC-001: The report 2026-W51 is complete, its checklist is ticked, and it is committed on this branch. Done on 2026-12-20 (571ec64); the burndown value is provisional until it is taken after Sun 2026-12-20 23:59.
+- [x] ACC-001: The report 2026-W51 is complete, its checklist is ticked, and it is committed on this branch. Done on 2026-12-20 (571ec64); the final burndown value (29) was taken on 2026-12-21.
 - [x] ACC-002: Issue #14 links to the report, is assigned to the product owner, and the pull request of this feature is open with the product owner as reviewer. Done on 2026-12-20: comment on issue #14 with the summary and the requests; PR #18 ready for review.
 - [x] ACC-003: The issue and the feature for 2026-W52 exist. Done on 2026-12-20: issue #75, feature feat-75-weekly-report-2026-w52.
 - [ ] ACC-004: The product owner approves the pull request of this feature.
@@ -57,7 +57,7 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 #### Phase 100: Weekly Report
 
 - [x] Task 100.100: Add an entry to the report each day from 2026-12-14. The work of 2026-12-13 counts as work of 2026-12-14 (decided by Irene, 2026-12-13).
-- [ ] Task 100.105: Burndown chart of the project plan in the report, from 2026-W51 (decided by Irene on 2026-12-15; W51 report, "Decisions This Week"). The values from 2026-W49 in a data file, a PlantUML `@startchart` block with the ideal line to 2027-02-20, and a check that the block is up to date; the SVG goes through `scripts/render-diagrams.sh`. Changed by Irene on 2026-12-15: the script is written for her, and she reviews it. Done on 2026-12-15, not committed: `scripts/burndown.py` (subcommands `add`, `chart`, `check`), 20 unit tests in `scripts/tests/test_burndown.py`, the recipes `burndown`, `burndown-check` (gate) and `test-burndown`, `docs/data/burndown.csv` (W49 = 35 from dee9f7e of PR #1, W50 = 32 from ae598ca on `dev`, W51 = 30 provisional), the chart between the markers under "Milestones" of the W51 report and its SVG. Tested: all gates of the changed files pass; a changed value in the data file makes `burndown-check` fail. Reviewed by Irene on 2026-12-15; fixes of the review: a task ticked with `[X]` counts as done (2 more tests, 22 in total), `__pycache__/` in `.gitignore`, the docstring tells how to get `refs/pr/1`. Changed on 2026-12-17 (a0ff6db, review of the product owner): `just burndown` counts on `origin/dev` by default; W51 = 27 on `dev` (d9e9656). On 2026-12-20, PR #60 brought tasks 44 to 46 to `dev`; the value of W51 is the count on `dev` at Sun 2026-12-20 23:59 (about 30; decided by the product owner on 2026-12-20). Open: the value of W51 at the end of the week (`just burndown 2026-W51` after 23:59); the CI jobs for `burndown-check` and `test-burndown` (CI change, review of the code owner) do not go into PR #16, which the product owner reviews now, but into a separate change for his review (decided by Irene on 2026-12-15).
+- [x] Task 100.105: Burndown chart of the project plan in the report, from 2026-W51 (decided by Irene on 2026-12-15; W51 report, "Decisions This Week"). The values from 2026-W49 in a data file, a PlantUML `@startchart` block with the ideal line to 2027-02-20, and a check that the block is up to date; the SVG goes through `scripts/render-diagrams.sh`. Changed by Irene on 2026-12-15: the script is written for her, and she reviews it. Done on 2026-12-15, not committed: `scripts/burndown.py` (subcommands `add`, `chart`, `check`), 20 unit tests in `scripts/tests/test_burndown.py`, the recipes `burndown`, `burndown-check` (gate) and `test-burndown`, `docs/data/burndown.csv` (W49 = 35 from dee9f7e of PR #1, W50 = 32 from ae598ca on `dev`, W51 = 30 provisional), the chart between the markers under "Milestones" of the W51 report and its SVG. Tested: all gates of the changed files pass; a changed value in the data file makes `burndown-check` fail. Reviewed by Irene on 2026-12-15; fixes of the review: a task ticked with `[X]` counts as done (2 more tests, 22 in total), `__pycache__/` in `.gitignore`, the docstring tells how to get `refs/pr/1`. Changed on 2026-12-17 (a0ff6db, review of the product owner): `just burndown` counts on `origin/dev` by default; W51 = 27 on `dev` (d9e9656). On 2026-12-20, PR #60 brought tasks 44 to 46 to `dev`; the value of W51 is the count on `dev` at Sun 2026-12-20 23:59 (about 30; decided by the product owner on 2026-12-20). The CI jobs for `burndown-check` and `test-burndown` (CI change, review of the code owner) do not go into PR #16, which the product owner reviews now, but into a separate change for his review (decided by Irene on 2026-12-15). Done on 2026-12-21: the final value of W51 is 29 (`just burndown 2026-W51` on `dev` at f96e6be, the merge of PR #72 at 20:51Z, which ticked task 45).
 - [x] Task 100.110: Tick the checklist of the report and complete it. Done on 2026-12-20, checked by the project lead.
 - [x] Task 100.120: Commit the report and update issue #14 (summary, requests to the product owner). Done on 2026-12-20: 571ec64; comment on issue #14.
 
@@ -96,11 +96,15 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 
 ### Current Status
 
-**As of 2026-12-20**: the report 2026-W51 (TXT f33003f1-3db4-4511-9ff6-5620922810a1) is complete and PR #18 is ready for the review of the product owner (ACC-004). Open: the final burndown value of W51, taken with `just burndown 2026-W51` after Sun 2026-12-20 23:59 (task 100.105).
+**As of 2026-12-21**: the report 2026-W51 (TXT f33003f1-3db4-4511-9ff6-5620922810a1) is complete with the final burndown value (W51 = 29) and the merge of PR #72; PR #18 is ready for the review of the product owner. Open: the approval of the product owner (ACC-004).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-21 11:51:00.000Z - Final burndown, merge of PR #72 in the report
+
+The final burndown value of W51 is 29 (`just burndown 2026-W51` on `dev` at f96e6be, the last commit before Sun 2026-12-20 23:59; provisional before: 30 at 7ecc10c); the chart is rendered again (task 100.105 done). The product owner merged PR #72 (spike A) at 20:51Z, after the last commit of the report; the report now has the merge, his decision "A1 light", the new scope of spike B (task 46), twelve merged pull requests and the ticked request to review PR #72. Open: ACC-004.
 
 #### 2026-12-20 17:25:00.000Z - Report complete, PR #18 ready for review
 
