@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-21T14:31:27.890+01:00'
 id: feat-48-rpc-path-check
-status: planning
+status: review
 type: feat
-updated: '2026-12-21T15:29:46.586+01:00'
+updated: '2026-12-21T15:30:32.334+01:00'
 version: 1.0.0
 ---
 
