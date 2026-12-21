@@ -4,7 +4,7 @@ created: '2026-12-21T14:09:30.029+01:00'
 id: feat-69-opencode-2-6-6
 status: planning
 type: feat
-updated: '2026-12-21T14:09:30.029+01:00'
+updated: '2026-12-21T14:23:24.069+01:00'
 version: 1.0.0
 ---
 
@@ -26,7 +26,7 @@ version: 1.0.0
 
 - [x] ACC-001: REQ-001 and REQ-002 are met. Done on 2026-12-21: the only change of `postinstall.mjs` is a check of the CPU features; the list of files and `package.json` (`scripts`, `bin`, platform packages) are unchanged.
 - [x] ACC-002: `just install-opencode` installs 2.6.6 on Windows and in WSL 2; `opencode2 --version` and `opencode2 debug agents` in `poc/try` work on both. Done on 2026-12-21.
-- [ ] ACC-003: Irene starts the TUI with the proof of concept (`/specvwr`) on Windows and in WSL 2 once with 2.6.6.
+- [x] ACC-003: Irene starts the TUI with the proof of concept (`/specvwr`) on Windows and in WSL 2 once with 2.6.6. Done on 2026-12-21: no error on both, both on 2.6.6 (told by Irene).
 - [ ] ACC-004: `just check-sudo`, `just check-pins` and `just commit-check` pass; the code owner reviews the change of `scripts/` and approves the pull request.
 
 ### Scope
@@ -61,18 +61,22 @@ version: 1.0.0
 
 - [x] Task 100.100: Compare the `postinstall.mjs` of 2.6.6 with the file of 2.5.1; pin the version and the SHA-256. Done on 2026-12-21.
 - [x] Task 100.110: Install and test on Windows and in WSL 2; update TXT 5830083d. Done on 2026-12-21.
-- [ ] Task 100.120: Irene starts the TUI with the proof of concept on both (ACC-003).
+- [x] Task 100.120: Irene starts the TUI with the proof of concept on both (ACC-003). Done on 2026-12-21, after `opencode2 service restart`, in `poc/try`.
 - [ ] Task 100.130: Run the gates and open the pull request with the code owner as reviewer.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-21**: 2.6.6 is pinned and installed on Windows and in WSL 2. Next: the start of the TUI by Irene (ACC-003) and the review of the code owner.
+**As of 2026-12-21**: 2.6.6 is pinned, installed and tested on Windows and in WSL 2, also with the TUI and the proof of concept. Next: the review of the code owner.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-21 13:40:00.000Z - TUI tested with 2.6.6
+
+Irene started the TUI in `poc/try` on Windows and in WSL 2 (after `opencode2 service restart`; in WSL 2 with `~/.local/bin/opencode2`) and ran `/specvwr`: no error on both, both on 2.6.6. The plugin still depends on `@opencode/plugin` 2.5.1 (`poc/specvwr-poc/package.json`); it works with 2.6.6.
 
 #### 2026-12-21 13:15:00.000Z - Created, 2.6.6 pinned and installed
 
