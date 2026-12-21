@@ -4,7 +4,7 @@ created: '2026-12-14T19:57:44.641+01:00'
 id: d11e959d-9b19-4147-974f-eb2d8966d910
 status: draft
 type: txt
-updated: '2026-12-14T20:54:58.673+01:00'
+updated: '2026-12-21T13:52:54.097+01:00'
 version: 1.0.0
 ---
 
@@ -42,12 +42,12 @@ Result of task 15 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3)
 |---|---|---|
 | 867208c3-9706-4985-a7c2-d0498b8c26de | TSK 99136108-dccf-45ba-a974-ded247d4a2c9 | a TSK in another repository (efz-validation-2027) |
 | 3b1b136f-b508-4eac-814e-87f7a7f25397 | TSK 99136108-dccf-45ba-a974-ded247d4a2c9 | a local doc that git ignores, so it is missing in each clone |
-| 9f3a1c22-4b7e-4d0a-9a51-0c2f5d8e7a10 | QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7 | an example UUID in the mockup of the table, not a doc |
+| xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx | QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7 | an example UUID in the mockup of the table, not a doc; replaced with this placeholder on 2026-12-21 (GitHub issue #64) |
 
 ## Conclusions for SpecVwr
 
 1. Most references (537 of 656) are in the free text, not in `## Related Artifacts`. The search for UUIDs in the free text (QA 850d1d09-40af-480b-b716-33295a157159, 1.0010) and the incoming references (REQ d3310bd9-8c77-48d1-9073-6b05127dfb62) are therefore necessary for a useful table.
-2. A UUID in the text is not always a doc in the folder: it can be in another repository, in a file that git ignores, or an example. For each of them, SpecVwr shows a warning for a missing referenced doc (REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937); in this folder, that is three warnings, one of them for an example UUID.
+2. A UUID in the text is not always a doc in the folder: it can be in another repository, in a file that git ignores, or an example. For each of them, SpecVwr shows a warning for a missing referenced doc (REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937); in this folder, that is three warnings, one of them for an example UUID. Since 2026-12-21, the example is a placeholder that is not a valid UUID, so two warnings stay (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0080; GitHub issue #64).
 3. The real folder does not have invalid docs, a second language, docs of the supported types PRB, SET, SOP, SVG and VCR (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3), or docs of an unknown type (REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9). The generated reference set (GitHub issue #8) must contain these cases, or the proof of concept (task 13) cannot test them.
 4. With 92 docs and 414 KiB, the real folder is far below the upper limit of 3,000 docs. Only the generated set can test the speed.
 5. The docs are small (4.6 KiB on average), but a doc can have more than 1,000 lines and more than 50 references. The table shows one doc in two lines (QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7); the reference counts must fit into a cell.
@@ -56,6 +56,10 @@ Result of task 15 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3)
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-21 13:05:00.000Z - Placeholder for the example UUID
+
+The example UUID of the mockup in QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7 is replaced with the placeholder `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0080, option B; GitHub issue #64, feature feat-64-placeholder-example-uuid). The numbers of the analysis of 2026-12-14 are not changed.
 
 ### 2026-12-14 19:20:00.000Z - Review of the project lead
 
