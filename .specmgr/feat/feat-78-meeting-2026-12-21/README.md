@@ -79,3 +79,4 @@ Created from GitHub issue #78. The QA brings together the open points of PR #44,
 ### Related PRs / Commits
 
 - GitHub issue #78
+- PR #79 (draft until the answers of the session)
