@@ -69,3 +69,4 @@ Created from GitHub issue #81 after Irene told that she checked the tester perso
 ### Related PRs / Commits
 
 - GitHub issue #81
+- PR #82
