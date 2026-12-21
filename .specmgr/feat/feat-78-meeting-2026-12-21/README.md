@@ -1,0 +1,81 @@
+---
+classification: null
+created: '2026-12-21T13:43:55.313+01:00'
+id: feat-78-meeting-2026-12-21
+status: progress
+type: feat
+updated: '2026-12-21T13:46:57.022+01:00'
+version: 1.0.0
+---
+
+# Feature: QA for the Meeting With the Product Owner on 2026-12-21
+
+## Plan
+
+### Overview
+
+One QA document with the open points for the session of the project lead with the product owner on Mon 2026-12-21: the weighted scoring of groups B and C (task 14 of the project plan, PR #44), the choice of B1 or B2 for the docs index (task 16, PR #56) and the threat model (task 17, PR #46), with the effect of the decision on spike A (PR #72) on group A and on the threat model. GitHub issue #78, requested by Irene on 2026-12-21, so that she can go through one document with the product owner.
+
+### Requirements
+
+- REQ-001: The QA holds each open point as a question with its facts, a proposal and the sources, and room for the answer.
+- REQ-002: The draft points of the scoring are checked by the project lead before the session.
+- REQ-003: The answers of the product owner are recorded below each question.
+
+### Acceptance Criteria
+
+- [x] ACC-001: QA 04c20099-b200-46ad-a919-2e82f8b10f70 holds the open points of PR #44, PR #46 and PR #56 and the questions after spike A. Done on 2026-12-21.
+- [x] ACC-002: The project lead checked the draft points of 0.0030 and 0.0040 and removed the TODO marks of the introduction and of the sheets. Done on 2026-12-21: accepted without changes.
+- [ ] ACC-003: The answers of the session are recorded in the QA.
+- [ ] ACC-004: `just validate`, `just reuse-lint` and `just commit-check` pass; the product owner approves the pull request.
+
+### Scope
+
+#### Included
+
+- QA 04c20099-b200-46ad-a919-2e82f8b10f70 and its answers.
+
+#### Explicitly Out Of Scope
+
+- The changes that the answers lead to (the scoring TXT and the DECs, the data model, the threat model with its REQs and RSKs): they are made in the work units of tasks 14, 16 and 17 (feat-43, feat-55, feat-45).
+
+### Dependencies
+
+#### Depends On
+
+- None.
+
+#### Blocks
+
+- Phase 200 of feat-43, Phase 200 of feat-55 and Phase 400 of feat-45 (the sessions of 2026-12-21).
+
+### Task List
+
+#### Phase 100: QA
+
+- [x] Task 100.100: Write the QA from TXT b048e07f, TXT 30490230, TXT 1d93c08a and TXT 7abbcc52, with draft points for groups B and C and their sensitivity runs. Done on 2026-12-21.
+- [x] Task 100.110: The project lead checks the draft points and the proposals before the session. Done on 2026-12-21: Irene accepted the points and the proposals without changes.
+- [ ] Task 100.120: Record the answers of the session.
+- [ ] Task 100.130: Run the gates and set the pull request ready for review.
+
+## Progress
+
+### Current Status
+
+**As of 2026-12-21**: QA 04c20099-b200-46ad-a919-2e82f8b10f70 is written with nine questions (0.0010 to 0.0040, 1.0010, 6.0010 to 6.0040). The project lead checked the points and the proposals and accepted them without changes. Next: the session with the product owner and the answers (task 100.120).
+
+### Updates
+
+<!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-21 12:50:00.000Z - Checked by the project lead
+
+Irene checked the points of groups B and C and the proposals of the QA and accepted them without changes (2026-12-21); the TODO marks are removed.
+
+#### 2026-12-21 12:45:00.000Z - Created with the QA
+
+Created from GitHub issue #78. The QA brings together the open points of PR #44, PR #56 and PR #46 and asks what the decision "A1 light" of spike A (PR #72) changes for group A and for the threat model. The points of groups B and C are a draft from the facts of TXT 57546c95 and TXT 6eeeb7ec, for the check of the project lead (decided by Irene on 2026-12-21): B1 4.61 and B2 2.88, C1 4.05, C2 3.27 and C3 2.98; no sensitivity run changes the result.
+
+### Related PRs / Commits
+
+- GitHub issue #78
