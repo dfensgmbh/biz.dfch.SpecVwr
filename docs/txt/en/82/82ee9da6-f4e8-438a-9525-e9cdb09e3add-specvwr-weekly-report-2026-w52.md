@@ -20,7 +20,7 @@ Overall status: TODO. TODO: two to four sentences with the most important result
 
 ## Done This Week
 
-- 2026-12-21: Task 42 of the project plan, first step: the project lead showed the client the to-be process of the first version and the difference to the process of 2026-12-15 (TXT b2f03546-0ead-40e9-8dea-b175e5791c7c, second diagram; UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934). The client is happy with it as it is. Recorded in TXT b2f03546 and in task 42 (GitHub issue #76, feature feat-76-task-42-checkpoint-p1); task 42 stays open until the checkpoint on 2026-12-31.
+- 2026-12-21: Task 42 of the project plan, first step: the project lead showed the client the to-be process of the first version and the difference to the process of 2026-12-15 (TXT b2f03546-0ead-40e9-8dea-b175e5791c7c, second diagram; UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934). The client is happy with it as it is. Recorded in TXT b2f03546 and in task 42 (GitHub issue #76, draft PR #77, feature feat-76-task-42-checkpoint-p1); task 42 stays open until the checkpoint on 2026-12-31.
 - TODO: the other results of the week.
 
 ## Decisions This Week
