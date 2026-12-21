@@ -4,7 +4,7 @@ created: '2026-12-21T13:23:24.739+01:00'
 id: 82ee9da6-f4e8-438a-9525-e9cdb09e3add
 status: draft
 type: txt
-updated: '2026-12-21T13:23:24.739+01:00'
+updated: '2026-12-21T14:11:45.850+01:00'
 version: 1.0.0
 ---
 
@@ -21,6 +21,12 @@ Overall status: TODO. TODO: two to four sentences with the most important result
 ## Done This Week
 
 - 2026-12-21: Task 42 of the project plan, first step: the project lead showed the client the to-be process of the first version and the difference to the process of 2026-12-15 (TXT b2f03546-0ead-40e9-8dea-b175e5791c7c, second diagram; UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934). The client is happy with it as it is. Recorded in TXT b2f03546 and in task 42 (GitHub issue #76, draft PR #77, feature feat-76-task-42-checkpoint-p1); task 42 stays open until the checkpoint on 2026-12-31.
+- 2026-12-21: QA 04c20099-b200-46ad-a919-2e82f8b10f70 for the session with the product owner: the scoring of groups B and C (task 14) with the points proposed by the project lead (B1 4.61, B2 2.88; C1 4.05, C2 3.27, C3 2.98), the choice of B1 or B2 (task 16), the threat model (task 17), the effect of spike A on group A, and the branch protection of `dev` and `main` (issue #78, draft PR #79).
+- 2026-12-21: The tester persona is checked with a tester and is no longer provisional (TXT 85c935ea-7d2f-422d-a057-5ed80e381a61; issue #81, PR #82).
+- 2026-12-21: The example UUID 9f3a1c22 is replaced with a placeholder (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0080; issue #64, PR #80).
+- 2026-12-21: OpenCode 2.6.6 is pinned in the install script and installed on Windows and in WSL 2 (TXT 5830083d-28ff-4b1e-a2de-262646870225; issue #69, PR #84).
+- 2026-12-21: The plan of spike B (task 46) for 2026-12-22 is written (issue #83, feature feat-83-spike-b-reader-a1-light).
+- 2026-12-21: The final burndown value of W51 is 29 (`dev` at f96e6be, the merge of PR #72; PR #18).
 - TODO: the other results of the week.
 
 ## Decisions This Week
@@ -68,6 +74,10 @@ Open tasks of P1 in the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-21 13:20:00.000Z - Entry of 2026-12-21 (midday)
+
+Added the QA for the session with the product owner (PR #79), the check of the tester persona (PR #82), the placeholder for the example UUID (PR #80), OpenCode 2.6.6 (PR #84), the plan of spike B (issue #83) and the final burndown value of W51.
 
 ### 2026-12-21 12:25:00.000Z - Created, entry of 2026-12-21
 
