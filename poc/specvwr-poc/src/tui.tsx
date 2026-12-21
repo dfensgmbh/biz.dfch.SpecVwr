@@ -6,6 +6,9 @@
 // `/specvwr [docsDir]` (cleaned) or `/specvwr-raw [docsDir]` (raw, test only) loads all docs through the RPC "specvwr" and shows
 // them in an OpenTUI TextTable, one page fits the terminal (PageDown, PageUp). The
 // injection cases of feat-8 come first. The header shows the times.
+// The docsDir of the command must be the docs folder of the configuration
+// (option docsDir) or a folder inside it; else the server part rejects it
+// (GitHub issue #48) and the header shows "RPC failed".
 // Spike A (feat-58): the slash command `/specvwr-mcp` calls the SpecMgr MCP
 // server through the client of OpenCode (see mcpTest below).
 
