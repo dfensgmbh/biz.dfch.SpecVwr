@@ -4,7 +4,7 @@ created: '2026-12-21T14:31:27.890+01:00'
 id: feat-48-rpc-path-check
 status: planning
 type: feat
-updated: '2026-12-21T15:23:12.405+01:00'
+updated: '2026-12-21T15:29:46.586+01:00'
 version: 1.0.0
 ---
 
@@ -25,7 +25,7 @@ Finding of the review of PR #39 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0020
 ### Acceptance Criteria
 
 - [x] ACC-001: REQ-001 to REQ-003 are met; `node --test poc/specvwr-poc/src/paths.test.ts` passes on Windows (Node 24.19.0, 9 tests). Done on 2026-12-21.
-- [ ] ACC-002: Irene starts the TUI in `poc/try` on Windows and in WSL 2, after `opencode2 service stop` and `opencode2 service start`: `/specvwr` shows the docs; `/specvwr ../..` and `/specvwr ../...` show "RPC failed" with "not in the docs folder" once, without retries, and an empty table.
+- [x] ACC-002: Irene starts the TUI in `poc/try` on Windows and in WSL 2, after `opencode2 service stop` and `opencode2 service start`: `/specvwr` shows the docs; `/specvwr ../..` and `/specvwr ../...` show "RPC failed" with "not in the docs folder" once, without retries, and an empty table.
 - [ ] ACC-003: `just validate`, `just reuse-lint`, `just check-sudo` and `just commit-check` pass; the product owner approves the pull request.
 
 ### Scope
@@ -66,18 +66,22 @@ Finding of the review of PR #39 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0020
 
 - [x] Task 100.100: Path check in `paths.ts`, used by `rows`; `measure` removed; `parse.ts`. Done on 2026-12-21.
 - [x] Task 100.110: Unit tests of the path check. Done on 2026-12-21: 9 tests pass on Windows (8 before the fixes of the first TUI test).
-- [ ] Task 100.120: Irene tests the TUI on Windows and in WSL 2 (ACC-002).
-- [ ] Task 100.130: Run the gates and open the pull request.
+- [x] Task 100.120: Irene tests the TUI on Windows and in WSL 2 (ACC-002). Done on 2026-12-21: as expected on both (told by Irene); in WSL 2, OpenCode must be started in `poc/try` (the first start in `/home/user` had no plugin).
+- [x] Task 100.130: Run the gates and open the pull request. Done on 2026-12-21: PR #85.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-21**: the fix and the unit tests are done. Next: the test of the TUI by Irene on Windows and in WSL 2 (ACC-002).
+**As of 2026-12-21**: the fix, the unit tests and the TUI tests on Windows and in WSL 2 are done. Next: the review of the product owner (ACC-003).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-21 14:30:00.000Z - TUI tested on Windows and in WSL 2
+
+Irene repeated the test after `opencode2 service stop` and `start`: on Windows and in WSL 2, `/specvwr` shows the docs, and `/specvwr ../..` and `/specvwr ../...` show "RPC failed … not in the docs folder" once with an empty table. PR #85 is ready for review.
 
 #### 2026-12-21 14:23:00.000Z - Findings of the first TUI test fixed
 
