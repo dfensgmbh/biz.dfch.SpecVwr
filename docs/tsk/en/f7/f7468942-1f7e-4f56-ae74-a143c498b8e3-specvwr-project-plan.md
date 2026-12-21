@@ -4,7 +4,7 @@ created: '2026-11-30T19:47:24.854+01:00'
 id: f7468942-1f7e-4f56-ae74-a143c498b8e3
 status: draft
 type: tsk
-updated: '2026-12-20T21:48:10.238+01:00'
+updated: '2026-12-21T13:20:53.892+01:00'
 version: 1.0.0
 ---
 
@@ -57,7 +57,7 @@ owner in the meeting of 2026-12-18, QA
 - [ ] Task 21 (P1; HK a4.1 to a4.5, g1.6): Make the work breakdown with estimates, types, dependencies, milestones and iteration goals, and define how the priority of the requirements sets the order of the work (QA 0.0063); estimate the work packages in a team with the product owner (team member, g1.6); the estimate includes the work from the CISO meeting of 2026-12-08 (logging with OpenTelemetry to a file and over the network, protection against Markdown injection, SECURITY.md and CONTRIBUTING.md, fixes for two versions), so that the checkpoint (task 42) decides with the full effort
 - [ ] Task 22 (P1; HK a5.1 to a5.4): Present the variants and the concept to the maintainer and the client
 - [x] Task 23 (P1; HK b1.1 to b1.6, g5.1): Set up the development workstation (including an ergonomic desk and chair) and a Linux test machine, and record the setup (WSL 2 as the Linux test machine; TXT bbf7604b-956e-4164-b4ab-d2d3d3931d77, done 2026-12-15)
-- [ ] Task 42 (P1; HK a4, a6): Checkpoint at the end of P1, after the proof of concept and the work breakdown (task 21): review the effort estimate against the quality targets with the product owner (99 % line coverage, seven viewpoints, all gates from iteration 1); the product owner decides before P2 whether a target changes (RSK 77136291-c264-4a44-9e09-e00e7d3a711f); before the checkpoint, the project lead shows the client the to-be process of the first version and the difference to the process she saw on 2026-12-15 (TXT b2f03546-0ead-40e9-8dea-b175e5791c7c, UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934; product owner, 2026-12-20, PR #67)
+- [ ] Task 42 (P1; HK a4, a6): Checkpoint at the end of P1, after the proof of concept and the work breakdown (task 21): review the effort estimate against the quality targets with the product owner (99 % line coverage, seven viewpoints, all gates from iteration 1); the product owner decides before P2 whether a target changes (RSK 77136291-c264-4a44-9e09-e00e7d3a711f); before the checkpoint, the project lead shows the client the to-be process of the first version and the difference to the process she saw on 2026-12-15 (TXT b2f03546-0ead-40e9-8dea-b175e5791c7c, UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934; product owner, 2026-12-20, PR #67); done on 2026-12-21: the client is happy with the to-be process of the first version as it is (GitHub issue #76, feature feat-76-task-42-checkpoint-p1)
 - [ ] Task 24 (P2; HK h3.1, h3.2, g5.5): Set up the CI pipeline with just recipes and the selected gates (QA 7.0010: all gates of biz.dfch.SpecMgrDemo except Java, plus the diagram check, 99 % line coverage); the gates are active from the start of P2, so prepare them at the end of P1
 - [ ] Task 44 (P2; HK open): Before the specmgr pin goes above 0.40.0 (SpecMgr PR #308; UC and QA need `version: 2.0.0`, the other types `1.0.0`; a wrong version no longer parses, no migration tool): set `version: 2.0.0` in the QA and UC docs; make the generator of feat-8 write the version of each type and run `just reference-docs`; ask the product owner whether REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd ("supports the format version 1.0.0") becomes "supports the format version of each type" (task 23 of TSK 99136108, decided by Irene on 2026-12-14; moved here on 2026-12-18)
 - [ ] Task 25 (P2; HK g6.1 to g6.4): Write the test concept: test environment, test types, test cases from the UC artifacts with expected results
@@ -79,6 +79,10 @@ owner in the meeting of 2026-12-18, QA
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-21 12:20:00.000Z - The client accepts the to-be process of the first version
+
+On 2026-12-21, the project lead showed the client the to-be process of the first version and the difference to the process of 2026-12-15 (TXT b2f03546-0ead-40e9-8dea-b175e5791c7c, second diagram); the client is happy with it as it is. This is the first step of task 42; task 42 stays open until the checkpoint with the product owner on 2026-12-31 (GitHub issue #76, feature feat-76-task-42-checkpoint-p1).
 
 ### 2026-12-20 20:50:00.000Z - Spike A done; spike B builds the reader
 

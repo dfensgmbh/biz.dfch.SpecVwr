@@ -4,15 +4,15 @@ created: '2026-12-15T20:55:57.007+01:00'
 id: b2f03546-0ead-40e9-8dea-b175e5791c7c
 status: draft
 type: txt
-updated: '2026-12-20T16:29:07.082+01:00'
+updated: '2026-12-21T13:20:24.263+01:00'
 version: 1.0.0
 ---
 
 # To-Be Process of the Business Analyst
 
-<!-- Task 8 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK b4.1 to b4.4), to-be part. UML activity diagram in PlantUML instead of BPMN (decided by the project lead, 2026-12-12). As-is process: TXT 20ef9e72-3a6c-4779-83c7-86a83c0f15c3. Feature feat-26-task-8-as-is-and-to-be-process, GitHub issue #26. Checked by the project lead and seen by the client on 2026-12-15 (task 8). -->
+<!-- Task 8 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK b4.1 to b4.4), to-be part. UML activity diagram in PlantUML instead of BPMN (decided by the project lead, 2026-12-12). As-is process: TXT 20ef9e72-3a6c-4779-83c7-86a83c0f15c3. Feature feat-26-task-8-as-is-and-to-be-process, GitHub issue #26. Checked by the project lead and seen by the client on 2026-12-15 (task 8); the diagram for the first version seen by the client on 2026-12-21 (task 42, feature feat-76-task-42-checkpoint-p1, GitHub issue #76). -->
 
-Status: draft of 2026-12-15, checked by the project lead on 2026-12-15; seen by the client on 2026-12-15, who had no further remarks. This TXT models how a business analyst (the users of SpecVwr) will work with SpecMgr docs when SpecVwr is in use: the same elicitation process as in the as-is process (TXT 20ef9e72-3a6c-4779-83c7-86a83c0f15c3), from the interview to the artifacts that the architects use. The roles, the trigger and the result stay the same; SpecVwr replaces the search in the file tree of the code editor. Roles are swimlanes; tools and outputs are notes. Each step has a source (UC, REQ or QA); the five UC artifacts describe the steps in detail.
+Status: draft of 2026-12-15, checked by the project lead on 2026-12-15; seen by the client on 2026-12-15, who had no further remarks; the diagram for the first version and the difference seen by the client on 2026-12-21, who is happy with it as it is. This TXT models how a business analyst (the users of SpecVwr) will work with SpecMgr docs when SpecVwr is in use: the same elicitation process as in the as-is process (TXT 20ef9e72-3a6c-4779-83c7-86a83c0f15c3), from the interview to the artifacts that the architects use. The roles, the trigger and the result stay the same; SpecVwr replaces the search in the file tree of the code editor. Roles are swimlanes; tools and outputs are notes. Each step has a source (UC, REQ or QA); the five UC artifacts describe the steps in detail.
 
 ## Diagram
 
@@ -95,7 +95,7 @@ Rendered image (generated from the block above with `scripts/render-diagrams.sh`
 
 ## Diagram for the First Version
 
-The diagram above has the refresh key and the marks and the filter of new and changed docs. The product owner moved them to Vnext, the next version (2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020); the diagram above stays as the process of Vnext. This diagram is the process of the first version, after UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934 (Check New Artifacts After an Interview in the First Version); proposed by the project lead on 2026-12-18, decided by the product owner on 2026-12-20 (PR #67). The client saw the diagram above on 2026-12-15; the project lead shows her this diagram and the difference before the end of P1 (task 42 of the project plan), so that the release is accepted against the process she knows.
+The diagram above has the refresh key and the marks and the filter of new and changed docs. The product owner moved them to Vnext, the next version (2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020); the diagram above stays as the process of Vnext. This diagram is the process of the first version, after UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934 (Check New Artifacts After an Interview in the First Version); proposed by the project lead on 2026-12-18, decided by the product owner on 2026-12-20 (PR #67). The client saw the diagram above on 2026-12-15. On 2026-12-21, the project lead showed her this diagram and the difference to the diagram above (task 42 of the project plan, feature feat-76-task-42-checkpoint-p1, GitHub issue #76): the client is happy with the process of the first version as it is, so the release is accepted against this process.
 
 ```plantuml
 @startuml
@@ -208,6 +208,10 @@ Unchanged: the interview, the creation of the artifacts with the SpecMgr MCP ser
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-21 12:20:00.000Z - Seen by the client for the first version
+
+On 2026-12-21, the project lead showed the client the diagram for the first version and the difference to the diagram of 2026-12-15; the client is happy with it as it is (told by Irene, 2026-12-21; task 42 of the project plan, feature feat-76-task-42-checkpoint-p1, GitHub issue #76). The diagrams are unchanged.
 
 ### 2026-12-18 20:10:00.000Z - Proposal for the first version
 
