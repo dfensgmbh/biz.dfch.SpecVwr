@@ -4,7 +4,7 @@ created: '2026-12-16T12:23:05.041+01:00'
 id: 5830083d-28ff-4b1e-a2de-262646870225
 status: draft
 type: txt
-updated: '2026-12-20T15:40:20.566+01:00'
+updated: '2026-12-21T14:09:10.712+01:00'
 version: 1.0.0
 ---
 
@@ -51,10 +51,11 @@ SpecVwr uses `scripts/install-opencode.sh` (`just install-opencode`), with a pin
 - WSL 2 puts the Windows PATH on its PATH, so `command -v opencode2` in WSL 2 can find the Windows `opencode2` under `/mnt/c`. The script checks the Linux `opencode2` by its path.
 - `@opencode/cli` has a postinstall script (`postinstall.mjs`): it links the binary of the platform package (for example `@opencode/cli-windows-arm64`) to `bin/` and, if that fails, installs the pinned platform package into a temporary folder (itself with `--ignore-scripts`). Decided by the product owner on 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0010, option B): npm installs with `--ignore-scripts`, so no install script of any package runs; then the script runs `postinstall.mjs` itself, but only when its SHA-256 is the one of the file reviewed on 2026-12-16 (`0e549845…f7eeef5`, the same on Windows and in WSL 2). When a new version changes `postinstall.mjs`, the script stops until the new file is reviewed and its hash is pinned. The earlier `--allow-scripts=@opencode/cli` is removed: it was not confirmed that npm then blocks the install scripts of other packages, and npm 9.2.0 in WSL 2 does not know the setting.
 - In WSL 2, `command -v npm` can also find the npm of Windows under `/mnt/c`. The script stops when `npm` or `node` is under `/mnt/` (6.0010).
-- There is no lockfile: only `@opencode/cli` is pinned (2.5.1); its dependencies and the platform package are resolved at install time and checked only by the integrity hash of the npm registry. Accepted by the product owner on 2026-12-20 for the workstation; the supply chain of the production install is a point of the threat model (feat-45).
+- There is no lockfile: only `@opencode/cli` is pinned (2.5.1, since 2026-12-21 2.6.6); its dependencies and the platform package are resolved at install time and checked only by the integrity hash of the npm registry. Accepted by the product owner on 2026-12-20 for the workstation; the supply chain of the production install is a point of the threat model (feat-45).
 - After a version change, the old folder `~/.local/opt/opencode-<old version>` stays in WSL 2; delete it by hand.
 - In WSL 2, the script finds node and npm through `bash -lc`. A node that nvm sets up in `.bashrc` is not found; node from the packages of the distribution (apt) is tested.
-- Installed on 2026-12-16: OpenCode 2.5.1 on Windows (native ARM64) and in WSL 2 (native aarch64).
+- Installed on 2026-12-16: OpenCode 2.5.1 on Windows (native ARM64) and in WSL 2 (native aarch64). Raised to 2.6.6 on 2026-12-21 with the install script, on both (GitHub issue #69).
+- In WSL 2, a shell that does not read the interactive setup (for example `bash -lc`) has no `~/.opencode/bin` on its PATH, so `opencode` there is the Windows OpenCode 2 under `/mnt/c`; `~/.opencode/bin/opencode` stays OpenCode 1.19.4 (seen on 2026-12-21).
 
 ## Plugin API of OpenCode 2
 
@@ -98,6 +99,10 @@ All checked on 2026-12-16:
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-21 13:15:00.000Z - OpenCode 2.6.6
+
+The install script pins `@opencode/cli` 2.6.6, the latest version on 2026-12-21 (published 2026-12-20), as REQ c61eb452-905b-4133-87f2-ce2aca714e52 asks (GitHub issue #69, feature feat-69-opencode-2-6-6). The `postinstall.mjs` of 2.6.6 (SHA-256 `0b0d2e4f…4943`) was compared by the project lead with the reviewed file of 2.5.1: the only change is a check of the CPU features (it reads `/proc/cpuinfo` on Linux and runs `sysctl -n hw.optional.avx1_0` on macOS, and stops the install with an error on a CPU that Bun cannot run on); no network, no writes. The `scripts`, `bin` and platform packages of `package.json` and the list of files are unchanged. The review of the code owner follows in the pull request. Installed with `just install-opencode` on Windows and in WSL 2; `opencode2 --version` gives 2.6.6 on both, and `opencode2 debug agents` loads the configuration of `poc/try` on both. Spike A needs no feature of 2.6.6 (TXT 7abbcc52-a11b-41d8-9a4f-296feaf528dc).
 
 ### 2026-12-18 12:15:00.000Z - Install scripts off, reviewed postinstall.mjs (6.0010)
 
