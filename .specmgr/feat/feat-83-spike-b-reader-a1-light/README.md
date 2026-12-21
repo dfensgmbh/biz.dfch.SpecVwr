@@ -4,7 +4,7 @@ created: '2026-12-21T14:02:41.901+01:00'
 id: feat-83-spike-b-reader-a1-light
 status: progress
 type: feat
-updated: '2026-12-21T14:49:22.723+01:00'
+updated: '2026-12-21T15:41:35.865+01:00'
 version: 1.0.0
 ---
 
@@ -81,7 +81,7 @@ Spike B, task 46 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 
 - [x] Task 100.100: Build the reader in the proof of concept after REQ-001 to REQ-006. Done on 2026-12-21 (see Design Notes).
 - [x] Task 100.110: Test it with the edge cases of feat-8. Done on 2026-12-21: 44 unit tests with the edge cases and the setup cases.
-- [ ] Task 100.120: Irene starts the TUI in `poc/try` on Windows and in WSL 2 (after `npm install --ignore-scripts --omit=peer --no-package-lock` in `poc/specvwr-poc` and `opencode2 service restart`) and checks `/specvwr`: the docs with the columns Refs and Warning.
+- [ ] Task 100.120: Irene starts the TUI in `poc/try` on Windows and in WSL 2 (after `npm install --ignore-scripts --omit=peer --no-package-lock` in `poc/specvwr-poc` and `opencode2 service restart`) and checks `/specvwr`: the docs with the columns Refs and Warning. Windows done on 2026-12-21 (told by Irene): 109 docs of 122 files, 0 hidden, 8 with ⚠ (missing referenced docs); server 21.5 ms (read 16.2 ms, index 0.7 ms), total 28 ms; OpenCode must be started in `poc/try`. WSL 2 open.
 
 #### Phase 110: Measurement and Report
 
