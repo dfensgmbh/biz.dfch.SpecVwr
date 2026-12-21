@@ -4,7 +4,7 @@ created: '2026-12-21T14:36:58.707+01:00'
 id: feat-86-task-47-analysis-representation
 status: planning
 type: feat
-updated: '2026-12-21T14:38:49.992+01:00'
+updated: '2026-12-21T15:31:36.670+01:00'
 version: 1.0.0
 ---
 
@@ -25,8 +25,8 @@ The analysis of the docs folder (task 15 of the project plan, TXT d11e959d-9b19-
 
 ### Acceptance Criteria
 
-- [ ] ACC-001: TXT d11e959d meets REQ-001 to REQ-003 and has an entry under `## Updates`.
-- [ ] ACC-002: The decision is the decision of the project lead, not of an AI tool.
+- [x] ACC-001: TXT d11e959d meets REQ-001 to REQ-003 and has an entry under `## Updates`.
+- [x] ACC-002: The decision is the decision of the project lead, not of an AI tool. Done on 2026-12-21: she chose option C and agreed with the reasons of the suggestion; the TXT says so.
 - [ ] ACC-003: `just validate`, `just reuse-lint`, `scripts/render-diagrams.sh --check` and `just commit-check` pass.
 - [ ] ACC-004: The product owner reviewed the pull request.
 
@@ -64,19 +64,19 @@ The analysis of the docs folder (task 15 of the project plan, TXT d11e959d-9b19-
 
 - [x] Task 100.100: Add task 47 to the project plan. Done on 2026-12-21.
 - [x] Task 100.110: Write the comparison as a draft section in TXT d11e959d. Done on 2026-12-21.
-- [ ] Task 100.120: The project lead evaluates the options and chooses one; record her decision.
+- [x] Task 100.120: The project lead evaluates the options and chooses one; record her decision. Done on 2026-12-21: option C, the matrix.
 
 #### Phase 200: Make and Review
 
-- [ ] Task 200.100: Make the chosen representation and render it.
-- [ ] Task 200.110: Update TXT d11e959d.
+- [x] Task 200.100: Make the chosen representation and render it. Done on 2026-12-21: option `--plantuml-matrix` of `scripts/analyse-docs.py`.
+- [x] Task 200.110: Update TXT d11e959d. Done on 2026-12-21.
 - [ ] Task 200.120: Run the gates and open the pull request.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-21**: the comparison is a draft; the decision of the project lead is open.
+**As of 2026-12-21**: the project lead chose option C, the matrix of type × type (2026-12-21). The matrix is in TXT d11e959d, made by the new option `--plantuml-matrix` of `scripts/analyse-docs.py`. Open: the review of the product owner (ACC-004). For the evidence journal, the reflection of the project lead is still open.
 
 ### Updates
 
