@@ -81,3 +81,4 @@ Created from GitHub issue #69 at the request of Irene. The `postinstall.mjs` of 
 ### Related PRs / Commits
 
 - GitHub issue #69
+- PR #84
