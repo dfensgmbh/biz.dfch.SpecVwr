@@ -4,7 +4,7 @@ created: '2026-12-21T14:36:58.707+01:00'
 id: feat-86-task-47-analysis-representation
 status: planning
 type: feat
-updated: '2026-12-21T15:31:36.670+01:00'
+updated: '2026-12-21T15:37:29.273+01:00'
 version: 1.0.0
 ---
 
@@ -89,3 +89,4 @@ Created for GitHub issue #86 (task 47 of the project plan).
 ### Related PRs / Commits
 
 - GitHub issue #86
+- PR #87
