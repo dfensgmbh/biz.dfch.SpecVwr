@@ -4,7 +4,7 @@ created: '2026-12-14T19:57:44.641+01:00'
 id: d11e959d-9b19-4147-974f-eb2d8966d910
 status: draft
 type: txt
-updated: '2026-12-14T20:54:58.673+01:00'
+updated: '2026-12-21T14:38:36.157+01:00'
 version: 1.0.0
 ---
 
@@ -52,6 +52,39 @@ Result of task 15 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3)
 4. With 92 docs and 414 KiB, the real folder is far below the upper limit of 3,000 docs. Only the generated set can test the speed.
 5. The docs are small (4.6 KiB on average), but a doc can have more than 1,000 lines and more than 50 references. The table shows one doc in two lines (QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7); the reference counts must fit into a cell.
 6. For the way SpecVwr reads the docs (DEC d2b567df-ca4d-499b-b1c5-b9420659df25), the frontmatter was simple in all docs: seven keys, one value for each line. A reader must not depend on this; the real reader uses a YAML parser or the specmgr CLI.
+
+## Representation of the Results
+
+Task 47 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3, GitHub issue #86): the results above are only tables and text. The project lead compares established representations, chooses one and uses it.
+
+### Comparison of the Representations (draft, for the decision of the project lead)
+
+Data: `dev` on 2026-12-21 (commit f96e6be), `uv run --script scripts/analyse-docs.py docs --git`: 107 docs of 8 types; 870 UUID references, 130 in `## Related Artifacts` and 740 in the free text; 53 of the 64 possible pairs of types have references (REQ to REQ 75, REQ to QA 77, QA to REQ 86, TXT to REQ 93); at most 55 outgoing and 75 incoming references for one doc; 12 places where a UUID does not resolve. The results of 2026-12-14 above stay the result of task 15.
+
+All four options count the references per type, not per doc. Thus the size of the representation depends on the number of types (8 now, at most the 13 types of REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3), not on the number of docs; with 3,000 docs only the counts become larger. A representation per doc (3,000 nodes or rows) is not in the comparison. The facts per doc (the most references for one doc, the UUIDs that do not resolve) are not in a picture of the types; they stay a table in each option.
+
+All four options can be made with the pinned PlantUML 1.2026.10 (AGENTS.md: all charts and diagrams with PlantUML, SVG only; checked on 2026-12-21). A Sankey or chord diagram is not in the comparison, because PlantUML cannot draw it.
+
+| | A: Table (now) | B: Directed graph of the types | C: Matrix of type × type (heatmap) | D: Bar chart per type |
+|---|---|---|---|---|
+| What it is | the results as rows of text and numbers | a node for each type, an arrow for each pair with the count on it | rows = from, columns = to, the count in the cell, the colour of the cell for the size of the count | two bars for each type: outgoing and incoming references |
+| Shows well | exact values; easy to look up and to cite | the structure: which types refer to which, loops (REQ to REQ), pairs in the two directions (REQ and QA) | all pairs at the same time, also the empty pairs; the difference between the two directions (cell and mirror cell); totals at the end of the rows and columns | which types refer much (TXT 246, REQ 237 outgoing) and which are referred to much (REQ 357 incoming) |
+| Hides | patterns: the reader must compare the numbers | exact comparison; with 53 arrows for 8 types the arrows cross and the labels overlap | the path over more types; the reader must know the convention (row = from) | which pairs: only the totals per type |
+| Scales to 3,000 docs | yes; the pair table has at most 169 rows (13 × 13) | the size stays, but with 13 types up to 169 arrows; it must leave out the small pairs | yes; at most 13 × 13 cells | yes; at most 13 × 2 bars |
+| Effort | none | medium: 53 arrows, by hand or made by the script | medium: 64 cells and a colour scale, by hand or made by the script | low: 16 values, `@startchart` |
+| Product owner | (for the decision of the project lead) | | | |
+| Client (business analyst) | | | | |
+| Architect | | | | |
+
+Sources for the methods:
+
+- Tables for small sets of exact values: E. R. Tufte, The Visual Display of Quantitative Information, Graphics Press, 1983.
+- Graph against matrix: M. Ghoniem, J.-D. Fekete, P. Castagliola, "A Comparison of the Readability of Graphs Using Node-Link and Matrix-Based Representations", IEEE Symposium on Information Visualization (InfoVis) 2004, pp. 17-24: for small graphs a node-link diagram is easier to read, for larger or dense graphs a matrix. T. Munzner, Visualization Analysis and Design, CRC Press, 2014, chapter 9 (networks and trees).
+- Matrix with reordered rows and columns: J. Bertin, Sémiologie graphique, 1967 (English: Semiology of Graphics, 1983).
+- A matrix of the links between requirements and other artifacts is the traceability matrix that business analysts know: IIBA, BABOK Guide v3, 2015, task 5.1 "Trace Requirements".
+- Bars: the position on a common scale is the most accurate way to compare quantities: W. S. Cleveland, R. McGill, "Graphical Perception", Journal of the American Statistical Association 79 (387), 1984, pp. 531-554.
+
+The rows for the three audiences are empty on purpose: the project lead evaluates the fit.
 
 ## Updates
 
