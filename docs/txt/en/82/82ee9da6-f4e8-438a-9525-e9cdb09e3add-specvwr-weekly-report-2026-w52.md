@@ -4,7 +4,7 @@ created: '2026-12-21T13:23:24.739+01:00'
 id: 82ee9da6-f4e8-438a-9525-e9cdb09e3add
 status: draft
 type: txt
-updated: '2026-12-21T14:11:45.850+01:00'
+updated: '2026-12-22T08:17:55.287+01:00'
 version: 1.0.0
 ---
 
@@ -25,7 +25,10 @@ Overall status: TODO. TODO: two to four sentences with the most important result
 - 2026-12-21: The tester persona is checked with a tester and is no longer provisional (TXT 85c935ea-7d2f-422d-a057-5ed80e381a61; issue #81, PR #82).
 - 2026-12-21: The example UUID 9f3a1c22 is replaced with a placeholder (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0080; issue #64, PR #80).
 - 2026-12-21: OpenCode 2.6.6 is pinned in the install script and installed on Windows and in WSL 2 (TXT 5830083d-28ff-4b1e-a2de-262646870225; issue #69, PR #84).
-- 2026-12-21: The plan of spike B (task 46) for 2026-12-22 is written (issue #83, feature feat-83-spike-b-reader-a1-light).
+- 2026-12-21: OpenCode 2.6.6 is tested by the project lead on Windows and in WSL 2: the TUI with the proof of concept and the four cases of the install script (PR #84).
+- 2026-12-21: The path check of the RPC of the proof of concept, the first step of task 18 (issue #48, PR #85): a folder outside the docs folder is rejected, the method `measure` is removed; 9 unit tests; the project lead tested it in the TUI on Windows and in WSL 2. Her first test found three weaknesses (an unclear error, old rows on the screen, retries), which are fixed.
+- 2026-12-21: Spike B (task 46), started a day early: the reader "A1 light" is built in the proof of concept with 44 unit tests, the YAML parser `yaml` in YAML 1.1 mode as specmgr reads the frontmatter (decided by the project lead), and the docs folder from `SPECMGR_DOCS_DIR`; in the TUI on Windows 109 docs of 122 files in 21.5 ms on the server, in WSL 2 in 115.4 ms (issue #83, feature feat-83-spike-b-reader-a1-light).
+- 2026-12-21: Task 47 of the project plan: a representation for the results of the docs analysis in TXT d11e959d-9b19-4147-974f-eb2d8966d910; the project lead chose the matrix of type × type (issue #86, PR #87).
 - 2026-12-21: The final burndown value of W51 is 29 (`dev` at f96e6be, the merge of PR #72; PR #18).
 - TODO: the other results of the week.
 
@@ -74,6 +77,10 @@ Open tasks of P1 in the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-22 07:20:00.000Z - Entry of 2026-12-21 (afternoon)
+
+Added the tests of OpenCode 2.6.6 (PR #84), the path check of the RPC (PR #85), the reader of spike B (issue #83) and task 47 (PR #87).
 
 ### 2026-12-21 13:20:00.000Z - Entry of 2026-12-21 (midday)
 
