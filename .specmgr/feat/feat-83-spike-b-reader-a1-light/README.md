@@ -4,7 +4,7 @@ created: '2026-12-21T14:02:41.901+01:00'
 id: feat-83-spike-b-reader-a1-light
 status: progress
 type: feat
-updated: '2026-12-21T15:44:00.827+01:00'
+updated: '2026-12-22T08:20:51.395+01:00'
 version: 1.0.0
 ---
 
@@ -86,7 +86,8 @@ Spike B, task 46 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 #### Phase 110: Measurement and Report
 
 - [ ] Task 110.100: Measure on Windows without other SpecMgr servers, and in WSL 2.
-- [ ] Task 110.110: Write the report TXT with the findings and the recommendation.
+- [ ] Task 110.110: Write the report TXT with the findings and the recommendation. Draft on 2026-12-22: TXT 7b899d46-8d99-465b-bbd2-f060d635b532; open: the measurement in OpenCode and the recommendation of the project lead.
+- [ ] Task 110.115: Irene reviews the code of the reader (`src/reader.ts`, `src/docsdir.ts`, `src/index.ts`, `src/tui.tsx`).
 - [ ] Task 110.120: Tick task 46, run the gates and open the pull request.
 
 ## Progress

@@ -1,0 +1,89 @@
+---
+classification: null
+created: '2026-12-22T08:20:33.879+01:00'
+id: 7b899d46-8d99-465b-bbd2-f060d635b532
+status: draft
+type: txt
+updated: '2026-12-22T08:20:33.879+01:00'
+version: 1.0.0
+---
+
+# Spike B: The Reader A1 Light
+
+<!-- Spike B, task 46 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3); GitHub issue #83; feature feat-83-spike-b-reader-a1-light. DRAFT: TODO marks what is still open. -->
+
+This TXT reports the results of spike B (task 46 of the project plan, TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; GitHub issue #83; feature feat-83-spike-b-reader-a1-light). After spike A, the product owner decided that SpecVwr reads the files directly, but only a fixed part of the format ("A1 light"), so that it does not repeat the parsing and the validation of specmgr (review of PR #72, 2026-12-20; TXT 7abbcc52-a11b-41d8-9a4f-296feaf528dc). Spike B builds this reader in the proof of concept and measures it with the test set of feat-8. The JSON output of specmgr (dfch/biz.dfch.SpecMgr#310) is not needed for the first version.
+
+The spike was planned for Tue 2026-12-22; the code was written on Mon 2026-12-21. The details, with the sources, are in the Design Notes of the feature plan.
+
+## Set-Up
+
+- OpenCode 2.6.6 (pinned in `scripts/install-opencode.sh`, PR #84) on Windows 11 (ARM64) and in WSL 2 (aarch64); the proof of concept in `poc/specvwr-poc`, started in `poc/try`.
+- The reader: `src/reader.ts` (the reader), `src/docsdir.ts` (the docs folder), `src/index.ts` (the RPC `rows`), `src/tui.tsx` (the columns Refs and Warning); based on the path check of the RPC (issue #48, PR #85).
+- The YAML parser: the npm package `yaml` 2.9.1, pinned exactly, in YAML 1.1 mode (decided by the project lead on 2026-12-21). specmgr 0.40.0 reads the frontmatter with python-frontmatter 1.3.0 and the `SafeLoader` of PyYAML 6.0.5, which follows YAML 1.1; so both read the same values (for example an unquoted date).
+- The test set of feat-8 with the reference command of TXT 57546c95-4db4-4221-abaf-336607ce7b5e (`--total 3000 --seed 42 --de 0.1 --dangling 0.02 --cases`), generated outside the repository: 3,347 files, 3,345 of them with a UUID in the file name. The fixed edge cases and setup cases in `tests/fixtures/`.
+- Running SpecMgr servers during the measurement in OpenCode: TODO (the server of `poc/try`; one idle server of a Claude Code session).
+
+## Answers
+
+### REQ-001 to REQ-004: The Rules of A1 Light
+
+The reader follows the four rules of the decision:
+
+1. The frontmatter with a safe YAML parser and the static fields `id`, `type`, `status`, `created`, `updated`, `version`. YAML 1.1 has no custom tags in the parser; no code runs; at most 100 aliases (against a "billion laughs" document); duplicate keys are invalid (threat T05 of TXT 1d93c08a-effd-4bda-9277-385b80143147).
+2. The title is the first H1 outside a fenced code block; for an SVG doc it is the `<title>` element, and the frontmatter is in `<metadata id="specmgr">`.
+3. References: every `<TYPE> <uuid>` is typed, every other lower-case UUID is untyped, the entries of `## Related Artifacts` are typed; a reference to the doc itself, a UUID in upper case and a UUID inside a word are not references; a UUID in a fenced block is a reference (REQ 87389da8-30de-42ef-929c-1fac77c9dea4; QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0060 to 1.0080).
+4. The types are a static list (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3); ADR, FEAT and SYSRS are read for the neutral marker but get no row.
+
+44 unit tests check the rules with the edge cases of feat-8 and with small inline docs (`node --test src/*.test.ts`, Node.js 24.19.0 on Windows): 43 pass, 1 is skipped on Windows (an unreadable `.env` needs Linux). The Node.js of WSL 2 (22.22.1) has no TypeScript support, so the unit tests run on Windows only.
+
+### REQ-005: Invalid Docs
+
+The reader reports the problems of REQ e5afbfa8-8c8b-4a58-a047-e17275703744 (changed on 2026-12-20) and nothing else: not UTF-8, no frontmatter or a frontmatter that is not closed, not valid YAML, no `id`, no `type`, an unsupported type, an `id` that differs from the file name, an unsupported format version, no title. A doc outside the folder layout gets a warning too (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0050). In the test set, these are 10 docs, the edge cases that are still invalid under the changed REQ.
+
+### REQ-006: The Docs Folder
+
+The docs folder is `SPECMGR_DOCS_DIR` from the environment, else from the first `.env` file upward from the location directory, else `docs`, resolved against the location directory (REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f, note of 2026-12-20). The plugin option `docsDir` of the proof of concept is removed; `poc/try/.env` sets the docs folder. The setup cases of feat-8 pass: `env-docs-dir`, `env-without-docs-dir`, `no-env`, and an error marked with ✖ that names the folder for `env-missing-docs-dir` and `no-docs-dir` (REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd).
+
+### REQ-007: Measurement
+
+Times of the server part: list the files, read and parse them, build the index of the references.
+
+| Docs | Where | Files | Server | Read | Index | Total | Source |
+|---|---|---|---|---|---|---|---|
+| This repository | Windows, OpenCode | 122 | 21.5 ms | 16.2 ms | 0.7 ms | 28 ms | the project lead, 2026-12-21 |
+| This repository | WSL 2, OpenCode (`/mnt/c`) | 122 | 115.4 ms | 56.5 ms | 1.2 ms | 128 ms | the project lead, 2026-12-21 |
+| Test set | Windows, Node.js outside OpenCode (3 runs) | 3,345 | 1.55 to 1.73 s | 1.23 to 1.41 s | 14 to 20 ms | | 2026-12-22 |
+| Test set | Windows, OpenCode | 3,345 | TODO | TODO | TODO | TODO | TODO |
+| Test set | WSL 2, OpenCode | 3,345 | TODO | TODO | TODO | TODO | TODO |
+
+For comparison: the direct read of spike A took 1 to 3.5 s for 3,285 docs, the way through MCP 34 to 475 s (TXT 7abbcc52-a11b-41d8-9a4f-296feaf528dc); the first page must be shown within 20 seconds (REQ 316a93c5-4a82-4ebf-8937-36d731c36924).
+
+## Findings
+
+1. OpenCode gives the plugin `@opencode/plugin` and the TUI packages itself. A plain `npm install` in the plugin also installed `@opencode/plugin` 2.5.1 and its tree of 296 packages, which would give the plugin a second copy of the API and of Solid. So `@opencode/plugin` is a peer dependency now, and the install is `npm install --ignore-scripts --omit=peer --no-package-lock`: only `yaml` (no dependencies, no install script). There is no lockfile, because npm writes the 304 packages of the peer tree into it. How the release ships its own dependencies is open (task 31 of the project plan, threat T11).
+2. CASES.md of feat-8 was generated before REQ e5afbfa8 changed on 2026-12-20: it still expects a warning for `bad-status`, `type-mismatch`, `de-invalid`, `inj-html` and `inj-svg`, which the reader does not give any more, because SpecVwr does not check the schema.
+3. CASES.md expects a neutral marker for `FEAT feat-99-lorem-ipsum`; under "only a UUID is a specmgr id" (product owner, 2026-12-20) a FEAT id is not a reference.
+4. The rendered diagrams in `docs/img/*.svg` have a file name that starts with a UUID but no specmgr metadata. The reader treats an SVG without `<metadata id="specmgr">` as not a doc; before this rule, they gave 13 rows with warnings in the docs of this repository.
+5. An unsupported format version is a warning of one doc in REQ e5afbfa8 but an error of the setup in REQ 31d2ae86 and in the setup case `unsupported-version`; the reader gives the warning, and the rule for the error is open.
+6. In the docs of this repository, 8 docs have references to 26 docs that are not in the folder; none of them is a broken reference: docs on the branches of the draft pull requests #44, #46 and #56 (TXT b048e07f-429c-4cbb-81f0-70080b62c52c, TXT 1d93c08a-effd-4bda-9277-385b80143147, TXT 30490230-e764-49f3-acf1-45e597223d25), docs in the repository efz-validation-2027, and the example UUID that PR #80 replaces. SpecVwr shows a warning for each, as REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937 asks.
+7. After a change of the plugin code, OpenCode kept the old code until `opencode2 service stop` and `start`; OpenCode must be started in `poc/try` (tests of issue #48, 2026-12-21).
+
+## Recommendation
+
+TODO: the recommendation of the project lead, after the measurement and her review of the code. Draft for her check: A1 light meets the 20 seconds of REQ 316a93c5 with a large reserve and needs one small dependency; use it for the first version, as decided; clarify findings 2 to 5 with the product owner, and decide in task 31 how the package ships `yaml`.
+
+## Open Points
+
+- The measurement of the test set in OpenCode on Windows and in WSL 2 (REQ-007).
+- The review of the code by the project lead.
+- Findings 2 to 5 for the product owner; finding 1 for task 31.
+- The answer to QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0010 (A3 in the first version) can change the scope.
+
+## Updates
+
+<!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-22 07:30:00.000Z - Draft created
+
+Draft with the results of 2026-12-21 and the measurement with Node.js; the measurement in OpenCode, the review of the code and the recommendation of the project lead are open.
