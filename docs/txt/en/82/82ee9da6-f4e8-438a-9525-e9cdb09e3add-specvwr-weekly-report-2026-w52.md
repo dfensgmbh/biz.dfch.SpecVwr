@@ -4,7 +4,7 @@ created: '2026-12-21T13:23:24.739+01:00'
 id: 82ee9da6-f4e8-438a-9525-e9cdb09e3add
 status: draft
 type: txt
-updated: '2026-12-22T08:17:55.287+01:00'
+updated: '2026-12-22T17:00:10.306+01:00'
 version: 1.0.0
 ---
 
@@ -30,11 +30,16 @@ Overall status: TODO. TODO: two to four sentences with the most important result
 - 2026-12-21: Spike B (task 46), started a day early: the reader "A1 light" is built in the proof of concept with 44 unit tests, the YAML parser `yaml` in YAML 1.1 mode as specmgr reads the frontmatter (decided by the project lead), and the docs folder from `SPECMGR_DOCS_DIR`; in the TUI on Windows 109 docs of 122 files in 21.5 ms on the server, in WSL 2 in 115.4 ms (issue #83, feature feat-83-spike-b-reader-a1-light).
 - 2026-12-21: Task 47 of the project plan: a representation for the results of the docs analysis in TXT d11e959d-9b19-4147-974f-eb2d8966d910; the project lead chose the matrix of type × type (issue #86, PR #87).
 - 2026-12-21: The final burndown value of W51 is 29 (`dev` at f96e6be, the merge of PR #72; PR #18).
+- 2026-12-22: Task 5 of the project plan is ticked (done on 2026-12-20 with the merge of PR #42), and the Gantt chart in the project charter shows the progress of 2026-12-22 (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af; issue #90, PR #91).
+- 2026-12-22: QA 04c20099-b200-46ad-a919-2e82f8b10f70 has two new questions for the product owner: the branch protection of `dev` and `main` (0.0050) and typed references across a line break (1.0020) (PR #79).
+- 2026-12-22: Spike B (task 46) is done: the reader "A1 light" reads the 3,345 files of the test set in OpenCode in 0.26 to 0.27 s warm and 2.4 s cold on Windows and in 3.2 to 3.5 s in WSL 2; the review of the code by the project lead gave findings 8 to 16 for tasks 16, 26, 27 and 28; the recommendation keeps A1 light for the first version (TXT 7b899d46-8d99-465b-bbd2-f060d635b532; issue #83, PR #88).
 - TODO: the other results of the week.
 
 ## Decisions This Week
 
-- TODO.
+- 2026-12-22, the project lead: spike B changes no code after the review; the findings go to tasks 16, 26, 27 and 28 (TXT 7b899d46-8d99-465b-bbd2-f060d635b532, PR #88).
+- 2026-12-22, the project lead: task 5 is done on 2026-12-20, the merge of PR #42, not on the date of the review (PR #91).
+- TODO: the other decisions of the week.
 
 ## Milestones
 
@@ -77,6 +82,10 @@ Open tasks of P1 in the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-22 16:00:00.000Z - Entry of 2026-12-22
+
+Added task 5 and the Gantt chart (PR #91), the questions 0.0050 and 1.0020 for the product owner (PR #79), spike B (PR #88), and two decisions of the project lead.
 
 ### 2026-12-22 07:20:00.000Z - Entry of 2026-12-21 (afternoon)
 
