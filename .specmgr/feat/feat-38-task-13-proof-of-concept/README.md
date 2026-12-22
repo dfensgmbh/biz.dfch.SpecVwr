@@ -4,7 +4,7 @@ created: '2026-12-16T14:35:13.928+01:00'
 id: feat-38-task-13-proof-of-concept
 status: done
 type: feat
-updated: '2026-12-22T17:03:00.688+01:00'
+updated: '2026-12-22T17:11:34.105+01:00'
 version: 1.0.0
 ---
 
@@ -91,7 +91,7 @@ Learned in Phase 200 (2026-12-16, from the OpenCode log and a private local serv
 
 #### 2026-12-22 16:05:00.000Z - Task 13 ticked
 
-PR #39 was merged on 2026-12-17. Task 13 is ticked in the project plan with the done date 2026-12-17 in the follow-up unit feat-92-tick-tasks-12-and-13 (issue #92); status `done`.
+PR #39 was merged on 2026-12-17. Status `done`. Task 13 is ticked in the project plan with the done date 2026-12-17 in the follow-up unit feat-92-tick-tasks-12-and-13 (issue #92, PR #93), after the merge of PR #88 and PR #91.
 
 #### 2026-12-16 15:21:59.000Z - PR #39
 

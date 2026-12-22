@@ -4,7 +4,7 @@ created: '2026-12-22T17:02:14.914+01:00'
 id: feat-92-tick-tasks-12-and-13
 status: progress
 type: feat
-updated: '2026-12-22T17:03:00.969+01:00'
+updated: '2026-12-22T17:14:51.360+01:00'
 version: 1.0.0
 ---
 
@@ -62,8 +62,8 @@ Tasks 12 and 13 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) a
 
 #### Phase 100: Project plan and feature status
 
-- [x] Task 100.100: Tick task 13 in the project plan (done on 2026-12-17, the merge of PR #39) and set feat-38 to `done`. Done on 2026-12-22.
-- [ ] Task 100.110: After the merge of PR #88: tick task 12 with the date of the merge, set feat-37 to `done`, and add an update entry in the project plan.
+- [x] Task 100.100: Set feat-38 to `done`. Done on 2026-12-22.
+- [ ] Task 100.110: After the merge of PR #88 and PR #91, on `dev`: tick task 13 (done on 2026-12-17, the merge of PR #39) and task 12 (the date of the merge of PR #88), set feat-37 to `done`, and add an update entry in the project plan. Not before the merges: each change of the project plan also changes its field `updated`, so a change on this branch would conflict with PR #88 and PR #91 (decided by Irene on 2026-12-22).
 
 #### Phase 200: Gantt chart
 
@@ -78,11 +78,15 @@ Tasks 12 and 13 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) a
 
 ### Current Status
 
-**As of 2026-12-22**: Work unit created (issue #92, branch from `origin/dev`). Task 13 is ticked and feat-38 is `done` (Task 100.100). Next: Tasks 100.110 and 200.100 wait for the merge of PR #88 and PR #91; the update entry of the project plan follows with Task 100.110.
+**As of 2026-12-22**: Work unit created (issue #92, branch from `origin/dev`). feat-38 is `done` (Task 100.100); draft PR #93. Next: Tasks 100.110 and 200.100 after the merge of PR #88 and PR #91: rebase this branch on `dev`, then tick tasks 12 and 13 and update the Gantt chart.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-22 16:20:00.000Z - Project plan only after the merges
+
+A test merge showed that every pair of branches that changes the project plan conflicts (PR #88, #91 and #93), because each change sets its field `updated`. Decided by Irene: this branch changes the project plan only after the merge of PR #88 and PR #91, so that only the conflict between #88 and #91 is left; the product owner resolves it on GitHub ("Resolve conflicts") when merging the second of them (comment on PR #88). The tick of task 13 is taken back out (commit 52da779 had it); feat-38 stays `done`. Draft PR #93.
 
 #### 2026-12-22 16:05:00.000Z - Created
 
