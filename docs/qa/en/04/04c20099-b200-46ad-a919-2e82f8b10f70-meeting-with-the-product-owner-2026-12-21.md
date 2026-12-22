@@ -4,7 +4,7 @@ created: '2026-12-21T13:43:40.140+01:00'
 id: 04c20099-b200-46ad-a919-2e82f8b10f70
 status: draft
 type: qa
-updated: '2026-12-21T13:46:47.380+01:00'
+updated: '2026-12-22T11:58:40.864+01:00'
 version: 1.0.0
 ---
 
@@ -124,6 +124,18 @@ TODO: answer pending
 > Facts: only this choice is open in TXT 30490230-e764-49f3-acf1-45e597223d25; the product owner answered its open questions 1 to 5 on 2026-12-20. The logical model (Doc, Variant, Reference, Finding) is the same for B1 and B2. The choice follows from the scoring of group B (0.0030).
 >
 > Proposal: B1, as the result of 0.0030. TXT 30490230 keeps the section of B2 as the variant that was not chosen, with the reason, and the risk of B2 for the search is not checked further.
+
+TODO: answer pending
+
+<!-- Audience: product owner; task 46 (spike B, PR #88), task 26 -->
+
+> **1.0020**: Is `<TYPE>` followed by a line break and the UUID a typed reference?
+>
+> Facts: REQ 87389da8-30de-42ef-929c-1fac77c9dea4 says that `<TYPE> <uuid>` is a typed reference, but not whether the space can be a line break. In the docs of this repository, 292 typed references in 54 docs have a line break between the type and the UUID, because the paragraphs are hard-wrapped (spike B, TXT 7b899d46-8d99-465b-bbd2-f060d635b532, finding 9). In Markdown, a line break in a paragraph counts as a space. The reader of the proof of concept finds them as untyped references.
+>
+> Options: (A) yes: a line break in a paragraph counts as a space, and the server part (task 26) finds the typed reference across the line break; REQ 87389da8 gets a note. (B) no: only a space on the same line; the docs keep the type and the UUID on one line.
+>
+> Proposal: A. The docs are hard-wrapped, and option B would mean changing 54 docs and watching for it in every new doc.
 
 TODO: answer pending
 
