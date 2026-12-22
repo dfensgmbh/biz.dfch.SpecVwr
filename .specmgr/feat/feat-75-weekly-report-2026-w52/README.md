@@ -4,7 +4,7 @@ created: '2026-12-20T18:07:31.646+01:00'
 id: feat-75-weekly-report-2026-w52
 status: planning
 type: feat
-updated: '2026-12-21T13:25:00.000+01:00'
+updated: '2026-12-22T10:12:27.701+01:00'
 version: 1.0.0
 ---
 
@@ -62,7 +62,7 @@ The weekly report 2026-W52 (2026-12-21 to 2026-12-27, phase P1) for the product 
 
 ### Current Status
 
-**As of 2026-12-21**: the report TXT 82ee9da6-f4e8-438a-9525-e9cdb09e3add is created, with the entry of 2026-12-21 (the client accepts the to-be process of the first version, issue #76). Next: an entry each day (task 100.110).
+**As of 2026-12-22**: the report TXT 82ee9da6-f4e8-438a-9525-e9cdb09e3add has the entries of 2026-12-21 (morning, midday and afternoon: the client accepts the to-be process, issue #76; the QA for the session, PR #79; the tester persona, PR #82; the placeholder UUID, PR #80; OpenCode 2.6.6, PR #84; the path check, PR #85; spike B, issue #83; task 47, PR #87; the final burndown value of W51). Not in the report yet: the results of the session of 2026-12-21 with the product owner (QA 04c20099), and everything of 2026-12-22. Next: an entry each day (task 100.110); at the end of the week the effort, the burndown value after Sun 2026-12-27 23:59, the risks, the requests, the plan for 2026-W53, the summary and the checklist (task 100.120).
 
 ### Updates
 
