@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-21T14:00:43.894+01:00'
 id: feat-81-tester-persona-checked
-status: planning
+status: review
 type: feat
-updated: '2026-12-21T14:00:43.894+01:00'
+updated: '2026-12-22T08:17:10.476+01:00'
 version: 1.0.0
 ---
 
@@ -50,7 +50,7 @@ The tester persona in TXT 85c935ea-7d2f-422d-a057-5ed80e381a61 was provisional: 
 #### Phase 100: Change
 
 - [x] Task 100.100: Remove the mark "provisional" and record the check in TXT 85c935ea. Done on 2026-12-21.
-- [ ] Task 100.110: Run the gates and open the pull request.
+- [x] Task 100.110: Run the gates and open the pull request. Done on 2026-12-21: PR #82.
 
 ## Progress
 
