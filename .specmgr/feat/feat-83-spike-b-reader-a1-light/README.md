@@ -4,7 +4,7 @@ created: '2026-12-21T14:02:41.901+01:00'
 id: feat-83-spike-b-reader-a1-light
 status: progress
 type: feat
-updated: '2026-12-22T08:20:51.395+01:00'
+updated: '2026-12-22T10:13:01.289+01:00'
 version: 1.0.0
 ---
 
@@ -94,11 +94,24 @@ Spike B, task 46 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 
 ### Current Status
 
-**As of 2026-12-21**: the reader and its unit tests are done, a day early, at the request of Irene. The TUI works on Windows and in WSL 2 with the docs of this repository (task 100.120). Next, on Tue 2026-12-22: Irene reviews the code, the measurement with the test set of feat-8 in OpenCode, the missing references of UC 72ed8ae2 and TXT 6eeeb7ec, and the report (Phase 110); the answers of the session (QA 04c20099) can change the scope.
+**As of 2026-12-22**: the reader, its 44 unit tests and the TUI test with the docs of this repository on Windows and in WSL 2 are done (Phase 100). The missing references are explained (finding 6). The draft of the report is TXT 7b899d46-8d99-465b-bbd2-f060d635b532, with TODO marks. No pull request yet; the branch is based on feat-48 (PR #85), so its pull request shows the commits of feat-48 until PR #85 is merged.
+
+Next steps:
+
+1. Task 110.100, the measurement in OpenCode (by Irene): close every other Claude Code or OpenCode session with a SpecMgr server; generate the test set if it is gone (`uv run --script .specmgr/feat/feat-8-reference-doc-generator/bin/100.100-01-generate-reference-docs.py --total 3000 --seed 42 --de 0.1 --dangling 0.02 --cases <folder>`; on 2026-12-22 it was in `%LOCALAPPDATA%\Temp\specvwr-testset`); set `SPECMGR_DOCS_DIR=../../../../AppData/Local/Temp/specvwr-testset/docs` in `poc/try/.env` (relative, so it works on Windows and in WSL 2); in `poc/try`: `opencode2 service stop`, `opencode2 service start`, `opencode2`, then `/specvwr` three times; the same in WSL 2 with `~/.local/bin/opencode2`; copy the header lines (files, hidden, ⚠, server, read, index, total); then `git checkout poc/try/.env`. Expected: 3,345 files, 2 hidden, 3,343 rows. Fill in the table "REQ-007" and the line "Running SpecMgr servers" of TXT 7b899d46.
+2. Task 110.115, the review of the code by Irene (`src/reader.ts`, `src/docsdir.ts`, `src/index.ts`, `src/tui.tsx`); the points to look at are in the update entry of 2026-12-22.
+3. Task 110.110, the recommendation of the project lead in TXT 7b899d46 (a draft text is there for her check); remove the TODO marks.
+4. Task 110.120: tick task 46 in the project plan, run the gates, open the pull request (closes #83 and #37).
+
+Before the next start of the TUI after a change of the plugin code: quit the TUI, `opencode2 service stop` and `start`, and start OpenCode in `poc/try` (else there is no `/specvwr`). After a checkout of this branch: `npm install --ignore-scripts --omit=peer --no-package-lock` in `poc/specvwr-poc` (only `yaml`; `node_modules` is not in git).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-22 09:15:00.000Z - Missing references, test set, report draft
+
+The 26 missing references in 8 docs of this repository are not broken: docs on the branches of the draft pull requests #44, #46 and #56, docs in efz-validation-2027, and the example UUID of PR #80 (finding 6 of the report). The test set of feat-8 is generated (3,347 files); with Node.js outside OpenCode, the reader reads 3,345 files in 1.55 to 1.73 s on Windows (3 runs, read 1.23 to 1.41 s, index 14 to 20 ms; 3,343 rows, 2 hidden, 10 with findings). Two SpecMgr servers were running at 08:20 local time, both of Claude Code sessions; one of them is to be closed before the measurement in OpenCode. The report draft TXT 7b899d46 has seven findings. Points for the review of the code: a YAML date becomes ISO text (`2026-12-07T00:00:00.000Z`), unlike the text of specmgr; an open and a missing frontmatter have the same finding kind; `TYPED` expects exactly one space between the type and the UUID; `readVariable` reads a subset of the `.env` format; an empty `SPECMGR_DOCS_DIR` counts as not set; an SVG without specmgr metadata is not a doc (finding 4).
 
 #### 2026-12-21 14:20:00.000Z - Reader built and tested
 
