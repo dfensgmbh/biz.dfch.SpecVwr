@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-21T14:09:30.029+01:00'
 id: feat-69-opencode-2-6-6
-status: planning
+status: review
 type: feat
-updated: '2026-12-21T15:47:24.168+01:00'
+updated: '2026-12-22T08:17:29.704+01:00'
 version: 1.0.0
 ---
 
@@ -64,7 +64,7 @@ version: 1.0.0
 - [x] Task 100.110: Install and test on Windows and in WSL 2; update TXT 5830083d. Done on 2026-12-21.
 - [x] Task 100.120: Irene starts the TUI with the proof of concept on both (ACC-003). Done on 2026-12-21, after `opencode2 service restart`, in `poc/try`.
 - [x] Task 100.125: Irene tests the four cases of the install script again with 2.6.6 on both (ACC-005). Done on 2026-12-21.
-- [ ] Task 100.130: Run the gates and open the pull request with the code owner as reviewer.
+- [x] Task 100.130: Run the gates and open the pull request with the code owner as reviewer. Done on 2026-12-21: PR #84.
 
 ## Progress
 
