@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-21T13:52:30.764+01:00'
 id: feat-64-placeholder-example-uuid
-status: planning
+status: review
 type: feat
-updated: '2026-12-21T13:52:30.764+01:00'
+updated: '2026-12-22T08:16:53.426+01:00'
 version: 1.0.0
 ---
 
@@ -53,7 +53,7 @@ The table mockup in QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7 has the example UUID
 #### Phase 100: Change
 
 - [x] Task 100.100: Replace the UUID in QA a3dbc7a1 and TXT d11e959d, render the SVG again. Done on 2026-12-21.
-- [ ] Task 100.110: Run the gates and open the pull request.
+- [x] Task 100.110: Run the gates and open the pull request. Done on 2026-12-21: PR #80.
 
 ## Progress
 
