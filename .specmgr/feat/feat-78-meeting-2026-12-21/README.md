@@ -4,7 +4,7 @@ created: '2026-12-21T13:43:55.313+01:00'
 id: feat-78-meeting-2026-12-21
 status: progress
 type: feat
-updated: '2026-12-21T13:46:57.022+01:00'
+updated: '2026-12-22T10:12:04.793+01:00'
 version: 1.0.0
 ---
 
@@ -62,11 +62,15 @@ One QA document with the open points for the session of the project lead with th
 
 ### Current Status
 
-**As of 2026-12-21**: QA 04c20099-b200-46ad-a919-2e82f8b10f70 is written with nine questions (0.0010 to 0.0040, 1.0010, 6.0010 to 6.0040). The project lead checked the points and the proposals and accepted them without changes. Next: the session with the product owner and the answers (task 100.120).
+**As of 2026-12-22**: QA 04c20099-b200-46ad-a919-2e82f8b10f70 has ten questions: 0.0010 to 0.0040, 1.0010, 6.0010 to 6.0040, and 0.0050 (branch protection of `dev` and `main`, added by the project lead on 2026-12-21). The project lead checked the points and the proposals and accepted them without changes. No answer of the product owner is recorded yet. Next: the answers of the session below each question (task 100.120), then the gates and the pull request #79 ready for review (task 100.130); the changes that the answers lead to go into the work units of tasks 14 (feat-43, PR #44), 16 (feat-55, PR #56) and 17 (feat-45, PR #46).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-22 09:12:00.000Z - Question 0.0050 of the project lead
+
+The project lead added question 0.0050 on the branch protection of `dev` and `main` (options A, B, C; proposal B); it is formatted like the other questions and the last point of the session order (30ddc66).
 
 #### 2026-12-21 12:50:00.000Z - Checked by the project lead
 
