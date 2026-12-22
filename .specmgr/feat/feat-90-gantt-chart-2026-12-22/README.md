@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-22T11:31:40.777+01:00'
 id: feat-90-gantt-chart-2026-12-22
-status: planning
+status: review
 type: feat
-updated: '2026-12-22T11:40:03.574+01:00'
+updated: '2026-12-22T11:41:46.632+01:00'
 version: 1.0.0
 ---
 
@@ -27,7 +27,7 @@ The Gantt chart in the project charter (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af
 - [x] ACC-001: Task 5 is ticked in the project plan.
 - [x] ACC-002: Irene has checked the chart against the project plan.
 - [x] ACC-003: `scripts/render-diagrams.sh --check` passes.
-- [ ] ACC-004: The gates pass (`just validate`, `just reuse-lint`, `just commit-check`).
+- [x] ACC-004: The gates pass (`just validate`, `just reuse-lint`, `just commit-check`).
 
 ### Scope
 
@@ -70,17 +70,21 @@ State on `dev` on 2026-12-22 (GitHub issue #90): task 5 done late (yellow, P0 en
 
 #### Phase 300: Pull request
 
-- [ ] Task 300.100: Run the gates, commit, push and open the pull request (closes #90).
+- [x] Task 300.100: Run the gates, commit, push and open the pull request (closes #90). Done on 2026-12-22: the gates pass; PR #91 with the product owner as reviewer.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-22**: Task 5 is ticked; the Gantt chart shows the state on `dev` on 2026-12-22 and its SVG is rendered. Irene checked the chart (Task 200.120). Next: the pull request (Task 300.100). The rows of tasks 46 and 47 follow when PR #88 and PR #87 are on `dev`.
+**As of 2026-12-22**: Task 5 is ticked; the Gantt chart shows the state on `dev` on 2026-12-22 and its SVG is rendered. Irene checked the chart (Task 200.120). PR #91 is open, with the product owner as reviewer. Next: the review of the product owner. The rows of tasks 46 and 47 follow when PR #88 and PR #87 are on `dev`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-22 11:00:00.000Z - Pull request
+
+The gates pass (`scripts/render-diagrams.sh --check`, `just validate`, `just reuse-lint`, `just commit-check`; ACC-004). Committed, pushed and PR #91 opened against `dev` with the product owner as reviewer (Task 300.100).
 
 #### 2026-12-22 10:55:00.000Z - Reviewed by Irene
 
