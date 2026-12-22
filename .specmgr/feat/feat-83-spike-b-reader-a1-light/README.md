@@ -4,7 +4,7 @@ created: '2026-12-21T14:02:41.901+01:00'
 id: feat-83-spike-b-reader-a1-light
 status: progress
 type: feat
-updated: '2026-12-22T11:09:12.075+01:00'
+updated: '2026-12-22T16:41:24.247+01:00'
 version: 1.0.0
 ---
 
@@ -86,26 +86,30 @@ Spike B, task 46 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 #### Phase 110: Measurement and Report
 
 - [x] Task 110.100: Measure on Windows without other SpecMgr servers, and in WSL 2. Done on 2026-12-22 (told by Irene), with the test set of feat-8 and no other session: Windows first run (cold cache) server 2,442.6 ms, runs 2 and 3 261.4 to 273.5 ms; WSL 2 (`/mnt/c`) 3 runs server 3,175.4 to 3,471.5 ms (read 2,163.1 to 2,238.8 ms, index 10 to 12.8 ms), total 3,223 to 3,510 ms; each run 3,343 rows, 2 hidden, 279 with ⚠. In the table "REQ-007" of TXT 7b899d46.
-- [ ] Task 110.110: Write the report TXT with the findings and the recommendation. Draft on 2026-12-22: TXT 7b899d46-8d99-465b-bbd2-f060d635b532; open: the measurement in OpenCode and the recommendation of the project lead.
-- [ ] Task 110.115: Irene reviews the code of the reader (`src/reader.ts`, `src/docsdir.ts`, `src/index.ts`, `src/tui.tsx`).
+- [x] Task 110.110: Write the report TXT with the findings and the recommendation. Done on 2026-12-22: TXT 7b899d46-8d99-465b-bbd2-f060d635b532 with the measurements in OpenCode, findings 1 to 16 and the recommendation of the project lead.
+- [x] Task 110.115: Irene reviews the code of the reader (`src/reader.ts`, `src/docsdir.ts`, `src/index.ts`, `src/tui.tsx`). Done on 2026-12-22 in a walkthrough of the four files: no code change; findings 8 to 16 and the end of finding 4 in TXT 7b899d46; question 1.0020 in QA 04c20099.
 - [ ] Task 110.120: Tick task 46, run the gates and open the pull request.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-22**: the reader, its 44 unit tests and the TUI test with the docs of this repository on Windows and in WSL 2 are done (Phase 100). The missing references are explained (finding 6). The draft of the report is TXT 7b899d46-8d99-465b-bbd2-f060d635b532, with TODO marks. No pull request yet; the branch is based on feat-48 (PR #85), so its pull request shows the commits of feat-48 until PR #85 is merged.
+**As of 2026-12-22**: the reader, its 44 unit tests and the TUI test with the docs of this repository on Windows and in WSL 2 are done (Phase 100). The missing references are explained (finding 6). The measurements in OpenCode (task 110.100), the review of the code (task 110.115) and the report with the recommendation (task 110.110, TXT 7b899d46-8d99-465b-bbd2-f060d635b532, no TODO left) are done. The draft pull request is #88; the branch is based on feat-48 (PR #85), so #88 shows the commits of feat-48 until PR #85 is merged.
 
 Next steps:
 
 1. Task 110.100 is done (2026-12-22): the measurement in OpenCode on Windows and in WSL 2 is in TXT 7b899d46; `poc/try/.env` points to `../../docs` again.
-2. Task 110.115, the review of the code by Irene (`src/reader.ts`, `src/docsdir.ts`, `src/index.ts`, `src/tui.tsx`); the points to look at are in the update entry of 2026-12-22.
-3. Task 110.110, the recommendation of the project lead in TXT 7b899d46 (a draft text is there for her check); remove the TODO marks.
-4. Task 110.120: tick task 46 in the project plan, run the gates, open the pull request (closes #83 and #37).
+2. Task 110.115 is done (2026-12-22): the walkthrough of the four files gave findings 8 to 16 and the end of finding 4 in TXT 7b899d46, and question 1.0020 in QA 04c20099 on the branch of feat-78.
+3. Task 110.110 is done (2026-12-22): the recommendation of the project lead is in TXT 7b899d46.
+4. Task 110.120: tick task 46 in the project plan, run the gates, mark the draft pull request #88 as ready for review (closes #83 and #37).
 
 Before the next start of the TUI after a change of the plugin code: quit the TUI, `opencode2 service stop` and `start`, and start OpenCode in `poc/try` (else there is no `/specvwr`). After a checkout of this branch: `npm install --ignore-scripts --omit=peer --no-package-lock` in `poc/specvwr-poc` (only `yaml`; `node_modules` is not in git).
 
 ### Updates
+
+#### 2026-12-22 11:15:00.000Z - Measurements in OpenCode, review points 1 to 6
+
+Task 110.100 done: the test set in OpenCode on Windows and in WSL 2, with no other session (TXT 7b899d46, table "REQ-007"). Review of the code, points 1 to 6, with Irene: no code change; new findings 8 (unquoted YAML dates), 9 (typed references across a line break: 292 in 54 docs of this repository), 10 (the subset of the `.env` format), 11 (an empty `SPECMGR_DOCS_DIR` in the environment, and specmgr looks for `.env` from its installation folder first); finding 4 says that the SVG rule is a proposal and that the reader reads no references from an SVG doc. Irene asks the product owner about the line break (question 1.0020 in QA 04c20099, commit 21592b5 on feat-78). Commit 7632767 on this branch. Then the walkthrough of `index.ts` and `tui.tsx`: findings 12 (one unreadable file stops the table), 13 (a doc with broken YAML counts as missing), 14 (language variants count twice in `←`), 15 (all files open at once; `EMFILE` with a limit of 1,024), 16 (cutting by UTF-16 code units), and a sentence in the WSL 2 note: about 1 s of the server time is the list of the files through `/mnt/c`, which the header does not show. Task 110.115 done.
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
 
