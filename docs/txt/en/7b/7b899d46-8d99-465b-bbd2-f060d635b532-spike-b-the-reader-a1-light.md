@@ -4,7 +4,7 @@ created: '2026-12-22T08:20:33.879+01:00'
 id: 7b899d46-8d99-465b-bbd2-f060d635b532
 status: draft
 type: txt
-updated: '2026-12-22T08:20:33.879+01:00'
+updated: '2026-12-22T11:53:21.955+01:00'
 version: 1.0.0
 ---
 
@@ -22,7 +22,7 @@ The spike was planned for Tue 2026-12-22; the code was written on Mon 2026-12-21
 - The reader: `src/reader.ts` (the reader), `src/docsdir.ts` (the docs folder), `src/index.ts` (the RPC `rows`), `src/tui.tsx` (the columns Refs and Warning); based on the path check of the RPC (issue #48, PR #85).
 - The YAML parser: the npm package `yaml` 2.9.1, pinned exactly, in YAML 1.1 mode (decided by the project lead on 2026-12-21). specmgr 0.40.0 reads the frontmatter with python-frontmatter 1.3.0 and the `SafeLoader` of PyYAML 6.0.5, which follows YAML 1.1; so both read the same values (for example an unquoted date).
 - The test set of feat-8 with the reference command of TXT 57546c95-4db4-4221-abaf-336607ce7b5e (`--total 3000 --seed 42 --de 0.1 --dangling 0.02 --cases`), generated outside the repository: 3,347 files, 3,345 of them with a UUID in the file name. The fixed edge cases and setup cases in `tests/fixtures/`.
-- Running SpecMgr servers during the measurement in OpenCode: TODO (the server of `poc/try`; one idle server of a Claude Code session).
+- Running SpecMgr servers during the measurement in OpenCode: on Windows, only the servers of the OpenCode session of the test, with no Claude Code session open (the project lead, 2026-12-22); in WSL 2 also no other session (the project lead, 2026-12-22).
 
 ## Answers
 
@@ -54,8 +54,13 @@ Times of the server part: list the files, read and parse them, build the index o
 | This repository | Windows, OpenCode | 122 | 21.5 ms | 16.2 ms | 0.7 ms | 28 ms | the project lead, 2026-12-21 |
 | This repository | WSL 2, OpenCode (`/mnt/c`) | 122 | 115.4 ms | 56.5 ms | 1.2 ms | 128 ms | the project lead, 2026-12-21 |
 | Test set | Windows, Node.js outside OpenCode (3 runs) | 3,345 | 1.55 to 1.73 s | 1.23 to 1.41 s | 14 to 20 ms | | 2026-12-22 |
-| Test set | Windows, OpenCode | 3,345 | TODO | TODO | TODO | TODO | TODO |
-| Test set | WSL 2, OpenCode | 3,345 | TODO | TODO | TODO | TODO | TODO |
+| Test set | Windows, OpenCode, first run | 3,345 | 2,442.6 ms | 2,395.2 ms | 13.3 ms | 2,473 ms | the project lead, 2026-12-22 |
+| Test set | Windows, OpenCode, runs 2 and 3 | 3,345 | 261.4 to 273.5 ms | 215.8 to 222 ms | 10.9 to 11.9 ms | 312 to 315 ms | the project lead, 2026-12-22 |
+| Test set | WSL 2, OpenCode (`/mnt/c`, 3 runs) | 3,345 | 3,175.4 to 3,471.5 ms | 2,163.1 to 2,238.8 ms | 10 to 12.8 ms | 3,223 to 3,510 ms | the project lead, 2026-12-22 |
+
+In OpenCode on Windows, the test set gave 3,343 rows, 2 hidden files and 279 rows with ⚠ in all three runs. The ⚠ count includes the rows with a missing referenced doc (the dangling references of `--dangling 0.02`), not only the 10 invalid docs of REQ-005. The first run read the files from a cold cache. In runs 2 and 3, the read in OpenCode (216 to 222 ms) was faster than the read with Node.js outside OpenCode (1.23 to 1.41 s); the spike did not examine the cause.
+
+In WSL 2, the test set gave the same 3,343 rows, 2 hidden files and 279 rows with ⚠ in all three runs. All three runs took 3.2 to 3.5 s; there was no faster warm run as on Windows. The read through `/mnt/c` (2.16 to 2.24 s) took about 10 times as long as the warm read on Windows, but the first page is still well within the 20 seconds of REQ 316a93c5-4a82-4ebf-8937-36d731c36924.
 
 For comparison: the direct read of spike A took 1 to 3.5 s for 3,285 docs, the way through MCP 34 to 475 s (TXT 7abbcc52-a11b-41d8-9a4f-296feaf528dc); the first page must be shown within 20 seconds (REQ 316a93c5-4a82-4ebf-8937-36d731c36924).
 
@@ -68,6 +73,8 @@ For comparison: the direct read of spike A took 1 to 3.5 s for 3,285 docs, the w
 5. An unsupported format version is a warning of one doc in REQ e5afbfa8 but an error of the setup in REQ 31d2ae86 and in the setup case `unsupported-version`; the reader gives the warning, and the rule for the error is open.
 6. In the docs of this repository, 8 docs have references to 26 docs that are not in the folder; none of them is a broken reference: docs on the branches of the draft pull requests #44, #46 and #56 (TXT b048e07f-429c-4cbb-81f0-70080b62c52c, TXT 1d93c08a-effd-4bda-9277-385b80143147, TXT 30490230-e764-49f3-acf1-45e597223d25), docs in the repository efz-validation-2027, and the example UUID that PR #80 replaces. SpecVwr shows a warning for each, as REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937 asks.
 7. After a change of the plugin code, OpenCode kept the old code until `opencode2 service stop` and `start`; OpenCode must be started in `poc/try` (tests of issue #48, 2026-12-21).
+8. A date without quotes in the frontmatter (for example `created: 2026-12-07`) is a date in YAML 1.1. The reader shows it as ISO text in UTC (`2026-12-07T00:00:00.000Z`), specmgr as `2026-12-07`. specmgr writes the dates with quotes, so only a doc that is edited by hand is affected. The data model (task 16) decides how SpecVwr shows such a value (review of the code by the project lead, 2026-12-22).
+9. The reader finds the references line by line. In a hard-wrapped paragraph, a line break between the type and the UUID (`(QA` at the end of a line, the UUID at the start of the next one) makes a typed reference an untyped one: 292 references in 54 docs of this repository. The count in the column Refs does not change, because it counts typed and untyped references together. In Markdown, a line break in a paragraph counts as a space. Whether a typed reference can have a line break between the type and the UUID is a question for the product owner; if yes, the server part (task 26) must find it. The reader requires exactly one space between the type and the UUID; two spaces or a tab do not occur in the docs of this repository (review of the code by the project lead, 2026-12-22).
 
 ## Recommendation
 
