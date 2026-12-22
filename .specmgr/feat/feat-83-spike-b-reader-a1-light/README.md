@@ -4,7 +4,7 @@ created: '2026-12-21T14:02:41.901+01:00'
 id: feat-83-spike-b-reader-a1-light
 status: review
 type: feat
-updated: '2026-12-22T16:50:36.444+01:00'
+updated: '2026-12-22T16:56:50.243+01:00'
 version: 1.0.0
 ---
 
@@ -28,9 +28,9 @@ Spike B, task 46 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 
 ### Acceptance Criteria
 
-- [ ] ACC-001: The reader of the proof of concept meets REQ-001 to REQ-006; the edge cases of feat-8 give the expected references and findings.
-- [ ] ACC-002: A TXT reports the measurements (Windows without other SpecMgr servers; WSL 2 for comparison) and the findings, with a recommendation for task 14 (group A, DEC d2b567df-ca4d-499b-b1c5-b9420659df25) and task 16.
-- [ ] ACC-003: Task 46 is ticked in the project plan; `just validate`, `just reuse-lint` and `just commit-check` pass; the pull request closes #83 and #37.
+- [x] ACC-001: The reader of the proof of concept meets REQ-001 to REQ-006; the edge cases of feat-8 give the expected references and findings. The differences to CASES.md are findings 2 and 3 of TXT 7b899d46-8d99-465b-bbd2-f060d635b532.
+- [x] ACC-002: A TXT reports the measurements (Windows without other SpecMgr servers; WSL 2 for comparison) and the findings, with a recommendation for task 14 (group A, DEC d2b567df-ca4d-499b-b1c5-b9420659df25) and task 16.
+- [x] ACC-003: Task 46 is ticked in the project plan; `just validate`, `just reuse-lint` and `just commit-check` pass; the pull request closes #83 and #37.
 
 ### Scope
 
