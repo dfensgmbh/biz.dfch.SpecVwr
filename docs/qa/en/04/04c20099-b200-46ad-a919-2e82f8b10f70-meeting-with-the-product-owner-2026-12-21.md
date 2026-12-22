@@ -16,7 +16,7 @@ version: 1.0.0
 
 This QA holds the open points for the session of the project lead with the product owner (the specmgr maintainer, GitHub `dfch`) on Mon 2026-12-21: the weighted scoring of groups B and C (task 14 of the project plan, TXT b048e07f-429c-4cbb-81f0-70080b62c52c, PR #44), the choice of B1 or B2 for the docs index (task 16, TXT 30490230-e764-49f3-acf1-45e597223d25, PR #56) and the threat model (task 17, TXT 1d93c08a-effd-4bda-9277-385b80143147, PR #46). It also asks what the decision on spike A ("A1 light", PR #72, TXT 7abbcc52-a11b-41d8-9a4f-296feaf528dc) changes for group A and for the threat model. GitHub issue #78, feature feat-78-meeting-2026-12-21.
 
-Order of the session: first the scoring (0.0010 to 0.0040), because the result of group B decides the data model (1.0010); then the threat model (6.0010 to 6.0040).
+Order of the session: first the scoring (0.0010 to 0.0040), because the result of group B decides the data model (1.0010); then the threat model (6.0010 to 6.0040); last the branch protection (0.0050).
 
 Each question gives the facts and a proposal. The answer is written below the question, in place of `TODO: answer pending`. A short answer ("as proposed", "no, because ...") is enough.
 
@@ -100,6 +100,18 @@ TODO: answer pending
 > Sensitivity: C1 between 4.00 and 4.10, C2 between 3.18 and 3.36, C3 between 2.87 and 3.09; the result does not change.
 >
 > Proposal: C1 with SpecVwr's own cleaning of each cell; C2 stays the fallback; a new DEC for group C records the scores.
+
+TODO: answer pending
+
+<!-- Audience: product owner; branch protection of `dev` and `main` (added by the project lead on 2026-12-21) -->
+
+> **0.0050**: Do we turn on branch protection for `dev` and `main` now, and with which rules?
+>
+> Facts: `dev` and `main` are not protected (GitHub API: "Branch not protected"; no rulesets), the repository is public. AGENTS.md says "never commit or push directly to `dev`", but nothing enforces it. The CI gates run on each pull request and each push to `dev` and `main` (PR #16, merged by the product owner as code owner on 2026-12-15); the plan of 2026-12-13 was to agree on branch protection after that merge. CODEOWNERS (issue #68, PR #73, 2026-12-20): the review of the code owner is required only once branch protection requires it, and a second code owner is chosen when branch protection is turned on. RSK 4d714447-4ab2-484f-9d81-995a01ad2046 (only one reviewer): pull requests waited three to four days in W51.
+>
+> Options: (A) protect `dev` and `main` now: pull request required, CI checks required, review of a code owner required; (B) protect now with pull request and CI checks required, and the review of a code owner only when a second code owner is chosen; (C) not now; decide at the checkpoint at the end of P1 (task 42, 2026-12-31).
+>
+> Proposal: B. It enforces the rule of AGENTS.md and the gates at once, without making the only reviewer a hard block (RSK 4d714447); A follows with the second code owner.
 
 TODO: answer pending
 
