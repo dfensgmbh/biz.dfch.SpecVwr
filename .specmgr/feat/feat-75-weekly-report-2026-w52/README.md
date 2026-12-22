@@ -79,3 +79,4 @@ Created for GitHub issue #75 after the report 2026-W51 was committed and PR #18 
 ### Related PRs / Commits
 
 - GitHub issue #75
+- PR #89 (draft until the end of the week)
