@@ -4,7 +4,7 @@ created: '2026-12-23T20:55:53.325+01:00'
 id: feat-98-spike-a-cut-lines
 status: progress
 type: feat
-updated: '2026-12-23T20:56:35.238+01:00'
+updated: '2026-12-23T21:11:54.021+01:00'
 version: 1.0.0
 ---
 
@@ -59,17 +59,21 @@ In the proof of concept, the page of `/specvwr-mcp` and `/specvwr-mcp-all` passe
 
 #### Phase 200: Pull request
 
-- [ ] Task 200.100: Run the gates, commit, push and open the pull request (closes #98).
+- [x] Task 200.100: Run the gates, commit, push and open the pull request (closes #98). Done on 2026-12-23: commit a3d6e34, PR #99.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-23**: Task 100.100 done, not committed. Next: Task 200.100 (commit, push and pull request, each after Irene's permission).
+**As of 2026-12-23**: All tasks done. Commit a3d6e34, PR #99 with the product owner as reviewer. Next: the review of the product owner; then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-23 20:12:00.000Z - PR #99
+
+Committed (a3d6e34) and pushed with Irene's permission; PR #99 opened with the product owner as reviewer.
 
 #### 2026-12-23 19:56:00.000Z - Created and checked
 
