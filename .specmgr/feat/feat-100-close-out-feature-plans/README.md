@@ -4,7 +4,7 @@ created: '2026-12-23T21:20:50.493+01:00'
 id: feat-100-close-out-feature-plans
 status: progress
 type: feat
-updated: '2026-12-23T21:20:50.541+01:00'
+updated: '2026-12-23T21:26:49.171+01:00'
 version: 1.0.0
 ---
 
@@ -65,17 +65,21 @@ The feature plans on `dev` do not show the state of their work units: only feat-
 
 #### Phase 200: Pull request
 
-- [ ] Task 200.100: Run the gates, commit, push and open the pull request (closes #100).
+- [x] Task 200.100: Run the gates, commit, push and open the pull request (closes #100). Done on 2026-12-23: commit 69dee8b, PR #101.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-23**: Phase 100 done, not committed. Next: Task 200.100 (commit, push and pull request, each after Irene's permission).
+**As of 2026-12-23**: All tasks done. Commit 69dee8b, PR #101 with the product owner as reviewer. Next: the review of the product owner; then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-23 20:27:00.000Z - PR #101
+
+Committed (69dee8b) and pushed with Irene's permission; PR #101 opened with the product owner as reviewer.
 
 #### 2026-12-23 20:21:00.000Z - Created and done
 
