@@ -20,24 +20,39 @@ repos:
       # Git and GitHub read trailer names without regard to case
       # ("Co-Authored-By", "Co-authored-by"), so the check ignores case.
       # It checks only trailer lines: a line that starts with
-      # "co-authored-by:" followed by "claude". Other co-authors and
-      # other mentions (for example CLAUDE.md) are not blocked.
+      # "co-authored-by:" and names Claude or Anthropic anywhere in its
+      # value (for example `Anthropic Claude`, `"Claude"` or an address
+      # at anthropic.com). Other co-authors (also names such as
+      # "Claudette") and other mentions (for example CLAUDE.md in the
+      # body) are not blocked.
       - id: no-claude-co-author
         name: no Co-authored-by trailer for Claude
         language: pygrep
-        entry: '^\s*co-authored-by:\s*claude'
+        entry: '^\s*co-authored-by:.*\b(claude|anthropic)\b'
+        args: [--ignore-case]
+        stages: [commit-msg]
+
+      # Block a "Generated with" line that names Claude or Anthropic
+      # (AGENTS.md: no "Generated with" line), also after a leading
+      # symbol such as an emoji. Other "Generated with" lines (for
+      # example "Generated with scripts/render-diagrams.sh") are allowed.
+      - id: no-claude-generated-with
+        name: no "Generated with" line for Claude
+        language: pygrep
+        entry: '^\W*generated with\b.*\b(claude|anthropic)\b'
         args: [--ignore-case]
         stages: [commit-msg]
 
       # Conventional Commits (https://www.conventionalcommits.org/): the
-      # subject starts with a type, an optional scope and ": ". The scope
-      # is the specmgr feature id without the slug (`feat-<NNN>`), or
-      # there is no scope for work that belongs to no feature (AGENTS.md,
-      # QA 7.0010 and 0.0140). `!` marks a breaking change. --negate
-      # fails when the first line does not match.
+      # subject starts with a type, the scope and ": ". The scope is the
+      # specmgr feature id without the slug (`feat-<NNN>`, NNN the issue
+      # number, without leading zeros); every commit has it (AGENTS.md,
+      # decided by the product owner on 2026-12-15; this replaces the
+      # commits without a scope of QA 0.0140). `!` marks a breaking
+      # change. --negate fails when the first line does not match.
       - id: conventional-commit
         name: Conventional Commits with the feature id as scope
         language: pygrep
-        entry: '\A(feat|fix|docs|chore|ci|build|refactor|test|perf|style|revert)(\(feat-[0-9]+\))?!?: \S'
+        entry: '\A(feat|fix|docs|chore|ci|build|refactor|test|perf|style|revert)\(feat-[1-9][0-9]*\)!?: \S'
         args: [--multiline, --negate]
         stages: [commit-msg]
