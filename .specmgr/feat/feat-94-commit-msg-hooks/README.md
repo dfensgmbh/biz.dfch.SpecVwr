@@ -4,7 +4,7 @@ created: '2026-12-23T14:31:19.714+01:00'
 id: feat-94-commit-msg-hooks
 status: progress
 type: feat
-updated: '2026-12-23T14:40:03.616+01:00'
+updated: '2026-12-23T20:25:42.434+01:00'
 version: 1.0.0
 ---
 
@@ -69,17 +69,21 @@ The commit-msg hooks in `.pre-commit-config.yaml` do not enforce the rules of AG
 
 #### Phase 200: Pull request
 
-- [ ] Task 200.100: Run the gates, commit, push and open the pull request (closes #94).
+- [x] Task 200.100: Run the gates, commit, push and open the pull request (closes #94). Done on 2026-12-23: commit 5cac8a4, PR #96.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-23**: Phase 100 done, not committed. `just test-gates` passes (34 tests: 13 subjects, 13 body lines and the range checks). Next: Task 200.100 (commit, push and pull request, each after Irene's permission).
+**As of 2026-12-23**: All tasks done. Commit 5cac8a4, PR #96 with the product owner as reviewer (code owner). Next: the review of the product owner (ACC-004); then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-23 19:25:00.000Z - PR #96
+
+Committed (5cac8a4) and pushed with Irene's permission; PR #96 opened with the product owner as reviewer.
 
 #### 2026-12-23 13:40:00.000Z - Hooks and tests
 
