@@ -4,7 +4,7 @@ created: '2026-12-23T20:35:31.474+01:00'
 id: feat-95-ci-no-cancel-on-push
 status: progress
 type: feat
-updated: '2026-12-23T20:35:31.574+01:00'
+updated: '2026-12-23T20:43:15.677+01:00'
 version: 1.0.0
 ---
 
@@ -61,17 +61,21 @@ version: 1.0.0
 
 #### Phase 200: Pull request
 
-- [ ] Task 200.100: Run the gates, commit, push and open the pull request (closes #95).
+- [x] Task 200.100: Run the gates, commit, push and open the pull request (closes #95). Done on 2026-12-23: commit f083968, PR #97.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-23**: Task 100.100 done, not committed; `check-workflows`, `workflow-scan` and `check-pins` pass. Next: Task 200.100 (commit, push and pull request, each after Irene's permission).
+**As of 2026-12-23**: All tasks done. Commit f083968, PR #97 with the product owner as reviewer (code owner). Next: the review of the product owner (ACC-003); after the merge, check on GitHub that the push runs of `dev` are not cancelled; then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-23 19:43:00.000Z - PR #97
+
+Committed (f083968) and pushed with Irene's permission; PR #97 opened with the product owner as reviewer.
 
 #### 2026-12-23 19:36:00.000Z - Created and changed
 
