@@ -4,7 +4,7 @@ created: '2026-12-21T13:43:55.313+01:00'
 id: feat-78-meeting-2026-12-21
 status: progress
 type: feat
-updated: '2026-12-24T19:14:21.133+01:00'
+updated: '2026-12-24T19:23:31.957+01:00'
 version: 1.0.0
 ---
 
@@ -62,11 +62,15 @@ One QA document with the open points for the session of the project lead with th
 
 ### Current Status
 
-**As of 2026-12-24**: QA 04c20099-b200-46ad-a919-2e82f8b10f70 has thirteen questions: 0.0010 to 0.0050, 1.0010 to 1.0040 (1.0020 to 1.0040 from spike B, PR #88) and 6.0010 to 6.0040. The project lead checked the points and the proposals up to 1.0020 and accepted them without changes; the check of 1.0030 and 1.0040 is open. No answer of the product owner is recorded yet. Next: the answers of the session below each question (task 100.120), then the gates and the pull request #79 ready for review (task 100.130); the changes that the answers lead to go into the work units of tasks 14 (feat-43, PR #44), 16 (feat-55, PR #56) and 17 (feat-45, PR #46).
+**As of 2026-12-24**: QA 04c20099-b200-46ad-a919-2e82f8b10f70 has twelve questions: 0.0010 to 0.0050, 1.0010 to 1.0030 (1.0020 and 1.0030 from spike B, PR #88) and 6.0010 to 6.0040. The project lead checked all points and proposals; 1.0030 asks only for warning or error, without a proposal. No answer of the product owner is recorded yet. Next: the answers of the session below each question (task 100.120), then the gates and the pull request #79 ready for review (task 100.130); the changes that the answers lead to go into the work units of tasks 14 (feat-43, PR #44), 16 (feat-55, PR #56) and 17 (feat-45, PR #46).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-24 18:35:00.000Z - Checked by the project lead: finding 4 is not a question
+
+Irene decided on 2026-12-24 not to ask finding 4 of spike B: more warnings do not matter, and the REQs are not changed, so an SVG without specmgr metadata stays an invalid doc with a warning (REQ e5afbfa8). The former question 1.0030 is removed. The question on finding 5 is now 1.0030 and asks the product owner only whether an unsupported format version is a warning or an error, without a proposal.
 
 #### 2026-12-24 18:15:00.000Z - Questions 1.0030 and 1.0040 from spike B
 
