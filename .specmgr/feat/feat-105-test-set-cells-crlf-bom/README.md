@@ -4,7 +4,7 @@ created: '2026-12-24T18:39:43.331+01:00'
 id: feat-105-test-set-cells-crlf-bom
 status: progress
 type: feat
-updated: '2026-12-24T18:40:30.529+01:00'
+updated: '2026-12-24T18:44:47.129+01:00'
 version: 1.0.0
 ---
 
@@ -70,17 +70,21 @@ The test set of feat-8 (`tests/fixtures/reference-docs/`) misses cases that Spec
 
 #### Phase 200: Pull request
 
-- [ ] Task 200.100: Run the gates, commit, push and open the pull request (closes #105) with the question to the product owner on the cases `crlf` and `bom`.
+- [x] Task 200.100: Run the gates, commit, push and open the pull request (closes #105) with the question to the product owner on the cases `crlf` and `bom`. Done on 2026-12-24: commit 760fcb9, PR #107.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-24**: Phase 100 done, not committed. Next: Task 200.100 (commit, push and pull request, each after Irene's permission).
+**As of 2026-12-24**: All tasks done. Commit 760fcb9, PR #107 with the product owner as reviewer and the question on the cases `crlf` and `bom`. Next: the answer and the review of the product owner (ACC-004); record the answer in `CASES.md` (column "SpecVwr"); then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-24 17:45:00.000Z - PR #107
+
+Committed (760fcb9) and pushed with Irene's permission; PR #107 opened with the product owner as reviewer and the question on the cases `crlf` and `bom`.
 
 #### 2026-12-24 17:39:00.000Z - Created and changed
 
