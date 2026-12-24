@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-11T11:56:36.333+01:00'
 id: feat-8-reference-doc-generator
-status: done
+status: planning
 type: feat
-updated: '2026-12-23T21:20:12.799+01:00'
+updated: '2026-12-17T13:00:25.233+01:00'
 version: 1.0.0
 ---
 
@@ -87,17 +87,11 @@ A script that generates a synthetic reference set of specmgr docs for the speed 
 
 ### Current Status
 
-**As of 2026-12-23**: Done. PR #21 was merged on 2026-12-17; issue #8 is closed.
-
 **As of 2026-12-15**: The generator makes valid docs of all 13 supported types, German variants and 45 edge cases. The edge-case set and 7 setup cases are in `tests/fixtures/`, with a coverage table of all 54 REQs. PR #21 (base: `dev`) is in review with the product owner; it replaces PR #17, which GitHub closed without a merge when the branch of PR #16 was deleted. `dev` is merged into the branch (8441169), with REUSE headers and annotations. The gate `just check-reference-docs` checks ACC-004 and ACC-006, locally and as a CI job. The five questions marked "open" in `CASES.md` are answered by the product owner (2026-12-17, QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0040 to 1.0080).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
-
-#### 2026-12-23 20:19:00.000Z - Done
-
-Status set to `done` in the close-out of the feature plans (feat-100-close-out-feature-plans, issue #100): PR #21 was merged on 2026-12-17, and issue #8 is closed.
 
 #### 2026-12-17 12:01:00.000Z - Review of the product owner
 

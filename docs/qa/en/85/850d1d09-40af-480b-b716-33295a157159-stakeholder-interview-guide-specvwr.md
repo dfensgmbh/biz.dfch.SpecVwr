@@ -4,7 +4,7 @@ created: '2026-11-22T17:12:51.304+01:00'
 id: 850d1d09-40af-480b-b716-33295a157159
 status: draft
 type: qa
-updated: '2026-12-23T21:20:34.828+01:00'
+updated: '2026-12-24T19:29:39.720+01:00'
 version: 1.0.0
 ---
 
@@ -395,7 +395,7 @@ notes:
 
 Answer of the maintainer (meeting of 2026-12-06): no scope, as suggested.
 
-Replaced on 2026-12-15 by the product owner: every commit belongs to a work unit and has its feature id as scope; there are no commits without a scope (AGENTS.md, "Work units"). The commit-msg hooks enforce it from GitHub issue #94 on.
+Replaced on 2026-12-15 by the product owner: every commit belongs to a work unit and has its feature id as scope (AGENTS.md, "Work units"). One exception was granted by the product owner on 2026-12-17: the commit without a scope of the review of the open pull requests (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0140; commit 003f9fd).
 
 <!-- Audience: M; task 4 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9 -->
 
