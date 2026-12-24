@@ -4,7 +4,7 @@ created: '2026-12-24T18:07:39.756+01:00'
 id: feat-104-stricter-gates
 status: progress
 type: feat
-updated: '2026-12-24T18:07:39.806+01:00'
+updated: '2026-12-24T18:49:34.829+01:00'
 version: 1.0.0
 ---
 
@@ -71,17 +71,21 @@ Some gates pass on input that they should reject, and the export of the architec
 
 #### Phase 200: Pull request
 
-- [ ] Task 200.100: Run the gates, commit, push and open the pull request (closes #104).
+- [x] Task 200.100: Run the gates, commit, push and open the pull request (closes #104). Done on 2026-12-24: commit cc22fda, PR #106.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-24**: Phase 100 done, not committed. Next: Task 200.100 (commit, push and pull request, each after Irene's permission).
+**As of 2026-12-24**: All tasks done. Commit cc22fda, PR #106 with the product owner as reviewer (code owner); CI passes. Next: the review of the product owner (ACC-004); then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-24 17:45:00.000Z - PR #106
+
+Committed (cc22fda) and pushed with Irene's permission; PR #106 opened with the product owner as reviewer.
 
 #### 2026-12-24 17:08:00.000Z - Created and changed
 
