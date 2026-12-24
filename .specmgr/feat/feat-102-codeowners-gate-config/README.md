@@ -4,7 +4,7 @@ created: '2026-12-23T21:33:11.399+01:00'
 id: feat-102-codeowners-gate-config
 status: progress
 type: feat
-updated: '2026-12-23T21:33:49.596+01:00'
+updated: '2026-12-23T21:54:05.203+01:00'
 version: 1.0.0
 ---
 
@@ -25,7 +25,7 @@ This unit is a proposal: the rule which changes need the review of the code owne
 
 ### Acceptance Criteria
 
-- [ ] ACC-001: GitHub reports no error for `.github/CODEOWNERS` on the branch (API `codeowners/errors`).
+- [x] ACC-001: GitHub reports no error for `.github/CODEOWNERS` on the branch (API `codeowners/errors`).
 - [ ] ACC-002: The gates pass (`just validate`, `just reuse-lint`, `just commit-check`).
 - [ ] ACC-003: The product owner has decided on the proposal and approved the pull request; it closes #102.
 
@@ -62,17 +62,21 @@ This unit is a proposal: the rule which changes need the review of the code owne
 
 #### Phase 200: Pull request
 
-- [ ] Task 200.100: Run the gates, commit, push and open the pull request (closes #102); check the CODEOWNERS file on GitHub.
+- [x] Task 200.100: Run the gates, commit, push and open the pull request (closes #102); check the CODEOWNERS file on GitHub. Done on 2026-12-23: commit c07c01d, PR #103; GitHub reports no error for CODEOWNERS on the branch (ACC-001).
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-23**: Task 100.100 done, not committed. Next: Task 200.100 (commit, push and pull request, each after Irene's permission).
+**As of 2026-12-23**: All tasks done. Commit c07c01d, PR #103 with the product owner as reviewer. Next: the decision of the product owner on the proposal (ACC-003); then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-23 20:54:00.000Z - PR #103
+
+Committed (c07c01d) and pushed with Irene's permission; PR #103 opened with the product owner as reviewer. GitHub reports no error for `.github/CODEOWNERS` on the branch.
 
 #### 2026-12-23 20:33:00.000Z - Created and changed
 
