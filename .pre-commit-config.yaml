@@ -46,13 +46,15 @@ repos:
       # Conventional Commits (https://www.conventionalcommits.org/): the
       # subject starts with a type, the scope and ": ". The scope is the
       # specmgr feature id without the slug (`feat-<NNN>`, NNN the issue
-      # number, without leading zeros); every commit has it (AGENTS.md,
-      # decided by the product owner on 2026-12-15; this replaces the
-      # commits without a scope of QA 0.0140). `!` marks a breaking
-      # change. --negate fails when the first line does not match.
+      # number); every commit has it (AGENTS.md, decided by the product
+      # owner on 2026-12-15; this replaces the commits without a scope of
+      # QA 0.0140). The hook allows no exception; the product owner
+      # granted one on 2026-12-17 (QA 1e1a7781, 0.0140), and another one
+      # would need a change of this hook. `!` marks a breaking change.
+      # --negate fails when the first line does not match.
       - id: conventional-commit
         name: Conventional Commits with the feature id as scope
         language: pygrep
-        entry: '\A(feat|fix|docs|chore|ci|build|refactor|test|perf|style|revert)\(feat-[1-9][0-9]*\)!?: \S'
+        entry: '\A(feat|fix|docs|chore|ci|build|refactor|test|perf|style|revert)\(feat-[0-9]+\)!?: \S'
         args: [--multiline, --negate]
         stages: [commit-msg]

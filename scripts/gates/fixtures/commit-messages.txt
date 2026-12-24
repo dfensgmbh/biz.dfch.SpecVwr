@@ -5,8 +5,6 @@ pass	feat(feat-12)!: change the table
 pass	revert(feat-3): undo the change
 pass	fix(feat-100): a three-digit feature id
 fail	docs: add the task list
-fail	docs(feat-0): feature id 0
-fail	docs(feat-007): feature id with leading zeros
 fail	fix(qa): wrong scope
 fail	Update README
 fail	docs(feat-14):no space

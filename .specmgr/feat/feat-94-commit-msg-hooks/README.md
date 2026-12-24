@@ -4,7 +4,7 @@ created: '2026-12-23T14:31:19.714+01:00'
 id: feat-94-commit-msg-hooks
 status: progress
 type: feat
-updated: '2026-12-23T20:25:42.434+01:00'
+updated: '2026-12-24T19:35:54.994+01:00'
 version: 1.0.0
 ---
 
@@ -18,14 +18,14 @@ The commit-msg hooks in `.pre-commit-config.yaml` do not enforce the rules of AG
 
 ### Requirements
 
-- REQ-001: The hook `conventional-commit` rejects a subject without a scope; the scope is `feat-<NNN>` with a number without leading zeros and not 0.
+- REQ-001: The hook `conventional-commit` rejects a subject without a scope; the scope is `feat-<NNN>` (AGENTS.md).
 - REQ-002: The hook `no-claude-co-author` rejects a `Co-authored-by` trailer that names Claude or Anthropic anywhere in its value, in any upper and lower case; other co-authors and other mentions (for example CLAUDE.md) stay allowed.
 - REQ-003: A new hook rejects a "Generated with" line that names Claude or Anthropic; other "Generated with" lines stay allowed.
 - REQ-004: `just test-gates` has a good and a bad example for each rule of REQ-001 to REQ-003.
 
 ### Acceptance Criteria
 
-- [ ] ACC-001: `docs: x`, `docs(feat-0): x` and `docs(feat-007): x` fail; `docs(feat-14): x` passes.
+- [ ] ACC-001: `docs: x` fails; `docs(feat-14): x` passes.
 - [ ] ACC-002: The trailer and "Generated with" examples of REQ-002 and REQ-003 fail; the allowed examples pass.
 - [ ] ACC-003: The gates pass (`just test-gates`, `just commit-check`, `just validate`, `just reuse-lint`). CI checks only the new commits of a pull request or a push; three older commits on `dev` have no scope (aabf1bc and 03498c5 of 2026-12-12, 003f9fd of 2026-12-17) and are not checked again.
 - [ ] ACC-004: The code owner has approved the pull request; it closes #94.
@@ -58,6 +58,8 @@ The commit-msg hooks in `.pre-commit-config.yaml` do not enforce the rules of AG
 
 - The hooks are `pygrep` hooks; the trailer and "Generated with" hooks check each line with `--ignore-case`. Word boundaries keep names such as "Claudette" allowed.
 - A change to the gate scripts and to AGENTS.md needs the review of the code owner (`.github/CODEOWNERS`).
+- The hook allows no exception. The product owner granted one commit without a scope on 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0140; commit 003f9fd) and wrote "no further exceptions for W52" on PR #18; with this hook, another exception would need a change of the hook. The product owner decides in the review of PR #96 whether that is wanted.
+- The hook checks only what is decided: the scope `feat-<NNN>` with a number. A rule against `feat-0` or leading zeros is not decided (the example of the maintainer in QA 850d1d09-40af-480b-b716-33295a157159, 0.0140, is `feat-001`) and was taken out again on 2026-12-24.
 
 ### Task List
 
@@ -75,11 +77,15 @@ The commit-msg hooks in `.pre-commit-config.yaml` do not enforce the rules of AG
 
 ### Current Status
 
-**As of 2026-12-23**: All tasks done. Commit 5cac8a4, PR #96 with the product owner as reviewer (code owner). Next: the review of the product owner (ACC-004); then set this feature to `done`.
+**As of 2026-12-24**: All tasks done; PR #96 with the product owner as reviewer (code owner). The rule against `feat-0` and leading zeros is taken out; the PR asks the product owner whether the hook may rule out exceptions. Next: the review of the product owner (ACC-004); then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-24 18:35:00.000Z - Earlier decisions of the product owner
+
+A check of the units of the review against the earlier decisions found two points in this unit. The rule against `feat-0` and leading zeros was not decided (the maintainer's example in QA 850d1d09, 0.0140, is `feat-001`); it is taken out of the hook and the examples. The hook rules out an exception such as the one the product owner granted on 2026-12-17 (QA 1e1a7781, 0.0140); the hook comment and the Design Notes say so, and the product owner decides in the review of PR #96.
 
 #### 2026-12-23 19:25:00.000Z - PR #96
 
