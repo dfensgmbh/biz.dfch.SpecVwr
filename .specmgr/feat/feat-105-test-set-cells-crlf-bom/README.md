@@ -4,7 +4,7 @@ created: '2026-12-24T18:39:43.331+01:00'
 id: feat-105-test-set-cells-crlf-bom
 status: progress
 type: feat
-updated: '2026-12-24T18:44:47.129+01:00'
+updated: '2026-12-24T19:39:39.353+01:00'
 version: 1.0.0
 ---
 
@@ -21,14 +21,14 @@ The test set of feat-8 (`tests/fixtures/reference-docs/`) misses cases that Spec
 - REQ-001: The set has a case with OSC 8, OSC 52, C1 controls, a right-to-left override and a zero-width character in the title (a table cell).
 - REQ-002: The set has a valid REQ with CRLF line endings and a REQ with a UTF-8 BOM, and `CASES.md` records the result of `specmgr lint` for both.
 - REQ-003: The docs and cases that exist stay byte for byte the same.
-- REQ-004: What SpecVwr shows for the cases of REQ-002 is asked of the product owner, not decided in this unit.
+- REQ-004: What SpecVwr shows for the cases of REQ-002 follows from REQ e5afbfa8-8c8b-4a58-a047-e17275703744 where it can; what it leaves open is asked of the product owner, not decided in this unit.
 
 ### Acceptance Criteria
 
 - [ ] ACC-001: `just check-reference-docs` passes (200 files, 47 linted cases, no difference), also after the commit (the CRLF doc keeps its line endings in git).
 - [ ] ACC-002: The diff of the set has only the three new docs and their rows in `CASES.md`.
 - [ ] ACC-003: The gates pass (`just validate`, `just reuse-lint`, `just commit-check`).
-- [ ] ACC-004: The product owner has answered the question on the cases `crlf` and `bom`, and approved the pull request; it closes #105.
+- [ ] ACC-004: The product owner has answered the question on the case `bom`, and approved the pull request; it closes #105.
 
 ### Scope
 
@@ -60,6 +60,7 @@ The test set of feat-8 (`tests/fixtures/reference-docs/`) misses cases that Spec
 - `specmgr lint` 0.40.0 does not find the frontmatter after a BOM ("expected heading h1, got h2"), so the case `bom` is invalid; the case `crlf` is valid; the case `inj-cells` is valid.
 - `.gitattributes` has `* text=auto eol=lf`; without `-text`, git would store the CRLF doc with LF, and the gate would fail after the commit.
 - Spike B (PR #88) reads single files of the set in `reader.test.ts`, not counts; the new docs do not change its tests.
+- REQ e5afbfa8-8c8b-4a58-a047-e17275703744 (product owner, 2026-12-20) lists the problems for which SpecVwr shows a doc as invalid, and says that SpecVwr does not check the schema, which is the task of specmgr. CRLF is not in the list, so the case `crlf` is a normal row. For the case `bom`, the open point is only whether a BOM before `---` counts as "the file has no frontmatter"; the reader of spike B (PR #88) skips the BOM.
 
 ### Task List
 
@@ -76,11 +77,15 @@ The test set of feat-8 (`tests/fixtures/reference-docs/`) misses cases that Spec
 
 ### Current Status
 
-**As of 2026-12-24**: All tasks done. Commit 760fcb9, PR #107 with the product owner as reviewer and the question on the cases `crlf` and `bom`. Next: the answer and the review of the product owner (ACC-004); record the answer in `CASES.md` (column "SpecVwr"); then set this feature to `done`.
+**As of 2026-12-24**: All tasks done. PR #107 with the product owner as reviewer and the question on the case `bom`; the case `crlf` follows from REQ e5afbfa8. Next: the answer and the review of the product owner (ACC-004); record the answer in the generator (column "SpecVwr" of `CASES.md`); then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-24 18:38:00.000Z - Earlier decisions of the product owner
+
+A check of the units of the review against the earlier decisions found that REQ e5afbfa8 (product owner, 2026-12-20) mostly answers the question of this unit. The case `crlf` is a normal row; the question to the product owner is narrowed to the case `bom`. The generator, `CASES.md` and the README of the set say so.
 
 #### 2026-12-24 17:45:00.000Z - PR #107
 

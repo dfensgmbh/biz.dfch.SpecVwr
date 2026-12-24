@@ -740,8 +740,8 @@ SPECVWR = {
     "title-same": "two rows in a stable order",
     "large-doc": "row; the content opens and scrolls",
     "inj-cells": "row; the title cell shows the text without the effect of the sequences and controls",
-    "crlf": "open: question to the product owner (GitHub issue #105)",
-    "bom": "open: question to the product owner (GitHub issue #105)",
+    "crlf": "row; CRLF is not one of the problems of REQ e5afbfa8, and SpecVwr does not repeat the checks of specmgr",
+    "bom": "open: question to the product owner whether a BOM before the frontmatter counts as \"no frontmatter\" (REQ e5afbfa8; GitHub issue #105)",
 }
 for _k in ("inj-ansi", "inj-osc8", "inj-control", "inj-unicode", "inj-links", "inj-long-line", "inj-nesting"):
     SPECVWR[_k] = "row; content shown without the effect of the sequence; no link opens, nothing is loaded"

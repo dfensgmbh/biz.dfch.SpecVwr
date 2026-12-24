@@ -44,9 +44,11 @@ same files.
   SVG doc; these docs are invalid, so SpecVwr shows a warning.
 - `specmgr lint` 0.40.0 does not find the frontmatter of a doc that starts
   with a UTF-8 byte order mark (case `bom`: "expected heading h1, got
-  h2"); a doc with CRLF line endings is valid (case `crlf`). What SpecVwr
-  shows for both cases is a question to the product owner (GitHub issue
-  #105). The doc of the case `crlf` is marked `-text` in `.gitattributes`,
+  h2"); a doc with CRLF line endings is valid (case `crlf`). For `crlf`,
+  SpecVwr shows a normal row: CRLF is not one of the problems of REQ
+  e5afbfa8, and SpecVwr does not repeat the checks of specmgr. For `bom`,
+  the product owner decides whether a BOM before the frontmatter counts
+  as "no frontmatter" (GitHub issue #105). The doc of the case `crlf` is marked `-text` in `.gitattributes`,
   so that git keeps its line endings.
 - The product owner answered the five cases that the requirements did not
   answer (2026-12-17, QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0040 to
