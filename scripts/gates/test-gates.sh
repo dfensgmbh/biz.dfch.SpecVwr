@@ -7,7 +7,7 @@
 # that never fails protects nothing.
 #
 #   check-pins    pins-good.yml, pins-bad-*.yml
-#   check-sudo    sudo-good.sh, sudo-bad.sh
+#   check-sudo    sudo-good.*, sudo-bad*
 #   commit-check  commit-messages.txt (the commit-msg hooks), and
 #                 check-commit-messages.sh on a temporary repository
 #                 with one good and one bad commit, and a merge
@@ -48,8 +48,12 @@ for f in "$fx"/pins-bad-*.yml; do
 done
 
 # check-sudo
-expect pass "check-sudo: sudo-good.sh" scripts/gates/check-sudo.sh "$fx/sudo-good.sh"
-expect fail "check-sudo: sudo-bad.sh" scripts/gates/check-sudo.sh "$fx/sudo-bad.sh"
+for f in "$fx"/sudo-good.*; do
+  expect pass "check-sudo: $(basename "$f")" scripts/gates/check-sudo.sh "$f"
+done
+for f in "$fx"/sudo-bad*; do
+  expect fail "check-sudo: $(basename "$f")" scripts/gates/check-sudo.sh "$f"
+done
 
 # commit-check: the rules of the commit-msg hooks, one message per line.
 hook() {
