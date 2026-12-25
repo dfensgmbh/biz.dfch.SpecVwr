@@ -47,8 +47,9 @@ same files.
   h2"); a doc with CRLF line endings is valid (case `crlf`). For `crlf`,
   SpecVwr shows a normal row: CRLF is not one of the problems of REQ
   e5afbfa8, and SpecVwr does not repeat the checks of specmgr. For `bom`,
-  the product owner decides whether a BOM before the frontmatter counts
-  as "no frontmatter" (GitHub issue #105). The doc of the case `crlf` is marked `-text` in `.gitattributes`,
+  SpecVwr reads the doc without the BOM and shows a warning that
+  `specmgr lint` does not accept the file (REQ e5afbfa8; product owner,
+  2026-12-25, GitHub issue #117). The doc of the case `crlf` is marked `-text` in `.gitattributes`,
   so that git keeps its line endings.
 - The product owner answered the five cases that the requirements did not
   answer (2026-12-17, QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0040 to
