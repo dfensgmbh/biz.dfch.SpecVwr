@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-21T13:43:55.313+01:00'
 id: feat-78-meeting-2026-12-21
-status: progress
+status: done
 type: feat
-updated: '2026-12-25T12:50:28.151+01:00'
+updated: '2026-12-25T14:34:59.993+01:00'
 version: 1.0.0
 ---
 
@@ -26,8 +26,8 @@ One QA document with the open points for the session of the project lead with th
 
 - [x] ACC-001: QA 04c20099-b200-46ad-a919-2e82f8b10f70 holds the open points of PR #44, PR #46 and PR #56 and the questions after spike A. Done on 2026-12-21.
 - [x] ACC-002: The project lead checked the draft points of 0.0030 and 0.0040 and removed the TODO marks of the introduction and of the sheets. Done on 2026-12-21: accepted without changes.
-- [ ] ACC-003: The answers of the session are recorded in the QA.
-- [ ] ACC-004: `just validate`, `just reuse-lint` and `just commit-check` pass; the product owner approves the pull request.
+- [x] ACC-003: The answers of the session are recorded in the QA. Done on 2026-12-25: the product owner answered all fifteen questions with the AI, without a session with the project lead.
+- [x] ACC-004: `just validate`, `just reuse-lint` and `just commit-check` pass; the product owner approves the pull request. Done on 2026-12-25: the product owner merged PR #79.
 
 ### Scope
 
@@ -55,18 +55,22 @@ One QA document with the open points for the session of the project lead with th
 
 - [x] Task 100.100: Write the QA from TXT b048e07f, TXT 30490230, TXT 1d93c08a and TXT 7abbcc52, with draft points for groups B and C and their sensitivity runs. Done on 2026-12-21.
 - [x] Task 100.110: The project lead checks the draft points and the proposals before the session. Done on 2026-12-21: Irene accepted the points and the proposals without changes.
-- [ ] Task 100.120: Record the answers of the session.
-- [ ] Task 100.130: Run the gates and set the pull request ready for review.
+- [x] Task 100.120: Record the answers of the session. Done on 2026-12-25: fifteen answers of the product owner, with the notes of the check of the answers for consistency.
+- [x] Task 100.130: Run the gates and set the pull request ready for review. Done on 2026-12-25.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-25**: QA 04c20099-b200-46ad-a919-2e82f8b10f70 has fifteen questions: 0.0010 to 0.0050, 1.0010 to 1.0040 (1.0020 and 1.0030 from spike B, PR #88; 1.0040 from the realisation concept), 6.0010 to 6.0040 and 7.0010 to 7.0020 (from the realisation concept, task 19, issue #110). The project lead checked all points and proposals; 1.0030 asks only for warning or error, without a proposal. No answer of the product owner is recorded yet. Next: the answers of the session below each question (task 100.120), then the gates and the pull request #79 ready for review (task 100.130); the changes that the answers lead to go into the work units of tasks 14 (feat-43, PR #44), 16 (feat-55, PR #56), 17 (feat-45, PR #46) and 19 (feat-110, issue #110).
+**As of 2026-12-25**: QA 04c20099-b200-46ad-a919-2e82f8b10f70 has fifteen questions: 0.0010 to 0.0050, 1.0010 to 1.0040 (1.0020 and 1.0030 from spike B, PR #88; 1.0040 from the realisation concept), 6.0010 to 6.0040 and 7.0010 to 7.0020 (from the realisation concept, task 19, issue #110). The project lead checked all points and proposals; 1.0030 asks only for warning or error, without a proposal. All fifteen answers of the product owner are recorded (2026-12-25); the gates pass and PR #79 is merged by the product owner. Done. The changes that the answers lead to go into the work units of tasks 14 (feat-43, PR #44), 16 (feat-55, PR #56), 17 (feat-45, PR #46) and 19 (feat-110, issue #110).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 13:40:00.000Z - Answers of the product owner
+
+The product owner answered all fifteen questions on 2026-12-25 with the AI, which explained each question with its options, and decided to merge the pull request himself. Answers: 0.0010 to 0.0050, 1.0010, 1.0040, 6.0010 to 6.0040, 7.0010 and 7.0020 as proposed (branch protection, option B, is turned on later); 1.0020 option A, and the difference to specmgr, which does not accept a line break between the tag and the UUID, is accepted; 1.0030 a warning for the doc, with the supported format versions kept per type. The check of all answers for consistency found these follow-ups, which go to the work units of their tasks: REQ e5afbfa8 still names A3 as an option and REQ 31d2ae86 and the setup case `unsupported-version` still expect an error (a new work unit); the model of PR #115 still shows A3 and B1, B2 and C1 as open (feat-110); T11 covers only the npm packages, and T21 applies only with A3 (feat-45, Phase 300); the boundaries of the line break of 1.0020 (REQ 87389da8, task 26).
 
 #### 2026-12-25 11:50:01.000Z - Proposal of 1.0040: the proof of concept for the load and the paging only
 

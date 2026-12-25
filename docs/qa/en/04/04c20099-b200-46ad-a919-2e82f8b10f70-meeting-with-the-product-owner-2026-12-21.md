@@ -4,7 +4,7 @@ created: '2026-12-21T13:43:40.140+01:00'
 id: 04c20099-b200-46ad-a919-2e82f8b10f70
 status: draft
 type: qa
-updated: '2026-12-25T12:50:00.933+01:00'
+updated: '2026-12-25T14:34:12.673+01:00'
 version: 1.0.0
 ---
 
@@ -45,7 +45,7 @@ None. The sources are named in each question.
 >
 > Proposal: group A is decided by the decision on spike A and is not scored: DEC d2b567df-ca4d-499b-b1c5-b9420659df25 records "A1 light" with the reasons of spike A. A3 is not in the first version, because the schema check stays with specmgr. The scoring of group A on 2026-12-23 is dropped. Alternative: score A1 light against A1 light with A3 on 2026-12-23, after spike B.
 
-TODO: answer pending
+Answer (product owner, 2026-12-25): as proposed. Group A is not scored; DEC d2b567df-ca4d-499b-b1c5-b9420659df25 records "A1 light" with the reasons of spikes A and B. A3 is not in the first version; it moves to Vnext.
 
 <!-- Audience: product owner; task 14 (PR #44), Method, step 1 -->
 
@@ -55,7 +55,7 @@ TODO: answer pending
 >
 > Proposal: confirm them as they are.
 
-TODO: answer pending
+Answer (product owner, 2026-12-25): as proposed. M1 to M6 and K1 to K5 with their weights stay as they are.
 
 <!-- Audience: product owner; task 14 (PR #44), group B -->
 
@@ -78,7 +78,7 @@ TODO: answer pending
 >
 > Proposal: B1; a new DEC for group B records the scores.
 
-TODO: answer pending
+Answer (product owner, 2026-12-25): as proposed. B1; a new DEC for group B records the scores.
 
 <!-- Audience: product owner; task 14 (PR #44), group C -->
 
@@ -101,7 +101,7 @@ TODO: answer pending
 >
 > Proposal: C1 with SpecVwr's own cleaning of each cell; C2 stays the fallback; a new DEC for group C records the scores.
 
-TODO: answer pending
+Answer (product owner, 2026-12-25): as proposed. C1 with SpecVwr's own cleaning of each cell; C2 stays the fallback; a new DEC for group C records the scores.
 
 <!-- Audience: product owner; branch protection of `dev` and `main` (added by the project lead on 2026-12-21) -->
 
@@ -113,7 +113,7 @@ TODO: answer pending
 >
 > Proposal: B. It enforces the rule of AGENTS.md and the gates at once, without making the only reviewer a hard block (RSK 4d714447); A follows with the second code owner.
 
-TODO: answer pending
+Answer (product owner, 2026-12-25): as proposed, option B: a pull request and the CI checks are required; the review of a code owner is required only when a second code owner is chosen. Branch protection is not turned on yet; the product owner decides when. The settings proposed in the session: administrators may bypass (the override of the product owner), "branch must be up to date" off, force pushes and deletions blocked, the 11 CI checks required.
 
 ## Functional Suitability
 
@@ -125,7 +125,7 @@ TODO: answer pending
 >
 > Proposal: B1, as the result of 0.0030. TXT 30490230 keeps the section of B2 as the variant that was not chosen, with the reason, and the risk of B2 for the search is not checked further.
 
-TODO: answer pending
+Answer (product owner, 2026-12-25): as proposed. B1; TXT 30490230-e764-49f3-acf1-45e597223d25 keeps the section of B2 as the variant that was not chosen, with the reason.
 
 <!-- Audience: product owner; task 46 (spike B, PR #88), task 26 -->
 
@@ -137,7 +137,7 @@ TODO: answer pending
 >
 > Proposal: A. The docs are hard-wrapped, and option B would mean changing 54 docs and watching for it in every new doc.
 
-TODO: answer pending
+Answer (product owner, 2026-12-25): A. A line break in a paragraph counts as a space; REQ 87389da8-30de-42ef-929c-1fac77c9dea4 gets a note. specmgr does not do this: in `general/tools/_references.py` of SpecMgr (`dev`, 2026-12-25), the separator between the tag and the UUID is one or more spaces, tabs or dashes, never a line break. The product owner accepts that SpecVwr and specmgr differ here (option 3 of the session; not chosen: a SpecMgr issue to align both, or following specmgr). Open for the note in REQ 87389da8 and for task 26: the boundaries that the line break must not cross (a blank line, a heading, a table row, a list item, a code fence).
 
 <!-- Audience: product owner; task 46 (spike B, PR #88), finding 5 -->
 
@@ -147,7 +147,7 @@ TODO: answer pending
 >
 > Question: a warning (⚠) for the doc, as in REQ e5afbfa8, or an error (✖) of the setup, as in REQ 31d2ae86? The other REQ is changed to match the answer.
 
-TODO: answer pending
+Answer (product owner, 2026-12-25): a warning (⚠) for the doc, as in REQ e5afbfa8-8c8b-4a58-a047-e17275703744. REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd is changed to match, and the setup case `unsupported-version` of the test set expects the warning. The supported format versions are kept per type (above specmgr 0.40.0, UC and QA have the version 2.0.0 and the other types 1.0.0); this also answers the question of task 44 of the project plan on REQ 31d2ae86.
 
 <!-- Audience: product owner; task 19 (realisation concept, feat-110, issue #110) -->
 
@@ -159,7 +159,7 @@ TODO: answer pending
 >
 > Proposal: A, as decided by the project lead. It matches the wording of task 27 and, for the load of all rows and the paging, the proof of concept; the TUI part needs no call to the server part for each page.
 
-TODO: answer pending
+Answer (product owner, 2026-12-25): as proposed, A. The search of the first version does not look in the body of a doc (REQ 80be3836-6781-4659-b3c1-d66bb3f51cad), so the rows hold all that the TUI part needs.
 
 ## Performance Efficiency
 
@@ -179,7 +179,7 @@ TODO: answer pending
 >
 > Proposal: accept all six as low.
 
-TODO: answer pending
+Answer (product owner, 2026-12-25): as proposed. All six are accepted as low. Notes from the check of the answers: T21 applies only with A3, which is in Vnext (0.0010, 6.0020), so its rating applies when A3 comes; T19 is low under the assumption that each user works on an own computer, not on a terminal server that several accounts share.
 
 <!-- Audience: product owner; task 17 (PR #46), spike A (PR #72) -->
 
@@ -189,7 +189,7 @@ TODO: answer pending
 >
 > Proposal: (1) no new element; the scope says that SpecVwr does not call the MCP server (PR #72). (2) If A3 is not in the first version (0.0010): E5, T09 and T21 move to a section "Not in the first version", T22 keeps only the error messages, and the REQ for the specmgr call is not written.
 
-TODO: answer pending
+Answer (product owner, 2026-12-25): as proposed, (1) and (2); A3 is not in the first version (0.0010). Note from the check of the answers: without A3, no specmgr is installed in production, so T11 covers only the npm packages, not the Python packages of specmgr.
 
 <!-- Audience: product owner; task 17 (PR #46), Proposed Changes of the REQ Artifacts -->
 
@@ -199,7 +199,7 @@ TODO: answer pending
 >
 > Proposal: as listed, without the REQ for the specmgr call if A3 is not in the first version; the changes are made in Phase 300 of feat-45 and reviewed in its pull request.
 
-TODO: answer pending
+Answer (product owner, 2026-12-25): as proposed, without the REQ for the specmgr call (0.0010). The choices marked "or" (REQ aac19c4e-4b6b-4d52-adfd-07a739ccd5e0 or a new REQ; REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65 or REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4) are left to the project lead in Phase 300 of feat-45. Of T22, only the error messages stay (6.0020).
 
 <!-- Audience: product owner; task 17 (PR #46), RSK candidates -->
 
@@ -209,7 +209,7 @@ TODO: answer pending
 >
 > Proposal: T11 becomes an RSK; T09 only if A3 stays in the first version (0.0010, 6.0020).
 
-TODO: answer pending
+Answer (product owner, 2026-12-25): as proposed. Only T11 becomes an RSK, with the scope of 6.0020 (the npm packages); T09 stays in the section "Not in the first version".
 
 ## Maintainability
 
@@ -223,7 +223,7 @@ TODO: answer pending
 >
 > Proposal: A. The diagram shows the layers, not the components, so it does not repeat a C4 view; it is the only picture of the layer model of both parts.
 
-TODO: answer pending
+Answer (product owner, 2026-12-25): as proposed, A. The PlantUML diagram of the layers stays.
 
 <!-- Audience: product owner; task 19 (realisation concept, feat-110, issue #110), REQ 37f868d0 -->
 
@@ -233,7 +233,7 @@ TODO: answer pending
 >
 > Proposal: confirm the mapping and the eleven views as in the realisation concept (TXT f66c44fd-04ff-424d-8a9d-dd6726404988).
 
-TODO: answer pending
+Answer (product owner, 2026-12-25): as proposed. Note from the check of the answers: the model of feat-110 (PR #115) still shows A3 (the component "Lint runner" and the specmgr CLI), "B1 or B2 (open)" and "C1 proposed (open)"; it is changed to the answers of 0.0010, 0.0030 and 0.0040 before PR #115 is merged, and the views are exported again (also for OpenCode 2.6.6, PR #116).
 
 ## Flexibility
 
