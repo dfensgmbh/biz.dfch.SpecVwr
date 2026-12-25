@@ -4,7 +4,7 @@ created: '2026-12-25T11:12:39.007+01:00'
 id: f66c44fd-04ff-424d-8a9d-dd6726404988
 status: draft
 type: txt
-updated: '2026-12-25T12:07:49.517+01:00'
+updated: '2026-12-25T12:58:56.819+01:00'
 version: 1.0.0
 ---
 
@@ -24,7 +24,7 @@ Status: draft of 2026-12-25 for the session with the product owner on 2026-12-29
 - Data model of the docs index: TXT 30490230-e764-49f3-acf1-45e597223d25 (PR #56).
 - Threat model: TXT 1d93c08a-effd-4bda-9277-385b80143147 (PR #46).
 - Weighted scoring: TXT b048e07f-429c-4cbb-81f0-70080b62c52c (PR #44) and the open questions in QA 04c20099-b200-46ad-a919-2e82f8b10f70.
-- Mapping of the viewpoints to C4 views: the Architecture Model of SpecMgr (document 30983f27-f5aa-4d42-972e-5593f0c3ba09 of biz.dfch.SpecMgr, section 8.1, a draft of the product owner), as for VP01 (feature feat-41-task-5-system-context). Each viewpoint has its own view (decided by the project lead on 2026-12-25).
+- Mapping of the viewpoints to C4 views: the Architecture Model of SpecMgr (document 30983f27-f5aa-4d42-972e-5593f0c3ba09 of biz.dfch.SpecMgr, section 8.1, a draft of the product owner), as for VP01 (feature feat-41-task-5-system-context), and goes beyond it for VP03 and VP07 (section 8.1: VP03 has no native construct, ownership and flow need another model; the installation and the configuration management of VP07 go into the text). Each viewpoint has its own view (decided by the project lead on 2026-12-25).
 
 ## Layer Model
 
@@ -62,7 +62,7 @@ Rendered image (generated from the block above with `scripts/render-diagrams.sh`
 | Docs index | Server part | The docs, their language variants, the references and the findings, in memory only; built each time the user opens the view. | TXT 30490230; UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934, step 1 |
 | File system | Server part | Lists and reads the files read-only; reads the frontmatter, the title and the references of the fixed part of the format ("A1 light"). | TXT 7abbcc52, TXT 7b899d46; REQ c2f70569-d631-49ed-8d81-060b5e4334f4 |
 
-Point to confirm with the product owner (QA 04c20099, 7.0010): the layer model is a PlantUML diagram beside the C4 views. For the system context, the product owner chose one diagram per subject (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 7.0050); the layer diagram shows the layers, not the components, so it does not repeat a C4 view.
+Point to confirm with the product owner (QA 04c20099, 7.0010): the layer model is a PlantUML diagram beside the C4 views. For the system context, the product owner chose to keep only the C4 view and to drop the PlantUML context diagram ("C4 only", QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 7.0050); the layer diagram shows the layers, not the components, so it does not repeat a C4 view.
 
 ## Architecture Model and Views
 
@@ -100,7 +100,7 @@ SpecVwr is an OpenCode 2 plugin with two containers (REQ c61eb452-905b-4133-87f2
 - The TUI part runs in the terminal user interface of OpenCode. It has the keys and commands, the table view (C1, the OpenTUI TextTable, proposed; open, QA 04c20099, 0.0040), the row query (search, filter, sort and paging of all rows of the selected language), the doc view and the copy of the UUID, and the RPC client.
 - The server part runs in the server of OpenCode, which loads it lazily. It has the RPC handler, the docs service, the docs folder resolver, the text cleaning, the logger, the lint runner (optional), the index builder, the reference extractor, the findings, the reader "A1 light" and the file access.
 
-The server part reads everything (the docs, the `.env` file and the configuration) and writes the logs; the TUI part only shows what it gets through the RPC (product owner, QA 9b4d0dec, 7.0010). The server part sends all rows of the selected language; the TUI part searches, filters, sorts and pages them, as in the proof of concept and as task 27 of the project plan words it (decided by the project lead on 2026-12-25; to confirm with the product owner, QA 04c20099, 1.0040). The server part cleans each value before it goes into an answer, so that the cleaning against Markdown injection is in one place (QA 9b4d0dec, 7.0010, proposal; threat model T01, T22).
+The server part reads everything (the docs, the `.env` file and the configuration) and writes the logs; the TUI part only shows what it gets through the RPC (product owner, QA 9b4d0dec, 7.0010). The server part sends all rows of the selected language; the TUI part searches, filters, sorts and pages them, as task 27 of the project plan words it and, for the load of all rows and the paging, as in the proof of concept (decided by the project lead on 2026-12-25; to confirm with the product owner, QA 04c20099, 1.0040). The server part cleans each value before it goes into an answer, so that the cleaning against Markdown injection is in one place (QA 9b4d0dec, 7.0010, proposal; threat model T01, T22).
 
 Functional design: the docs service is the only entry of the RPC handler, so that each layer calls only the layer below it (decided by the project lead on 2026-12-25). No component writes to the docs folder (REQ c2f70569; DEC 55a9631b-a606-4bcb-9c98-964b47fb3053). There is no interface to the AI model (REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4).
 
@@ -114,7 +114,7 @@ The component views of VP02 also show the layers as groups: the PlantUML export 
 
 ## VP03 Information
 
-The structure of the data is the data model of the docs index, TXT 30490230-e764-49f3-acf1-45e597223d25 (Doc, Variant, Reference, Finding; B1 or B2); this concept refers to it and does not describe it again (decided by the project lead on 2026-12-16, issue #5). C4 has no construct for the structure, the ownership or the retention of information (Architecture Model 30983f27, section 8.1); the view `VP03-InformationFlow` shows only the flow of the data, with the data on the arrows (decided by the project lead on 2026-12-25).
+The structure of the data is the data model of the docs index, TXT 30490230-e764-49f3-acf1-45e597223d25 (Doc, Variant, Reference, Finding; B1 or B2); this concept refers to it and does not describe it again (decided by the project lead on 2026-12-16, issue #5). C4 has no native construct for the concerns of the information viewpoint, also not for the flow (Architecture Model 30983f27, section 8.1; the concerns in section 4.1); the view `VP03-InformationFlow` shows the flow of the data, with the data on the arrows, and goes beyond section 8.1 (decided by the project lead on 2026-12-25; to confirm with the product owner, QA 04c20099, 7.0020).
 
 - Ownership: the docs belong to the project; only the SpecMgr MCP server creates and changes them (DEC 55a9631b). SpecVwr has no data of its own and writes only logs (QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0060, 6.0110).
 - Retention: the docs index is in memory only, is never written to the disk, and is built again each time the user opens the view (TXT 30490230; UC 72ed8ae2, step 1). So there is no stored data to migrate or to back up.
@@ -135,7 +135,7 @@ The view `VP04-OpenView` shows what happens when the user opens the SpecVwr view
 6. The server part sends all rows of the selected language, cleaned, to the TUI part.
 
 - The index is built again each time the view is opened, also when OpenCode keeps the server part loaded (UC 72ed8ae2, step 1; product owner, 2026-12-20, PR #67). There is no refresh and no watch of the docs folder in the first version (QA 9b4d0dec, 1.0020).
-- Times: spike B read the 3,345 files of the test set in 0.26 to 0.27 s warm and 2.4 s cold on Windows and in 3.2 to 3.5 s in WSL 2 through `/mnt/c`; the first page must be shown within 20 s (REQ 316a93c5-4a82-4ebf-8937-36d731c36924). Search, filter and sort over all rows must show their first page within 7 s (REQ 10e41b79-c642-4adf-8fec-9f2060315680, REQ a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e); the proof of concept searched in 8 to 16 ms (TXT 57546c95).
+- Times: spike B read the 3,345 files of the test set in 0.26 to 0.27 s warm and 2.4 s cold on Windows and in 3.2 to 3.5 s in WSL 2 through `/mnt/c`; the first page must be shown within 20 s (REQ 316a93c5-4a82-4ebf-8937-36d731c36924). Search, filter and sort over all rows must show their first page within 7 s (REQ 10e41b79-c642-4adf-8fec-9f2060315680, REQ a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e); the proof of concept searched the index of the server part in 8 to 16 ms (B1; B2 2.5 to 5.9 ms), and the TUI part loaded all rows through the RPC in 0.3 to 1.2 s and built one page in 0.2 ms (TXT 57546c95).
 - A3, if it is in the first version: at most one `specmgr lint` call at a time, only for the opened doc, and a call that is no longer needed is stopped (threat model T21).
 
 ![Opening the SpecVwr view](../../../svg/en/df/df159a2d-396b-4bbb-a977-aeae4ba6939c-opening-the-specvwr-view-c4-concurrency-viewpoint-vp04.svg)
@@ -201,6 +201,10 @@ Other open points:
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-25 11:58:49.000Z - Five facts corrected (QA 04c20099, 1.0040, 7.0010, 7.0020)
+
+Decided by the project lead on 2026-12-25, after the check of the facts of questions 1.0040, 7.0010 and 7.0020 of QA 04c20099-b200-46ad-a919-2e82f8b10f70: the times of the proof of concept in VP04 (the search ran in the index of the server part; the TUI part loaded all rows and paged them; TXT 57546c95-4db4-4221-abaf-336607ce7b5e), the answer "C4 only" of the product owner in the layer model (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 7.0050), the views of VP03 and VP07 that go beyond section 8.1 of the Architecture Model 30983f27 (Sources and VP03), and the part of the proof of concept in VP02.
 
 ### 2026-12-25 11:07:31.000Z - Reviewed by the project lead; questions for the product owner
 
