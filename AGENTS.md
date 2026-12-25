@@ -33,8 +33,9 @@ Instructions for AI coding agents working in this repository.
   pre-commit 4.7.0): `uv tool install pre-commit==4.7.0`, then
   `pre-commit install`. The commit-msg hooks block a commit whose subject
   does not follow Conventional Commits with the feature id as scope (see
-  above), and a commit whose message has a `Co-authored-by` trailer for
-  Claude (any upper and lower case). Never bypass the hooks with
+  above), and a commit whose message has a `Co-authored-by` trailer or a
+  "Generated with" line that names Claude or Anthropic (any upper and
+  lower case). Never bypass the hooks with
   `git commit --no-verify`.
 - The CI workflow `.github/workflows/ci.yml` runs the gates on every pull
   request and on each push to `dev` and `main`; each job runs one recipe
