@@ -25,8 +25,12 @@ Instructions for AI coding agents working in this repository.
   id without the slug (`feat-<NNN>`), for example
   `feat(feat-12): add the artifact table`.
 - A change to the CI configuration, the `justfile`, the gate scripts, the
-  decisions (`docs/dec/`) or the rules for agents (`AGENTS.md`,
-  `CLAUDE.md`) needs the review of the code owner (`.github/CODEOWNERS`).
+  decisions (`docs/dec/`), the rules for agents (`AGENTS.md`,
+  `CLAUDE.md`), the configuration that the gates read (`REUSE.toml`,
+  `.mcp.json`, `.gitattributes`, `.claude/settings.json`), the generator
+  of the test set (`.specmgr/feat/*/bin/`) or the test set
+  (`tests/fixtures/`) needs the review of the code owner
+  (`.github/CODEOWNERS`).
 - Do not add AI attribution to commit messages or pull requests: no
   `Co-Authored-By` trailer for an AI tool, no "Generated with" line.
 - Install the pre-commit hooks once per clone (`.pre-commit-config.yaml`,
