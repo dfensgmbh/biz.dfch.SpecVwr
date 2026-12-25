@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-17T15:26:41.519+01:00'
 id: feat-50-agents-md-architecture-model
-status: review
+status: done
 type: feat
-updated: '2026-12-20T15:26:17.599+01:00'
+updated: '2026-12-23T21:20:13.143+01:00'
 version: 1.0.0
 ---
 
@@ -63,11 +63,17 @@ Decided by the product owner on 2026-12-17 (review of the open items, item 10): 
 
 ### Current Status
 
+**As of 2026-12-23**: Done. PR #53 was merged on 2026-12-20; issue #50 is closed.
+
 **As of 2026-12-20**: AGENTS.md is changed; the pull request is merged right after PR #42.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-23 20:19:00.000Z - Done
+
+Status set to `done` in the close-out of the feature plans (feat-100-close-out-feature-plans, issue #100): PR #53 was merged on 2026-12-20, and issue #50 is closed.
 
 #### 2026-12-20 14:35:00.000Z - Review
 
