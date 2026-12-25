@@ -4,7 +4,7 @@ created: '2026-12-25T14:38:02.576+01:00'
 id: feat-119-agents-work-unit-rules
 status: planning
 type: feat
-updated: '2026-12-25T14:38:02.576+01:00'
+updated: '2026-12-25T14:41:15.854+01:00'
 version: 1.0.0
 ---
 
@@ -65,18 +65,22 @@ Commit `c7578d5` (2026-12-25) changed the rule for work units in `AGENTS.md`: se
 
 #### Phase 200: Pull request
 
-- [ ] Task 200.100: Run the gates, commit, push and open the pull request (closes #119).
+- [x] Task 200.100: Run the gates, commit, push and open the pull request (closes #119). Done on 2026-12-25: PR #121.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-25**: `AGENTS.md` is changed. Next: the gates, the pull request and the merge by the product owner.
+**As of 2026-12-25**: All tasks done; PR #121. Next: the merge by the product owner under REQ-004 (ACC-003); then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
 
-#### 2026-12-25 14:00:00.000Z - Plan and changes
+#### 2026-12-25 13:45:00.000Z - PR #121
+
+The gates pass locally (`validate`, `reuse-lint`, `commit-check`); committed, pushed and PR #121 opened.
+
+#### 2026-12-25 13:38:00.000Z - Plan and changes
 
 The product owner answered the four questions of issue #119; `AGENTS.md` is changed.
