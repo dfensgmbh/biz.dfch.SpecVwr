@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-25T15:04:17.919+01:00'
 id: feat-125-typed-reference-line-break
-status: planning
+status: done
 type: feat
-updated: '2026-12-25T15:04:17.919+01:00'
+updated: '2026-12-25T15:05:49.688+01:00'
 version: 1.0.0
 ---
 
@@ -26,7 +26,7 @@ The product owner decided on 2026-12-25 that a line break between the type and t
 - [x] ACC-001: REQ 87389da8 has the rule in its description and a note, changed with the specmgr tool `edit`.
 - [x] ACC-002: The generator has the cases `ref-linebreak` and `ref-linebreak-boundary` with their own random generator; `just reference-docs` adds only their two docs and two rows of `CASES.md`, and `just check-reference-docs` shows no difference.
 - [x] ACC-003: The README of the test set has the new counts and a row for REQ 87389da8.
-- [ ] ACC-004: The gates pass in CI; the product owner merges the pull request, which closes #125.
+- [x] ACC-004: The gates pass in CI; the product owner merges the pull request, which closes #125. Done on 2026-12-25.
 
 ### Scope
 
@@ -63,13 +63,13 @@ The product owner decided on 2026-12-25 that a line break between the type and t
 
 #### Phase 200: Pull request
 
-- [ ] Task 200.100: Run the gates, commit, push, open the pull request (closes #125) and merge it after CI.
+- [x] Task 200.100: Run the gates, commit, push, open the pull request (closes #125) and merge it after CI. Done on 2026-12-25: PR #126, merged by the product owner after CI.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-25**: Phase 100 done. Next: the pull request (Task 200.100).
+**As of 2026-12-25**: Done. PR #126 is merged by the product owner without a second approval (exception of AGENTS.md, GitHub issue #119). Next, outside this unit: the rule is implemented in the server part (task 26 of the project plan).
 
 ### Updates
 
