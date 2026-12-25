@@ -9,7 +9,8 @@
 import { readdir, readFile } from "node:fs/promises"
 import { join, relative, resolve, sep } from "node:path"
 import { Plugin } from "@opencode/plugin"
-import { measure, parse } from "./measure.ts"
+import { parse } from "./parse.ts"
+import { inDocsDir } from "./paths.ts"
 import { SpecVwr, type DocInfo } from "./rpc.ts"
 
 async function listMarkdown(dir: string): Promise<string[]> {
@@ -55,7 +56,9 @@ export default Plugin.define({
         // Step 3 (C1): all docs of a folder as table rows; the title is
         // passed raw, so the table shows what it does with escape sequences.
         const start = performance.now()
-        const dir = resolve(ctx.location.directory, (input as { docsDir?: string }).docsDir ?? docsDir)
+        // The folder of the input must stay in the docs folder of the
+        // configuration (GitHub issue #48).
+        const dir = await inDocsDir(docsDir, ctx.location.directory, (input as { docsDir?: string }).docsDir)
         const files = await listMarkdown(dir)
         const rows = []
         for (const path of files) {
@@ -64,10 +67,6 @@ export default Plugin.define({
           rows.push({ id: d.id, type: d.type, lang: parts.length >= 3 ? parts[parts.length - 3] : "", status: d.status, title: d.title, file: relative(dir, path) })
         }
         return { docsDir: dir, ms: Math.round(performance.now() - start), rows }
-      },
-      measure: async (input) => {
-        const { docsDir: dir, lint } = input as { docsDir: string; lint?: boolean }
-        return await measure(resolve(ctx.location.directory, dir), lint ?? false)
       },
     })
     return () => registration.dispose()
