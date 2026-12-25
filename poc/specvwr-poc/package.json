@@ -9,9 +9,10 @@
     "./tui": "./src/tui.tsx"
   },
   "dependencies": {
-    "@opencode/plugin": "2.5.1"
+    "yaml": "2.9.1"
   },
   "peerDependencies": {
+    "@opencode/plugin": "2.6.6",
     "@opentui/core": "0.9.13",
     "@opentui/solid": "0.9.13",
     "solid-js": "1.9.17"

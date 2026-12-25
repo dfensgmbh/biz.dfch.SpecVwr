@@ -4,7 +4,7 @@ created: '2026-12-07T13:56:17.812+01:00'
 id: a3dbc7a1-c850-44d6-b436-4a16ce7494e7
 status: draft
 type: qa
-updated: '2026-12-11T12:33:30.279+01:00'
+updated: '2026-12-21T13:52:39.527+01:00'
 version: 1.0.0
 ---
 
@@ -276,7 +276,7 @@ title Languages in the table (REQ 7dceb03d): mockup, selected language DE, two l
   <back:#00897B><color:#FFFFFF> GOL </color></back> | Find a doc quickly | * | * | * | *
   <back:#1E88E5><color:#FFFFFF> review </color></back> | 2026-12-08 | <b>EN</b> | ← 4  → 0 | <color:#C62828><b>! no DE</b></color> | b81c9c0c-8f80-4265-b117-971533c5abb0
   <back:#E53935><color:#FFFFFF> RSK </color></back> | Docs folder too large | * | * | * | *
-  <back:#FFB300> draft </back> | 2026-12-07 | <b>FR</b> | ← 0  → 1 | <color:#C62828><b>! no DE</b></color> | 9f3a1c22-4b7e-4d0a-9a51-0c2f5d8e7a10
+  <back:#FFB300> draft </back> | 2026-12-07 | <b>FR</b> | ← 0  → 1 | <color:#C62828><b>! no DE</b></color> | xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
   }
   ==
   {

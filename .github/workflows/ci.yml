@@ -19,9 +19,16 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request cancels the run of the previous one: the
+# new run checks all commits of the pull request again. A push to dev
+# or main is never cancelled or replaced: its run checks only the
+# commits of that push (BEFORE..AFTER), so a lost run would leave a
+# squash commit unchecked. Each push therefore has its own group (the
+# commit SHA), because GitHub replaces a waiting run of the same group
+# even without cancel-in-progress.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   validate:

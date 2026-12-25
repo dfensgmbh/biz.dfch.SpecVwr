@@ -4,7 +4,7 @@ created: '2026-12-20T16:30:40.481+01:00'
 id: 7abbcc52-a11b-41d8-9a4f-296feaf528dc
 status: draft
 type: txt
-updated: '2026-12-20T21:47:00.303+01:00'
+updated: '2026-12-23T20:56:35.177+01:00'
 version: 1.0.0
 ---
 
@@ -103,6 +103,15 @@ These points are for the product owner; they are outside the scope of the spike,
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-23 19:55:00.000Z - Lines cut to 120 characters
+
+The page of `/specvwr-mcp` and `/specvwr-mcp-all` in the proof of concept cut each line to 120 characters (`clean()` in `poc/specvwr-poc/src/tui.tsx`; GitHub issue #98, found in the review of the repository on 2026-12-23). Checked which results rest on cut lines:
+
+- REQ-003, the table: not affected. The summary line of `/specvwr-mcp-all` with the docs, calls and times has at most about 113 characters, so all values in the table were shown in full.
+- REQ-003, the failure of `list_req` for `en` on the file that is not UTF-8: the fact is not affected; the error message itself was shown cut.
+- REQ-002: the text of `specmgr://config` was shown in pieces of 150 characters, each cut to 120, so 30 of every 150 characters were not shown. The answer "yes" holds; the details (the folder of each type, whether its environment variable is set, the other languages next to the folder of `en`) were read from cut lines and are not confirmed in full.
+- The recommendation and the decision of the product owner are not affected: SpecVwr does not use `specmgr://config` and takes the docs folder from the environment and the .env file (REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f). If the MCP way is taken up again (Vnext), the details of REQ-002 are to be checked again with the full text.
 
 ### 2026-12-20 17:30:00.000Z - Decision of the product owner
 

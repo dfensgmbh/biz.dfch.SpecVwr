@@ -34,7 +34,7 @@ workspace "SpecVwr" "Architecture model of SpecVwr, a viewer for SpecMgr docs in
         }
 
         group "Local computer (Linux or Windows)" {
-            opencode = softwareSystem "OpenCode 2" "Terminal user interface for AI agents; hosts the SpecVwr plugin. Tested with 2.5.1." {
+            opencode = softwareSystem "OpenCode 2" "Terminal user interface for AI agents; hosts the SpecVwr plugin. Tested with 2.6.6." {
                 tags "External"
             }
 

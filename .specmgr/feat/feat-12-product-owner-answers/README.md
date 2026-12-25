@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-13T00:02:02.767+01:00'
 id: feat-12-product-owner-answers
-status: planning
+status: done
 type: feat
-updated: '2026-12-13T00:37:41.893+01:00'
+updated: '2026-12-23T21:20:12.871+01:00'
 version: 1.0.0
 ---
 
@@ -29,9 +29,9 @@ The product owner approved PR #1 on 2026-12-12 and answered the five open questi
 
 - [x] ACC-001: Each of the five answers is in the affected docs, with the review of the product owner as the source.
 - [x] ACC-002: The sequence diagrams of the changed UCs (TXT 8271c906-b305-45b9-b7a2-2447efb8f8d5) match the UCs, and `scripts/render-diagrams.sh --check` passes.
-- [ ] ACC-003: `specmgr lint` reports no failure for the changed docs.
+- [x] ACC-003: `specmgr lint` reports no failure for the changed docs.
 - [x] ACC-004: AGENTS.md has the weekly workflow (REQ-006) with its source.
-- [ ] ACC-005: The product owner approves the pull request of this feature.
+- [x] ACC-005: The product owner approves the pull request of this feature.
 
 ### Scope
 
@@ -82,11 +82,17 @@ The product owner approved PR #1 on 2026-12-12 and answered the five open questi
 
 ### Current Status
 
+**As of 2026-12-23**: Done. The product owner approved PR #13, and it was merged on 2026-12-13; issue #12 is closed. ACC-003 and ACC-005 are met (`just validate` passes on `dev`).
+
 **As of 2026-12-13**: The issue, the feature and the branch `feat-12-product-owner-answers` exist. The weekly workflow is in AGENTS.md (task 110.100, commit 518c14a). Answer 1 is in the docs (task 100.100, commit a812516). Answer 2 is in the docs (task 100.110, commit ad3b27a). Answer 3 is in the docs (task 100.120, commit 9b60760). Answer 4 is in the docs (task 100.130, commit 4598de5). Answer 5 is in the docs (task 100.140, commit a9d0710). The sequence diagrams are made again and rendered (task 100.150). Phases 100 and 110 are done. PR #13 is open with the product owner as reviewer (task 120.100). Next: the review of the product owner (ACC-005).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-23 20:19:00.000Z - Done
+
+Status set to `done` in the close-out of the feature plans (feat-100-close-out-feature-plans, issue #100): the product owner approved PR #13 on 2026-12-13, and it was merged the same day; issue #12 is closed. ACC-003 (`just validate` passes on `dev`) and ACC-005 are ticked.
 
 #### 2026-12-12 23:40:00.000Z - Sequence diagrams
 

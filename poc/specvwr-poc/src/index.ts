@@ -2,72 +2,83 @@
 // SPDX-FileCopyrightText: 2026 Irene Hofstetter, https://d-fens.ch
 
 // Server part of the SpecVwr proof of concept (task 13, feat-38).
-// Step 2: reads the docs (variant A1: SpecVwr parses the Markdown files
-// itself) and gives them to the TUI part through the RPC "specvwr".
-// Only the frontmatter fields id and type and the H1 title are read.
+// Spike B (task 46, feat-83-spike-b-reader-a1-light): the RPC "specvwr"
+// reads the docs with the reader "A1 light" (reader.ts) from the docs
+// folder of SpecMgr (docsdir.ts, REQ e445fab2; no plugin option) and gives
+// them to the TUI part as table rows, with the warnings and the number of
+// incoming and outgoing references.
 
 import { readdir, readFile } from "node:fs/promises"
-import { join, relative, resolve, sep } from "node:path"
+import { join, relative, sep } from "node:path"
 import { Plugin } from "@opencode/plugin"
-import { measure, parse } from "./measure.ts"
-import { SpecVwr, type DocInfo } from "./rpc.ts"
+import { findDocsDir } from "./docsdir.ts"
+import { inDocsDir } from "./paths.ts"
+import { fileUuid, readDoc, type ReadDoc } from "./reader.ts"
+import { SpecVwr } from "./rpc.ts"
 
-async function listMarkdown(dir: string): Promise<string[]> {
+async function listDocs(dir: string): Promise<string[]> {
   const entries = await readdir(dir, { withFileTypes: true, recursive: true })
   return entries
-    .filter((e) => e.isFile() && e.name.endsWith(".md"))
+    .filter((e) => e.isFile() && /\.(md|svg)$/.test(e.name) && fileUuid(e.name) !== undefined)
     .map((e) => join(e.parentPath, e.name))
     .sort()
 }
 
-function parseDoc(text: string, file: string): DocInfo {
-  let id = ""
-  let type = ""
-  let body = text
-  const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(text)
-  if (match) {
-    body = text.slice(match[0].length)
-    for (const line of match[1].split(/\r?\n/)) {
-      const kv = /^(id|type):\s*['"]?([^'"]*)['"]?\s*$/.exec(line)
-      if (kv?.[1] === "id") id = kv[2]
-      if (kv?.[1] === "type") type = kv[2]
-    }
-  }
-  const title = /^# (.+)$/m.exec(body)?.[1].trim() ?? ""
-  return { file, id, type, title }
-}
+const round = (ms: number) => Math.round(ms * 10) / 10
 
 export default Plugin.define({
   id: "specvwr-poc",
   async setup(ctx) {
-    const docsDir = resolve(ctx.location.directory, String(ctx.options.docsDir ?? "docs"))
     const registration = await ctx.rpc.register(SpecVwr, {
-      docs: async (input) => {
-        const limit = (input as { limit?: number }).limit ?? 10
-        const files = await listMarkdown(docsDir)
-        const docs: DocInfo[] = []
-        for (const path of files.slice(0, limit)) {
-          docs.push(parseDoc(await readFile(path, "utf8"), relative(docsDir, path)))
-        }
-        return { docsDir, total: files.length, docs }
-      },
       rows: async (input) => {
-        // Step 3 (C1): all docs of a folder as table rows; the title is
-        // passed raw, so the table shows what it does with escape sequences.
         const start = performance.now()
-        const dir = resolve(ctx.location.directory, (input as { docsDir?: string }).docsDir ?? docsDir)
-        const files = await listMarkdown(dir)
-        const rows = []
-        for (const path of files) {
-          const d = parse(path, await readFile(path, "utf8"))
-          const parts = relative(dir, path).split(sep)
-          rows.push({ id: d.id, type: d.type, lang: parts.length >= 3 ? parts[parts.length - 3] : "", status: d.status, title: d.title, file: relative(dir, path) })
+        // The docs folder as SpecMgr finds it; a folder of the input must
+        // stay in it (GitHub issue #48).
+        const found = await findDocsDir(ctx.location.directory)
+        const dir = await inDocsDir(found.dir, ctx.location.directory, (input as { docsDir?: string }).docsDir)
+        const files = await listDocs(dir)
+        const listed = performance.now()
+        const docs: ReadDoc[] = await Promise.all(
+          files.map(async (path) => readDoc(relative(dir, path).split(sep).join("/"), await readFile(path))),
+        )
+        const read = performance.now()
+        // Index: ids of all docs (also the hidden types, for the neutral
+        // marker) and the incoming references, each referring doc once.
+        const ids = new Set(docs.map((d) => d.fields.id).filter((id): id is string => id !== undefined))
+        const incoming = new Map<string, number>()
+        for (const d of docs) for (const t of new Set(d.references.map((r) => r.target))) incoming.set(t, (incoming.get(t) ?? 0) + 1)
+        const rows = docs
+          .filter((d) => d.show === "row")
+          .map((d) => {
+            const targets = [...new Set(d.references.map((r) => r.target))]
+            const missing = targets.filter((t) => !ids.has(t)).length
+            const warnings = [...d.findings.map((f) => f.message), ...(missing > 0 ? [`⚠ ${missing} missing referenced doc(s)`] : [])]
+            return {
+              id: d.fields.id ?? "",
+              type: d.fields.type ?? "",
+              lang: d.language,
+              status: d.fields.status ?? "",
+              version: d.fields.version ?? "",
+              title: d.title,
+              file: d.path,
+              in: d.fields.id ? (incoming.get(d.fields.id) ?? 0) : 0,
+              out: targets.length,
+              warnings,
+            }
+          })
+        const end = performance.now()
+        return {
+          docsDir: dir,
+          source: found.source,
+          files: files.length,
+          hidden: docs.filter((d) => d.show === "hidden").length,
+          withWarnings: rows.filter((r) => r.warnings.length > 0).length,
+          ms: round(end - start),
+          listMs: round(listed - start),
+          readMs: round(read - listed),
+          indexMs: round(end - read),
+          rows,
         }
-        return { docsDir: dir, ms: Math.round(performance.now() - start), rows }
-      },
-      measure: async (input) => {
-        const { docsDir: dir, lint } = input as { docsDir: string; lint?: boolean }
-        return await measure(resolve(ctx.location.directory, dir), lint ?? false)
       },
     })
     return () => registration.dispose()

@@ -25,7 +25,7 @@ same files.
 
 - 130 generated docs of all 13 supported types, with references between
   them, and 13 German variants.
-- 45 edge cases in 53 files; `CASES.md` lists them with the requirement
+- 48 edge cases in 56 files; `CASES.md` lists them with the requirement
   that each one tests, what SpecVwr must show and the result of
   `specmgr lint` 0.40.0.
 - The setup cases (`.env`, missing or empty docs folder, format version)
@@ -42,6 +42,15 @@ same files.
   itself (input for task 12 of the project plan).
 - `specmgr lint` rejects raw HTML in a Markdown doc and a `<script>` in an
   SVG doc; these docs are invalid, so SpecVwr shows a warning.
+- `specmgr lint` 0.40.0 does not find the frontmatter of a doc that starts
+  with a UTF-8 byte order mark (case `bom`: "expected heading h1, got
+  h2"); a doc with CRLF line endings is valid (case `crlf`). For `crlf`,
+  SpecVwr shows a normal row: CRLF is not one of the problems of REQ
+  e5afbfa8, and SpecVwr does not repeat the checks of specmgr. For `bom`,
+  SpecVwr reads the doc without the BOM and shows a warning that
+  `specmgr lint` does not accept the file (REQ e5afbfa8; product owner,
+  2026-12-25, GitHub issue #117). The doc of the case `crlf` is marked `-text` in `.gitattributes`,
+  so that git keeps its line endings.
 - The product owner answered the five cases that the requirements did not
   answer (2026-12-17, QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0040 to
   1.0080); `CASES.md` has the answers: two docs with the same id, a doc
@@ -81,7 +90,7 @@ tests it. "Generated docs" means any doc of the set; "large set" means the
 | 58c1fdb8 | Show the Content of a Doc | generated docs; `large-doc`; `inj-*` |
 | 5d94e14a | Reach 99 Percent Line Coverage With the Unit Tests | not with docs (the unit tests use this set) |
 | 67443692 | Show the Docs in a Table | generated docs; `title-long`, `many-out`, `hub`, `inj-title` |
-| 6d2bb968 | Protect the Doc View Against Markdown Injection | `inj-ansi`, `inj-osc8`, `inj-control`, `inj-unicode`, `inj-html`, `inj-links`, `inj-long-line`, `inj-nesting`, `inj-title`, `inj-svg`, `unknown-type` |
+| 6d2bb968 | Protect the Doc View Against Markdown Injection | `inj-ansi`, `inj-osc8`, `inj-control`, `inj-unicode`, `inj-html`, `inj-links`, `inj-long-line`, `inj-nesting`, `inj-title`, `inj-cells`, `inj-svg`, `unknown-type` |
 | 73056625 | Provide a Security Policy and a Contribution Guide | not with docs (repository) |
 | 76b86c66 | Show a Doc of an Unknown Type as Unsupported | `unknown-type` |
 | 7a88b78e | Read the Docs Again on a Refresh Key | run time: change a doc in a copy, then refresh |
@@ -106,7 +115,7 @@ tests it. "Generated docs" means any doc of the set; "large set" means the
 | d3310bd9 | Show the Docs That Refer to a Doc | `hub` (40 incoming references); generated docs |
 | dc61158b | Go Back Along the Trail of Opened Docs | generated docs (follow several references) |
 | e445fab2 | Read the Docs Folder From the SpecMgr Configuration | `../setup/` (`env-docs-dir`, `env-without-docs-dir`, `no-env`) |
-| e5afbfa8 | Show a Warning for an Invalid Doc | `no-frontmatter`, `open-frontmatter`, `bad-status`, `no-id`, `id-mismatch`, `bad-yaml`, `no-title`, `empty-file`, `type-mismatch`, `not-utf8`, `layout`, `de-invalid` |
+| e5afbfa8 | Show a Warning for an Invalid Doc | `no-frontmatter`, `open-frontmatter`, `bad-status`, `no-id`, `id-mismatch`, `bad-yaml`, `no-title`, `empty-file`, `type-mismatch`, `not-utf8`, `layout`, `de-invalid`, `crlf`, `bom` |
 | f01dad12 | Show an Empty Table With a Note When the Docs Folder Is Empty | `../setup/empty-docs-dir` |
 | f37bc57a | Show the Table in Pages | generated docs (more than one page); large set |
 | fba74ea5 | Open SpecVwr With a Command | not with docs (command) |
