@@ -44,6 +44,21 @@ Result of task 15 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3)
 | 3b1b136f-b508-4eac-814e-87f7a7f25397 | TSK 99136108-dccf-45ba-a974-ded247d4a2c9 | a local doc that git ignores, so it is missing in each clone |
 | xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx | QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7 | an example UUID in the mockup of the table, not a doc; replaced with this placeholder on 2026-12-21 (GitHub issue #64) |
 
+## Placement in the 4V Model
+
+The 4V model describes a data set by its volume, variety, velocity and veracity (handbook of the validation procedure Informatiker/-in EFZ 2021, competency c1.1). The table places the docs folder of 2026-12-14 in this model. The figures for velocity come from `git log -- docs` and from the `created` key of the docs on 2026-12-15.
+
+| V | Facts | Assessment |
+|---|---|---|
+| Volume | 92 docs, 414 KiB, 4,615 bytes on average, the largest doc 61,430 bytes (1,147 lines); 656 UUID references; 9 SVG images | low: far below the upper limit of 3,000 docs; a single computer reads the folder in one pass |
+| Variety | one file format (Markdown with YAML frontmatter) with three levels of structure: the frontmatter is structured (the same seven keys in all docs); the headings and `## Related Artifacts` are semi-structured; the free text, the tables and the PlantUML blocks are unstructured, and 537 of the 656 references are in this free text; 8 doc types, 1 language; the SVG images are a second format without specmgr metadata | medium: the format is the same for all docs, but most of the references are in unstructured text; the real folder does not contain 5 supported types, a second language or invalid docs |
+| Velocity | the docs were created from 2026-11-22 to 2026-12-14 (52 of them on 2026-11-30); in the history of this repository, 24 commits changed `docs/` from 2026-12-12 to 2026-12-15 (11 on each of 2026-12-13 and 2026-12-14); from 2026-12-14 to 2026-12-15, the folder grew from 92 to 95 docs | low: the docs change through commits, a few times each day; there is no data stream; SpecVwr reads the folder in one pass (batch); in daily use, docs change more often than the commits show; task 13 checks when SpecVwr reads the folder again |
+| Veracity | `specmgr lint` passes on all docs; the ids are unique and agree with the file names and folders; 3 of the referenced UUIDs do not resolve (another repository, a file that git ignores, an example UUID); `classification` is `null` in all docs; the script counts each UUID-shaped text as a reference, also an example | high, with limits: the metadata is correct, but a UUID in the free text is not always a reference to a doc in the folder |
+
+Result: the real docs folder is a small, slowly changing, mostly trusted data set with a medium variety. The main challenge for SpecVwr is the variety (references in the free text), not the volume or the velocity. Volume and the missing parts of the variety are tested with the generated reference set (GitHub issue #8, PR #21).
+
+The project lead reviewed and confirmed the assessments on 2026-12-15.
+
 ## Conclusions for SpecVwr
 
 1. Most references (537 of 656) are in the free text, not in `## Related Artifacts`. The search for UUIDs in the free text (QA 850d1d09-40af-480b-b716-33295a157159, 1.0010) and the incoming references (REQ d3310bd9-8c77-48d1-9073-6b05127dfb62) are therefore necessary for a useful table.
@@ -160,6 +175,14 @@ New section "Representation of the Results" (task 47 of the project plan, GitHub
 ### 2026-12-21 13:05:00.000Z - Placeholder for the example UUID
 
 The example UUID of the mockup in QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7 is replaced with the placeholder `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0080, option B; GitHub issue #64, feature feat-64-placeholder-example-uuid). The numbers of the analysis of 2026-12-14 are not changed.
+
+### 2026-12-15 19:15:00.000Z - 4V placement reviewed
+
+The project lead reviewed the four assessments and the result, and confirmed them: volume low, variety medium, velocity low, veracity high with limits. Added to velocity: in daily use, docs change more often than the commits show, and task 13 checks when SpecVwr reads the folder again. The result links PR #21 of the reference set.
+
+### 2026-12-15 10:54:00.000Z - Placement in the 4V model
+
+Added the section "Placement in the 4V Model" (competency c1.1): volume, variety, velocity and veracity of the docs folder of 2026-12-14, with the figures of this analysis and the change rate from the git history. The assessments are a draft for the review of the project lead.
 
 ### 2026-12-14 19:20:00.000Z - Review of the project lead
 
