@@ -1,0 +1,87 @@
+---
+classification: null
+created: '2026-12-25T10:37:03.699+01:00'
+id: feat-113-client-session-2026-12-28
+status: progress
+type: feat
+updated: '2026-12-25T11:11:00.462+01:00'
+version: 1.0.0
+---
+
+# Feature: QA for the Session With the Client on 2026-12-28
+
+## Plan
+
+### Overview
+
+The session with the client on Mon 2026-12-28 (GitHub issue #5) covers the review of the UI mockups of task 18 (TXT 9d185645 in PR #112) and the time jump of task 40 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3). This unit writes the guide for the session as QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31 and, after the session, the answers of the client. GitHub issue #113.
+
+### Requirements
+
+- REQ-001: QA eee0d81d has the time-jump scenario along UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934 and the questions on the mockups that the project lead checked on 2026-12-25, each with her view.
+- REQ-002: After the session, the answers of the client are in the QA.
+
+### Acceptance Criteria
+
+- [x] ACC-001: Irene has checked the guide before the session.
+- [ ] ACC-002: The answers of the client are recorded after the session.
+- [ ] ACC-003: The gates pass (`just validate`, `just reuse-lint`, `just commit-check`); the pull request closes #113.
+
+### Scope
+
+#### Included
+
+- QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31.
+
+#### Explicitly Out Of Scope
+
+- The changes of the mockups and of the requirements that follow from the answers (their own work units).
+- The part of task 40 with the maintainer.
+- The clickable prototype (task 18, after the merge of PR #88 and PR #85).
+
+### Dependencies
+
+#### Depends On
+
+- PR #112 (the UI mockups): the QA cites them by the pull request, because TXT 9d185645 is not on `dev` yet.
+
+#### Blocks
+
+- None.
+
+### Design Notes
+
+- The QA cites TXT 9d185645 in its short form and names PR #112, so that the QA has no reference to a doc that is not on `dev`.
+
+### Task List
+
+#### Phase 100: Guide
+
+- [x] Task 100.100: Write QA eee0d81d with the time jump (0.0010, 0.0020) and the questions on the mockups (4.0010 to 4.0050, 5.0010). Done on 2026-12-25.
+- [x] Task 100.110: Irene checks the guide. Done on 2026-12-25.
+
+#### Phase 200: Session
+
+- [ ] Task 200.100: Session with the client on Mon 2026-12-28; record the answers in QA eee0d81d.
+
+#### Phase 300: Pull request
+
+- [ ] Task 300.100: Run the gates, commit, push and open the pull request (closes #113).
+
+## Progress
+
+### Current Status
+
+**As of 2026-12-25**: Phase 100 done; Irene checked the guide. Next: the session with the client on Mon 2026-12-28 (Task 200.100), then the answers in the QA and the pull request.
+
+### Updates
+
+<!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 09:45:00.000Z - Checked by Irene
+
+Irene checked the guide in QA eee0d81d and agreed to it as it is.
+
+#### 2026-12-25 09:37:00.000Z - Created
+
+Work unit created: GitHub issue #113, this feature, the branch from `origin/dev`, and QA eee0d81d with the guide for the session.
