@@ -4,7 +4,7 @@ created: '2026-12-25T13:45:20.751+01:00'
 id: feat-114-opencode-2-6-6-leftovers
 status: planning
 type: feat
-updated: '2026-12-25T13:45:20.751+01:00'
+updated: '2026-12-25T13:49:45.028+01:00'
 version: 1.0.0
 ---
 
@@ -64,17 +64,21 @@ The install script pins OpenCode 2.6.6 since 2026-12-21 (PR #84), and spike B ra
 
 #### Phase 200: Pull request
 
-- [ ] Task 200.100: Run the gates, commit, push and open the pull request (closes #114).
+- [x] Task 200.100: Run the gates, commit, push and open the pull request (closes #114). Done on 2026-12-25: PR #116.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-25**: Phase 100 done. Next: the gates and the pull request (Task 200.100), then the review.
+**As of 2026-12-25**: All tasks done; PR #116. Next: the review by a person other than the developer (ACC-004); then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 13:00:00.000Z - PR #116
+
+The gates pass locally (`validate`, `reuse-lint`, `check-sudo`, `render-diagrams.sh --check`); committed, pushed and PR #116 opened.
 
 #### 2026-12-25 12:58:00.000Z - Created and changed
 
