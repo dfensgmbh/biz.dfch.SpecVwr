@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-24T18:39:43.331+01:00'
 id: feat-105-test-set-cells-crlf-bom
-status: progress
+status: done
 type: feat
-updated: '2026-12-24T19:39:39.353+01:00'
+updated: '2026-12-25T14:49:24.325+01:00'
 version: 1.0.0
 ---
 
@@ -77,11 +77,17 @@ The test set of feat-8 (`tests/fixtures/reference-docs/`) misses cases that Spec
 
 ### Current Status
 
+**As of 2026-12-25**: Done. The pull request #107 (merge commit 0b621f1, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #105 is closed. Status set to `done` in feat-123 (GitHub issue #123).
+
 **As of 2026-12-24**: All tasks done. PR #107 with the product owner as reviewer and the question on the case `bom`; the case `crlf` follows from REQ e5afbfa8. Next: the answer and the review of the product owner (ACC-004); record the answer in the generator (column "SpecVwr" of `CASES.md`); then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 13:49:00.000Z - Done
+
+Pull request #107 (merge commit 0b621f1, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #105 is closed. The status is `done` (feat-123, GitHub issue #123).
 
 #### 2026-12-24 18:38:00.000Z - Earlier decisions of the product owner
 

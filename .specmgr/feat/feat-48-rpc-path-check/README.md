@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-21T14:31:27.890+01:00'
 id: feat-48-rpc-path-check
-status: review
+status: done
 type: feat
-updated: '2026-12-21T15:30:32.334+01:00'
+updated: '2026-12-25T14:49:12.720+01:00'
 version: 1.0.0
 ---
 
@@ -73,11 +73,17 @@ Finding of the review of PR #39 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0020
 
 ### Current Status
 
+**As of 2026-12-25**: Done. The pull request #85 (merge commit db0532d, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #48 is closed. Status set to `done` in feat-123 (GitHub issue #123).
+
 **As of 2026-12-21**: the fix, the unit tests and the TUI tests on Windows and in WSL 2 are done. Next: the review of the product owner (ACC-003).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 13:49:00.000Z - Done
+
+Pull request #85 (merge commit db0532d, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #48 is closed. The status is `done` (feat-123, GitHub issue #123).
 
 #### 2026-12-21 14:30:00.000Z - TUI tested on Windows and in WSL 2
 

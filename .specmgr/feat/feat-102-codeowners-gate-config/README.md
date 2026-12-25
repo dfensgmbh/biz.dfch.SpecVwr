@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-23T21:33:11.399+01:00'
 id: feat-102-codeowners-gate-config
-status: progress
+status: done
 type: feat
-updated: '2026-12-23T21:54:05.203+01:00'
+updated: '2026-12-25T14:49:23.341+01:00'
 version: 1.0.0
 ---
 
@@ -68,11 +68,17 @@ This unit is a proposal: the rule which changes need the review of the code owne
 
 ### Current Status
 
+**As of 2026-12-25**: Done. The pull request #103 (merge commit 5acb693, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #102 is closed. Status set to `done` in feat-123 (GitHub issue #123).
+
 **As of 2026-12-23**: All tasks done. Commit c07c01d, PR #103 with the product owner as reviewer. Next: the decision of the product owner on the proposal (ACC-003); then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 13:49:00.000Z - Done
+
+Pull request #103 (merge commit 5acb693, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #102 is closed. The status is `done` (feat-123, GitHub issue #123).
 
 #### 2026-12-23 20:54:00.000Z - PR #103
 

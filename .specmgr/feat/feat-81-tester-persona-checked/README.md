@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-21T14:00:43.894+01:00'
 id: feat-81-tester-persona-checked
-status: review
+status: done
 type: feat
-updated: '2026-12-22T08:17:10.476+01:00'
+updated: '2026-12-25T14:49:16.021+01:00'
 version: 1.0.0
 ---
 
@@ -56,11 +56,17 @@ The tester persona in TXT 85c935ea-7d2f-422d-a057-5ed80e381a61 was provisional: 
 
 ### Current Status
 
+**As of 2026-12-25**: Done. The pull request #82 (merge commit 7461ae2, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #81 is closed. Status set to `done` in feat-123 (GitHub issue #123).
+
 **As of 2026-12-21**: TXT 85c935ea is changed. Next: the review of the product owner.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 13:49:00.000Z - Done
+
+Pull request #82 (merge commit 7461ae2, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #81 is closed. The status is `done` (feat-123, GitHub issue #123).
 
 #### 2026-12-21 13:15:00.000Z - Created and done
 

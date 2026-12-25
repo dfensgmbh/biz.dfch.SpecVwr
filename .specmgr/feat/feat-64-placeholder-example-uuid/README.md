@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-21T13:52:30.764+01:00'
 id: feat-64-placeholder-example-uuid
-status: review
+status: done
 type: feat
-updated: '2026-12-22T08:16:53.426+01:00'
+updated: '2026-12-25T14:49:13.695+01:00'
 version: 1.0.0
 ---
 
@@ -59,11 +59,17 @@ The table mockup in QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7 has the example UUID
 
 ### Current Status
 
+**As of 2026-12-25**: Done. The pull request #80 (merge commit 843c7c7, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #64 is closed. Status set to `done` in feat-123 (GitHub issue #123).
+
 **As of 2026-12-21**: the placeholder is in QA a3dbc7a1 and TXT d11e959d, and the SVG is rendered again. Next: the review of the product owner.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 13:49:00.000Z - Done
+
+Pull request #80 (merge commit 843c7c7, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #64 is closed. The status is `done` (feat-123, GitHub issue #123).
 
 #### 2026-12-21 13:05:00.000Z - Created and done
 

@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-25T13:53:55.659+01:00'
 id: feat-117-bom-read-and-warn
-status: planning
+status: done
 type: feat
-updated: '2026-12-25T13:55:32.136+01:00'
+updated: '2026-12-25T14:49:25.474+01:00'
 version: 1.0.0
 ---
 
@@ -25,7 +25,7 @@ version: 1.0.0
 
 - [x] ACC-001: REQ e5afbfa8 has the new item and a note with the decision and the options that were not chosen.
 - [x] ACC-002: The generator of feat-8 has the new expectation; `CASES.md` and the README of the test set match it; `just check-reference-docs` shows no difference.
-- [ ] ACC-003: The gates pass, and a person other than the developer approves the pull request (the generator needs the code owner); it closes #117.
+- [x] ACC-003: The gates pass, and a person other than the developer approves the pull request (the generator needs the code owner); it closes #117. Done on 2026-12-25: the gates pass in CI; the product owner is the developer and merged the pull request without a second approval (exception of 2026-12-25, GitHub issue #119).
 
 ### Scope
 
@@ -68,11 +68,17 @@ version: 1.0.0
 
 ### Current Status
 
+**As of 2026-12-25**: Done. The pull request #118 (merge commit 13a9141, 2026-12-25) was merged by the product owner under the exception of 2026-12-25 (GitHub issue #119); issue #117 is closed. Status set to `done` in feat-123 (GitHub issue #123).
+
 **As of 2026-12-25**: All tasks done; PR #118. Next: the review by a person other than the developer (ACC-003); then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 13:49:00.000Z - Done
+
+Pull request #118 (merge commit 13a9141, 2026-12-25) was merged by the product owner under the exception of 2026-12-25 (GitHub issue #119); issue #117 is closed. The status is `done` (feat-123, GitHub issue #123).
 
 #### 2026-12-25 13:08:00.000Z - PR #118
 

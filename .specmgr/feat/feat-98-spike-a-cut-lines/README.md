@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-23T20:55:53.325+01:00'
 id: feat-98-spike-a-cut-lines
-status: progress
+status: done
 type: feat
-updated: '2026-12-23T21:11:54.021+01:00'
+updated: '2026-12-25T14:49:22.698+01:00'
 version: 1.0.0
 ---
 
@@ -65,11 +65,17 @@ In the proof of concept, the page of `/specvwr-mcp` and `/specvwr-mcp-all` passe
 
 ### Current Status
 
+**As of 2026-12-25**: Done. The pull request #99 (merge commit dbf6ca6, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #98 is closed. Status set to `done` in feat-123 (GitHub issue #123).
+
 **As of 2026-12-23**: All tasks done. Commit a3d6e34, PR #99 with the product owner as reviewer. Next: the review of the product owner; then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 13:49:00.000Z - Done
+
+Pull request #99 (merge commit dbf6ca6, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #98 is closed. The status is `done` (feat-123, GitHub issue #123).
 
 #### 2026-12-23 20:12:00.000Z - PR #99
 

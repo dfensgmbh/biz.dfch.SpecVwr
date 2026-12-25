@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-13T00:44:37.515+01:00'
 id: feat-14-weekly-report-2026-w51
-status: review
+status: done
 type: feat
-updated: '2026-12-21T12:51:00.000+01:00'
+updated: '2026-12-25T14:49:11.033+01:00'
 version: 1.0.0
 ---
 
@@ -96,11 +96,17 @@ The weekly report 2026-W51 (2026-12-14 to 2026-12-20, phases P0 and P1) and all 
 
 ### Current Status
 
+**As of 2026-12-25**: Done. The pull requests #16 (merge commit a75778d, 2026-12-15) and #18 (merge commit 287a493, 2026-12-25) were approved by the product owner (`dfch`) and merged; issue #14 is closed. Status set to `done` in feat-123 (GitHub issue #123).
+
 **As of 2026-12-21**: the report 2026-W51 (TXT f33003f1-3db4-4511-9ff6-5620922810a1) is complete with the final burndown value (W51 = 29) and the merge of PR #72; PR #18 is ready for the review of the product owner. Open: the approval of the product owner (ACC-004).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 13:49:00.000Z - Done
+
+Pull requests #16 (merge commit a75778d, 2026-12-15) and #18 (merge commit 287a493, 2026-12-25) were approved by the product owner (`dfch`) and merged; issue #14 is closed. The status is `done` (feat-123, GitHub issue #123).
 
 #### 2026-12-21 11:51:00.000Z - Final burndown, merge of PR #72 in the report
 

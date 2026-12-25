@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-23T14:31:19.714+01:00'
 id: feat-94-commit-msg-hooks
-status: progress
+status: done
 type: feat
-updated: '2026-12-24T19:35:54.994+01:00'
+updated: '2026-12-25T14:49:22.266+01:00'
 version: 1.0.0
 ---
 
@@ -77,11 +77,17 @@ The commit-msg hooks in `.pre-commit-config.yaml` do not enforce the rules of AG
 
 ### Current Status
 
+**As of 2026-12-25**: Done. The pull request #96 (merge commit 37fd9cc, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #94 is closed. Status set to `done` in feat-123 (GitHub issue #123).
+
 **As of 2026-12-24**: All tasks done; PR #96 with the product owner as reviewer (code owner). The rule against `feat-0` and leading zeros is taken out; the PR asks the product owner whether the hook may rule out exceptions. Next: the review of the product owner (ACC-004); then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 13:49:00.000Z - Done
+
+Pull request #96 (merge commit 37fd9cc, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #94 is closed. The status is `done` (feat-123, GitHub issue #123).
 
 #### 2026-12-24 18:35:00.000Z - Earlier decisions of the product owner
 

@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-21T14:36:58.707+01:00'
 id: feat-86-task-47-analysis-representation
-status: planning
+status: done
 type: feat
-updated: '2026-12-21T15:37:29.273+01:00'
+updated: '2026-12-25T14:49:19.679+01:00'
 version: 1.0.0
 ---
 
@@ -76,11 +76,17 @@ The analysis of the docs folder (task 15 of the project plan, TXT d11e959d-9b19-
 
 ### Current Status
 
+**As of 2026-12-25**: Done. The pull request #87 (merge commit 34e09d9, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #86 is closed. Status set to `done` in feat-123 (GitHub issue #123).
+
 **As of 2026-12-21**: the project lead chose option C, the matrix of type × type (2026-12-21). The matrix is in TXT d11e959d, made by the new option `--plantuml-matrix` of `scripts/analyse-docs.py`. Open: the review of the product owner (ACC-004). For the evidence journal, the reflection of the project lead is still open.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 13:49:00.000Z - Done
+
+Pull request #87 (merge commit 34e09d9, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #86 is closed. The status is `done` (feat-123, GitHub issue #123).
 
 #### 2026-12-21 14:00:00.000Z - Created
 

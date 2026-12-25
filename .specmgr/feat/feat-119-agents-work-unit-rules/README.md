@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-25T14:38:02.576+01:00'
 id: feat-119-agents-work-unit-rules
-status: planning
+status: done
 type: feat
-updated: '2026-12-25T14:41:15.854+01:00'
+updated: '2026-12-25T14:49:25.841+01:00'
 version: 1.0.0
 ---
 
@@ -27,7 +27,7 @@ Commit `c7578d5` (2026-12-25) changed the rule for work units in `AGENTS.md`: se
 
 - [x] ACC-001: `AGENTS.md` has the rules of REQ-001 to REQ-004, with their source and date, and no rule assumes one feature per pull request where it is no longer true (lines 9-11, 22, 24-26, 61-65, 71-74, 80-82 and 90-100 of `AGENTS.md` at `13a9141`).
 - [x] ACC-002: The rule for work units is wrapped at 72 characters as the rest of the file.
-- [ ] ACC-003: The gates pass, and the pull request closes #119. The product owner is the developer and merges it under REQ-004.
+- [x] ACC-003: The gates pass, and the pull request closes #119. The product owner is the developer and merges it under REQ-004. Done on 2026-12-25: the gates pass in CI; the product owner is the developer and merged the pull request without a second approval (exception of 2026-12-25, GitHub issue #119).
 
 ### Scope
 
@@ -71,11 +71,17 @@ Commit `c7578d5` (2026-12-25) changed the rule for work units in `AGENTS.md`: se
 
 ### Current Status
 
+**As of 2026-12-25**: Done. The pull request #121 (merge commit b5002f8, 2026-12-25) was merged by the product owner under the exception of 2026-12-25 (GitHub issue #119); issue #119 is closed. Status set to `done` in feat-123 (GitHub issue #123).
+
 **As of 2026-12-25**: All tasks done; PR #121. Next: the merge by the product owner under REQ-004 (ACC-003); then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 13:49:00.000Z - Done
+
+Pull request #121 (merge commit b5002f8, 2026-12-25) was merged by the product owner under the exception of 2026-12-25 (GitHub issue #119); issue #119 is closed. The status is `done` (feat-123, GitHub issue #123).
 
 #### 2026-12-25 13:45:00.000Z - PR #121
 

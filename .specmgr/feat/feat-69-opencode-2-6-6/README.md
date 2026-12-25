@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-21T14:09:30.029+01:00'
 id: feat-69-opencode-2-6-6
-status: review
+status: done
 type: feat
-updated: '2026-12-22T08:17:29.704+01:00'
+updated: '2026-12-25T14:49:15.043+01:00'
 version: 1.0.0
 ---
 
@@ -70,11 +70,17 @@ version: 1.0.0
 
 ### Current Status
 
+**As of 2026-12-25**: Done. The pull request #84 (merge commit 6446ffa, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #69 is closed. Status set to `done` in feat-123 (GitHub issue #123).
+
 **As of 2026-12-21**: 2.6.6 is pinned, installed with `just install-opencode` and tested on Windows and in WSL 2: the four cases of the install script, the TUI and the proof of concept. Next: the review of the code owner (PR #84).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 13:49:00.000Z - Done
+
+Pull request #84 (merge commit 6446ffa, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #69 is closed. The status is `done` (feat-123, GitHub issue #123).
 
 #### 2026-12-21 14:45:00.000Z - Four cases of the install script tested with 2.6.6
 

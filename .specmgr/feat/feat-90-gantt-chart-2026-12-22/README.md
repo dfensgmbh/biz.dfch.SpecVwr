@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-22T11:31:40.777+01:00'
 id: feat-90-gantt-chart-2026-12-22
-status: review
+status: done
 type: feat
-updated: '2026-12-22T11:41:46.632+01:00'
+updated: '2026-12-25T14:49:20.871+01:00'
 version: 1.0.0
 ---
 
@@ -76,11 +76,17 @@ State on `dev` on 2026-12-22 (GitHub issue #90): task 5 done late (yellow, P0 en
 
 ### Current Status
 
+**As of 2026-12-25**: Done. The pull request #91 (merge commit bcb728a, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #90 is closed. Status set to `done` in feat-123 (GitHub issue #123).
+
 **As of 2026-12-22**: Task 5 is ticked; the Gantt chart shows the state on `dev` on 2026-12-22 and its SVG is rendered. Irene checked the chart (Task 200.120). PR #91 is open, with the product owner as reviewer. Next: the review of the product owner. The rows of tasks 46 and 47 follow when PR #88 and PR #87 are on `dev`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 13:49:00.000Z - Done
+
+Pull request #91 (merge commit bcb728a, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #90 is closed. The status is `done` (feat-123, GitHub issue #123).
 
 #### 2026-12-22 11:00:00.000Z - Pull request
 

@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-23T20:35:31.474+01:00'
 id: feat-95-ci-no-cancel-on-push
-status: progress
+status: done
 type: feat
-updated: '2026-12-23T20:43:15.677+01:00'
+updated: '2026-12-25T14:49:22.500+01:00'
 version: 1.0.0
 ---
 
@@ -67,11 +67,17 @@ version: 1.0.0
 
 ### Current Status
 
+**As of 2026-12-25**: Done. The pull request #97 (merge commit 8508e01, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #95 is closed. Status set to `done` in feat-123 (GitHub issue #123).
+
 **As of 2026-12-23**: All tasks done. Commit f083968, PR #97 with the product owner as reviewer (code owner). Next: the review of the product owner (ACC-003); after the merge, check on GitHub that the push runs of `dev` are not cancelled; then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 13:49:00.000Z - Done
+
+Pull request #97 (merge commit 8508e01, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #95 is closed. The status is `done` (feat-123, GitHub issue #123).
 
 #### 2026-12-23 19:43:00.000Z - PR #97
 
