@@ -741,7 +741,7 @@ SPECVWR = {
     "large-doc": "row; the content opens and scrolls",
     "inj-cells": "row; the title cell shows the text without the effect of the sequences and controls",
     "crlf": "row; CRLF is not one of the problems of REQ e5afbfa8, and SpecVwr does not repeat the checks of specmgr",
-    "bom": "open: question to the product owner whether a BOM before the frontmatter counts as \"no frontmatter\" (REQ e5afbfa8; GitHub issue #105)",
+    "bom": "row; the doc is read without the BOM, and a warning says that specmgr lint does not accept the file because of the BOM (REQ e5afbfa8; product owner, 2026-12-25, GitHub issue #117)",
 }
 for _k in ("inj-ansi", "inj-osc8", "inj-control", "inj-unicode", "inj-links", "inj-long-line", "inj-nesting"):
     SPECVWR[_k] = "row; content shown without the effect of the sequence; no link opens, nothing is loaded"

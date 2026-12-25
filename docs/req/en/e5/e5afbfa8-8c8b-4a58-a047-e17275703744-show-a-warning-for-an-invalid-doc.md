@@ -4,7 +4,7 @@ created: '2026-11-30T20:09:56.288+01:00'
 id: e5afbfa8-8c8b-4a58-a047-e17275703744
 status: draft
 type: req
-updated: '2026-12-20T18:19:12.265+01:00'
+updated: '2026-12-25T13:50:35.457+01:00'
 version: 1.0.0
 ---
 
@@ -31,7 +31,11 @@ problems while it reads the doc (product owner, 2026-12-20, review of PR
 - the `id` differs from the UUID in the file name;
 - the format version (`version`) is not a supported one (REQ
   31d2ae86-09f0-48bb-ab80-76c08a279afd);
-- the doc has no H1 title outside a fenced code block.
+- the doc has no H1 title outside a fenced code block;
+- the file starts with a UTF-8 byte order mark (BOM). SpecVwr reads
+  the doc as if the BOM were not there and shows it in the table, and
+  the warning says that `specmgr lint` does not accept the file because
+  of the BOM (product owner, 2026-12-25, GitHub issue #117).
 
 SpecVwr does not check the schema of a doc (for example the mandatory
 sections or the allowed status values); this is the task of specmgr
@@ -65,5 +69,7 @@ QA 850d1d09-40af-480b-b716-33295a157159, 5.0010 and 5.0030 (maintainer), 5.0011 
 - DEC f2633a37-873f-4ed7-b7d6-eb3d68986061: Show a Warning for Invalid Artifacts and Missing Data
 
 ## Notes
+
+2026-12-25: the byte order mark (BOM) is new in the list. `specmgr lint` 0.40.0 does not find the frontmatter of a file that starts with a BOM (case `bom` of the test set, GitHub issue #105). The product owner chose option C: SpecVwr reads the doc and shows a warning. Not chosen: A, the doc is invalid with "no frontmatter" (the row would lose its id, type and title although the content is fine); B, the doc is valid without a warning (SpecVwr would show a doc as fine that `specmgr lint` rejects). GitHub issue #117.
 
 2026-12-20: the list of problems in the description is new. The product owner decided in the review of spike A (PR #72, TXT 7abbcc52-a11b-41d8-9a4f-296feaf528dc) that SpecVwr reads only a fixed set of the format (frontmatter fields, the first H1, the references) and does not repeat the validation of specmgr, so that a change of the schemas in specmgr does not break SpecVwr.
