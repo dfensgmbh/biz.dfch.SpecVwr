@@ -4,7 +4,7 @@ created: '2026-12-25T09:58:01.448+01:00'
 id: feat-111-task-18-ui-mockups
 status: progress
 type: feat
-updated: '2026-12-25T10:15:18.005+01:00'
+updated: '2026-12-25T10:20:58.073+01:00'
 version: 1.0.0
 ---
 
@@ -67,17 +67,21 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) asks for 
 
 #### Phase 200: Pull request
 
-- [ ] Task 200.100: Run the gates, commit, push and open the pull request (closes #111).
+- [x] Task 200.100: Run the gates, commit, push and open the pull request (closes #111). Done on 2026-12-25: commit 4a742e1, PR #112.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-25**: Phase 100 done; Irene checked the mockups. Not committed. Next: Task 200.100 (commit, push and pull request, each after Irene's permission); then the review with the client on Mon 2026-12-28.
+**As of 2026-12-25**: All tasks done. Commit 4a742e1, PR #112 with the product owner as reviewer. Next: the review with the client on Mon 2026-12-28 (its changes are a later step of task 18), the review of the product owner; then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 09:21:00.000Z - PR #112
+
+Committed (4a742e1) and pushed with Irene's permission; PR #112 opened with the product owner as reviewer.
 
 #### 2026-12-25 09:13:00.000Z - Checked by Irene
 
