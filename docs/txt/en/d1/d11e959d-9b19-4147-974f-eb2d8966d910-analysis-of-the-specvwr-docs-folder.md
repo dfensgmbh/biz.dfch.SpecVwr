@@ -4,7 +4,7 @@ created: '2026-12-14T19:57:44.641+01:00'
 id: d11e959d-9b19-4147-974f-eb2d8966d910
 status: draft
 type: txt
-updated: '2026-12-21T13:52:54.097+01:00'
+updated: '2026-12-21T15:29:10.666+01:00'
 version: 1.0.0
 ---
 
@@ -53,9 +53,109 @@ Result of task 15 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3)
 5. The docs are small (4.6 KiB on average), but a doc can have more than 1,000 lines and more than 50 references. The table shows one doc in two lines (QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7); the reference counts must fit into a cell.
 6. For the way SpecVwr reads the docs (DEC d2b567df-ca4d-499b-b1c5-b9420659df25), the frontmatter was simple in all docs: seven keys, one value for each line. A reader must not depend on this; the real reader uses a YAML parser or the specmgr CLI.
 
+## Representation of the Results
+
+Task 47 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3, GitHub issue #86): the results above are only tables and text. The project lead compares established representations, chooses one and uses it.
+
+### Comparison of the Representations
+
+Data: `dev` on 2026-12-21 (commit f96e6be), `uv run --script scripts/analyse-docs.py docs --git`: 107 docs of 8 types; 870 UUID references, 130 in `## Related Artifacts` and 740 in the free text; 53 of the 64 possible pairs of types have references (REQ to REQ 75, REQ to QA 77, QA to REQ 86, TXT to REQ 93); at most 55 outgoing and 75 incoming references for one doc; 12 places where a UUID does not resolve. The results of 2026-12-14 above stay the result of task 15.
+
+All four options count the references per type, not per doc. Thus the size of the representation depends on the number of types (8 now, at most the 13 types of REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3), not on the number of docs; with 3,000 docs only the counts become larger. A representation per doc (3,000 nodes or rows) is not in the comparison. The facts per doc (the most references for one doc, the UUIDs that do not resolve) are not in a picture of the types; they stay a table in each option.
+
+All four options can be made with the pinned PlantUML 1.2026.10 (AGENTS.md: all charts and diagrams with PlantUML, SVG only; checked on 2026-12-21). A Sankey or chord diagram is not in the comparison, because PlantUML cannot draw it.
+
+| | A: Table (now) | B: Directed graph of the types | C: Matrix of type × type (heatmap) | D: Bar chart per type |
+|---|---|---|---|---|
+| What it is | the results as rows of text and numbers | a node for each type, an arrow for each pair with the count on it | rows = from, columns = to, the count in the cell, the colour of the cell for the size of the count | two bars for each type: outgoing and incoming references |
+| Shows well | exact values; easy to look up and to cite | the structure: which types refer to which, loops (REQ to REQ), pairs in the two directions (REQ and QA) | all pairs at the same time, also the empty pairs; the difference between the two directions (cell and mirror cell); totals at the end of the rows and columns | which types refer much (TXT 246, REQ 237 outgoing) and which are referred to much (REQ 357 incoming) |
+| Hides | patterns: the reader must compare the numbers | exact comparison; with 53 arrows for 8 types the arrows cross and the labels overlap | the path over more types; the reader must know the convention (row = from) | which pairs: only the totals per type |
+| Scales to 3,000 docs | yes; the pair table has at most 169 rows (13 × 13) | the size stays, but with 13 types up to 169 arrows; it must leave out the small pairs | yes; at most 13 × 13 cells | yes; at most 13 × 2 bars |
+| Effort | none | medium: 53 arrows, by hand or made by the script | medium: 64 cells and a colour scale, by hand or made by the script | low: 16 values, `@startchart` |
+| Product owner | - | - | good, when the convention "row = from" is explained | the easiest to read |
+| Client (business analyst) | - | - | the best: it is like the traceability matrix | - |
+| Architect | - | good | good | - |
+
+Sources for the methods:
+
+- Tables for small sets of exact values: E. R. Tufte, The Visual Display of Quantitative Information, Graphics Press, 1983.
+- Graph against matrix: M. Ghoniem, J.-D. Fekete, P. Castagliola, "A Comparison of the Readability of Graphs Using Node-Link and Matrix-Based Representations", IEEE Symposium on Information Visualization (InfoVis) 2004, pp. 17-24: for small graphs a node-link diagram is easier to read, for larger or dense graphs a matrix. T. Munzner, Visualization Analysis and Design, CRC Press, 2014, chapter 9 (networks and trees).
+- Matrix with reordered rows and columns: J. Bertin, Sémiologie graphique, 1967 (English: Semiology of Graphics, 1983).
+- A matrix of the links between requirements and other artifacts is the traceability matrix that business analysts know: IIBA, BABOK Guide v3, 2015, task 5.1 "Trace Requirements".
+- Bars: the position on a common scale is the most accurate way to compare quantities: W. S. Cleveland, R. McGill, "Graphical Perception", Journal of the American Statistical Association 79 (387), 1984, pp. 531-554.
+
+The fit for the three audiences is from the suggestion below; the project lead agreed with it ("-": not rated).
+
+### Suggestion for the Decision
+
+Prepared for the project lead on 2026-12-21, at her request, after the comparison above:
+
+- Option C, the matrix, with the tables for the facts per doc (the most references for one doc, the UUIDs that do not resolve).
+- The data is dense: 53 of the 64 possible pairs of types have references. For a dense graph, a matrix is easier to read than a node-link diagram (Ghoniem et al. 2004). With 8 nodes and 53 arrows, the arrows of B cross and their labels overlap.
+- The matrix has at most 13 × 13 cells, with 107 docs or with 3,000; only the counts in the cells become larger.
+- The client is a business analyst and knows the traceability matrix (BABOK v3, task 5.1); C is the same idea for the doc types.
+- C shows the two directions next to each other (QA to REQ 86, REQ to QA 77) and the pairs without references (the empty cells).
+- Not A only: exact, but the reader must find the patterns. Not B: good for the architect and for small sparse graphs, but too full with this data; it must leave out the small pairs. Not D: the easiest for the product owner and the lowest effort, but it shows only the totals per type, not the pairs.
+
+### Decision of the Project Lead
+
+Decided by the project lead on 2026-12-21: option C, the matrix of type × type, is the representation of the references between the types; the tables above stay for the exact values and for the facts per doc. In her words: "I have read your suggestions and I agree really with all of it."
+
+- Reasons: the reasons of the suggestion above, with which she agreed.
+- Alternatives that she did not choose: A as the only representation, B (graph of the types) and D (bar chart), for the reasons in the suggestion. D is also not added as a second chart: one representation, the totals per type are in the last row and column of the matrix.
+- The script `scripts/analyse-docs.py` makes the matrix (option `--plantuml-matrix`), so that it can be made again after each run. The change is written for the project lead; she reviews it in the pull request.
+
+### Matrix of the References between the Types
+
+Made with `uv run --script scripts/analyse-docs.py docs --git --plantuml-matrix` on the data of the comparison above. A row is the type of the doc that has the reference, a column is the type of the referenced doc; the diagonal holds the references inside one type. The rows and columns are in the same order, largest total first (Bertin). A cell shows the count; its colour is one of five steps of one hue, relative to the largest count, so that the matrix stays readable when the counts grow. The 12 UUIDs that do not resolve are not in the matrix (858 + 12 = 870).
+
+In this folder, REQ has the most incoming references (357), TXT and REQ the most outgoing (246 and 237); the most frequent pairs are TXT to REQ (93), QA to REQ (86), REQ to QA (77) and REQ to REQ (75). RSK has the fewest references, and RSK, DEC and UC have pairs without any reference.
+
+```plantuml
+@startuml
+skinparam defaultFontName sans-serif
+skinparam rectangle {
+  BorderColor transparent
+  BackgroundColor transparent
+}
+title References between the doc types (rows: from, columns: to)
+rectangle matrix [
+|= from \ to |= REQ |= TXT |= QA |= DEC |= TSK |= UC |= GOL |= RSK |= total out |
+|= REQ |<#0E3D7E><color:#FFFFFF> 75 </color>|<#84B9F3><color:#000000> 6 </color>|<#0E3D7E><color:#FFFFFF> 77 </color>|<#519CED><color:#000000> 35 </color>|<#84B9F3><color:#000000> 8 </color>|<#84B9F3><color:#000000> 9 </color>|<#519CED><color:#000000> 27 </color>| |= 237 |
+|= TXT |<#0E3D7E><color:#FFFFFF> 93 </color>|<#519CED><color:#000000> 31 </color>|<#519CED><color:#000000> 35 </color>|<#519CED><color:#000000> 22 </color>|<#519CED><color:#000000> 21 </color>|<#519CED><color:#000000> 22 </color>|<#84B9F3><color:#000000> 14 </color>|<#84B9F3><color:#000000> 8 </color>|= 246 |
+|= QA |<#0E3D7E><color:#FFFFFF> 86 </color>|<#84B9F3><color:#000000> 6 </color>|<#84B9F3><color:#000000> 12 </color>|<#519CED><color:#000000> 20 </color>|<#84B9F3><color:#000000> 7 </color>|<#84B9F3><color:#000000> 6 </color>|<#84B9F3><color:#000000> 6 </color>|<#84B9F3><color:#000000> 1 </color>|= 144 |
+|= DEC |<#84B9F3><color:#000000> 13 </color>|<#84B9F3><color:#000000> 2 </color>|<#84B9F3><color:#000000> 18 </color>|<#84B9F3><color:#000000> 5 </color>|<#84B9F3><color:#000000> 3 </color>| | |<#84B9F3><color:#000000> 1 </color>|= 42 |
+|= TSK |<#519CED><color:#000000> 25 </color>|<#519CED><color:#000000> 20 </color>|<#84B9F3><color:#000000> 11 </color>|<#84B9F3><color:#000000> 11 </color>|<#84B9F3><color:#000000> 2 </color>|<#84B9F3><color:#000000> 5 </color>|<#84B9F3><color:#000000> 2 </color>|<#84B9F3><color:#000000> 4 </color>|= 80 |
+|= UC |<#257DE0><color:#000000> 52 </color>|<#84B9F3><color:#000000> 6 </color>|<#84B9F3><color:#000000> 13 </color>| | |<#84B9F3><color:#000000> 2 </color>|<#84B9F3><color:#000000> 2 </color>| |= 75 |
+|= GOL |<#84B9F3><color:#000000> 13 </color>|<#84B9F3><color:#000000> 2 </color>|<#84B9F3><color:#000000> 4 </color>|<#84B9F3><color:#000000> 5 </color>|<#84B9F3><color:#000000> 1 </color>| |<#84B9F3><color:#000000> 2 </color>|<#84B9F3><color:#000000> 1 </color>|= 28 |
+|= RSK | |<#84B9F3><color:#000000> 1 </color>|<#84B9F3><color:#000000> 2 </color>|<#84B9F3><color:#000000> 1 </color>|<#84B9F3><color:#000000> 2 </color>| | | |= 6 |
+|= total in |= 357 |= 74 |= 172 |= 99 |= 44 |= 44 |= 53 |= 15 |= 858 |
+]
+rectangle legend [
+|= references in a cell |
+|<#84B9F3><color:#000000> 1 to 18 </color>|
+|<#519CED><color:#000000> 19 to 37 </color>|
+|<#257DE0><color:#000000> 38 to 55 </color>|
+|<#1B64BE><color:#FFFFFF> 56 to 74 </color>|
+|<#0E3D7E><color:#FFFFFF> 75 to 93 </color>|
+| empty: no reference |
+]
+matrix -[hidden]right- legend
+caption 107 docs, 870 UUID references; 12 do not resolve and are not in the matrix
+@enduml
+```
+
+Rendered image (generated from the block above with `scripts/render-diagrams.sh`; do not edit it by hand, render it again after each change of the block):
+
+![References between the doc types](../../../img/d11e959d-9b19-4147-974f-eb2d8966d910-analysis-of-the-specvwr-docs-folder.svg)
+
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-21 13:55:00.000Z - Task 47: representation of the results
+
+New section "Representation of the Results" (task 47 of the project plan, GitHub issue #86): a comparison of four representations (table, graph of the types, matrix of type × type, bar chart) on the data of `dev` on 2026-12-21, the decision of the project lead for the matrix, and the matrix, made by the new option `--plantuml-matrix` of `scripts/analyse-docs.py`.
 
 ### 2026-12-21 13:05:00.000Z - Placeholder for the example UUID
 
