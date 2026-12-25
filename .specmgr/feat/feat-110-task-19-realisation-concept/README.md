@@ -4,7 +4,7 @@ created: '2026-12-25T09:52:28.612+01:00'
 id: feat-110-task-19-realisation-concept
 status: planning
 type: feat
-updated: '2026-12-25T12:58:57.306+01:00'
+updated: '2026-12-25T13:26:02.845+01:00'
 version: 1.0.0
 ---
 
@@ -94,7 +94,7 @@ Task 19 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g4.4, 
 
 ### Current Status
 
-**As of 2026-12-25**: The open points are decided (Phase 100); the model has the views of VP02 to VP07, stored as ten svg documents (Phase 110); the realisation concept is TXT f66c44fd-04ff-424d-8a9d-dd6726404988 (Task 120.100). Irene reviewed them (Task 120.110, OK). The concept cites the new questions 1.0040, 7.0010 and 7.0020 of QA 04c20099; a session in the worktree `biz.dfch.SpecVwr-feat78` adds them on feat-78. Nothing is committed. Next: the commit on this branch with the OK of Irene; the questions on feat-78 in their own session.
+**As of 2026-12-25**: The open points are decided (Phase 100); the model has the views of VP02 to VP07, stored as ten svg documents (Phase 110); the realisation concept is TXT f66c44fd-04ff-424d-8a9d-dd6726404988 (Task 120.100). Irene reviewed them (Task 120.110, OK). The concept cites the new questions 1.0040, 7.0010 and 7.0020 of QA 04c20099; a session in the worktree `biz.dfch.SpecVwr-feat78` adds them on feat-78. Committed (c86f202, be3d50b) and pushed; draft PR #115. The questions are in QA 04c20099 (feat-78, PR #79). Next: the answers of the product owner in the session; then the concept and the model follow the answers, and PR #115 becomes ready for review.
 
 ### Blockers
 
@@ -188,6 +188,8 @@ Issue #110 was opened with the OK of the project lead; the feature id is feat-11
 
 - GitHub issue #110.
 - c86f202: realisation concept TXT f66c44fd, the model with the views VP02 to VP07, the ten svg documents and the layer model (committed on 2026-12-25 with the OK of Irene; `just commit-check`, `just validate`, `just diagrams` and `just reuse-lint` pass).
+- be3d50b: five facts of the realisation concept corrected as in QA 04c20099 (committed and pushed on 2026-12-25 with the OK of Irene).
+- PR #115 (draft, opened on 2026-12-25 with the OK of Irene; draft until the answers of the product owner to QA 04c20099).
 
 ### More Information
 
