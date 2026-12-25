@@ -4,7 +4,7 @@ created: '2026-11-30T19:47:24.854+01:00'
 id: f7468942-1f7e-4f56-ae74-a143c498b8e3
 status: draft
 type: tsk
-updated: '2026-12-20T21:48:10.238+01:00'
+updated: '2026-12-22T11:32:09.948+01:00'
 version: 1.0.0
 ---
 
@@ -33,7 +33,7 @@ owner in the meeting of 2026-12-18, QA
 - [x] Task 2 (P1; HK a3.1, a3.2): Research the OpenCode v2 plugin API: MCP calls and RPC between the server part and the TUI part (notes in QA 1.0040 and 3.0060; done 2026-11-29, the date of the research note in QA 3.0060; same work as task 12 of TSK 99136108; ticked when this plan was created, 15a32d0; QA 1.0040 checked again on 2026-12-18 for spike A, task 45)
 - [x] Task 3 (P0; HK a1.2, b3.1, c3.1, g3.1): Interview the CISO about the classified docs, the local-only rule and the security requirements (meeting held on 2026-12-08, answers in QA f1070db2-2f12-4885-99ae-ad067904eb48 and QA 850d1d09-40af-480b-b716-33295a157159, done 2026-12-08)
 - [x] Task 4 (P0; HK a1.1): Write the project charter as GOL artifacts: goals, cost, time, quality, scope, roles and method (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, done 2026-12-07)
-- [ ] Task 5 (P0; HK a1.3, h1.1): Draw the system context diagram with the interfaces to OpenCode, the SpecMgr docs and the file system; P0 version in TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d (2026-12-07), updated after the proof of concept and then reviewed with the maintainer (task 21 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9, which moved here on 2026-12-18; review held on 2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6)
+- [x] Task 5 (P0; HK a1.3, h1.1): Draw the system context diagram with the interfaces to OpenCode, the SpecMgr docs and the file system; P0 version in TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d (2026-12-07), updated after the proof of concept and then reviewed with the maintainer (task 21 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9, which moved here on 2026-12-18; review held on 2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6; done 2026-12-20: PR #42 merged after the review of the product owner, feature feat-41-task-5-system-context; ticked on 2026-12-22, GitHub issue #90)
 - [x] Task 6 (P0; HK a1.4): Record the goal conflicts and their resolution (scope against deadline, diagram against table, languages) as DEC artifacts (DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9, DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b, DEC 47ea1248-18ba-4dc2-8bea-3ff50ca2addd, done 2026-12-07)
 - [x] Task 7 (P1; HK g1.2): Develop personas for the business analyst, the architect and the tester in a team with the product owner (team member, see the Roles of the project charter; TXT 85c935ea-7d2f-422d-a057-5ed80e381a61, done 2026-12-16)
 - [x] Task 8 (P1; HK b4.1 to b4.4): Model the elicitation process of the business analysts (users) as-is and to-be with SpecVwr as UML activity diagrams in PlantUML (SVG), with triggers, results, roles as swimlanes, tools and outputs; give the diagrams to the client when she checks the as-is process (TXT 20ef9e72-3a6c-4779-83c7-86a83c0f15c3 and TXT b2f03546-0ead-40e9-8dea-b175e5791c7c, done 2026-12-15)
@@ -79,6 +79,10 @@ owner in the meeting of 2026-12-18, QA
 ## Recent Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-22 10:45:00.000Z - Task 5 done
+
+Task 5 (system context) is done on 2026-12-20: the review with the maintainer was held on 2026-12-18 (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6), and the product owner merged PR #42 after his review on 2026-12-20. The tick follows in a separate work unit after 2026-12-21, as the product owner asked (comment on PR #42, 2026-12-17); decided by Irene on 2026-12-22 (GitHub issue #90, feature feat-90-gantt-chart-2026-12-22). P0 ended on 2026-12-18, so the Gantt chart shows task 5 as done late.
 
 ### 2026-12-20 20:50:00.000Z - Spike A done; spike B builds the reader
 
