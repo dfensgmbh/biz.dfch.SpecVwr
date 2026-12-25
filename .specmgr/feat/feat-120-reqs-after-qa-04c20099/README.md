@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-25T14:41:24.032+01:00'
 id: feat-120-reqs-after-qa-04c20099
-status: planning
+status: done
 type: feat
-updated: '2026-12-25T14:41:24.032+01:00'
+updated: '2026-12-25T14:43:02.544+01:00'
 version: 1.0.0
 ---
 
@@ -28,7 +28,7 @@ The product owner answered QA 04c20099-b200-46ad-a919-2e82f8b10f70 on 2026-12-25
 - [x] ACC-001: REQ e5afbfa8 and REQ 31d2ae86 are changed with the specmgr tool `edit`, each with a dated note.
 - [x] ACC-002: `tests/fixtures/setup/README.md` and the table of REQs in `tests/fixtures/reference-docs/README.md` show the new expectation.
 - [x] ACC-003: Task 44 of TSK f7468942-1f7e-4f56-ae74-a143c498b8e3 names the answer.
-- [ ] ACC-004: The gates pass; the product owner merges the pull request, which closes #120.
+- [x] ACC-004: The gates pass; the product owner merges the pull request, which closes #120. Done on 2026-12-25.
 
 ### Scope
 
@@ -65,13 +65,13 @@ The product owner answered QA 04c20099-b200-46ad-a919-2e82f8b10f70 on 2026-12-25
 
 #### Phase 200: Pull request
 
-- [ ] Task 200.100: Run the gates, commit, push, open and merge the pull request (closes #120).
+- [x] Task 200.100: Run the gates, commit, push, open and merge the pull request (closes #120). Done on 2026-12-25: PR #122, merged by the product owner.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-25**: Phase 100 done. Next: the gates and the pull request (Task 200.100).
+**As of 2026-12-25**: Done. PR #122 is merged by the product owner (override of the review rules, 2026-12-25).
 
 ### Updates
 
