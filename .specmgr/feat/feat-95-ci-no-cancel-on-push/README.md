@@ -4,7 +4,7 @@ created: '2026-12-23T20:35:31.474+01:00'
 id: feat-95-ci-no-cancel-on-push
 status: done
 type: feat
-updated: '2026-12-25T14:49:22.500+01:00'
+updated: '2026-12-25T15:08:34.795+01:00'
 version: 1.0.0
 ---
 
@@ -23,9 +23,9 @@ version: 1.0.0
 
 ### Acceptance Criteria
 
-- [ ] ACC-001: The concurrency group of a push run is unique per commit; `cancel-in-progress` is true only for pull requests.
-- [ ] ACC-002: The gates pass (`just check-workflows`, `just workflow-scan`, `just check-pins`, `just validate`, `just commit-check`).
-- [ ] ACC-003: The code owner has approved the pull request; it closes #95.
+- [x] ACC-001: The concurrency group of a push run is unique per commit; `cancel-in-progress` is true only for pull requests. Done on 2026-12-25: `ci.yml` on `dev` (8508e01); since the merge, no push run on `dev` was cancelled or replaced (six merges within one minute on 2026-12-25 each had their own successful run).
+- [x] ACC-002: The gates pass (`just check-workflows`, `just workflow-scan`, `just check-pins`, `just validate`, `just commit-check`). Done on 2026-12-25: all CI checks of PR #97 and of the push run of 8508e01 passed.
+- [x] ACC-003: The code owner has approved the pull request; it closes #95. Done on 2026-12-25: the product owner (`dfch`, code owner) approved and merged PR #97; issue #95 is closed.
 
 ### Scope
 
@@ -74,6 +74,10 @@ version: 1.0.0
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 14:20:00.000Z - Acceptance criteria ticked
+
+ACC-001 to ACC-003 were met but not ticked when the feature was set to `done` in feat-123; ticked now, as the product owner asked.
 
 #### 2026-12-25 13:49:00.000Z - Done
 
