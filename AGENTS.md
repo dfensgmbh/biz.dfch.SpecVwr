@@ -8,7 +8,8 @@ Instructions for AI coding agents working in this repository.
   (and never to `main`).
 - Do all work on a topic branch created from `dev`. The branch has the
   name of the specmgr feature id of the work unit (`feat-<NNN>-<slug>`,
-  see "Work units").
+  see "Work units"). When the branch holds several work units, it has
+  the name of the feature with the lowest issue number.
 - Commit and push only when the user asks for it.
 - Changes reach `dev` and `main` only through a pull request.
 - Merge a pull request with "Squash and merge". The title of the squash
@@ -20,10 +21,17 @@ Instructions for AI coding agents working in this repository.
   `Revert "..."` that GitHub suggests (decided by the product owner on
   2026-12-15).
 - A person other than the developer must approve each pull request.
+  Exception: when the product owner is the developer, the product owner
+  may merge the pull request without a second approval; the pull request
+  says so (decided by the product owner on 2026-12-25, GitHub issue
+  #119).
 - Commit messages follow Conventional Commits
   (<https://www.conventionalcommits.org/>). The scope is the specmgr feature
   id without the slug (`feat-<NNN>`), for example
-  `feat(feat-12): add the artifact table`.
+  `feat(feat-12): add the artifact table`. A commit on a branch with
+  several work units has the feature id of its own work unit; the squash
+  commit of the pull request has the feature id with the lowest issue
+  number.
 - A change to the CI configuration, the `justfile`, the gate scripts, the
   decisions (`docs/dec/`), the rules for agents (`AGENTS.md`,
   `CLAUDE.md`), the configuration that the gates read (`REUSE.toml`,
@@ -58,11 +66,20 @@ configuration (QA 0.0140), decided by the product owner on 2026-12-15.
 
 ## Work units
 
-**Every work unit has its own GitHub issue and its own specmgr feature. You can create a single PR for multiple features if that makes sense.**
+**Every work unit has its own GitHub issue and its own specmgr feature.
+Usually a work unit also has its own branch and its own pull request.
+Several work units can share one branch and one pull request when they
+are related (one needs the other, or they change the same files) and
+the pull request can still be reviewed in one pass.** Never put a work
+unit on the branch of a weekly report (decided by the product owner on
+2026-12-15; changed by the product owner on 2026-12-25, commit
+`c7578d5` and GitHub issue #119).
 
 A work unit is one change that can be reviewed on its own: for example a
 gate, a fix, a document or an analysis, a requirement change, or a piece
-of SpecVwr itself. Do not micro-manage and do not overgrow either.
+of SpecVwr itself. Do not make a work unit for a change that cannot be
+reviewed on its own (too small), and split a work unit that cannot be
+reviewed in one pass (too large).
 
 1. Open a GitHub issue that describes the work unit.
 2. Create the feature with the specmgr tool `create_feat`. The feature id
@@ -70,16 +87,21 @@ of SpecVwr itself. Do not micro-manage and do not overgrow either.
    `feat-8-reference-doc-generator` for issue #8).
 3. Create a branch from `dev` with the name of the feature id and do the
    work there. Commits use `feat-<NNN>` as the scope, for example
-   `feat(feat-21): add the artifact table`.
-4. Open one pull request for the branch. It closes the issue.
+   `feat(feat-21): add the artifact table`. For several related work
+   units on one branch, use the feature id with the lowest issue number.
+4. Open one pull request for the branch. It lists the features and
+   closes the issue of each work unit on the branch (one `Closes #<NNN>`
+   line for each).
 
 The feature plan (`.specmgr/feat/<id>/README.md`) is the source of truth
 for the scope and the state of the work. The issue only points to the
 feature; do not keep the state in the issue.
 
 Work that you find while you work on a unit (a bug, a new idea, a review
-finding outside the scope) gets a new issue, not a change on the current
-branch.
+finding outside the scope) gets a new issue and a new feature. It goes
+on the current branch only when it is related to the work on the branch
+and the pull request can still be reviewed in one pass (see above);
+otherwise it gets its own branch.
 
 ## Weekly report
 
@@ -87,14 +109,17 @@ Every week, the project lead writes a progress report as a specmgr TXT
 document and creates a GitHub issue that links to the TXT and is assigned
 to the product owner (GitHub `dfch`) (QA 0.0100).
 
-The weekly report is a work unit of its own: each week has one GitHub
-issue, one specmgr feature, one branch and one pull request for the
-report only (decided by the project lead on 2026-12-12 and 2026-12-13,
-feature feat-12-product-owner-answers; changed by the product owner on
-2026-12-15):
+The weekly report is a work unit of its own and an exception to the
+shared pull requests above: each week has one GitHub issue, one specmgr
+feature, one branch and one pull request for the report only (decided
+by the project lead on 2026-12-12 and 2026-12-13, feature
+feat-12-product-owner-answers; changed by the product owner on
+2026-12-15; kept by the product owner on 2026-12-25, GitHub issue
+#119):
 
 - As soon as the report of a week is committed, open the GitHub issue and
-  create the feature for the next weekly report, as for any work unit.
+  create the feature for the next weekly report (steps 1 and 2 of "Work
+  units").
 - The branch of the weekly report holds the report and nothing else. The
   work of the week goes on the branches of its own work units; the report
   links to their issues and pull requests.
