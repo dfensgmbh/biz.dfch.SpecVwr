@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-16T13:06:45.055+01:00'
 id: feat-34-client-as-auftraggeberin
-status: planning
+status: done
 type: feat
-updated: '2026-12-17T13:03:49.609+01:00'
+updated: '2026-12-23T21:20:13.080+01:00'
 version: 1.0.0
 ---
 
@@ -64,11 +64,17 @@ PR #25 (feat-24) also changes the charter (the Gantt chart in the section Time a
 
 ### Current Status
 
+**As of 2026-12-23**: Done. PR #35 was merged on 2026-12-17; issue #34 is closed.
+
 **As of 2026-12-17**: The charter is changed and checked by Irene; PR #35 is reviewed by the product owner, who changed the role model himself: the Auftraggeber in the sense of HERMES 2022 is two co-leads, the client and a second person of the customer (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0050). Next: the merge of PR #35 after PR #25.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-23 20:19:00.000Z - Done
+
+Status set to `done` in the close-out of the feature plans (feat-100-close-out-feature-plans, issue #100): PR #35 was merged on 2026-12-17, and issue #34 is closed.
 
 #### 2026-12-17 12:03:00.000Z - Review of the product owner
 
