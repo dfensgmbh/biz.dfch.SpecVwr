@@ -3,58 +3,16 @@
 
 // RPC between the server part and the TUI part of the SpecVwr proof of
 // concept (task 13, feat-38). JSON Schema, no extra dependencies
-// (opencode.ai/docs/build/plugins/rpc). The method measure of step 3 is
+// (opencode.ai/docs/build/plugins/rpc). Spike B (feat-83) removed the
+// method docs, which the TUI part did not use. The method measure of step 3 is
 // removed, because it started uvx (GitHub issue #48); the measurements are
 // in TXT 57546c95-4db4-4221-abaf-336607ce7b5e and in git.
 
 import { Rpc } from "@opencode/plugin"
 
-export interface DocInfo {
-  readonly file: string
-  readonly id: string
-  readonly type: string
-  readonly title: string
-}
-
-export interface DocsResult {
-  readonly docsDir: string
-  readonly total: number
-  readonly docs: readonly DocInfo[]
-}
-
 export const SpecVwr = Rpc.define({
   id: "specvwr",
   methods: {
-    docs: {
-      input: {
-        type: "object",
-        properties: { limit: { type: "integer", minimum: 1 } },
-        additionalProperties: false,
-      },
-      output: {
-        type: "object",
-        properties: {
-          docsDir: { type: "string" },
-          total: { type: "integer" },
-          docs: {
-            type: "array",
-            items: {
-              type: "object",
-              properties: {
-                file: { type: "string" },
-                id: { type: "string" },
-                type: { type: "string" },
-                title: { type: "string" },
-              },
-              required: ["file", "id", "type", "title"],
-              additionalProperties: false,
-            },
-          },
-        },
-        required: ["docsDir", "total", "docs"],
-        additionalProperties: false,
-      },
-    },
     rows: {
       input: {
         type: "object",
