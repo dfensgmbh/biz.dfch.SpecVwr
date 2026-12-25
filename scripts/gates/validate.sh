@@ -4,8 +4,9 @@
 
 # Gate validate: every tracked specmgr document is valid.
 #
-# Lints the tracked Markdown files under docs/ and the feature plans
-# (.specmgr/feat/<id>/README.md) with `specmgr lint`. Git-ignored files,
+# Lints the tracked Markdown files under docs/, the specmgr svg
+# documents (docs/svg/; not the rendered diagrams in docs/img/) and the
+# feature plans (.specmgr/feat/<id>/README.md) with `specmgr lint`. Git-ignored files,
 # for example the local AI usage log, are not checked. The specmgr
 # version is the one pinned in .mcp.json, so the gate and the MCP server
 # use the same rules.
@@ -27,7 +28,7 @@ version=$(grep -oE 'biz-dfch-specmgr\[mcp\]==[0-9][0-9.]*' .mcp.json \
 export PYTHONUTF8=1
 
 # A gate that finds no document checks nothing, so it fails.
-docs=(-- 'docs/*.md' '.specmgr/feat/*/README.md')
+docs=(-- 'docs/*.md' 'docs/svg/*.svg' '.specmgr/feat/*/README.md')
 [ -n "$(git ls-files "${docs[@]}")" ] || {
   echo "validate: no tracked specmgr document found" >&2
   exit 2

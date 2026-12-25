@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-20T15:11:05.744+01:00'
 id: feat-66-uc-check-new-artifacts-first-version
-status: review
+status: done
 type: feat
-updated: '2026-12-20T16:29:40.698+01:00'
+updated: '2026-12-23T21:20:13.415+01:00'
 version: 1.0.0
 ---
 
@@ -69,11 +69,17 @@ The product owner moved the refresh key and the marks and filter of new and chan
 
 ### Current Status
 
+**As of 2026-12-23**: Done. PR #67 was merged on 2026-12-20; issue #66 is closed.
+
 **As of 2026-12-20**: the product owner decided ACC-002 and ACC-003, made the changes himself and merged the pull request.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-23 20:19:00.000Z - Done
+
+Status set to `done` in the close-out of the feature plans (feat-100-close-out-feature-plans, issue #100): PR #67 was merged on 2026-12-20, and issue #66 is closed.
 
 #### 2026-12-20 15:30:00.000Z - Decisions of the product owner
 

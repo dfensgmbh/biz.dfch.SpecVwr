@@ -3,8 +3,9 @@
 
 // RPC between the server part and the TUI part of the SpecVwr proof of
 // concept (task 13, feat-38). JSON Schema, no extra dependencies
-// (opencode.ai/docs/build/plugins/rpc). The method measure is for the
-// measurements of step 3 only.
+// (opencode.ai/docs/build/plugins/rpc). The method measure of step 3 is
+// removed, because it started uvx (GitHub issue #48); the measurements are
+// in TXT 57546c95-4db4-4221-abaf-336607ce7b5e and in git.
 
 import { Rpc } from "@opencode/plugin"
 
@@ -58,15 +59,6 @@ export const SpecVwr = Rpc.define({
       input: {
         type: "object",
         properties: { docsDir: { type: "string" } },
-        additionalProperties: false,
-      },
-      output: { type: "object" },
-    },
-    measure: {
-      input: {
-        type: "object",
-        properties: { docsDir: { type: "string" }, lint: { type: "boolean" } },
-        required: ["docsDir"],
         additionalProperties: false,
       },
       output: { type: "object" },

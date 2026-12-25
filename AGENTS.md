@@ -25,16 +25,21 @@ Instructions for AI coding agents working in this repository.
   id without the slug (`feat-<NNN>`), for example
   `feat(feat-12): add the artifact table`.
 - A change to the CI configuration, the `justfile`, the gate scripts, the
-  decisions (`docs/dec/`) or the rules for agents (`AGENTS.md`,
-  `CLAUDE.md`) needs the review of the code owner (`.github/CODEOWNERS`).
+  decisions (`docs/dec/`), the rules for agents (`AGENTS.md`,
+  `CLAUDE.md`), the configuration that the gates read (`REUSE.toml`,
+  `.mcp.json`, `.gitattributes`, `.claude/settings.json`), the generator
+  of the test set (`.specmgr/feat/*/bin/`) or the test set
+  (`tests/fixtures/`) needs the review of the code owner
+  (`.github/CODEOWNERS`).
 - Do not add AI attribution to commit messages or pull requests: no
   `Co-Authored-By` trailer for an AI tool, no "Generated with" line.
 - Install the pre-commit hooks once per clone (`.pre-commit-config.yaml`,
   pre-commit 4.7.0): `uv tool install pre-commit==4.7.0`, then
   `pre-commit install`. The commit-msg hooks block a commit whose subject
   does not follow Conventional Commits with the feature id as scope (see
-  above), and a commit whose message has a `Co-authored-by` trailer for
-  Claude (any upper and lower case). Never bypass the hooks with
+  above), and a commit whose message has a `Co-authored-by` trailer or a
+  "Generated with" line that names Claude or Anthropic (any upper and
+  lower case). Never bypass the hooks with
   `git commit --no-verify`.
 - The CI workflow `.github/workflows/ci.yml` runs the gates on every pull
   request and on each push to `dev` and `main`; each job runs one recipe

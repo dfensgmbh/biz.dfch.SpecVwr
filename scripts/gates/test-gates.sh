@@ -7,8 +7,9 @@
 # that never fails protects nothing.
 #
 #   check-pins    pins-good.yml, pins-bad-*.yml
-#   check-sudo    sudo-good.sh, sudo-bad.sh
-#   commit-check  commit-messages.txt (the commit-msg hooks), and
+#   check-sudo    sudo-good.*, sudo-bad*
+#   commit-check  commit-messages.txt (subjects) and commit-trailers.txt
+#                 (body lines) for the commit-msg hooks, and
 #                 check-commit-messages.sh on a temporary repository
 #                 with one good and one bad commit, and a merge
 #                 commit that it skips
@@ -48,8 +49,12 @@ for f in "$fx"/pins-bad-*.yml; do
 done
 
 # check-sudo
-expect pass "check-sudo: sudo-good.sh" scripts/gates/check-sudo.sh "$fx/sudo-good.sh"
-expect fail "check-sudo: sudo-bad.sh" scripts/gates/check-sudo.sh "$fx/sudo-bad.sh"
+for f in "$fx"/sudo-good.*; do
+  expect pass "check-sudo: $(basename "$f")" scripts/gates/check-sudo.sh "$f"
+done
+for f in "$fx"/sudo-bad*; do
+  expect fail "check-sudo: $(basename "$f")" scripts/gates/check-sudo.sh "$f"
+done
 
 # commit-check: the rules of the commit-msg hooks, one message per line.
 hook() {
@@ -60,8 +65,13 @@ while IFS=$'\t' read -r want subject; do
   printf '%s\n\nBody.\n' "$subject" > "$tmp/msg"
   expect "$want" "commit-msg hooks: $subject" hook "$tmp/msg"
 done < <(tr -d '\r' < "$fx/commit-messages.txt")
-printf 'docs: add the gate\n\nCo-authored-by: Claude <noreply@example.invalid>\n' > "$tmp/msg"
-expect fail "commit-msg hooks: Co-authored-by trailer for Claude" hook "$tmp/msg"
+# The body lines: Co-authored-by trailers and "Generated with" lines,
+# each below a subject that passes.
+while IFS=$'\t' read -r want line; do
+  case "$want" in pass|fail) ;; *) continue ;; esac
+  printf 'docs(feat-1): add the gate\n\n%s\n' "$line" > "$tmp/msg"
+  expect "$want" "commit-msg hooks: body line: $line" hook "$tmp/msg"
+done < <(tr -d '\r' < "$fx/commit-trailers.txt")
 
 # commit-check: the script on a range of a temporary repository.
 repo="$tmp/repo"
