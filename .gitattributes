@@ -13,3 +13,7 @@
 *.jpeg binary
 *.doc binary
 *.docx binary
+
+# The test set has a doc with CRLF line endings on purpose (case crlf of
+# feat-8, GitHub issue #105): git must not change its line endings.
+tests/fixtures/reference-docs/docs/req/en/ef/ef88eb85-8e95-53fe-ba43-b2136f5babf8-*.md -text
