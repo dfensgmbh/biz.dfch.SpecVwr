@@ -4,7 +4,7 @@ created: '2026-12-21T13:43:40.140+01:00'
 id: 04c20099-b200-46ad-a919-2e82f8b10f70
 status: draft
 type: qa
-updated: '2026-12-24T19:23:19.485+01:00'
+updated: '2026-12-25T12:26:43.101+01:00'
 version: 1.0.0
 ---
 
@@ -14,9 +14,9 @@ version: 1.0.0
 
 ### Introduction
 
-This QA holds the open points for the session of the project lead with the product owner (the specmgr maintainer, GitHub `dfch`) on Mon 2026-12-21: the weighted scoring of groups B and C (task 14 of the project plan, TXT b048e07f-429c-4cbb-81f0-70080b62c52c, PR #44), the choice of B1 or B2 for the docs index (task 16, TXT 30490230-e764-49f3-acf1-45e597223d25, PR #56) and the threat model (task 17, TXT 1d93c08a-effd-4bda-9277-385b80143147, PR #46). It also asks what the decision on spike A ("A1 light", PR #72, TXT 7abbcc52-a11b-41d8-9a4f-296feaf528dc) changes for group A and for the threat model. GitHub issue #78, feature feat-78-meeting-2026-12-21.
+This QA holds the open points for the session of the project lead with the product owner (the specmgr maintainer, GitHub `dfch`) on Mon 2026-12-21: the weighted scoring of groups B and C (task 14 of the project plan, TXT b048e07f-429c-4cbb-81f0-70080b62c52c, PR #44), the choice of B1 or B2 for the docs index (task 16, TXT 30490230-e764-49f3-acf1-45e597223d25, PR #56) and the threat model (task 17, TXT 1d93c08a-effd-4bda-9277-385b80143147, PR #46). It also asks what the decision on spike A ("A1 light", PR #72, TXT 7abbcc52-a11b-41d8-9a4f-296feaf528dc) changes for group A and for the threat model. It also holds the open points of the realisation concept (task 19, TXT f66c44fd-04ff-424d-8a9d-dd6726404988, feature feat-110-task-19-realisation-concept, GitHub issue #110). GitHub issue #78, feature feat-78-meeting-2026-12-21.
 
-Order of the session: first the scoring (0.0010 to 0.0040), because the result of group B decides the data model (1.0010); then the data model and the reader of spike B (1.0010 to 1.0030); then the threat model (6.0010 to 6.0040); last the branch protection (0.0050).
+Order of the session: first the scoring (0.0010 to 0.0040), because the result of group B decides the data model (1.0010); then the data model and the reader of spike B (1.0010 to 1.0030); then the realisation concept (1.0040, 7.0010 and 7.0020); then the threat model (6.0010 to 6.0040); last the branch protection (0.0050).
 
 Each question gives the facts and a proposal. The answer is written below the question, in place of `TODO: answer pending`. A short answer ("as proposed", "no, because ...") is enough.
 
@@ -149,6 +149,18 @@ TODO: answer pending
 
 TODO: answer pending
 
+<!-- Audience: product owner; task 19 (realisation concept, feat-110, issue #110) -->
+
+> **1.0040**: Does the server part send all rows to the TUI part, so that the TUI part searches, filters, sorts and pages them?
+>
+> Facts: you decided that the server part reads everything and that the TUI part only shows what it gets through the RPC (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 7.0010); where the search, the filter, the sort and the paging run is not decided. Task 27 of the project plan says "Implement the TUI part: table with filter, search, sort, paging"; task 26 builds the index in the server part. The proof of concept and spike B send all rows through the RPC and page them in the TUI part (TXT 57546c95-4db4-4221-abaf-336607ce7b5e, TXT 7b899d46-8d99-465b-bbd2-f060d635b532). Search, filter and sort must show their first page within 7 s (REQ 10e41b79-c642-4adf-8fec-9f2060315680, REQ a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e); the proof of concept searched the index of the server part in 8 to 16 ms (B1; B2 2.5 to 5.9 ms), and the TUI part loaded all rows through the RPC in 0.3 to 1.2 s and built one page in 0.2 ms. The realisation concept follows the decision of the project lead of 2026-12-25 (TXT f66c44fd-04ff-424d-8a9d-dd6726404988, VP02).
+>
+> Options: (A) the server part sends all rows of the selected language once; the TUI part searches, filters, sorts and pages them. (B) the server part searches, filters, sorts and pages in the index and sends one page; the TUI part asks for each page.
+>
+> Proposal: A, as decided by the project lead. It matches the wording of task 27 and the proof of concept, and the TUI part needs no call to the server part for each page.
+
+TODO: answer pending
+
 ## Performance Efficiency
 
 ## Compatibility
@@ -201,10 +213,32 @@ TODO: answer pending
 
 ## Maintainability
 
+<!-- Audience: product owner; task 19 (realisation concept, feat-110, issue #110) -->
+
+> **7.0010**: Do you accept the layer model as a PlantUML diagram beside the C4 views?
+>
+> Facts: task 19 asks for a layer model (TUI part, RPC, server part, docs index, file system). A component view of Structurizr 2026.10.26 shows the components of one container only (local test of 2026-12-25), so one C4 view cannot show the layers of both parts. The realisation concept (TXT f66c44fd-04ff-424d-8a9d-dd6726404988) shows the five layers and the direction of the calls in a small PlantUML diagram without components; the VP05 component views group the components by layer. For the system context, you chose to keep only the C4 view and to drop the PlantUML context diagram ("C4 only", QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 7.0050).
+>
+> Options: (A) keep the PlantUML diagram of the layers. (B) remove it; the layers are shown only in the VP05 views and described in the text.
+>
+> Proposal: A. The diagram shows the layers, not the components, so it does not repeat a C4 view; it is the only picture of the layer model of both parts.
+
+TODO: answer pending
+
+<!-- Audience: product owner; task 19 (realisation concept, feat-110, issue #110), REQ 37f868d0 -->
+
+> **7.0020**: Do you confirm the mapping of the seven viewpoints to the C4 views of the architecture model?
+>
+> Facts: REQ 37f868d0-a671-4a02-8316-0a46c52b3007 asks for all seven viewpoints but does not say which C4 view serves which. The model (`architecture/workspace.dsl`) follows the mapping of your draft Architecture Model (document 30983f27-f5aa-4d42-972e-5593f0c3ba09 of biz.dfch.SpecMgr, section 8.1, branch feat-267-arch-rvw), as for VP01 (feat-41), and goes beyond it for VP03 and VP07, with its own view for each viewpoint (decided by the project lead on 2026-12-25): VP02 a container view and two component views, VP03 the information flow, with the data on the arrows (section 8.1: no native construct, ownership and flow need another model; the structure is the data model, TXT 30490230-e764-49f3-acf1-45e597223d25), VP04 a dynamic view of the opening of the view, VP05 two component views by layer with the libraries, VP06 two deployment views ("Local", "Containers"), VP07 a deployment view with the installation, the configuration and the logs (section 8.1 puts the installation and the configuration management into the text); eleven views in total, each with the property `viewpoint` (section 8.4). The component views of VP02 also show the layers as groups, because the PlantUML export does not hide groups for one view.
+>
+> Proposal: confirm the mapping and the eleven views as in the realisation concept (TXT f66c44fd-04ff-424d-8a9d-dd6726404988).
+
+TODO: answer pending
+
 ## Flexibility
 
 ## Safety
 
 ## More Information
 
-The answers are recorded in the documents that they change, in the work units of their tasks: the scoring and the DECs of groups A, B and C (feat-43-task-14-weighted-scoring, PR #44), the data model (feat-55-task-16-data-model, PR #56) and the threat model with its REQs and RSKs (feat-45-task-17-threat-model, PR #46). This QA records only the questions and the answers (feature feat-78-meeting-2026-12-21, GitHub issue #78).
+The answers are recorded in the documents that they change, in the work units of their tasks: the scoring and the DECs of groups A, B and C (feat-43-task-14-weighted-scoring, PR #44), the data model (feat-55-task-16-data-model, PR #56) the threat model with its REQs and RSKs (feat-45-task-17-threat-model, PR #46) and the realisation concept (feat-110-task-19-realisation-concept, issue #110). This QA records only the questions and the answers (feature feat-78-meeting-2026-12-21, GitHub issue #78).

@@ -4,7 +4,7 @@ created: '2026-12-21T13:43:55.313+01:00'
 id: feat-78-meeting-2026-12-21
 status: progress
 type: feat
-updated: '2026-12-24T19:23:31.957+01:00'
+updated: '2026-12-25T12:27:03.531+01:00'
 version: 1.0.0
 ---
 
@@ -14,7 +14,7 @@ version: 1.0.0
 
 ### Overview
 
-One QA document with the open points for the session of the project lead with the product owner on Mon 2026-12-21: the weighted scoring of groups B and C (task 14 of the project plan, PR #44), the choice of B1 or B2 for the docs index (task 16, PR #56) and the threat model (task 17, PR #46), with the effect of the decision on spike A (PR #72) on group A and on the threat model. GitHub issue #78, requested by Irene on 2026-12-21, so that she can go through one document with the product owner.
+One QA document with the open points for the session of the project lead with the product owner on Mon 2026-12-21: the weighted scoring of groups B and C (task 14 of the project plan, PR #44), the choice of B1 or B2 for the docs index (task 16, PR #56) and the threat model (task 17, PR #46), with the effect of the decision on spike A (PR #72) on group A and on the threat model. GitHub issue #78, requested by Irene on 2026-12-21, so that she can go through one document with the product owner. Since 2026-12-25 the QA also holds the open points of the realisation concept (task 19, TXT f66c44fd-04ff-424d-8a9d-dd6726404988, feat-110-task-19-realisation-concept, issue #110), decided by Irene on 2026-12-25.
 
 ### Requirements
 
@@ -62,11 +62,15 @@ One QA document with the open points for the session of the project lead with th
 
 ### Current Status
 
-**As of 2026-12-24**: QA 04c20099-b200-46ad-a919-2e82f8b10f70 has twelve questions: 0.0010 to 0.0050, 1.0010 to 1.0030 (1.0020 and 1.0030 from spike B, PR #88) and 6.0010 to 6.0040. The project lead checked all points and proposals; 1.0030 asks only for warning or error, without a proposal. No answer of the product owner is recorded yet. Next: the answers of the session below each question (task 100.120), then the gates and the pull request #79 ready for review (task 100.130); the changes that the answers lead to go into the work units of tasks 14 (feat-43, PR #44), 16 (feat-55, PR #56) and 17 (feat-45, PR #46).
+**As of 2026-12-25**: QA 04c20099-b200-46ad-a919-2e82f8b10f70 has fifteen questions: 0.0010 to 0.0050, 1.0010 to 1.0040 (1.0020 and 1.0030 from spike B, PR #88; 1.0040 from the realisation concept), 6.0010 to 6.0040 and 7.0010 to 7.0020 (from the realisation concept, task 19, issue #110). The project lead checked all points and proposals; 1.0030 asks only for warning or error, without a proposal. No answer of the product owner is recorded yet. Next: the answers of the session below each question (task 100.120), then the gates and the pull request #79 ready for review (task 100.130); the changes that the answers lead to go into the work units of tasks 14 (feat-43, PR #44), 16 (feat-55, PR #56), 17 (feat-45, PR #46) and 19 (feat-110, issue #110).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 11:26:50.000Z - Questions 1.0040, 7.0010 and 7.0020 of the realisation concept
+
+Irene decided on 2026-12-25 to ask the open points of the realisation concept (task 19, TXT f66c44fd-04ff-424d-8a9d-dd6726404988, feat-110-task-19-realisation-concept, issue #110) in this QA, as the questions of spike B on 2026-12-24. They are 1.0040 (the server part sends all rows; the TUI part searches, filters, sorts and pages them), 7.0010 (the layer model as a PlantUML diagram beside the C4 views) and 7.0020 (the mapping of the seven viewpoints to the eleven C4 views). The text comes from the session of task 19. Before the insert, the facts were checked against their sources, and Irene decided on three changes on 2026-12-25: in 1.0040, the 8 to 16 ms are the search of B1 in the index of the server part (TXT 57546c95-4db4-4221-abaf-336607ce7b5e); in 7.0010, the answer to QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 7.0050 is quoted as "C4 only"; in 7.0020, VP03 and VP07 go beyond section 8.1 of the Architecture Model 30983f27. The introduction names the realisation concept, the order of the session has 1.0040, 7.0010 and 7.0020 after 1.0030 and before the threat model, and More Information names feat-110.
 
 #### 2026-12-24 18:35:00.000Z - Checked by the project lead: finding 4 is not a question
 
