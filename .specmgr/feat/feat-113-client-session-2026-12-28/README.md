@@ -4,7 +4,7 @@ created: '2026-12-25T10:37:03.699+01:00'
 id: feat-113-client-session-2026-12-28
 status: progress
 type: feat
-updated: '2026-12-25T11:11:00.462+01:00'
+updated: '2026-12-25T16:29:57.708+01:00'
 version: 1.0.0
 ---
 
@@ -72,11 +72,15 @@ The session with the client on Mon 2026-12-28 (GitHub issue #5) covers the revie
 
 ### Current Status
 
-**As of 2026-12-25**: Phase 100 done; Irene checked the guide. Next: the session with the client on Mon 2026-12-28 (Task 200.100), then the answers in the QA and the pull request.
+**As of 2026-12-25**: Phase 100 done; Irene checked the guide. The branch is rebased on `dev` and pushed; draft PR #129 shows the guide before the session. Next: the session with the client on Mon 2026-12-28 (Task 200.100), then the answers in the QA, and the pull request ready for review (Task 300.100).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 15:29:40.000Z - Draft PR #129
+
+The branch is rebased on `dev` (7e36b7a); the gates pass locally (`commit-check`, `validate`, `reuse-lint`, `render-diagrams.sh --check`). Pushed and draft PR #129 opened (closes #113), so that the guide is on GitHub before the session.
 
 #### 2026-12-25 09:45:00.000Z - Checked by Irene
 
