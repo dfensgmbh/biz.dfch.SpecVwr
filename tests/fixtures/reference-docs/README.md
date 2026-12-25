@@ -77,7 +77,7 @@ tests it. "Generated docs" means any doc of the set; "large set" means the
 | 21b5b56d | Mark the New and Changed Docs | run time: add and change a doc in a copy |
 | 303c5812 | Show the Number of Docs in the Table | generated docs and cases (count from `CASES.md`) |
 | 316a93c5 | Show the First Page Within 20 Seconds | large set; `large-doc` |
-| 31d2ae86 | Show an Error When the Setup Is Not Usable | `../setup/` (`env-missing-docs-dir`, `no-docs-dir`, `unsupported-version`); run time: an unreadable `.env` |
+| 31d2ae86 | Show an Error When the Setup Is Not Usable | `../setup/` (`env-missing-docs-dir`, `no-docs-dir`); run time: an unreadable `.env` |
 | 343d6750 | Keep the Log Files Out of the Repository | not with docs (logging) |
 | 3667bb3a | Keep All Data on the Local Computer | `inj-links` (a remote image must not load) |
 | 37f868d0 | Document the Architecture With the Rozanski and Woods Viewpoints in Structurizr | not with docs (documentation) |
@@ -115,7 +115,7 @@ tests it. "Generated docs" means any doc of the set; "large set" means the
 | d3310bd9 | Show the Docs That Refer to a Doc | `hub` (40 incoming references); generated docs |
 | dc61158b | Go Back Along the Trail of Opened Docs | generated docs (follow several references) |
 | e445fab2 | Read the Docs Folder From the SpecMgr Configuration | `../setup/` (`env-docs-dir`, `env-without-docs-dir`, `no-env`) |
-| e5afbfa8 | Show a Warning for an Invalid Doc | `no-frontmatter`, `open-frontmatter`, `bad-status`, `no-id`, `id-mismatch`, `bad-yaml`, `no-title`, `empty-file`, `type-mismatch`, `not-utf8`, `layout`, `de-invalid`, `crlf`, `bom` |
+| e5afbfa8 | Show a Warning for an Invalid Doc | `no-frontmatter`, `open-frontmatter`, `bad-status`, `no-id`, `id-mismatch`, `bad-yaml`, `no-title`, `empty-file`, `type-mismatch`, `not-utf8`, `layout`, `de-invalid`, `crlf`, `bom`, `../setup/unsupported-version` |
 | f01dad12 | Show an Empty Table With a Note When the Docs Folder Is Empty | `../setup/empty-docs-dir` |
 | f37bc57a | Show the Table in Pages | generated docs (more than one page); large set |
 | fba74ea5 | Open SpecVwr With a Command | not with docs (command) |
