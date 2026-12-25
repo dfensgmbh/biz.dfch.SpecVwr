@@ -4,7 +4,7 @@ created: '2026-12-22T08:20:33.879+01:00'
 id: 7b899d46-8d99-465b-bbd2-f060d635b532
 status: draft
 type: txt
-updated: '2026-12-22T16:41:06.130+01:00'
+updated: '2026-12-25T09:15:40.938+01:00'
 version: 1.0.0
 ---
 
@@ -69,7 +69,7 @@ For comparison: the direct read of spike A took 1 to 3.5 s for 3,285 docs, the w
 1. OpenCode gives the plugin `@opencode/plugin` and the TUI packages itself. A plain `npm install` in the plugin also installed `@opencode/plugin` 2.5.1 and its tree of 296 packages, which would give the plugin a second copy of the API and of Solid. So `@opencode/plugin` is a peer dependency now, and the install is `npm install --ignore-scripts --omit=peer --no-package-lock`: only `yaml` (no dependencies, no install script). There is no lockfile, because npm writes the 304 packages of the peer tree into it. How the release ships its own dependencies is open (task 31 of the project plan, threat T11).
 2. CASES.md of feat-8 was generated before REQ e5afbfa8 changed on 2026-12-20: it still expects a warning for `bad-status`, `type-mismatch`, `de-invalid`, `inj-html` and `inj-svg`, which the reader does not give any more, because SpecVwr does not check the schema.
 3. CASES.md expects a neutral marker for `FEAT feat-99-lorem-ipsum`; under "only a UUID is a specmgr id" (product owner, 2026-12-20) a FEAT id is not a reference.
-4. The rendered diagrams in `docs/img/*.svg` have a file name that starts with a UUID but no specmgr metadata. The reader treats an SVG without `<metadata id="specmgr">` as not a doc; before this rule, they gave 13 rows with warnings in the docs of this repository. This rule is a proposal of the spike; the product owner confirms it in the review of this report. The reader reads no references from an SVG doc; the one SVG doc of this repository (VP01) holds only its own UUID, so the server part (task 26) decides whether SpecVwr reads the references in the text of an SVG.
+4. The rendered diagrams in `docs/img/*.svg` have a file name that starts with a UUID but no specmgr metadata. The reader treats an SVG without `<metadata id="specmgr">` as not a doc; before this rule, they gave 13 rows with warnings in the docs of this repository. This rule was a proposal of the spike and is not taken over: the project lead decided on 2026-12-24 that the REQs stay, because more warnings do not matter. An SVG without specmgr metadata is an invalid doc with a warning (no frontmatter, REQ e5afbfa8-8c8b-4a58-a047-e17275703744), and the server part (task 26) follows the REQ; the reader of the spike is not changed. The reader reads no references from an SVG doc; the one SVG doc of this repository (VP01) holds only its own UUID, so the server part (task 26) decides whether SpecVwr reads the references in the text of an SVG.
 5. An unsupported format version is a warning of one doc in REQ e5afbfa8 but an error of the setup in REQ 31d2ae86 and in the setup case `unsupported-version`; the reader gives the warning, and the rule for the error is open.
 6. In the docs of this repository, 8 docs have references to 26 docs that are not in the folder; none of them is a broken reference: docs on the branches of the draft pull requests #44, #46 and #56 (TXT b048e07f-429c-4cbb-81f0-70080b62c52c, TXT 1d93c08a-effd-4bda-9277-385b80143147, TXT 30490230-e764-49f3-acf1-45e597223d25), docs in the repository efz-validation-2027, and the example UUID that PR #80 replaces. SpecVwr shows a warning for each, as REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937 asks.
 7. After a change of the plugin code, OpenCode kept the old code until `opencode2 service stop` and `start`; OpenCode must be started in `poc/try` (tests of issue #48, 2026-12-21).
@@ -89,22 +89,26 @@ A1 light shows the first page well within the 20 seconds of REQ 316a93c5-4a82-4e
 
 1. Task 14 (group A): keep A1 light for the first version, as decided after spike A (DEC d2b567df-ca4d-499b-b1c5-b9420659df25). The measurement gives no reason to score group A again; this supports the proposal of QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0010.
 2. Task 16 (data model): decide the id of a doc whose frontmatter cannot be read (finding 13), whether an incoming reference counts once for each doc or for each variant (finding 14), and how an unquoted date is shown (finding 8).
-3. Task 26 (server part): read each file on its own and with a limited number at the same time (findings 12 and 15); find the docs folder and read the `.env` file like specmgr (findings 10 and 11); find typed references across a line break if the product owner agrees (finding 9, QA 04c20099-b200-46ad-a919-2e82f8b10f70, 1.0020).
+3. Task 26 (server part): read each file on its own and with a limited number at the same time (findings 12 and 15); find the docs folder and read the `.env` file like specmgr (findings 10 and 11); find typed references across a line break if the product owner agrees (finding 9, QA 04c20099-b200-46ad-a919-2e82f8b10f70, 1.0020); show an SVG without specmgr metadata as an invalid doc (finding 4).
 4. Task 27 (TUI part): cut text by its width in the terminal (finding 16), and show the list time.
 5. Task 28 (performance tests): measure on the Linux test machine with a docs folder in the Linux file system and with a limit of 1,024 open files.
-6. The product owner clarifies findings 2 to 5 and confirms the SVG rule of finding 4; task 31 decides how the package ships `yaml` (finding 1).
+6. The expectations of the test set are changed after the decisions of 2026-12-20 (findings 2 and 3, issue #108); the product owner answers whether an unsupported format version is a warning or an error (finding 5, QA 04c20099-b200-46ad-a919-2e82f8b10f70, 1.0030); task 31 decides how the package ships `yaml` (finding 1).
 
 The project lead reviewed the code on 2026-12-22 and changed nothing in the spike: the proof of concept is not the code of SpecVwr, and some answers of the product owner are still open.
 
 ## Open Points
 
-- Findings 2 to 5 and the SVG rule of finding 4 for the product owner; finding 1 for task 31.
+- Finding 5 for the product owner (QA 04c20099-b200-46ad-a919-2e82f8b10f70, 1.0030); findings 2 and 3 for the test set (issue #108); finding 1 for task 31.
 - Question 1.0020 of QA 04c20099-b200-46ad-a919-2e82f8b10f70 (typed references across a line break, finding 9).
 - The answer to QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0010 (A3 in the first version) can change the scope.
 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-25 09:00:00.000Z - The SVG rule is not taken over
+
+The project lead decided on 2026-12-24 not to ask the product owner about the SVG rule of finding 4: the REQs stay, and an SVG without specmgr metadata is an invalid doc with a warning. Findings 2 and 3 go to issue #108; finding 5 is question 1.0030 of QA 04c20099-b200-46ad-a919-2e82f8b10f70. Finding 4, the recommendation (3 and 6) and the open points are changed.
 
 ### 2026-12-22 15:40:00.000Z - Measurements, review and recommendation
 

@@ -4,7 +4,7 @@ created: '2026-12-21T14:02:41.901+01:00'
 id: feat-83-spike-b-reader-a1-light
 status: review
 type: feat
-updated: '2026-12-22T16:56:50.243+01:00'
+updated: '2026-12-25T09:15:49.189+01:00'
 version: 1.0.0
 ---
 
@@ -71,7 +71,7 @@ Spike B, task 46 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 - Findings for the report and the product owner:
   1. CASES.md of feat-8 was generated before REQ e5afbfa8 changed on 2026-12-20: it still expects a warning for `bad-status`, `type-mismatch`, `de-invalid`, `inj-html` and `inj-svg`, which the reader does not give any more (no schema check).
   2. CASES.md expects a neutral marker for `FEAT feat-99-lorem-ipsum`; with "only a UUID is a specmgr id" (product owner, 2026-12-20) a FEAT id is not a reference.
-  3. The rendered diagrams in `docs/img/*.svg` have file names that start with a UUID but no specmgr metadata block; the reader treats an SVG without `<metadata id="specmgr">` as "not a doc" (proposal of the spike). Before, they gave 13 rows with warnings in the docs of this repository.
+  3. The rendered diagrams in `docs/img/*.svg` have file names that start with a UUID but no specmgr metadata block; the reader treats an SVG without `<metadata id="specmgr">` as "not a doc" (proposal of the spike). Before, they gave 13 rows with warnings in the docs of this repository. Not taken over: the project lead decided on 2026-12-24 that the REQs stay, so such an SVG is an invalid doc with a warning (REQ e5afbfa8).
   4. An unsupported format version is a warning of one doc in REQ e5afbfa8 but an error ✖ of the setup in REQ 31d2ae86 (and in the setup case `unsupported-version`); the reader gives a finding, and the rule for the error is open.
   5. `poc/specvwr-poc/package.json` pins `@opencode/plugin` 2.5.1; OpenCode 2.6.6 works with it (feat-69).
 
@@ -106,6 +106,10 @@ Next steps:
 Before the next start of the TUI after a change of the plugin code: quit the TUI, `opencode2 service stop` and `start`, and start OpenCode in `poc/try` (else there is no `/specvwr`). After a checkout of this branch: `npm install --ignore-scripts --omit=peer --no-package-lock` in `poc/specvwr-poc` (only `yaml`; `node_modules` is not in git).
 
 ### Updates
+
+#### 2026-12-25 09:00:00.000Z - The SVG rule is not taken over
+
+Irene decided on 2026-12-24 not to ask the product owner about the SVG rule of finding 4 (more warnings do not matter; the REQs stay). TXT 7b899d46 is changed: finding 4, the recommendation (3 and 6) and the open points; findings 2 and 3 go to issue #108, finding 5 is question 1.0030 of QA 04c20099 (feat-78, PR #79). The body of PR #88 still names the SVG rule as a point for the product owner.
 
 #### 2026-12-22 11:15:00.000Z - Measurements in OpenCode, review points 1 to 6
 
