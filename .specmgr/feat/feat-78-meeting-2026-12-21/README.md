@@ -4,7 +4,7 @@ created: '2026-12-21T13:43:55.313+01:00'
 id: feat-78-meeting-2026-12-21
 status: progress
 type: feat
-updated: '2026-12-25T12:27:03.531+01:00'
+updated: '2026-12-25T12:50:28.151+01:00'
 version: 1.0.0
 ---
 
@@ -67,6 +67,10 @@ One QA document with the open points for the session of the project lead with th
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 11:50:01.000Z - Proposal of 1.0040: the proof of concept for the load and the paging only
+
+Irene decided on 2026-12-25 that the proposal of 1.0040 names the proof of concept only for the load of all rows and the paging: the TUI part of the proof of concept loaded all rows through the RPC and paged them, but search, filter and sort ran in the index of the server part (TXT 57546c95-4db4-4221-abaf-336607ce7b5e). The same wording and the other facts that were corrected in this QA go into the realisation concept TXT f66c44fd-04ff-424d-8a9d-dd6726404988 in its own work unit (feat-110-task-19-realisation-concept).
 
 #### 2026-12-25 11:26:50.000Z - Questions 1.0040, 7.0010 and 7.0020 of the realisation concept
 

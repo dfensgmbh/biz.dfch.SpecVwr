@@ -4,7 +4,7 @@ created: '2026-12-21T13:43:40.140+01:00'
 id: 04c20099-b200-46ad-a919-2e82f8b10f70
 status: draft
 type: qa
-updated: '2026-12-25T12:26:43.101+01:00'
+updated: '2026-12-25T12:50:00.933+01:00'
 version: 1.0.0
 ---
 
@@ -157,7 +157,7 @@ TODO: answer pending
 >
 > Options: (A) the server part sends all rows of the selected language once; the TUI part searches, filters, sorts and pages them. (B) the server part searches, filters, sorts and pages in the index and sends one page; the TUI part asks for each page.
 >
-> Proposal: A, as decided by the project lead. It matches the wording of task 27 and the proof of concept, and the TUI part needs no call to the server part for each page.
+> Proposal: A, as decided by the project lead. It matches the wording of task 27 and, for the load of all rows and the paging, the proof of concept; the TUI part needs no call to the server part for each page.
 
 TODO: answer pending
 
