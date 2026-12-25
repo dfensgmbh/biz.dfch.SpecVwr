@@ -4,7 +4,7 @@ created: '2026-12-21T13:23:24.739+01:00'
 id: 82ee9da6-f4e8-438a-9525-e9cdb09e3add
 status: draft
 type: txt
-updated: '2026-12-22T17:00:10.306+01:00'
+updated: '2026-12-25T10:30:54.739+01:00'
 version: 1.0.0
 ---
 
@@ -33,13 +33,29 @@ Overall status: TODO. TODO: two to four sentences with the most important result
 - 2026-12-22: Task 5 of the project plan is ticked (done on 2026-12-20 with the merge of PR #42), and the Gantt chart in the project charter shows the progress of 2026-12-22 (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af; issue #90, PR #91).
 - 2026-12-22: QA 04c20099-b200-46ad-a919-2e82f8b10f70 has two new questions for the product owner: the branch protection of `dev` and `main` (0.0050) and typed references across a line break (1.0020) (PR #79).
 - 2026-12-22: Spike B (task 46) is done: the reader "A1 light" reads the 3,345 files of the test set in OpenCode in 0.26 to 0.27 s warm and 2.4 s cold on Windows and in 3.2 to 3.5 s in WSL 2; the review of the code by the project lead gave findings 8 to 16 for tasks 16, 26, 27 and 28; the recommendation keeps A1 light for the first version (TXT 7b899d46-8d99-465b-bbd2-f060d635b532; issue #83, PR #88).
-- TODO: the other results of the week.
+- 2026-12-22: Tasks 12 and 13 are done but not ticked; a work unit ticks them after the merge of PR #88 and PR #91 and shows spike B in the Gantt chart (issue #92, draft PR #93).
+- 2026-12-23: Review of the whole repository on `dev`: all 14 gates pass; the faults that the gates do not catch became work units of their own:
+  - The commit-msg hooks require the feature id as scope and block a Co-authored-by trailer and a "Generated with" line that name Claude or Anthropic; 32 examples in `test-gates` (issue #94, PR #96).
+  - The CI does not cancel or replace the runs of pushes to `dev` and `main`, so that every squash commit gets its commit check (issue #95, PR #97).
+  - Spike A: the measurements and the decision do not rest on the lines that the proof of concept cut to 120 characters (TXT 7abbcc52-a11b-41d8-9a4f-296feaf528dc; issue #98, PR #99).
+  - 19 merged features are set to `done`, and QA 850d1d09-40af-480b-b716-33295a157159, 0.0140, says that it was replaced on 2026-12-15, with the exception of 2026-12-17 (issue #100, PR #101).
+  - A proposal: the code owner also for `REUSE.toml`, `.mcp.json`, `.gitattributes`, `.claude/settings.json`, the generator of the test set and the test set (issue #102, PR #103).
+- 2026-12-24: `check-sudo`, `check-pins` and `validate` find more, and the export of the architecture views is pinned by digest and runs PlantUML in the sandbox (issue #104, PR #106).
+- 2026-12-24: The test set has three new cases: escape sequences and controls in a table cell, CRLF line endings, and a byte order mark; `specmgr lint` 0.40.0 does not find the frontmatter after a byte order mark (issue #105, PR #107).
+- 2026-12-24: The work units of the review were checked against the earlier decisions of the product owner; PR #96, #101 and #107 were corrected (feat-8 stays with task 24, issue #49; the exception of 2026-12-17 is named; the case `crlf` follows from REQ e5afbfa8-8c8b-4a58-a047-e17275703744).
+- 2026-12-24: QA 04c20099-b200-46ad-a919-2e82f8b10f70 is cut to the points that the product owner must decide; question 1.0030 asks whether an unsupported format version is a warning of one doc or an error of the setup (PR #79). The outdated expectations in `CASES.md` are issue #108.
+- 2026-12-25: Task 18, first part: six UI mockups of the table, the search and the filter, the references, the doc view and the special states, at 113 × 19, each element with its REQ, checked by the project lead, for the session with the client on 2026-12-28 (TXT 9d185645-99f7-482f-b0c7-66e1b116da60; issue #111, PR #112).
+- 2026-12-25: Task 19 (realisation concept and the seven viewpoints) started (issue #110).
+- TODO: the results of 2026-12-26 and 2026-12-27.
 
 ## Decisions This Week
 
 - 2026-12-22, the project lead: spike B changes no code after the review; the findings go to tasks 16, 26, 27 and 28 (TXT 7b899d46-8d99-465b-bbd2-f060d635b532, PR #88).
 - 2026-12-22, the project lead: task 5 is done on 2026-12-20, the merge of PR #42, not on the date of the review (PR #91).
-- TODO: the other decisions of the week.
+- 2026-12-22, the project lead: the project plan changes only after the merge of the open pull requests that change it, because each change of the plan conflicts in its field `updated` (feature feat-92-tick-tasks-12-and-13, PR #93).
+- 2026-12-24, the project lead: QA 04c20099 asks only what the product owner must decide; the rule of spike B that an SVG without specmgr metadata is not a doc is not taken over, the REQs stay (PR #79, PR #88).
+- 2026-12-25, the project lead: the count "→ n" in the table counts all references of a doc, also those to ADR, FEAT and SYSRS with a neutral marker, so that the number and the list match (TXT 9d185645-99f7-482f-b0c7-66e1b116da60, PR #112).
+- TODO: the decisions of 2026-12-26 and 2026-12-27.
 
 ## Milestones
 
@@ -64,7 +80,13 @@ Open tasks of P1 in the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 
 ## Requests to the Product Owner
 
-- TODO.
+- A date for the session on QA 04c20099-b200-46ad-a919-2e82f8b10f70 (tasks 14, 16 and 17; PR #79, #44, #56, #46).
+- Reviews of PR #88 (spike B) and PR #91 (Gantt chart); PR #93 and the changes of the project plan wait for them.
+- Review and merge of PR #18 (report 2026-W51), and close issue #14.
+- Reviews as code owner: PR #96 (commit-msg hooks), PR #97 (CI), PR #103 (CODEOWNERS), PR #106 (gates).
+- Reviews: PR #99 (spike A), PR #101 (feature plans), PR #107 (test set), PR #112 (UI mockups), and the other open pull requests (#77, #80, #82, #84, #85, #87).
+- Three questions in the pull requests: may the commit-msg hook rule out exceptions such as the one of 2026-12-17 (PR #96)? Do you accept the six paths for the code owner (PR #103)? Does a byte order mark before the frontmatter count as "no frontmatter" in REQ e5afbfa8-8c8b-4a58-a047-e17275703744 (PR #107)?
+- TODO: check the list at the end of the week.
 
 ## Plan for Next Week (2026-12-28 to 2027-01-03)
 
@@ -82,6 +104,10 @@ Open tasks of P1 in the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-25 09:30:00.000Z - Entries of 2026-12-22 to 2026-12-25
+
+Added the work unit for tasks 12 and 13 (PR #93), the review of the repository and its work units (PR #96, #97, #99, #101, #103, #106, #107), the check against the earlier decisions, QA 04c20099 and issue #108, the UI mockups of task 18 (PR #112), the start of task 19 (issue #110), three decisions of the project lead and the requests to the product owner so far.
 
 ### 2026-12-22 16:00:00.000Z - Entry of 2026-12-22
 
