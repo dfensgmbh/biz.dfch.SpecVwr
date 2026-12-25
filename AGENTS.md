@@ -58,14 +58,11 @@ configuration (QA 0.0140), decided by the product owner on 2026-12-15.
 
 ## Work units
 
-**Every work unit has its own GitHub issue, its own specmgr feature, its
-own branch and its own pull request.** Never put a work unit on the
-branch of another work unit, and never on the branch of a weekly report
-(decided by the product owner on 2026-12-15).
+**Every work unit has its own GitHub issue and its own specmgr feature. You can create a single PR for multiple features if that makes sense.**
 
 A work unit is one change that can be reviewed on its own: for example a
 gate, a fix, a document or an analysis, a requirement change, or a piece
-of SpecVwr itself.
+of SpecVwr itself. Do not micro-manage and do not overgrow either.
 
 1. Open a GitHub issue that describes the work unit.
 2. Create the feature with the specmgr tool `create_feat`. The feature id
