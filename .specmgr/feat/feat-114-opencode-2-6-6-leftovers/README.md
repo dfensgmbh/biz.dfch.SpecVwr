@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-25T13:45:20.751+01:00'
 id: feat-114-opencode-2-6-6-leftovers
-status: planning
+status: done
 type: feat
-updated: '2026-12-25T13:49:45.028+01:00'
+updated: '2026-12-25T14:49:25.102+01:00'
 version: 1.0.0
 ---
 
@@ -26,7 +26,7 @@ The install script pins OpenCode 2.6.6 since 2026-12-21 (PR #84), and spike B ra
 - [x] ACC-001: TXT bbf7604b-956e-4164-b4ab-d2d3d3931d77 shows 2.6.6 for the workstation and the test machine.
 - [x] ACC-002: `architecture/workspace.dsl` says "Tested with 2.6.6", the C4 view VP01 (SVG fb7905c6-9204-41bc-beaa-17cf869b8ff1) is exported again, and interface I2 of TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d names both versions.
 - [x] ACC-003: The proof of concept names `@opencode/plugin` 2.6.6 as peer dependency.
-- [ ] ACC-004: The gates pass, and a person other than the developer approves the pull request; it closes #114.
+- [x] ACC-004: The gates pass, and a person other than the developer approves the pull request; it closes #114. Done on 2026-12-25: the gates pass in CI; the product owner is the developer and merged the pull request without a second approval (exception of 2026-12-25, GitHub issue #119).
 
 ### Scope
 
@@ -70,11 +70,17 @@ The install script pins OpenCode 2.6.6 since 2026-12-21 (PR #84), and spike B ra
 
 ### Current Status
 
+**As of 2026-12-25**: Done. The pull request #116 (merge commit 0faeb8a, 2026-12-25) was merged by the product owner under the exception of 2026-12-25 (GitHub issue #119); issue #114 is closed. Status set to `done` in feat-123 (GitHub issue #123).
+
 **As of 2026-12-25**: All tasks done; PR #116. Next: the review by a person other than the developer (ACC-004); then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 13:49:00.000Z - Done
+
+Pull request #116 (merge commit 0faeb8a, 2026-12-25) was merged by the product owner under the exception of 2026-12-25 (GitHub issue #119); issue #114 is closed. The status is `done` (feat-123, GitHub issue #123).
 
 #### 2026-12-25 13:00:00.000Z - PR #116
 

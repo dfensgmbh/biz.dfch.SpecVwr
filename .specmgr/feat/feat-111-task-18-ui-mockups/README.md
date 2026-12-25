@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-25T09:58:01.448+01:00'
 id: feat-111-task-18-ui-mockups
-status: progress
+status: done
 type: feat
-updated: '2026-12-25T10:20:58.073+01:00'
+updated: '2026-12-25T14:49:24.715+01:00'
 version: 1.0.0
 ---
 
@@ -73,11 +73,17 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) asks for 
 
 ### Current Status
 
+**As of 2026-12-25**: Done. The pull request #112 (merge commit 51f275e, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #111 is closed. Status set to `done` in feat-123 (GitHub issue #123).
+
 **As of 2026-12-25**: All tasks done. Commit 4a742e1, PR #112 with the product owner as reviewer. Next: the review with the client on Mon 2026-12-28 (its changes are a later step of task 18), the review of the product owner; then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 13:49:00.000Z - Done
+
+Pull request #112 (merge commit 51f275e, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #111 is closed. The status is `done` (feat-123, GitHub issue #123).
 
 #### 2026-12-25 09:21:00.000Z - PR #112
 

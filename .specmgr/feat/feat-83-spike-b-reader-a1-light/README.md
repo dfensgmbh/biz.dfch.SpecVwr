@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-21T14:02:41.901+01:00'
 id: feat-83-spike-b-reader-a1-light
-status: review
+status: done
 type: feat
-updated: '2026-12-25T09:15:49.189+01:00'
+updated: '2026-12-25T14:49:18.072+01:00'
 version: 1.0.0
 ---
 

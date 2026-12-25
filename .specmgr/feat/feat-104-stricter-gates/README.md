@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-24T18:07:39.756+01:00'
 id: feat-104-stricter-gates
-status: progress
+status: done
 type: feat
-updated: '2026-12-24T18:49:34.829+01:00'
+updated: '2026-12-25T14:49:23.847+01:00'
 version: 1.0.0
 ---
 
@@ -77,11 +77,17 @@ Some gates pass on input that they should reject, and the export of the architec
 
 ### Current Status
 
+**As of 2026-12-25**: Done. The pull request #106 (merge commit cdf630e, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #104 is closed. Status set to `done` in feat-123 (GitHub issue #123).
+
 **As of 2026-12-24**: All tasks done. Commit cc22fda, PR #106 with the product owner as reviewer (code owner); CI passes. Next: the review of the product owner (ACC-004); then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 13:49:00.000Z - Done
+
+Pull request #106 (merge commit cdf630e, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #104 is closed. The status is `done` (feat-123, GitHub issue #123).
 
 #### 2026-12-24 17:45:00.000Z - PR #106
 

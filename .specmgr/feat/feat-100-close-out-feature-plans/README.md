@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-23T21:20:50.493+01:00'
 id: feat-100-close-out-feature-plans
-status: progress
+status: done
 type: feat
-updated: '2026-12-24T19:30:39.863+01:00'
+updated: '2026-12-25T14:49:23.052+01:00'
 version: 1.0.0
 ---
 
@@ -72,11 +72,17 @@ The feature plans on `dev` do not show the state of their work units: only feat-
 
 ### Current Status
 
+**As of 2026-12-25**: Done. The pull request #101 (merge commit 28cc50c, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #100 is closed. Status set to `done` in feat-123 (GitHub issue #123).
+
 **As of 2026-12-24**: All tasks done; PR #101 with the product owner as reviewer. feat-8 is taken out (issue #49, task 24), and the note in QA 850d1d09 names the exception of 2026-12-17. Next: the review of the product owner; then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 13:49:00.000Z - Done
+
+Pull request #101 (merge commit 28cc50c, 2026-12-25) was approved by the product owner (`dfch`) and merged; issue #100 is closed. The status is `done` (feat-123, GitHub issue #123).
 
 #### 2026-12-24 18:29:00.000Z - Earlier decisions of the product owner
 
