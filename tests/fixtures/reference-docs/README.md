@@ -25,7 +25,7 @@ same files.
 
 - 130 generated docs of all 13 supported types, with references between
   them, and 13 German variants.
-- 48 edge cases in 56 files; `CASES.md` lists them with the requirement
+- 50 edge cases in 58 files; `CASES.md` lists them with the requirement
   that each one tests, what SpecVwr must show and the result of
   `specmgr lint` 0.40.0.
 - The setup cases (`.env`, missing or empty docs folder, format version)
@@ -101,6 +101,7 @@ tests it. "Generated docs" means any doc of the set; "large set" means the
 | 840cc1d4 | Filter the Rows With Warnings and Show the Number of Warnings | the invalid cases; `missing-ref` |
 | 8533534e | Do Not Take Away the Keys of OpenCode and the Terminal | not with docs (keys) |
 | 884270b0 | Show the User Interface in English | `en-de` (the user interface stays English with German docs) |
+| 87389da8 | Show Every Reference in the Docs and Only These | `self-and-special-refs`, `example-uuid`, `missing-ref`, `ref-linebreak`, `ref-linebreak-boundary` |
 | 8cc825b6 | Show a Neutral Marker for a Reference to an Unsupported Type | `unsupported-refs` |
 | 9cd9aa50 | Use All Functions With the Keyboard Only | generated docs |
 | 9e0ff2f5 | Follow a Reference to the Referenced Doc | generated docs; `many-out`, `self-and-special-refs` |
