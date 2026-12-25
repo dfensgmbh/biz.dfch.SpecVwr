@@ -18,7 +18,9 @@ set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
 
+default=false
 if [ "$#" -eq 0 ]; then
+  default=true
   set -- .github/workflows/*.yml .github/workflows/*.yaml \
     .github/actions/*/action.yml .github/actions/*/action.yaml
 fi
@@ -31,6 +33,16 @@ for f in "$@"; do
   while IFS= read -r line || [ -n "$line" ]; do
     n=$((n + 1))
     line=${line%$'\r'}
+    [[ "$line" =~ ^[[:space:]]*# ]] && continue
+    # A "uses" key in flow style ({uses: ...}, "uses": ...) is not
+    # checked by the rules below, so it fails: write it in block style.
+    if [[ "$line" =~ [\{,][[:space:]]*[\"\']?uses[\"\']?[[:space:]]*: ]] ||
+        [[ "$line" =~ ^[[:space:]]*(-[[:space:]]+)?[\"\']uses[\"\'][[:space:]]*: ]]; then
+      checked=$((checked + 1))
+      echo "flow style, write it as a block (uses: ...): $f:$n: $line"
+      failed=$((failed + 1))
+      continue
+    fi
     # Only "uses:" keys (also as "- uses:"), not comments.
     [[ "$line" =~ ^[[:space:]]*(-[[:space:]]+)?uses:[[:space:]]*(.*)$ ]] || continue
     value=${BASH_REMATCH[2]}
@@ -48,4 +60,9 @@ for f in "$@"; do
 done
 
 echo "checked: $checked, failed: $failed"
+# The workflows use actions; a gate that finds none checks nothing.
+if [ "$default" = true ] && [ "$checked" -eq 0 ]; then
+  echo "check-pins: no uses: found in the workflows" >&2
+  exit 1
+fi
 [ "$failed" -eq 0 ]

@@ -13,8 +13,9 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 default:
     @just --list
 
-# Lints the tracked Markdown files under docs/ and the feature plans with
-# the specmgr version that .mcp.json pins.
+# Lints the tracked Markdown files under docs/, the svg documents in
+# docs/svg/ and the feature plans with the specmgr version that .mcp.json
+# pins.
 
 # Gate: every tracked specmgr document is valid (specmgr lint).
 validate:
