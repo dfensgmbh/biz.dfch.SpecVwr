@@ -4,7 +4,7 @@ created: '2026-12-25T09:52:28.612+01:00'
 id: feat-110-task-19-realisation-concept
 status: planning
 type: feat
-updated: '2026-12-25T12:07:49.971+01:00'
+updated: '2026-12-25T12:58:57.306+01:00'
 version: 1.0.0
 ---
 
@@ -104,6 +104,18 @@ Task 19 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g4.4, 
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
 
+#### 2026-12-25 11:54:49.000Z - Five facts of the realisation concept corrected
+
+Five corrections of TXT f66c44fd-04ff-424d-8a9d-dd6726404988, decided by Irene on 2026-12-25 after the check of the facts of questions 1.0040, 7.0010 and 7.0020 of QA 04c20099-b200-46ad-a919-2e82f8b10f70 (session of feat-78, commits 1e4cbfa and 786e3f9, PR #79; handover file of that session, outside the repository); the sources were checked again before the change:
+
+1. VP04, times: the proof of concept searched in the index of the server part (B1 8 to 16 ms, B2 2.5 to 5.9 ms); the TUI part loaded all rows in 0.3 to 1.2 s and built one page in 0.2 ms (TXT 57546c95-4db4-4221-abaf-336607ce7b5e, measurements of 2026-12-16 and finding 5).
+2. Layer model: the product owner chose "C4 only" for the system context, not "one diagram per subject" (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 7.0050).
+3. Sources: the model goes beyond the mapping of section 8.1 of the Architecture Model 30983f27-f5aa-4d42-972e-5593f0c3ba09 for VP03 and VP07.
+4. VP03: C4 has no native construct for the concerns of the information viewpoint, also not for the flow (sections 8.1 and 4.1); the view goes beyond section 8.1 (QA 04c20099, 7.0020).
+5. VP02: the TUI part of the proof of concept loaded all rows and paged them, but did not search, filter or sort (TXT 57546c95, finding 5).
+
+The decision entry of 09:19:47 says "as in the proof of concept" for the search, filter, sort and paging; correction 5 applies to it as well. The TXT has an Updates entry for the five corrections (11:58:49, decided by Irene).
+
 #### 2026-12-25 11:07:31.000Z - Review OK; questions prepared for QA 04c20099
 
 Irene reviewed the TXT and the views and accepted them without changes (Task 120.110). The three questions 1.0040, 7.0010 and 7.0020 for QA 04c20099-b200-46ad-a919-2e82f8b10f70 are written as a handover text outside the repository; a session in the new worktree `biz.dfch.SpecVwr-feat78` (branch feat-78-meeting-2026-12-21, created on 2026-12-25 with the OK of Irene, option a) inserts them with the specmgr tool `edit` and updates the feature plan of feat-78. The realisation concept cites the three questions in its section Open Points. Depends on: the commit of the questions on feat-78 (PR #79).
@@ -175,6 +187,7 @@ Issue #110 was opened with the OK of the project lead; the feature id is feat-11
 ### Related PRs / Commits
 
 - GitHub issue #110.
+- c86f202: realisation concept TXT f66c44fd, the model with the views VP02 to VP07, the ten svg documents and the layer model (committed on 2026-12-25 with the OK of Irene; `just commit-check`, `just validate`, `just diagrams` and `just reuse-lint` pass).
 
 ### More Information
 
