@@ -4,7 +4,7 @@ created: '2026-12-15T21:05:33.068+01:00'
 id: bbf7604b-956e-4164-b4ab-d2d3d3931d77
 status: draft
 type: txt
-updated: '2026-12-17T12:55:46.239+01:00'
+updated: '2026-12-25T13:44:58.436+01:00'
 version: 1.0.0
 ---
 
@@ -73,7 +73,7 @@ At the work desk, the project lead connected the two external monitors, the exte
 | Node.js / npm | 24.19.0 / 11.17.0 | Build of the OpenCode plugin |
 | Java (OpenJDK) | 21.0.13.1 | Fallback for PlantUML (`SPECMGR_PLANTUML_JAR`) |
 | Docker | not installed on Windows | Docker runs in WSL 2 and is called through `wsl.exe` (AGENTS.md) |
-| OpenCode | 2.5.1 (`opencode2`, installed on 2026-12-16 with `scripts/install-opencode.sh`, PR #32) | Not installed on 2026-12-15; needed for task 13 on Windows |
+| OpenCode | 2.6.6 (`opencode2`, installed on 2026-12-16 with `scripts/install-opencode.sh`, PR #32, as 2.5.1; raised to 2.6.6 on 2026-12-21, PR #84) | Not installed on 2026-12-15; needed for task 13 on Windows |
 
 ## Linux Test Machine (WSL 2)
 
@@ -85,7 +85,7 @@ At the work desk, the project lead connected the two external monitors, the exte
 | Resources | 12 CPUs, 7.5 GB memory, 1 TB virtual disk |
 | Docker Engine | 29.1.3 (service active; the user is in the group `docker`) |
 | PlantUML image | `plantuml/plantuml:1.2026.10` (pinned image of `scripts/render-diagrams.sh`) |
-| OpenCode | 1.19.4 in `~/.opencode/bin`; on the PATH only in an interactive shell (`~/.bashrc`). OpenCode 2.5.1 as `opencode2` since 2026-12-16 (PR #32) |
+| OpenCode | 1.19.4 in `~/.opencode/bin`; on the PATH only in an interactive shell (`~/.bashrc`). OpenCode 2 as `opencode2` since 2026-12-16 (2.5.1, PR #32), 2.6.6 since 2026-12-21 (PR #84) |
 | Git | 2.53.0 |
 | Node.js / npm | 22.22.1 / 9.2.0 |
 | Python / uv | 3.14.4 / 0.13.5 |
@@ -101,6 +101,10 @@ At the work desk, the project lead connected the two external monitors, the exte
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-25 12:50:00.000Z - OpenCode 2.6.6
+
+The tables of the workstation and of the test machine show OpenCode 2.6.6, which the install script pins since 2026-12-21 (PR #84) and which is installed on Windows and in WSL 2 (GitHub issue #114, feature feat-114-opencode-2-6-6-leftovers). The note of 2026-12-16 on task 13 stays as it is.
 
 ### 2026-12-17 11:58:00.000Z - Review of the product owner
 
