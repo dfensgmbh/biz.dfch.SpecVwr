@@ -4,7 +4,7 @@ created: '2026-12-25T13:53:55.659+01:00'
 id: feat-117-bom-read-and-warn
 status: planning
 type: feat
-updated: '2026-12-25T13:53:55.659+01:00'
+updated: '2026-12-25T13:55:32.136+01:00'
 version: 1.0.0
 ---
 
@@ -62,17 +62,21 @@ version: 1.0.0
 
 #### Phase 200: Pull request
 
-- [ ] Task 200.100: Run the gates, commit, push and open the pull request (closes #117).
+- [x] Task 200.100: Run the gates, commit, push and open the pull request (closes #117). Done on 2026-12-25: PR #118.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-25**: Phase 100 done. Next: the gates and the pull request (Task 200.100), then the review.
+**As of 2026-12-25**: All tasks done; PR #118. Next: the review by a person other than the developer (ACC-003); then set this feature to `done`.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 13:08:00.000Z - PR #118
+
+The gates pass locally (`validate`, `reuse-lint`, `check-reference-docs`, `test-gates`); committed, pushed and PR #118 opened.
 
 #### 2026-12-25 13:05:00.000Z - Created and changed
 
