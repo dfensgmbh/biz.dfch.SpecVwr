@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-20T16:40:28.916+01:00'
 id: feat-70-end-handover-log
-status: review
+status: done
 type: feat
-updated: '2026-12-20T16:41:27.617+01:00'
+updated: '2026-12-23T21:20:13.483+01:00'
 version: 1.0.0
 ---
 
@@ -62,11 +62,17 @@ The handover log in TSK 99136108-dccf-45ba-a974-ded247d4a2c9 ends with 2026-W51.
 
 ### Current Status
 
+**As of 2026-12-23**: Done. PR #71 was merged on 2026-12-20; issue #70 is closed.
+
 **As of 2026-12-20**: the change is made by the product owner and code owner; the pull request is merged before 2026-W52 starts.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-23 20:19:00.000Z - Done
+
+Status set to `done` in the close-out of the feature plans (feat-100-close-out-feature-plans, issue #100): PR #71 was merged on 2026-12-20, and issue #70 is closed.
 
 #### 2026-12-20 15:45:00.000Z - Created
 

@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-20T16:47:51.614+01:00'
 id: feat-63-full-uuids-in-req-and-dec
-status: review
+status: done
 type: feat
-updated: '2026-12-20T16:48:15.345+01:00'
+updated: '2026-12-23T21:20:13.387+01:00'
 version: 1.0.0
 ---
 
@@ -60,11 +60,17 @@ In the text of a REQ or a DEC, a citation of another doc uses its type and its f
 
 ### Current Status
 
+**As of 2026-12-23**: Done. PR #74 was merged on 2026-12-20; issue #63 is closed.
+
 **As of 2026-12-20**: the change is made by the product owner and code owner; the pull request is merged.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-23 20:19:00.000Z - Done
+
+Status set to `done` in the close-out of the feature plans (feat-100-close-out-feature-plans, issue #100): PR #74 was merged on 2026-12-20, and issue #63 is closed.
 
 #### 2026-12-20 16:05:00.000Z - Created
 

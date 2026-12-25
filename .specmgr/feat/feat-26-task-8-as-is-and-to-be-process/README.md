@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-15T20:55:21.640+01:00'
 id: feat-26-task-8-as-is-and-to-be-process
-status: progress
+status: done
 type: feat
-updated: '2026-12-17T12:55:10.783+01:00'
+updated: '2026-12-23T21:20:12.961+01:00'
 version: 1.0.0
 ---
 
@@ -71,11 +71,17 @@ The to-be process keeps the swimlanes of the as-is process (business analyst, st
 
 ### Current Status
 
+**As of 2026-12-23**: Done. PR #27 was merged on 2026-12-17; issue #26 is closed.
+
 **As of 2026-12-17**: All tasks are done. The client saw the as-is and the to-be process on 2026-12-15 (task 110.120); task 8 is ticked in the project plan. The product owner reviewed PR #27 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0060); the status line of TXT b2f03546 is corrected. Next: the merge of PR #27.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-23 20:19:00.000Z - Done
+
+Status set to `done` in the close-out of the feature plans (feat-100-close-out-feature-plans, issue #100): PR #27 was merged on 2026-12-17, and issue #26 is closed.
 
 #### 2026-12-17 11:55:00.000Z - Review of the product owner
 

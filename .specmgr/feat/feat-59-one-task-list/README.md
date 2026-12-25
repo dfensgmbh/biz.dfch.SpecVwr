@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-18T20:18:50.083+01:00'
 id: feat-59-one-task-list
-status: review
+status: done
 type: feat
-updated: '2026-12-20T14:40:52.249+01:00'
+updated: '2026-12-23T21:20:13.298+01:00'
 version: 1.0.0
 ---
 
@@ -71,11 +71,17 @@ Make the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) the only task l
 
 ### Current Status
 
+**As of 2026-12-23**: Done. PR #60 was merged on 2026-12-20; issue #59 is closed.
+
 **As of 2026-12-20**: the product owner and code owner reviewed the pull request and made the changes of his review himself; it is approved and merged after PR #65 (QA 9b4d0dec).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-23 20:19:00.000Z - Done
+
+Status set to `done` in the close-out of the feature plans (feat-100-close-out-feature-plans, issue #100): PR #60 was merged on 2026-12-20, and issue #59 is closed.
 
 #### 2026-12-20 13:50:00.000Z - Review of the product owner
 

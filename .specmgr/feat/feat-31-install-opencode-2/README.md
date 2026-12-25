@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-16T12:22:23.564+01:00'
 id: feat-31-install-opencode-2
-status: review
+status: done
 type: feat
-updated: '2026-12-20T15:40:41.931+01:00'
+updated: '2026-12-23T21:19:36.670+01:00'
 version: 1.0.0
 ---
 
@@ -86,6 +86,8 @@ Install OpenCode 2 (`@opencode/cli`, pinned to 2.5.1) with its terminal UI on th
 
 ### Current Status
 
+**As of 2026-12-23**: Done. PR #32 was merged on 2026-12-20; issue #31 is closed.
+
 **As of 2026-12-18**: the changes of QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d 6.0010 (option B) are made and tested on Windows and in WSL 2 (Phase 110); TXT 5830083d is updated. The gates pass and the change is pushed to PR #32.
 
 **As of 2026-12-20**: the product owner reviewed PR #32, made the changes of his review himself, approved and merged it. The raise of the pinned version from 2.5.1 to the current 2.6.6 is a work unit of its own (new review of `postinstall.mjs` and its hash).
@@ -93,6 +95,10 @@ Install OpenCode 2 (`@opencode/cli`, pinned to 2.5.1) with its terminal UI on th
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-23 20:19:00.000Z - Done
+
+Status set to `done` in the close-out of the feature plans (feat-100-close-out-feature-plans, issue #100): PR #32 was merged on 2026-12-20, and issue #31 is closed.
 
 #### 2026-12-20 14:45:00.000Z - Review of the product owner
 

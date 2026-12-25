@@ -1,0 +1,3 @@
+# Example for test-gates: check-sudo must fail (sudo in a quoted YAML value).
+steps:
+  - run: "sudo apt-get update"
