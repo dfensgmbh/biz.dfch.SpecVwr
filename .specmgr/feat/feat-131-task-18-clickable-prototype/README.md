@@ -4,7 +4,7 @@ created: '2026-12-26T21:35:48.956+01:00'
 id: feat-131-task-18-clickable-prototype
 status: progress
 type: feat
-updated: '2026-12-26T23:10:55.179+01:00'
+updated: '2026-12-26T23:28:36.543+01:00'
 version: 1.0.0
 ---
 
@@ -98,7 +98,7 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 
 ### Current Status
 
-**As of 2026-12-26, evening**: Both tries by Irene passed (ACC-001, ACC-002); the prototype is ready for the session with the client on 2026-12-28. Next: Task 130.110 (gates, commit, push, pull request).
+**As of 2026-12-26, evening**: Both tries by Irene passed (ACC-001, ACC-002); the prototype is ready for the session with the client on 2026-12-28. Committed (2bbacf9) and pushed; draft PR #132 (decided by Irene: draft until the review with the client, whose changes may come on this branch). Next: the session on 2026-12-28. To start the prototype: check out this branch, then in `poc/try`: `opencode2 service stop`, `opencode2 service start`, `opencode2`, then `/specvwr` (the message "MCP server failed: asdste100" comes from the global configuration and does not matter). After the session: the answers of the client in QA eee0d81d (PR #129), her changes on this branch (a new phase), a short note in this plan; then PR #132 for the review of the product owner. Not tried yet: the scroll of a references list that is longer than the screen.
 
 **As of 2026-12-26**: Phases 100 and 110 done. Phase 120 is written in `src/tui.tsx` but not compiled yet: this computer has no TypeScript compiler, esbuild or Bun outside OpenCode, so the first compile is the try in OpenCode (Task 130.100). The command `/specvwr-raw` of the proof of concept is removed; the search text is the argument of `/specvwr` (the argument was the docs folder before). Next: Irene tries the prototype in `poc/try`.
 
