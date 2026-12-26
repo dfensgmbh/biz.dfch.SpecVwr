@@ -4,7 +4,7 @@ created: '2026-12-16T19:12:42.874+01:00'
 id: feat-45-task-17-threat-model
 status: progress
 type: feat
-updated: '2026-12-20T15:51:47.977+01:00'
+updated: '2026-12-26T19:37:26.043+01:00'
 version: 1.0.0
 ---
 
@@ -26,9 +26,9 @@ Task 17 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3, P1, HK g3
 ### Acceptance Criteria
 
 - [x] ACC-001: Irene reviewed the draft of the threat model before the session.
-- [ ] ACC-002: The RSK artifacts are created with the specmgr tool `create_rsk`.
-- [ ] ACC-003: The product owner reviewed the measures; his feedback is recorded.
-- [ ] ACC-004: The gates pass (`just validate`, `just reuse-lint`, `just commit-check`).
+- [x] ACC-002: The RSK artifacts are created with the specmgr tool `create_rsk`. Done on 2026-12-26: only T11 becomes an RSK (QA 04c20099-b200-46ad-a919-2e82f8b10f70, 6.0040): RSK 5699d19b-1c4e-48e9-96eb-1a4e1b3201b5.
+- [x] ACC-003: The product owner reviewed the measures; his feedback is recorded. Done on 2026-12-26: his review of 2026-12-20 and his written answers of 2026-12-25 (QA 04c20099, 6.0010 to 6.0040) are recorded in TXT 1d93c08a-effd-4bda-9277-385b80143147.
+- [x] ACC-004: The gates pass (`just validate`, `just reuse-lint`, `just commit-check`). Done on 2026-12-26, also `just check-reference-docs`.
 
 ### Scope
 
@@ -69,15 +69,17 @@ The work is done in the main folder on the branch of this feature, without a wor
 
 #### Phase 300: Risks and requirements
 
-- [ ] Task 300.100: Record the remaining risks as RSK artifacts and update the REQ artifacts.
+- [x] Task 300.100: Record the remaining risks as RSK artifacts and update the REQ artifacts. Done on 2026-12-26: RSK 5699d19b (T11; probability 3, impact 4, residual 2 and 4, owner the project lead, decided by Irene); REQ 6d2bb968, REQ 47ab37a7 and REQ 83ba66d1 changed; REQ 3d8e233b-3b28-4210-be16-974a0ca703e8 (logs, priority 20) and REQ 4147c66b-6f56-4753-b909-2b8d5dfe4ff7 (frontmatter, priority 10) new. The choices of 6.0030 by Irene: a new REQ for the logs; T20 and T22 in REQ 6d2bb968. E5, T09 and T21 moved to "Not in the First Version" (6.0020).
 
 #### Phase 400: Review with the product owner
 
-- [ ] Task 400.100: Explain the security measures to the product owner in the session of Mon 21.12. and record his feedback.
+- [x] Task 400.100: Explain the security measures to the product owner in the session of Mon 21.12. and record his feedback. Done on 2026-12-26: there was no session; the measures were explained to him in QA 04c20099 (6.0010 to 6.0040) and his written answers of 2026-12-25 are recorded. He reviews the REQs and the RSK in PR #46.
 
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-26**: Phases 300 and 400 done from the written answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f8b10f70, 6.0010 to 6.0040): TXT 1d93c08a updated, RSK 5699d19b (T11), three REQs changed and two new. The branch is rebased on `dev` (7e36b7a). Next: ACC-004 (the gates), the commit and the push, then PR #46 ready for the review of the product owner; task 17 of the project plan is ticked after the merge.
 
 **As of 2026-12-16**: Phase 100 done (method: STRIDE with ISO/IEC 27001:2022 Annex A); Phases 100 and 200 done (TXT 1d93c08a-effd-4bda-9277-385b80143147, reviewed by Irene); the session with the product owner on Mon 21.12. (Phase 400) comes before Phase 300, so that the RSKs and REQs include his feedback. On 2026-12-17 the product owner answered the open questions 1, 2, 4 and 5 (1 and 5 confirmed by the CISO, recorded in QA f1070db2 as 6.0160 and 6.0170) and listed further points for the session (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0030 to 6.0080). Question 3 was answered on 2026-12-18 from the source of OpenCode 2.5.1.
 
@@ -86,6 +88,10 @@ The work is done in the main folder on the branch of this feature, without a wor
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-26T18:34:18.000Z - Phase 300 done
+
+The branch is rebased on `dev`. After the answers of the product owner (QA 04c20099, 6.0010 to 6.0040): TXT 1d93c08a updated; RSK 5699d19b for T11; REQ 6d2bb968, 47ab37a7 and 83ba66d1 changed; REQ 3d8e233b and REQ 4147c66b new. Decided by Irene: a new REQ for the logs; T20 and T22 in REQ 6d2bb968; priority 20 for the logs and 10 for the frontmatter; the RSK with probability 3 and impact 4, residual 2 and 4, owner the project lead.
 
 #### 2026-12-18T15:45:00.000Z - Question 3 answered
 
