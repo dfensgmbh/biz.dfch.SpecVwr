@@ -4,7 +4,7 @@ created: '2026-12-22T17:02:14.914+01:00'
 id: feat-92-tick-tasks-12-and-13
 status: progress
 type: feat
-updated: '2026-12-22T17:14:51.360+01:00'
+updated: '2026-12-26T21:27:27.015+01:00'
 version: 1.0.0
 ---
 
@@ -25,8 +25,8 @@ Tasks 12 and 13 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) a
 
 ### Acceptance Criteria
 
-- [ ] ACC-001: Tasks 12 and 13 are ticked in the project plan.
-- [ ] ACC-002: feat-37 and feat-38 have the status `done`.
+- [x] ACC-001: Tasks 12 and 13 are ticked in the project plan. Done on 2026-12-26.
+- [x] ACC-002: feat-37 and feat-38 have the status `done`. Done on 2026-12-26.
 - [ ] ACC-003: Irene has checked the chart against the project plan; `scripts/render-diagrams.sh --check` passes.
 - [ ] ACC-004: The gates pass (`just validate`, `just reuse-lint`, `just commit-check`); the pull request closes #92.
 
@@ -63,11 +63,11 @@ Tasks 12 and 13 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) a
 #### Phase 100: Project plan and feature status
 
 - [x] Task 100.100: Set feat-38 to `done`. Done on 2026-12-22.
-- [ ] Task 100.110: After the merge of PR #88 and PR #91, on `dev`: tick task 13 (done on 2026-12-17, the merge of PR #39) and task 12 (the date of the merge of PR #88), set feat-37 to `done`, and add an update entry in the project plan. Not before the merges: each change of the project plan also changes its field `updated`, so a change on this branch would conflict with PR #88 and PR #91 (decided by Irene on 2026-12-22).
+- [x] Task 100.110: After the merge of PR #88 and PR #91, on `dev`: tick task 13 (done on 2026-12-17, the merge of PR #39) and task 12 (the date of the merge of PR #88), set feat-37 to `done`, and add an update entry in the project plan. Not before the merges: each change of the project plan also changes its field `updated`, so a change on this branch would conflict with PR #88 and PR #91 (decided by Irene on 2026-12-22). Done on 2026-12-26: task 13 done on 2026-12-17, task 12 done on 2026-12-25 (PR #88 merged, issue #37 closed); feat-37 `done`; update entry in the project plan.
 
 #### Phase 200: Gantt chart
 
-- [ ] Task 200.100: After the merge of PR #88 and PR #91: rebase on `dev`, show tasks 12, 13 and 46 as done in the Gantt chart, add an update entry in the charter, and render the SVG with `scripts/render-diagrams.sh`.
+- [x] Task 200.100: After the merge of PR #88 and PR #91: rebase on `dev`, show tasks 12, 13 and 46 as done in the Gantt chart, add an update entry in the charter, and render the SVG with `scripts/render-diagrams.sh`. Done on 2026-12-26: today line 2026-12-26; T12 and T13 done late (gold), T46 done on its planned day (green); T14 stays red.
 - [ ] Task 200.110: Irene checks the chart.
 
 #### Phase 300: Pull request
@@ -78,11 +78,17 @@ Tasks 12 and 13 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) a
 
 ### Current Status
 
+**As of 2026-12-26**: Tasks 100.110 and 200.100 done; `dev` (7e36b7a) is merged into the branch (a merge, not a rebase, so that the push needs no force; decided by Irene on 2026-12-26). The chart also shows task 47 (green) and the late tasks 16, 17, 18 and 19 (red) by the schedule of GitHub issue #5. Next: Irene checks the chart (Task 200.110, ACC-003); PR #93 is ready for the review of the product owner.
+
 **As of 2026-12-22**: Work unit created (issue #92, branch from `origin/dev`). feat-38 is `done` (Task 100.100); draft PR #93. Next: Tasks 100.110 and 200.100 after the merge of PR #88 and PR #91: rebase this branch on `dev`, then tick tasks 12 and 13 and update the Gantt chart.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-26 19:48:42.000Z - Tasks 12 and 13 ticked, chart updated
+
+`dev` merged into the branch; the project plan got the ticks of tasks 12 and 13 and an update entry; feat-37 is `done`; the Gantt chart shows the progress of 2026-12-26, with task 47 and with tasks 14, 16, 17, 18 and 19 late by the schedule of issue #5.
 
 #### 2026-12-22 16:20:00.000Z - Project plan only after the merges
 
