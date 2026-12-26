@@ -4,7 +4,7 @@ created: '2026-12-18T17:08:13.727+01:00'
 id: feat-55-task-16-data-model
 status: progress
 type: feat
-updated: '2026-12-20T15:58:53.082+01:00'
+updated: '2026-12-26T18:45:34.120+01:00'
 version: 1.0.0
 ---
 
@@ -30,7 +30,7 @@ Define the data model of the docs index of SpecVwr: the artifacts, the reference
 - [x] ACC-001: The TXT with the data model and its diagram exists; `scripts/render-diagrams.sh --check` passes.
 - [ ] ACC-002: Each entity and attribute names its source (REQ, DEC, QA or TXT).
 - [x] ACC-003: The project lead reviewed the draft before the session of 2026-12-21. Done on 2026-12-18; the product owner changed it on 2026-12-20.
-- [ ] ACC-004: The product owner reviewed the data model in the session of 2026-12-21, and the selected variant (B1 or B2) is recorded.
+- [x] ACC-004: The product owner reviewed the data model in the session of 2026-12-21, and the selected variant (B1 or B2) is recorded. Done on 2026-12-26: there was no session; the product owner reviewed the model on 2026-12-20 (review of PR #56) and chose B1 in writing on 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0030 and 1.0010; DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f); recorded in TXT 30490230.
 - [ ] ACC-005: `just validate`, `just reuse-lint`, `just diagrams` and `just commit-check` pass.
 
 ### Scope
@@ -78,12 +78,14 @@ Define the data model of the docs index of SpecVwr: the artifacts, the reference
 
 #### Phase 200: Review and Decision
 
-- [ ] Task 200.100: Review the data model with the product owner in the session of 2026-12-21; record his feedback and the selected variant.
-- [ ] Task 200.110: Update the TXT after the decision; tick task 16 in the project plan.
+- [x] Task 200.100: Review the data model with the product owner in the session of 2026-12-21; record his feedback and the selected variant. Done on 2026-12-26: no session; his review of 2026-12-20 and his choice of B1 of 2026-12-25 (QA 04c20099, 0.0030 and 1.0010) are recorded in TXT 30490230.
+- [ ] Task 200.110: Update the TXT after the decision; tick task 16 in the project plan. TXT updated on 2026-12-26: B1 chosen, B2 "not chosen" with the reason (1.0010); typed references (rule 3 of "A1 light", 1.0020); no finding for a variant with another type (REQ e5afbfa8); a date without quotes shown as specmgr shows it (spike B, finding 8). Open: tick task 16 in the project plan after the merge of PR #56.
 
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-26**: B1 is chosen (the product owner, 2026-12-25, QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0030 and 1.0010; DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f, PR #44). TXT 30490230 is updated after his answers and the decisions of the project lead of 2026-12-26 (see Updates). The branch is rebased on `dev` (7e36b7a). Next: ACC-005 (the gates), the commit and the push, then PR #56 ready for the review of the product owner; task 16 of the project plan is ticked after the merge. DEC 8237ddad resolves after PR #44 is merged.
 
 **As of 2026-12-18**: the draft is in TXT 30490230-e764-49f3-acf1-45e597223d25, reviewed by the project lead; the draft pull request is open. Next: the session with the product owner on 2026-12-21 (Phase 200). REQ 87389da8 (feat-33, PR #54) and TXT b048e07f (feat-43, PR #44) are cited and resolve after those pull requests are merged.
 
@@ -92,6 +94,10 @@ Define the data model of the docs index of SpecVwr: the artifacts, the reference
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-26 17:45:05.000Z - B1 chosen and TXT updated
+
+The branch is rebased on `dev` (7e36b7a). TXT 30490230 after the answers of the product owner of 2026-12-25 (QA 04c20099, 0.0030, 1.0010, 1.0020): B1 chosen, B2 "not chosen" with the reason, typed references. Decided by Irene on 2026-12-26: the later list of problems of REQ e5afbfa8 (review of PR #72) applies, so a variant with another type gets no finding (the pull request names this for the product owner); a date without quotes is shown as specmgr shows it (spike B, finding 8).
 
 #### 2026-12-18 19:55:00.000Z - First version without Vnext
 
