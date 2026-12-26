@@ -4,7 +4,7 @@ created: '2026-12-25T09:52:28.612+01:00'
 id: feat-110-task-19-realisation-concept
 status: planning
 type: feat
-updated: '2026-12-25T13:26:02.845+01:00'
+updated: '2026-12-26T19:53:25.527+01:00'
 version: 1.0.0
 ---
 
@@ -27,10 +27,10 @@ Task 19 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g4.4, 
 
 ### Acceptance Criteria
 
-- [ ] ACC-001: The realisation concept TXT exists, passes `just validate`, and every rule or decision in it names its source.
-- [ ] ACC-002: The Structurizr CLI validates `architecture/workspace.dsl`; the views of VP02 to VP07 are exported and stored as svg documents and linked in the TXT.
-- [ ] ACC-003: The container view shows the relationships of REQ-003.
-- [ ] ACC-004: `just validate`, `just reuse-lint`, `just diagrams` and `just commit-check` pass.
+- [x] ACC-001: The realisation concept TXT exists, passes `just validate`, and every rule or decision in it names its source. Done on 2026-12-26.
+- [x] ACC-002: The Structurizr CLI validates `architecture/workspace.dsl`; the views of VP02 to VP07 are exported and stored as svg documents and linked in the TXT. Done on 2026-12-26 (all eleven views exported again).
+- [x] ACC-003: The container view shows the relationships of REQ-003. Done on 2026-12-25 (Task 110.100).
+- [x] ACC-004: `just validate`, `just reuse-lint`, `just diagrams` and `just commit-check` pass. Done on 2026-12-26, also `just check-reference-docs`.
 - [x] ACC-005: Irene reviewed the TXT and the views before the pull request. Done on 2026-12-25.
 
 ### Scope
@@ -86,6 +86,8 @@ Task 19 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g4.4, 
 - [x] Task 120.100: Write the realisation concept TXT with the layer model and the seven viewpoints; link the views. Done on 2026-12-25: TXT f66c44fd-04ff-424d-8a9d-dd6726404988 with the layer model (PlantUML, rendered to `docs/img/`); `just validate`, `just reuse-lint` and `just diagrams` pass.
 - [x] Task 120.110: Irene reviews the TXT and the views. Done on 2026-12-25 (10:44:49Z): OK without changes; the open points must be in the QA for the product owner.
 
+- [x] Task 120.120: Take over the answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f8b10f70) and his comment on PR #115. Done on 2026-12-26: A3 in Vnext, so the lint runner, the specmgr CLI and their relationships left the model and the layer diagram; B1 in the index builder (DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f); C1 with C2 as the fallback in the table view (DEC 1a22ba00-985c-4094-a65f-aa224ba28876); "A1 light" on the relationships to the docs folder; 1.0040, 7.0010 and 7.0020 confirmed in the TXT; all eleven views exported again with `scripts/export-architecture-view.sh` and stored with `adopt_svg` under their ids, also VP01 (SVG fb7905c6), which changed, and the text "Tested with 2.6.6" of PR #116.
+
 #### Phase 130: Gates and pull request
 
 - [ ] Task 130.100: Run `just validate`, `just reuse-lint`, `just diagrams` and `just commit-check`; commit and push after Irene's OK; open the pull request after Irene's OK.
@@ -93,6 +95,8 @@ Task 19 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g4.4, 
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-26**: The answers of the product owner of 2026-12-25 are taken over (Task 120.120); the gates pass. The branch is rebased on `dev` (7e36b7a); the worktree `biz.dfch.SpecVwr-task19` is removed (decided by Irene on 2026-12-26), the work is in the main folder. Next: Task 130.100 (commit, push, PR #115 ready for the review of the product owner). Open: TXT 096aa39b (system context) still lists interface I5 (A3); its own work unit changes it.
 
 **As of 2026-12-25**: The open points are decided (Phase 100); the model has the views of VP02 to VP07, stored as ten svg documents (Phase 110); the realisation concept is TXT f66c44fd-04ff-424d-8a9d-dd6726404988 (Task 120.100). Irene reviewed them (Task 120.110, OK). The concept cites the new questions 1.0040, 7.0010 and 7.0020 of QA 04c20099; a session in the worktree `biz.dfch.SpecVwr-feat78` adds them on feat-78. Committed (c86f202, be3d50b) and pushed; draft PR #115. The questions are in QA 04c20099 (feat-78, PR #79). Next: the answers of the product owner in the session; then the concept and the model follow the answers, and PR #115 becomes ready for review.
 
@@ -103,6 +107,10 @@ Task 19 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g4.4, 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-26 18:50:24.000Z - Answers of the product owner taken over
+
+Rebased on `dev`. The model, the layer diagram and TXT f66c44fd follow the answers of QA 04c20099 and the comment of the product owner on PR #115 (Task 120.120); all eleven views are exported again and stored under their ids. VP01 changed, because the specmgr CLI left the model. Gates pass.
 
 #### 2026-12-25 11:54:49.000Z - Five facts of the realisation concept corrected
 

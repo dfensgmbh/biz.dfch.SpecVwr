@@ -46,7 +46,7 @@ workspace "SpecVwr" "Architecture model of SpecVwr, a viewer for SpecMgr docs in
                     // (decided by the project lead on 2026-12-25, feat-110).
                     group "Layer TUI part" {
                         keys = component "Keys and commands" "Keyboard only: opens the view, moves, searches, opens a doc, copies a UUID." "TypeScript, OpenTUI keymap"
-                        table = component "Table view" "Columns, selected row, warnings; one page fits the terminal. C1 proposed (open, QA 04c20099, 0.0040)." "TypeScript, OpenTUI TextTable"
+                        table = component "Table view" "Columns, selected row, warnings; one page fits the terminal. C1 with the own cleaning of each cell; C2 the fallback (DEC 1a22ba00)." "TypeScript, OpenTUI TextTable"
                         rowQuery = component "Row query" "Searches, filters, sorts and pages all rows of the selected language." "TypeScript"
                         docView = component "Doc view" "Shows the content of one doc." "TypeScript, OpenTUI"
                         clipboardCopy = component "Clipboard copy" "Copies the UUID of a doc." "TypeScript"
@@ -66,12 +66,11 @@ workspace "SpecVwr" "Architecture model of SpecVwr, a viewer for SpecMgr docs in
                         docsFolderResolver = component "Docs folder resolver" "SPECMGR_DOCS_DIR from the environment, else from the first .env upward, else docs." "TypeScript"
                         cleaning = component "Text cleaning" "Removes escape sequences, control, bidi and zero-width characters; marks a changed value." "TypeScript"
                         logger = component "Logger" "Log file on by default, log server only if switched on; ids, counts and errors, no doc content." "TypeScript, OpenTelemetry"
-                        lintRunner = component "Lint runner" "specmgr lint for the opened doc, one call at a time. A3, optional (open, QA 04c20099, 0.0010)." "TypeScript, child process" {
-                            tags "Optional"
-                        }
+                        // The lint runner (A3, specmgr lint in the
+                        // background) is in Vnext (QA 04c20099, 0.0010).
                     }
                     group "Layer docs index" {
-                        indexBuilder = component "Index builder" "Builds the docs index in memory each time the view is opened. B1 or B2 (open, QA 04c20099, 1.0010)." "TypeScript"
+                        indexBuilder = component "Index builder" "Builds the docs index in memory each time the view is opened. B1, own data structures in memory (DEC 8237ddad)." "TypeScript"
                         refExtractor = component "Reference extractor" "Typed and untyped references in Related Artifacts and in the free text." "TypeScript"
                         findings = component "Findings" "Warnings: invalid doc, missing referenced doc, missing language, unknown type, duplicate id, outside the layout." "TypeScript"
                     }
@@ -88,9 +87,9 @@ workspace "SpecVwr" "Architecture model of SpecVwr, a viewer for SpecMgr docs in
             envFile = softwareSystem ".env file" "Holds SPECMGR_DOCS_DIR (default docs)." {
                 tags "External" "File"
             }
-            specmgrCli = softwareSystem "specmgr CLI" "Python command line tool of SpecMgr; reads and validates the docs." {
-                tags "External"
-            }
+            // The specmgr CLI is not part of the first version: SpecVwr
+            // calls it only with A3, which is in Vnext (QA 04c20099,
+            // 0.0010).
             specmgrMcp = softwareSystem "SpecMgr MCP server" "The only system that creates and changes the docs." {
                 tags "External"
             }
@@ -109,17 +108,13 @@ workspace "SpecVwr" "Architecture model of SpecVwr, a viewer for SpecMgr docs in
         architect -> specvwr "Uses with the keyboard" "OpenCode TUI"
         tester -> specvwr "Uses with the keyboard" "OpenCode TUI"
         opencode -> specvwr "Hosts; loads the server part lazily" "Plugin API, TUI API, RPC"
-        specvwr -> docsFolder "Reads the docs (read-only), A1 (recommended)" "File system"
-        specvwr -> specmgrCli "Calls specmgr lint for one doc, in the background, optional (A3)" "Process, PYTHONUTF8=1" {
-            tags "Optional"
-        }
+        specvwr -> docsFolder "Reads the docs (read-only), A1 light" "File system"
         specvwr -> envFile "Reads SPECMGR_DOCS_DIR" "File system"
         specvwr -> clipboard "Copies the UUID of a doc" "Operating system"
         specvwr -> logFiles "Writes the log file (on by default)" "OTel, file"
         specvwr -> logServer "Sends logs, if switched on" "OTel, network" {
             tags "Optional"
         }
-        specmgrCli -> docsFolder "Reads and validates the docs" "File system"
         specmgrMcp -> docsFolder "Creates and changes the docs (only system)" "File system"
         opencode -> aiProvider "Chat content (no doc content from SpecVwr)" "HTTPS"
         npmRegistry -> opencode "Installs SpecVwr" "npm"
@@ -137,10 +132,7 @@ workspace "SpecVwr" "Architecture model of SpecVwr, a viewer for SpecMgr docs in
         // The event filesystem.changed of OpenCode is in Vnext (QA
         // 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020), not in this model.
         specvwr.tui -> specvwr.server "Asks for the docs, per location" "RPC specvwr"
-        specvwr.server -> docsFolder "Reads the docs (read-only), A1 (recommended)" "File system"
-        specvwr.server -> specmgrCli "Calls specmgr lint for one doc, in the background, optional (A3)" "Process, PYTHONUTF8=1" {
-            tags "Optional"
-        }
+        specvwr.server -> docsFolder "Reads the docs (read-only), A1 light" "File system"
         specvwr.tui -> clipboard "Copies the UUID of a doc" "Operating system"
         // The server part reads the .env file and writes the logs (TXT
         // 096aa39b, I4, I8, I9; QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6,
@@ -170,9 +162,6 @@ workspace "SpecVwr" "Architecture model of SpecVwr, a viewer for SpecMgr docs in
         specvwr.server.docsService -> specvwr.server.indexBuilder "Builds the index"
         specvwr.server.docsService -> specvwr.server.cleaning "Cleans each value of the response"
         specvwr.server.docsService -> specvwr.server.logger "Logs ids, counts and errors"
-        specvwr.server.docsService -> specvwr.server.lintRunner "Asks for the lint result of the opened doc" {
-            tags "Optional"
-        }
         specvwr.server.logger -> specvwr.server.cleaning "Cleans each value before it is logged"
         specvwr.server.docsFolderResolver -> envFile "Reads SPECMGR_DOCS_DIR" "File system"
         specvwr.server.logger -> logFiles "Writes the log file (on by default)" "OTel, file" {
@@ -180,9 +169,6 @@ workspace "SpecVwr" "Architecture model of SpecVwr, a viewer for SpecMgr docs in
         }
         specvwr.server.logger -> logServer "Sends logs, if switched on" "OTel, network" {
             tags "Optional" "Telemetry"
-        }
-        specvwr.server.lintRunner -> specmgrCli "Calls specmgr lint for one doc, in the background, optional (A3)" "Process, PYTHONUTF8=1" {
-            tags "Optional"
         }
         specvwr.server.indexBuilder -> specvwr.server.reader "Reads each doc"
         specvwr.server.indexBuilder -> specvwr.server.refExtractor "Extracts the references"
@@ -275,7 +261,6 @@ workspace "SpecVwr" "Architecture model of SpecVwr, a viewer for SpecMgr docs in
                 docsInstance = softwareSystemInstance docsFolder
                 envInstance = softwareSystemInstance envFile
                 logFilesInstance = softwareSystemInstance logFiles
-                cliInstance = softwareSystemInstance specmgrCli
                 clipboardInstance = softwareSystemInstance clipboard
             }
             internet = deploymentNode "Internet" "Outside the local computer." {
@@ -295,7 +280,6 @@ workspace "SpecVwr" "Architecture model of SpecVwr, a viewer for SpecMgr docs in
                 docsInstance = softwareSystemInstance docsFolder
                 envInstance = softwareSystemInstance envFile
                 logFilesInstance = softwareSystemInstance logFiles
-                cliInstance = softwareSystemInstance specmgrCli
                 clipboardInstance = softwareSystemInstance clipboard
             }
         }
@@ -382,7 +366,7 @@ workspace "SpecVwr" "Architecture model of SpecVwr, a viewer for SpecMgr docs in
         component specvwr.server "VP05-Modules-ServerPart" "Development viewpoint (VP05): the modules of the server part by layer, and the libraries." {
             include *
             exclude "relationship.tag==Information"
-            exclude docsFolder envFile logFiles logServer specmgrCli
+            exclude docsFolder envFile logFiles logServer
             autoLayout tb
             properties {
                 "viewpoint" "VP05"
