@@ -4,7 +4,7 @@ created: '2026-12-21T13:23:24.739+01:00'
 id: 82ee9da6-f4e8-438a-9525-e9cdb09e3add
 status: draft
 type: txt
-updated: '2026-12-25T16:34:26.621+01:00'
+updated: '2026-12-26T23:15:50.542+01:00'
 version: 1.0.0
 ---
 
@@ -50,7 +50,15 @@ Overall status: TODO. TODO: two to four sentences with the most important result
 - 2026-12-25: The product owner answered all questions of QA 04c20099-b200-46ad-a919-2e82f8b10f70 (0.0010 to 7.0020) in writing (PR #79). His follow-ups: the REQs after the answers (issue #120, PR #122), a line break inside a typed reference (issue #125, PR #126), a BOM before the frontmatter (issue #117, PR #118) and OpenCode 2.6.6 where 2.5.1 was the current version (issue #114, PR #116).
 - 2026-12-25: The project lead checked the merges of the day and reported three findings to the product owner (issue #119): commit `c7578d5` reached `dev` without a pull request and with the scope `feat-0`; the new rule for work units in `AGENTS.md` did not agree with the other rules; PR #116 and #118 were merged without an approval. The product owner answered with PR #121 (feature feat-119-agents-work-unit-rules) and set the merged features to `done` (issue #123, PR #124; PR #127).
 - 2026-12-25: The guide for the session with the client on 2026-12-28 (tasks 18 and 40): QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31 (issue #113, draft PR #129).
-- TODO: the results of 2026-12-26 and 2026-12-27.
+- 2026-12-26: The answers of the product owner to QA 04c20099-b200-46ad-a919-2e82f8b10f70 are taken over in four work units, each ready for his review:
+  - Task 14 (PR #44): the scoring sheet of TXT b048e07f-429c-4cbb-81f0-70080b62c52c; DEC d2b567df-ca4d-499b-b1c5-b9420659df25 ("A1 light") accepted; DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f (B1) and DEC 1a22ba00-985c-4094-a65f-aa224ba28876 (C1, C2 the fallback) new.
+  - Task 16 (PR #56): TXT 30490230-e764-49f3-acf1-45e597223d25 with B1, typed references, the format version as a finding, and the server part that sends all rows to the TUI part.
+  - Task 17 (PR #46): RSK 5699d19b-1c4e-48e9-96eb-1a4e1b3201b5 for T11; REQ 6d2bb968, 47ab37a7 and 83ba66d1 changed; REQ 3d8e233b-3b28-4210-be16-974a0ca703e8 (logs) and REQ 4147c66b-6f56-4753-b909-2b8d5dfe4ff7 (frontmatter) new; E5, T09 and T21 in "Not in the First Version".
+  - Task 19 (PR #115): the model without A3, with B1 and C1; all eleven views exported again (VP01 changed); TXT f66c44fd-04ff-424d-8a9d-dd6726404988 updated. On the same branch, the system context TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d after A1 light (issue #130).
+- 2026-12-26: Tasks 12 and 13 are ticked (done on 2026-12-25 and 2026-12-17), and the Gantt chart shows the progress of 2026-12-26: task 47 done, tasks 14, 16, 17, 18 and 19 late by the schedule of issue #5 (issue #92, PR #93, ready for review). The checklist of issue #5 is updated.
+- 2026-12-26: Task 18, second part: the clickable prototype of the table, the references and the doc view on the code of the proof of concept, with 21 new unit tests (65 pass); tried twice by the project lead in OpenCode 2.6.6 on Windows; after the first try, the orientation in the doc view ("You are here", a title bar), the list of references and the wrap of long lines are changed. SpecVwr reads the docs again each time its view is opened (read at 21:08:08, then 21:45:41 UTC, without a restart). Issue #131, draft PR #132 until the review with the client on 2026-12-28.
+- 2026-12-26: A status review of the repository; a feature with the open points (issue #128) was closed again, because it would repeat the project plan, which is the only task list.
+- TODO: the results of 2026-12-27.
 
 ## Decisions This Week
 
@@ -62,7 +70,12 @@ Overall status: TODO. TODO: two to four sentences with the most important result
 - 2026-12-25, the product owner, in QA 04c20099-b200-46ad-a919-2e82f8b10f70 (PR #79): group A is not scored, DEC d2b567df-ca4d-499b-b1c5-b9420659df25 records "A1 light", and A3 moves to Vnext (0.0010); M1 to M6 and K1 to K5 stay as they are (0.0020); the docs index uses B1 (0.0030, 1.0010); the TUI table uses C1 with the own cleaning of each cell, C2 stays the fallback (0.0040); a pull request and the CI checks are required on `dev` and `main` (0.0050); a line break inside a paragraph counts as a space in a typed reference (1.0020, PR #126); an unsupported format version is a warning of the doc (1.0030, PR #122); the server part sends all rows (1.0040); the answers to the threat model (6.0010 to 6.0040) and to the realisation concept (7.0010, 7.0020).
 - 2026-12-25, the product owner: a doc that starts with a BOM is read, and its row gets a warning (option C; issue #117, PR #118).
 - 2026-12-25, the product owner: several related work units can share a branch and a pull request, and the product owner may merge his own pull request without a second approval when the pull request says so (issue #119, PR #121).
-- TODO: the decisions of 2026-12-26 and 2026-12-27.
+- 2026-12-26, the project lead: group A is not scored, so A2 stays excluded; the three DECs of task 14 are accepted, as the other DECs that an answer of the maintainer confirmed (PR #44).
+- 2026-12-26, the project lead: in the data model, the later list of problems of REQ e5afbfa8-8c8b-4a58-a047-e17275703744 applies, so a variant with another type than the EN variant gets no finding; a date without quotes is shown as specmgr shows it (PR #56).
+- 2026-12-26, the project lead: the choices of 6.0030 that the product owner left to her: a new REQ for the logs; T20 and T22 in REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65; the priorities of the two new REQs; RSK 5699d19b with probability 3 and impact 4, residual 2 and 4, owner the project lead (PR #46).
+- 2026-12-26, the project lead: the scope of the prototype (no filter panel), the body as cleaned plain text, only the arrows, Enter and Esc; the layout for the orientation after the first try (PR #132).
+- 2026-12-26, the project lead: `dev` is merged into a branch, not rebased, so that a push needs no force (PR #93).
+- TODO: the decisions of 2026-12-27.
 
 ## Milestones
 
@@ -88,7 +101,8 @@ Open tasks of P1 in the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 ## Requests to the Product Owner
 
 - Done on 2026-12-25: the answers to QA 04c20099-b200-46ad-a919-2e82f8b10f70 (PR #79); the reviews of PR #18, #80, #82, #84, #85, #87, #88, #91, #96, #97, #99, #101, #103, #106, #107 and #112; the three questions in the pull requests (PR #96 approved, PR #103 approved with the six paths, the BOM in PR #118).
-- Reviews of the draft pull requests when they are ready: PR #44, #46 and #56 (tasks 14, 17 and 16, with the answers of QA 04c20099), PR #93 (tasks 12 and 13), PR #115 (task 19) and PR #129 (the session with the client).
+- Reviews, ready since 2026-12-26: PR #44 (task 14), PR #56 (task 16; please note the type of a variant, section "For the product owner"), PR #46 (task 17), PR #115 (task 19, with issue #130) and PR #93 (tasks 12 and 13). Tasks 14, 16, 17 and 19 are late until their merge.
+- Drafts until the session with the client on 2026-12-28: PR #129 (the guide) and PR #132 (the clickable prototype).
 - TODO: check the list at the end of the week.
 
 ## Plan for Next Week (2026-12-28 to 2027-01-03)
@@ -107,6 +121,10 @@ Open tasks of P1 in the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-26 22:15:39.000Z - Entries of 2026-12-26
+
+Added the four work units with the answers of QA 04c20099 (PR #44, #56, #46, #115 and issue #130), tasks 12 and 13 and the Gantt chart (PR #93), the clickable prototype (issue #131, draft PR #132), the status review (issue #128), five decisions of the project lead, and the requests to the product owner.
 
 ### 2026-12-25 15:33:57.000Z - Entries of 2026-12-25 (afternoon)
 
