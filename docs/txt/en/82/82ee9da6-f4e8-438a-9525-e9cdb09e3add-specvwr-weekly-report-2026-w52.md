@@ -4,7 +4,7 @@ created: '2026-12-21T13:23:24.739+01:00'
 id: 82ee9da6-f4e8-438a-9525-e9cdb09e3add
 status: draft
 type: txt
-updated: '2026-12-25T10:30:54.739+01:00'
+updated: '2026-12-25T16:34:26.621+01:00'
 version: 1.0.0
 ---
 
@@ -45,7 +45,11 @@ Overall status: TODO. TODO: two to four sentences with the most important result
 - 2026-12-24: The work units of the review were checked against the earlier decisions of the product owner; PR #96, #101 and #107 were corrected (feat-8 stays with task 24, issue #49; the exception of 2026-12-17 is named; the case `crlf` follows from REQ e5afbfa8-8c8b-4a58-a047-e17275703744).
 - 2026-12-24: QA 04c20099-b200-46ad-a919-2e82f8b10f70 is cut to the points that the product owner must decide; question 1.0030 asks whether an unsupported format version is a warning of one doc or an error of the setup (PR #79). The outdated expectations in `CASES.md` are issue #108.
 - 2026-12-25: Task 18, first part: six UI mockups of the table, the search and the filter, the references, the doc view and the special states, at 113 × 19, each element with its REQ, checked by the project lead, for the session with the client on 2026-12-28 (TXT 9d185645-99f7-482f-b0c7-66e1b116da60; issue #111, PR #112).
-- 2026-12-25: Task 19 (realisation concept and the seven viewpoints) started (issue #110).
+- 2026-12-25: Task 19: the realisation concept with the layer model (TXT f66c44fd-04ff-424d-8a9d-dd6726404988) and the architecture model with the views VP02 to VP07, exported locally and stored as ten svg documents; reviewed by the project lead (issue #110, draft PR #115).
+- 2026-12-25: The product owner reviewed and merged 16 pull requests: #18 (report 2026-W51), #80, #82, #84, #85, #87, #88 (spike B), #91, #96, #97, #99, #101, #103, #106, #107 and #112 (UI mockups). With his approval of PR #96, a nit to fix later: the comment at the conventional-commit hook reads like a contradiction.
+- 2026-12-25: The product owner answered all questions of QA 04c20099-b200-46ad-a919-2e82f8b10f70 (0.0010 to 7.0020) in writing (PR #79). His follow-ups: the REQs after the answers (issue #120, PR #122), a line break inside a typed reference (issue #125, PR #126), a BOM before the frontmatter (issue #117, PR #118) and OpenCode 2.6.6 where 2.5.1 was the current version (issue #114, PR #116).
+- 2026-12-25: The project lead checked the merges of the day and reported three findings to the product owner (issue #119): commit `c7578d5` reached `dev` without a pull request and with the scope `feat-0`; the new rule for work units in `AGENTS.md` did not agree with the other rules; PR #116 and #118 were merged without an approval. The product owner answered with PR #121 (feature feat-119-agents-work-unit-rules) and set the merged features to `done` (issue #123, PR #124; PR #127).
+- 2026-12-25: The guide for the session with the client on 2026-12-28 (tasks 18 and 40): QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31 (issue #113, draft PR #129).
 - TODO: the results of 2026-12-26 and 2026-12-27.
 
 ## Decisions This Week
@@ -55,6 +59,9 @@ Overall status: TODO. TODO: two to four sentences with the most important result
 - 2026-12-22, the project lead: the project plan changes only after the merge of the open pull requests that change it, because each change of the plan conflicts in its field `updated` (feature feat-92-tick-tasks-12-and-13, PR #93).
 - 2026-12-24, the project lead: QA 04c20099 asks only what the product owner must decide; the rule of spike B that an SVG without specmgr metadata is not a doc is not taken over, the REQs stay (PR #79, PR #88).
 - 2026-12-25, the project lead: the count "→ n" in the table counts all references of a doc, also those to ADR, FEAT and SYSRS with a neutral marker, so that the number and the list match (TXT 9d185645-99f7-482f-b0c7-66e1b116da60, PR #112).
+- 2026-12-25, the product owner, in QA 04c20099-b200-46ad-a919-2e82f8b10f70 (PR #79): group A is not scored, DEC d2b567df-ca4d-499b-b1c5-b9420659df25 records "A1 light", and A3 moves to Vnext (0.0010); M1 to M6 and K1 to K5 stay as they are (0.0020); the docs index uses B1 (0.0030, 1.0010); the TUI table uses C1 with the own cleaning of each cell, C2 stays the fallback (0.0040); a pull request and the CI checks are required on `dev` and `main` (0.0050); a line break inside a paragraph counts as a space in a typed reference (1.0020, PR #126); an unsupported format version is a warning of the doc (1.0030, PR #122); the server part sends all rows (1.0040); the answers to the threat model (6.0010 to 6.0040) and to the realisation concept (7.0010, 7.0020).
+- 2026-12-25, the product owner: a doc that starts with a BOM is read, and its row gets a warning (option C; issue #117, PR #118).
+- 2026-12-25, the product owner: several related work units can share a branch and a pull request, and the product owner may merge his own pull request without a second approval when the pull request says so (issue #119, PR #121).
 - TODO: the decisions of 2026-12-26 and 2026-12-27.
 
 ## Milestones
@@ -80,12 +87,8 @@ Open tasks of P1 in the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 
 ## Requests to the Product Owner
 
-- A date for the session on QA 04c20099-b200-46ad-a919-2e82f8b10f70 (tasks 14, 16 and 17; PR #79, #44, #56, #46).
-- Reviews of PR #88 (spike B) and PR #91 (Gantt chart); PR #93 and the changes of the project plan wait for them.
-- Review and merge of PR #18 (report 2026-W51), and close issue #14.
-- Reviews as code owner: PR #96 (commit-msg hooks), PR #97 (CI), PR #103 (CODEOWNERS), PR #106 (gates).
-- Reviews: PR #99 (spike A), PR #101 (feature plans), PR #107 (test set), PR #112 (UI mockups), and the other open pull requests (#77, #80, #82, #84, #85, #87).
-- Three questions in the pull requests: may the commit-msg hook rule out exceptions such as the one of 2026-12-17 (PR #96)? Do you accept the six paths for the code owner (PR #103)? Does a byte order mark before the frontmatter count as "no frontmatter" in REQ e5afbfa8-8c8b-4a58-a047-e17275703744 (PR #107)?
+- Done on 2026-12-25: the answers to QA 04c20099-b200-46ad-a919-2e82f8b10f70 (PR #79); the reviews of PR #18, #80, #82, #84, #85, #87, #88, #91, #96, #97, #99, #101, #103, #106, #107 and #112; the three questions in the pull requests (PR #96 approved, PR #103 approved with the six paths, the BOM in PR #118).
+- Reviews of the draft pull requests when they are ready: PR #44, #46 and #56 (tasks 14, 17 and 16, with the answers of QA 04c20099), PR #93 (tasks 12 and 13), PR #115 (task 19) and PR #129 (the session with the client).
 - TODO: check the list at the end of the week.
 
 ## Plan for Next Week (2026-12-28 to 2027-01-03)
@@ -104,6 +107,10 @@ Open tasks of P1 in the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-25 15:33:57.000Z - Entries of 2026-12-25 (afternoon)
+
+Added task 19 (PR #115), the merges of the product owner on 2026-12-25, his answers to QA 04c20099 and their follow-ups (PR #116, #118, #122, #126), issue #119 and its answer (PR #121, #124, #127), the guide for the session with the client (PR #129), the decisions of the product owner, and the requests to the product owner after the merges.
 
 ### 2026-12-25 09:30:00.000Z - Entries of 2026-12-22 to 2026-12-25
 

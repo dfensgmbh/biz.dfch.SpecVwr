@@ -4,7 +4,7 @@ created: '2026-12-20T18:07:31.646+01:00'
 id: feat-75-weekly-report-2026-w52
 status: planning
 type: feat
-updated: '2026-12-25T10:31:07.408+01:00'
+updated: '2026-12-25T16:34:43.884+01:00'
 version: 1.0.0
 ---
 
@@ -64,19 +64,25 @@ The weekly report 2026-W52 (2026-12-21 to 2026-12-27, phase P1) for the product 
 
 **As of 2026-12-22**: the report TXT 82ee9da6-f4e8-438a-9525-e9cdb09e3add has the entries of 2026-12-21 (morning, midday and afternoon: the client accepts the to-be process, issue #76; the QA for the session, PR #79; the tester persona, PR #82; the placeholder UUID, PR #80; OpenCode 2.6.6, PR #84; the path check, PR #85; spike B, issue #83; task 47, PR #87; the final burndown value of W51). Not in the report yet: everything from 2026-12-22 on.
 
+**As of 2026-12-25, 15:34Z**: the report has the entries of 2026-12-22 to 2026-12-25, also the afternoon of 2026-12-25 (the merges of the product owner, his answers to QA 04c20099, issue #119, PR #115 and PR #129), the decisions of the project lead and the product owner, and the requests to the product owner after the merges. Open: the entries of 2026-12-26 and 2026-12-27, then task 100.120 by Sun 2026-12-27.
+
 **As of 2026-12-25, 09:30Z**: the report has the entries of 2026-12-22 to 2026-12-25 (point 1 below is done), three decisions of the project lead and the requests to the product owner so far. Open: the entries of 2026-12-26 and 2026-12-27, then task 100.120 by Sun 2026-12-27.
 
 **As of 2026-12-25**, for the next session:
 
 1. (Done at 09:30Z.) Add the entries of 2026-12-22 to 2026-12-25 (task 100.110), among them: spike B (PR #88); the gates and the CI (PRs #96, #97, #103, #106); the close-out of the feature plans (PR #101); the cut lines of spike A (PR #99); the test set with injection in cells, CRLF and BOM (PR #107); QA 04c20099 prepared for the meeting with the product owner, with question 1.0030 (format version: warning or error) and without the SVG question (decided by Irene on 2026-12-24; PR #79, commits 5cfe34f and 3e7fe36); the SVG rule of spike B not taken over (PR #88, commit 7c0f241); issue #108.
 2. Issue #108 (expectations in `CASES.md`) has no feature and no branch yet; it is a work unit of its own (`create_feat`, branch from `dev`), not part of this report.
-3. The session with the product owner on QA 04c20099 has not taken place yet and has no date; its results go into the report of the week of the session.
+3. (Changed on 2026-12-25, 15:34Z.) No session is needed: the product owner answered all questions of QA 04c20099 in writing on 2026-12-25 (PR #79); the report of this week has them.
 
 Next: an entry each day (task 100.110); at the end of the week the effort, the burndown value after Sun 2026-12-27 23:59, the risks, the requests, the plan for 2026-W53, the summary and the checklist (task 100.120).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-25 15:33:57.000Z - Entries of 2026-12-25 (afternoon)
+
+The branch is rebased on `dev` (7e36b7a). The report has the entries of the afternoon of 2026-12-25 and the decisions of the product owner; point 3 of the current status is changed, because the product owner answered QA 04c20099 in writing.
 
 #### 2026-12-25 09:40:00.000Z - Note for the next session
 
