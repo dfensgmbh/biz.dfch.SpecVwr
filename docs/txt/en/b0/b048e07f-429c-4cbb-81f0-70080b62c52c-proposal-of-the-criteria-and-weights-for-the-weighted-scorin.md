@@ -4,7 +4,7 @@ created: '2026-12-16T18:39:21.467+01:00'
 id: b048e07f-429c-4cbb-81f0-70080b62c52c
 status: draft
 type: txt
-updated: '2026-12-20T15:48:12.901+01:00'
+updated: '2026-12-26T11:38:23.494+01:00'
 version: 1.0.0
 ---
 
@@ -12,15 +12,15 @@ version: 1.0.0
 
 <!-- Task 14 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g4.2, g4.3), feature feat-43-task-14-weighted-scoring, GitHub issue #43. Input for the session with the maintainer on Mon 2026-12-21; the decisions are recorded as DECs after the session. -->
 
-Status: draft of 2026-12-16, reviewed by the project lead on 2026-12-16, changed by the maintainer on 2026-12-17 and 2026-12-20 (see Updates). This TXT gives the must criteria, the criteria, the weights and the scale for the weighted scoring (Nutzwertanalyse) of the variants for SpecVwr. The variants and their assessment are in TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1 (task 12); the measurements are in TXT 57546c95-4db4-4221-abaf-336607ce7b5e (task 13). The weights come from a talk of the project lead with the maintainer.
+Status: draft of 2026-12-16, reviewed by the project lead on 2026-12-16, changed by the maintainer on 2026-12-17 and 2026-12-20 (see Updates). Scored on 2026-12-25: the product owner (the maintainer) accepted the points of the project lead for groups B and C in writing and decided that group A is not scored (QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0010 to 0.0040); the results are in DEC d2b567df-ca4d-499b-b1c5-b9420659df25 (A), DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f (B) and DEC 1a22ba00-985c-4094-a65f-aa224ba28876 (C). This TXT gives the must criteria, the criteria, the weights and the scale for the weighted scoring (Nutzwertanalyse) of the variants for SpecVwr. The variants and their assessment are in TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1 (task 12); the measurements are in TXT 57546c95-4db4-4221-abaf-336607ce7b5e (task 13). The weights come from a talk of the project lead with the maintainer.
 
 ## Method
 
 1. At the start of the session, the maintainer confirms the must criteria and the criteria.
 2. A variant that does not meet a must criterion is excluded and not scored.
-3. All three groups (A, B, C) are scored, each on its own (decided by the project lead on 2026-12-16). Groups B and C are scored in the session on Mon 2026-12-21; group A is scored after spike A (task 45 of the project plan, 2026-12-21) and spike B (task 46, 2026-12-22), for example on Wed 2026-12-23, because both can change the facts of group A (decided by the maintainer on 2026-12-20). Each remaining variant gets points for each criterion on the scale below.
+3. All three groups (A, B, C) are scored, each on its own (decided by the project lead on 2026-12-16). Groups B and C are scored in the session on Mon 2026-12-21; group A is scored after spike A (task 45 of the project plan, 2026-12-21) and spike B (task 46, 2026-12-22), for example on Wed 2026-12-23, because both can change the facts of group A (decided by the maintainer on 2026-12-20). Each remaining variant gets points for each criterion on the scale below. Changed on 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0010 to 0.0040): group A is not scored, because the decision on spike A ("A1 light") decides it; A2 stays excluded, and A3 moves to Vnext. Groups B and C were scored in writing: the project lead proposed the points on 2026-12-21, and the product owner accepted them on 2026-12-25.
 4. The weighted sum of a variant is the sum of points × weight, with the weight as a fraction (0.22 for 22 %), so that a sum is between 1.00 and 5.00, like the scale (decided by the maintainer on 2026-12-20). The variant with the highest sum in a group is the result of the group.
-5. Each group gets its own DEC with the scores (decided by the project lead on 2026-12-16): group A in DEC d2b567df-ca4d-499b-b1c5-b9420659df25 ("How SpecVwr Reads the SpecMgr Docs"), groups B and C in new DECs.
+5. Each group gets its own DEC with the scores (decided by the project lead on 2026-12-16): group A in DEC d2b567df-ca4d-499b-b1c5-b9420659df25 ("How SpecVwr Reads the SpecMgr Docs"), groups B and C in new DECs: DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f ("How SpecVwr Keeps the Docs Index in Memory") and DEC 1a22ba00-985c-4094-a65f-aa224ba28876 ("How SpecVwr Shows the Table in the TUI").
 
 ## Must Criteria
 
@@ -85,20 +85,41 @@ Rules for a close result (added by the maintainer on 2026-12-17):
 
 ## Scoring Sheet
 
-One sheet for each group; the points are filled in with the maintainer. Weighted = points × the weight of the criterion as a fraction (see "Criteria and Weights"); the sum is between 1.00 and 5.00.
+One sheet for each group. Weighted = points × the weight of the criterion as a fraction (see "Criteria and Weights"); the sum is between 1.00 and 5.00. The points were proposed by the project lead on 2026-12-21 and accepted by the product owner on 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0030 and 0.0040); the reasons for each point are in the DECs. Group A is not scored (0.0010).
 
-| Criterion | Variant 1 points | Variant 1 weighted | Variant 2 points | Variant 2 weighted | Variant 3 points | Variant 3 weighted |
-|---|---|---|---|---|---|---|
-| K1 | | | | | | |
-| K2 | | | | | | |
-| K3 | | | | | | |
-| K4 | | | | | | |
-| K5 | | | | | | |
-| Sum | | | | | | |
+Group B (DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f):
+
+| Criterion | Weight | B1 points | B1 weighted | B2 points | B2 weighted |
+|---|---|---|---|---|---|
+| K1 | 0.22 | 4 | 0.88 | 3 | 0.66 |
+| K2 | 0.34 | 5 | 1.70 | 3 | 1.02 |
+| K3 | 0.17 | 4 | 0.68 | 3 | 0.51 |
+| K4 | 0.22 | 5 | 1.10 | 2 | 0.44 |
+| K5 | 0.05 | 5 | 0.25 | 5 | 0.25 |
+| Sum | | | 4.61 | | 2.88 |
+
+Sensitivity: B1 between 4.57 and 4.65, B2 between 2.77 and 2.99; the result does not change. Result: B1.
+
+Group C (DEC 1a22ba00-985c-4094-a65f-aa224ba28876):
+
+| Criterion | Weight | C1 points | C1 weighted | C2 points | C2 weighted | C3 points | C3 weighted |
+|---|---|---|---|---|---|---|---|
+| K1 | 0.22 | 4 | 0.88 | 2 | 0.44 | 3 | 0.66 |
+| K2 | 0.34 | 4 | 1.36 | 4 | 1.36 | 2 | 0.68 |
+| K3 | 0.17 | 4 | 0.68 | 2 | 0.34 | 3 | 0.51 |
+| K4 | 0.22 | 4 | 0.88 | 4 | 0.88 | 4 | 0.88 |
+| K5 | 0.05 | 5 | 0.25 | 5 | 0.25 | 5 | 0.25 |
+| Sum | | | 4.05 | | 3.27 | | 2.98 |
+
+Sensitivity: C1 between 4.00 and 4.10, C2 between 3.18 and 3.36, C3 between 2.87 and 3.09; the result does not change. Result: C1 with SpecVwr's own cleaning of each cell; C2 stays the fallback.
 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-26 10:38:08.000Z - Scored
+
+Recorded the answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0010 to 0.0040): group A is not scored (A2 stays excluded, A3 in Vnext); the criteria and weights stay as they are; the points of the project lead for groups B and C are accepted. The scoring sheet has the points of B1, B2 and C1 to C3; the results are in DEC d2b567df-ca4d-499b-b1c5-b9420659df25, DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f and DEC 1a22ba00-985c-4094-a65f-aa224ba28876.
 
 ### 2026-12-20 14:55:00.000Z - Changed by the maintainer before the session
 
