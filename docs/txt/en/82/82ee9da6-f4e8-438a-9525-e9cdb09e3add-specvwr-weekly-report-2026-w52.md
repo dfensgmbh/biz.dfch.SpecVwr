@@ -1,0 +1,133 @@
+---
+classification: null
+created: '2026-12-21T13:23:24.739+01:00'
+id: 82ee9da6-f4e8-438a-9525-e9cdb09e3add
+status: draft
+type: txt
+updated: '2026-12-25T16:34:26.621+01:00'
+version: 1.0.0
+---
+
+# SpecVwr Weekly Report 2026-W52
+
+<!-- Weekly progress report for the product owner (QA 850d1d09-40af-480b-b716-33295a157159, 0.0100). Each report has a GitHub issue that links to it and is assigned to the product owner. GitHub issue #75 links to this report. Made from the template TXT 1711a38c-507d-471f-94be-2d97d58aa70d. DRAFT: TODO marks what is still open. -->
+
+Report for the week from 2026-12-21 to 2026-12-27, phase P1 (research and concept, until 2027-01-01; project charter TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Time). Author: Irene Hofstetter (project lead, business analyst and requirements engineer, developer). Receiver: the product owner (the specmgr maintainer).
+
+## Summary
+
+Overall status: TODO. TODO: two to four sentences with the most important results, each with a source.
+
+## Done This Week
+
+- 2026-12-21: Task 42 of the project plan, first step: the project lead showed the client the to-be process of the first version and the difference to the process of 2026-12-15 (TXT b2f03546-0ead-40e9-8dea-b175e5791c7c, second diagram; UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934). The client is happy with it as it is. Recorded in TXT b2f03546 and in task 42 (GitHub issue #76, draft PR #77, feature feat-76-task-42-checkpoint-p1); task 42 stays open until the checkpoint on 2026-12-31.
+- 2026-12-21: QA 04c20099-b200-46ad-a919-2e82f8b10f70 for the session with the product owner: the scoring of groups B and C (task 14) with the points proposed by the project lead (B1 4.61, B2 2.88; C1 4.05, C2 3.27, C3 2.98), the choice of B1 or B2 (task 16), the threat model (task 17), the effect of spike A on group A, and the branch protection of `dev` and `main` (issue #78, draft PR #79).
+- 2026-12-21: The tester persona is checked with a tester and is no longer provisional (TXT 85c935ea-7d2f-422d-a057-5ed80e381a61; issue #81, PR #82).
+- 2026-12-21: The example UUID 9f3a1c22 is replaced with a placeholder (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0080; issue #64, PR #80).
+- 2026-12-21: OpenCode 2.6.6 is pinned in the install script and installed on Windows and in WSL 2 (TXT 5830083d-28ff-4b1e-a2de-262646870225; issue #69, PR #84).
+- 2026-12-21: OpenCode 2.6.6 is tested by the project lead on Windows and in WSL 2: the TUI with the proof of concept and the four cases of the install script (PR #84).
+- 2026-12-21: The path check of the RPC of the proof of concept, the first step of task 18 (issue #48, PR #85): a folder outside the docs folder is rejected, the method `measure` is removed; 9 unit tests; the project lead tested it in the TUI on Windows and in WSL 2. Her first test found three weaknesses (an unclear error, old rows on the screen, retries), which are fixed.
+- 2026-12-21: Spike B (task 46), started a day early: the reader "A1 light" is built in the proof of concept with 44 unit tests, the YAML parser `yaml` in YAML 1.1 mode as specmgr reads the frontmatter (decided by the project lead), and the docs folder from `SPECMGR_DOCS_DIR`; in the TUI on Windows 109 docs of 122 files in 21.5 ms on the server, in WSL 2 in 115.4 ms (issue #83, feature feat-83-spike-b-reader-a1-light).
+- 2026-12-21: Task 47 of the project plan: a representation for the results of the docs analysis in TXT d11e959d-9b19-4147-974f-eb2d8966d910; the project lead chose the matrix of type × type (issue #86, PR #87).
+- 2026-12-21: The final burndown value of W51 is 29 (`dev` at f96e6be, the merge of PR #72; PR #18).
+- 2026-12-22: Task 5 of the project plan is ticked (done on 2026-12-20 with the merge of PR #42), and the Gantt chart in the project charter shows the progress of 2026-12-22 (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af; issue #90, PR #91).
+- 2026-12-22: QA 04c20099-b200-46ad-a919-2e82f8b10f70 has two new questions for the product owner: the branch protection of `dev` and `main` (0.0050) and typed references across a line break (1.0020) (PR #79).
+- 2026-12-22: Spike B (task 46) is done: the reader "A1 light" reads the 3,345 files of the test set in OpenCode in 0.26 to 0.27 s warm and 2.4 s cold on Windows and in 3.2 to 3.5 s in WSL 2; the review of the code by the project lead gave findings 8 to 16 for tasks 16, 26, 27 and 28; the recommendation keeps A1 light for the first version (TXT 7b899d46-8d99-465b-bbd2-f060d635b532; issue #83, PR #88).
+- 2026-12-22: Tasks 12 and 13 are done but not ticked; a work unit ticks them after the merge of PR #88 and PR #91 and shows spike B in the Gantt chart (issue #92, draft PR #93).
+- 2026-12-23: Review of the whole repository on `dev`: all 14 gates pass; the faults that the gates do not catch became work units of their own:
+  - The commit-msg hooks require the feature id as scope and block a Co-authored-by trailer and a "Generated with" line that name Claude or Anthropic; 32 examples in `test-gates` (issue #94, PR #96).
+  - The CI does not cancel or replace the runs of pushes to `dev` and `main`, so that every squash commit gets its commit check (issue #95, PR #97).
+  - Spike A: the measurements and the decision do not rest on the lines that the proof of concept cut to 120 characters (TXT 7abbcc52-a11b-41d8-9a4f-296feaf528dc; issue #98, PR #99).
+  - 19 merged features are set to `done`, and QA 850d1d09-40af-480b-b716-33295a157159, 0.0140, says that it was replaced on 2026-12-15, with the exception of 2026-12-17 (issue #100, PR #101).
+  - A proposal: the code owner also for `REUSE.toml`, `.mcp.json`, `.gitattributes`, `.claude/settings.json`, the generator of the test set and the test set (issue #102, PR #103).
+- 2026-12-24: `check-sudo`, `check-pins` and `validate` find more, and the export of the architecture views is pinned by digest and runs PlantUML in the sandbox (issue #104, PR #106).
+- 2026-12-24: The test set has three new cases: escape sequences and controls in a table cell, CRLF line endings, and a byte order mark; `specmgr lint` 0.40.0 does not find the frontmatter after a byte order mark (issue #105, PR #107).
+- 2026-12-24: The work units of the review were checked against the earlier decisions of the product owner; PR #96, #101 and #107 were corrected (feat-8 stays with task 24, issue #49; the exception of 2026-12-17 is named; the case `crlf` follows from REQ e5afbfa8-8c8b-4a58-a047-e17275703744).
+- 2026-12-24: QA 04c20099-b200-46ad-a919-2e82f8b10f70 is cut to the points that the product owner must decide; question 1.0030 asks whether an unsupported format version is a warning of one doc or an error of the setup (PR #79). The outdated expectations in `CASES.md` are issue #108.
+- 2026-12-25: Task 18, first part: six UI mockups of the table, the search and the filter, the references, the doc view and the special states, at 113 × 19, each element with its REQ, checked by the project lead, for the session with the client on 2026-12-28 (TXT 9d185645-99f7-482f-b0c7-66e1b116da60; issue #111, PR #112).
+- 2026-12-25: Task 19: the realisation concept with the layer model (TXT f66c44fd-04ff-424d-8a9d-dd6726404988) and the architecture model with the views VP02 to VP07, exported locally and stored as ten svg documents; reviewed by the project lead (issue #110, draft PR #115).
+- 2026-12-25: The product owner reviewed and merged 16 pull requests: #18 (report 2026-W51), #80, #82, #84, #85, #87, #88 (spike B), #91, #96, #97, #99, #101, #103, #106, #107 and #112 (UI mockups). With his approval of PR #96, a nit to fix later: the comment at the conventional-commit hook reads like a contradiction.
+- 2026-12-25: The product owner answered all questions of QA 04c20099-b200-46ad-a919-2e82f8b10f70 (0.0010 to 7.0020) in writing (PR #79). His follow-ups: the REQs after the answers (issue #120, PR #122), a line break inside a typed reference (issue #125, PR #126), a BOM before the frontmatter (issue #117, PR #118) and OpenCode 2.6.6 where 2.5.1 was the current version (issue #114, PR #116).
+- 2026-12-25: The project lead checked the merges of the day and reported three findings to the product owner (issue #119): commit `c7578d5` reached `dev` without a pull request and with the scope `feat-0`; the new rule for work units in `AGENTS.md` did not agree with the other rules; PR #116 and #118 were merged without an approval. The product owner answered with PR #121 (feature feat-119-agents-work-unit-rules) and set the merged features to `done` (issue #123, PR #124; PR #127).
+- 2026-12-25: The guide for the session with the client on 2026-12-28 (tasks 18 and 40): QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31 (issue #113, draft PR #129).
+- TODO: the results of 2026-12-26 and 2026-12-27.
+
+## Decisions This Week
+
+- 2026-12-22, the project lead: spike B changes no code after the review; the findings go to tasks 16, 26, 27 and 28 (TXT 7b899d46-8d99-465b-bbd2-f060d635b532, PR #88).
+- 2026-12-22, the project lead: task 5 is done on 2026-12-20, the merge of PR #42, not on the date of the review (PR #91).
+- 2026-12-22, the project lead: the project plan changes only after the merge of the open pull requests that change it, because each change of the plan conflicts in its field `updated` (feature feat-92-tick-tasks-12-and-13, PR #93).
+- 2026-12-24, the project lead: QA 04c20099 asks only what the product owner must decide; the rule of spike B that an SVG without specmgr metadata is not a doc is not taken over, the REQs stay (PR #79, PR #88).
+- 2026-12-25, the project lead: the count "→ n" in the table counts all references of a doc, also those to ADR, FEAT and SYSRS with a neutral marker, so that the number and the list match (TXT 9d185645-99f7-482f-b0c7-66e1b116da60, PR #112).
+- 2026-12-25, the product owner, in QA 04c20099-b200-46ad-a919-2e82f8b10f70 (PR #79): group A is not scored, DEC d2b567df-ca4d-499b-b1c5-b9420659df25 records "A1 light", and A3 moves to Vnext (0.0010); M1 to M6 and K1 to K5 stay as they are (0.0020); the docs index uses B1 (0.0030, 1.0010); the TUI table uses C1 with the own cleaning of each cell, C2 stays the fallback (0.0040); a pull request and the CI checks are required on `dev` and `main` (0.0050); a line break inside a paragraph counts as a space in a typed reference (1.0020, PR #126); an unsupported format version is a warning of the doc (1.0030, PR #122); the server part sends all rows (1.0040); the answers to the threat model (6.0010 to 6.0040) and to the realisation concept (7.0010, 7.0020).
+- 2026-12-25, the product owner: a doc that starts with a BOM is read, and its row gets a warning (option C; issue #117, PR #118).
+- 2026-12-25, the product owner: several related work units can share a branch and a pull request, and the product owner may merge his own pull request without a second approval when the pull request says so (issue #119, PR #121).
+- TODO: the decisions of 2026-12-26 and 2026-12-27.
+
+## Milestones
+
+| Milestone | Date | Status |
+|---|---|---|
+| Concept and proof of concept (end of P1), with the checkpoint (task 42) | 2027-01-01 | TODO |
+| Three iterations (P2) | 2027-01-04 to 2027-02-12 | planned |
+| Release 1.0.0 accepted (P3) | 2027-02-20 | planned (fixed) |
+
+Open tasks of P1 in the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): TODO.
+
+## Effort
+
+| | Hours this week | Hours since the start | Budget until the release |
+|---|---|---|---|
+| Project lead | TODO | TODO | about 263 h (project charter, Cost) |
+| All roles | | | about 329 h (project charter, Cost) |
+
+## Risks and Issues
+
+- TODO.
+
+## Requests to the Product Owner
+
+- Done on 2026-12-25: the answers to QA 04c20099-b200-46ad-a919-2e82f8b10f70 (PR #79); the reviews of PR #18, #80, #82, #84, #85, #87, #88, #91, #96, #97, #99, #101, #103, #106, #107 and #112; the three questions in the pull requests (PR #96 approved, PR #103 approved with the six paths, the BOM in PR #118).
+- Reviews of the draft pull requests when they are ready: PR #44, #46 and #56 (tasks 14, 17 and 16, with the answers of QA 04c20099), PR #93 (tasks 12 and 13), PR #115 (task 19) and PR #129 (the session with the client).
+- TODO: check the list at the end of the week.
+
+## Plan for Next Week (2026-12-28 to 2027-01-03)
+
+- TODO.
+
+## Checklist Before Publishing
+
+- [ ] Status: the overall status agrees with the milestones and the risks.
+- [ ] Hours: the hours of this week and since the start are entered and added up correctly.
+- [ ] Milestones: the dates and the status agree with the project plan; no open task is reported as done.
+- [ ] Open questions: the open questions in the interview guides and in the pull requests are compared with the report.
+- [ ] Sources: every statement has a source.
+- [ ] References: a commit is cited by its pull request or by the squash commit on `dev`, not by a commit of a branch (decided by the product owner on 2026-12-20).
+
+## Updates
+
+<!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-25 15:33:57.000Z - Entries of 2026-12-25 (afternoon)
+
+Added task 19 (PR #115), the merges of the product owner on 2026-12-25, his answers to QA 04c20099 and their follow-ups (PR #116, #118, #122, #126), issue #119 and its answer (PR #121, #124, #127), the guide for the session with the client (PR #129), the decisions of the product owner, and the requests to the product owner after the merges.
+
+### 2026-12-25 09:30:00.000Z - Entries of 2026-12-22 to 2026-12-25
+
+Added the work unit for tasks 12 and 13 (PR #93), the review of the repository and its work units (PR #96, #97, #99, #101, #103, #106, #107), the check against the earlier decisions, QA 04c20099 and issue #108, the UI mockups of task 18 (PR #112), the start of task 19 (issue #110), three decisions of the project lead and the requests to the product owner so far.
+
+### 2026-12-22 16:00:00.000Z - Entry of 2026-12-22
+
+Added task 5 and the Gantt chart (PR #91), the questions 0.0050 and 1.0020 for the product owner (PR #79), spike B (PR #88), and two decisions of the project lead.
+
+### 2026-12-22 07:20:00.000Z - Entry of 2026-12-21 (afternoon)
+
+Added the tests of OpenCode 2.6.6 (PR #84), the path check of the RPC (PR #85), the reader of spike B (issue #83) and task 47 (PR #87).
+
+### 2026-12-21 13:20:00.000Z - Entry of 2026-12-21 (midday)
+
+Added the QA for the session with the product owner (PR #79), the check of the tester persona (PR #82), the placeholder for the example UUID (PR #80), OpenCode 2.6.6 (PR #84), the plan of spike B (issue #83) and the final burndown value of W51.
+
+### 2026-12-21 12:25:00.000Z - Created, entry of 2026-12-21
+
+Created from the template TXT 1711a38c-507d-471f-94be-2d97d58aa70d, with the checklist item on references that applies from 2026-W52. Entry of 2026-12-21: the client accepts the to-be process of the first version (task 42, issue #76).
