@@ -4,7 +4,7 @@ created: '2026-12-18T17:09:43.116+01:00'
 id: 30490230-e764-49f3-acf1-45e597223d25
 status: draft
 type: txt
-updated: '2026-12-26T18:45:15.868+01:00'
+updated: '2026-12-26T19:01:10.868+01:00'
 version: 1.0.0
 ---
 
@@ -123,14 +123,20 @@ Duplicate ids and docs outside the folder layout (QA 1e1a7781, 1.0040 and 1.0050
 | Reference | `sourcePath` + `targetUuid` + `place` + `line` + `column` (the same UUID twice on one line gives two references) | One UUID in a variant, by the rules above, with the place (`## Related Artifacts` or free text). The target is a UUID, not a foreign key: it may be missing. | TXT d11e959d, REQ 87389da8, REQ 19241fc9 |
 | Finding | `path` + `kind` + `cell` + `detail` (the detail tells two findings of the same kind in one cell apart, for example the UUID of each missing referenced doc) | A warning of a row: invalid doc, missing referenced doc, missing selected language, unknown type, duplicate id, outside the folder layout. The cell is mandatory, because each warning marks the cell with the problem (REQ e5afbfa8, REQ 19241fc9): the field that is wrong, the reference cell, the language cell or the type cell (decided by the project lead in the review of 2026-12-18). | REQ e5afbfa8, REQ 19241fc9, REQ 7dceb03d, REQ 76b86c66, DEC f2633a37-873f-4ed7-b7d6-eb3d68986061 |
 
+An unsupported format version (`version`) is a finding "invalid doc" on the version cell of the variant, not an error of the setup; SpecVwr keeps the supported format versions for each type (product owner, 2026-12-25, QA 04c20099-b200-46ad-a919-2e82f8b10f70, 1.0030; REQ e5afbfa8-8c8b-4a58-a047-e17275703744, REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd).
+
 Derived, not stored: whether a variant is valid, the outgoing and incoming references of a doc, their numbers in the table, the row of a doc in the selected language (rule of DEC 47ea1248), and the marker of a reference (doc exists, missing, unsupported type).
+
+## Server Part and TUI Part
+
+The server part reads the docs and builds the index. It sends all rows of the selected language to the TUI part once, through the RPC; the TUI part searches, filters, sorts and pages them and needs no call to the server part for each page (product owner, 2026-12-25, QA 04c20099-b200-46ad-a919-2e82f8b10f70, 1.0040). The search of the first version does not look in the body of a doc (REQ 80be3836-6781-4659-b3c1-d66bb3f51cad), so the rows hold all that the TUI part needs for the table.
 
 ## B1: Own Data Structures in Memory
 
 - `docs: Map<uuid, Doc>`, `variants: Map<path, Variant>` and `byId: Map<"uuid|language", Variant[]>` (more than one entry is a duplicate id).
 - `outgoing: Map<path, Reference[]>` and `incoming: Map<targetUuid, Reference[]>`, both built in one pass when the docs are read; the proof of concept built the index with incoming references in 10 ms on Windows and 4 ms in WSL 2 (3,285 docs, TXT 57546c95).
 - `findings: Map<path, Finding[]>`.
-- Search: in the values of the columns only, not in the body (REQ 80be3836-6781-4659-b3c1-d66bb3f51cad). The lower-case values are stored once per variant; the proof of concept converted them for each query (TXT 57546c95, Limits). The conversion must also fold the case of umlauts (for example Ä to ä), because docs can be in German; `toLowerCase` of JavaScript does this, a fold of ASCII letters only does not.
+- Search: in the TUI part, over the rows of the selected language that the server part sent (see "Server Part and TUI Part"); in the values of the columns only, not in the body (REQ 80be3836-6781-4659-b3c1-d66bb3f51cad). The lower-case values are stored once per row; the proof of concept converted them for each query (TXT 57546c95, Limits). The conversion must also fold the case of umlauts (for example Ä to ä), because docs can be in German; `toLowerCase` of JavaScript does this, a fold of ASCII letters only does not.
 - Integrity is the task of the code: one builder fills all maps from one read, and the tests of the edge cases of feat-8 check that no reference or finding points to a variant that is not in the index.
 
 ## B2: SQLite in Memory (Not Chosen)
@@ -174,6 +180,10 @@ Not in the first version (product owner, 2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-26 18:01:01.000Z - Server part and TUI part; format version
+
+After the comment of the product owner on PR #56 (2026-12-25) on his answers 1.0030 and 1.0040 (QA 04c20099-b200-46ad-a919-2e82f8b10f70): a new section says that the server part sends all rows of the selected language once and the TUI part searches, filters, sorts and pages them; the search of B1 runs in the TUI part. An unsupported format version is a finding "invalid doc" on the version cell, with the supported versions for each type (REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd).
 
 ### 2026-12-26 17:45:05.000Z - B1 chosen; typed references, type and date
 

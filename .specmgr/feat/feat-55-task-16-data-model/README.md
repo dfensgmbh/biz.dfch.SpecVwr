@@ -4,7 +4,7 @@ created: '2026-12-18T17:08:13.727+01:00'
 id: feat-55-task-16-data-model
 status: progress
 type: feat
-updated: '2026-12-26T18:45:34.120+01:00'
+updated: '2026-12-26T19:01:11.078+01:00'
 version: 1.0.0
 ---
 
@@ -94,6 +94,10 @@ Define the data model of the docs index of SpecVwr: the artifacts, the reference
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-26 18:01:01.000Z - 1.0030 and 1.0040 in the data model
+
+The comment of the product owner on PR #56 of 2026-12-25 also names 1.0030 and 1.0040; they were not in TXT 30490230 when the pull request was marked ready. Added: the section "Server Part and TUI Part" (1.0040) and the format version as a finding "invalid doc" (1.0030).
 
 #### 2026-12-26 17:45:05.000Z - B1 chosen and TXT updated
 
