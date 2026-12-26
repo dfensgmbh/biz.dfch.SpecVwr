@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-16T12:47:00.508+01:00'
 id: feat-33-complete-references-and-drift
-status: review
+status: done
 type: feat
-updated: '2026-12-20T14:29:53.165+01:00'
+updated: '2026-12-23T21:19:36.728+01:00'
 version: 1.0.0
 ---
 
@@ -64,11 +64,17 @@ REQ 7a88b78e-a8f4-401a-bde3-1b4413540f61 says that SpecVwr shows changes after a
 
 ### Current Status
 
+**As of 2026-12-23**: Done. PR #54 was merged on 2026-12-20; issue #33 is closed.
+
 **As of 2026-12-20**: The product owner reviewed PR #54 and made the changes of his review himself. The pull request is approved and merged. The move of REQ d86aa7cc to Vnext is done in PR #62 (feat-61).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-23 20:19:00.000Z - Done
+
+Status set to `done` in the close-out of the feature plans (feat-100-close-out-feature-plans, issue #100): PR #54 was merged on 2026-12-20, and issue #33 is closed.
 
 #### 2026-12-20 13:30:00.000Z - Review of the product owner
 

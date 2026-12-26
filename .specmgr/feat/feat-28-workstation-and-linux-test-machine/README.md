@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-15T21:05:17.455+01:00'
 id: feat-28-workstation-and-linux-test-machine
-status: planning
+status: done
 type: feat
-updated: '2026-12-17T12:55:46.371+01:00'
+updated: '2026-12-23T21:20:13.003+01:00'
 version: 1.0.0
 ---
 
@@ -65,11 +65,17 @@ The facts come from read-only commands on 2026-12-15 (`wsl --version`, `wsl -l -
 
 ### Current Status
 
+**As of 2026-12-23**: Done. PR #29 was merged on 2026-12-17; issue #28 is closed.
+
 **As of 2026-12-17**: The setup is recorded (TXT bbf7604b) and task 23 is ticked. PR #29 is reviewed by the product owner (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0070 and 6.0090); the TXT now records OpenCode 2.5.1 and that the workstation holds no customer docs. Next: the merge of PR #29.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-23 20:19:00.000Z - Done
+
+Status set to `done` in the close-out of the feature plans (feat-100-close-out-feature-plans, issue #100): PR #29 was merged on 2026-12-17, and issue #28 is closed.
 
 #### 2026-12-17 11:58:00.000Z - Review of the product owner
 

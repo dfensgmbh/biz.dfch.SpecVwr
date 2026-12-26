@@ -4,7 +4,7 @@ created: '2026-12-16T12:31:19.312+01:00'
 id: 85c935ea-7d2f-422d-a057-5ed80e381a61
 status: draft
 type: txt
-updated: '2026-12-17T12:56:14.253+01:00'
+updated: '2026-12-21T14:00:30.835+01:00'
 version: 1.0.0
 ---
 
@@ -16,7 +16,7 @@ The personas describe the typical users of SpecVwr: the business analyst, the ar
 
 Each statement names its source in brackets. "Session" is the session of the project lead with the product owner on 2026-12-16. "QA" is the stakeholder interview guide QA 850d1d09-40af-480b-b716-33295a157159 with the number of the question. A statement without a source is marked "unknown".
 
-Confirmed by: the product owner on 2026-12-17, in the review of PR #36 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0080 and 0.0081), with two conditions: the tester persona is provisional (see there), and the architect persona is general.
+Confirmed by: the product owner on 2026-12-17, in the review of PR #36 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0080 and 0.0081), with two conditions: the tester persona is provisional (see there), and the architect persona is general. The tester persona was checked with a tester and is no longer provisional (told by the project lead on 2026-12-21).
 
 The check of the personas against the requirements found no requirement for complete and correct references and none for a note when the docs on disk changed (priorities of the architect and the tester). This is GitHub issue #33.
 
@@ -52,7 +52,7 @@ The check of the personas against the requirements found no requirement for comp
 
 ## Tester
 
-Provisional (a proto-persona): not based on an interview with a tester and not on an observation of a tester; based on the session with the product owner on 2026-12-16. It is checked with at least one tester before the test concept (task 25 of TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) is written (product owner, 2026-12-17). "Suggestion" marks a statement that the project lead suggested and the product owner confirmed in the session.
+Based on the session with the product owner on 2026-12-16. It was provisional (a proto-persona) until the project lead checked it with a tester, as the product owner asked before the test concept (task 25 of TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; product owner, 2026-12-17): the persona is right as it is and is no longer provisional (told by the project lead on 2026-12-21; GitHub issue #81). "Suggestion" marks a statement that the project lead suggested and the product owner confirmed in the session.
 
 | Field | Content |
 |---|---|
@@ -70,6 +70,10 @@ Provisional (a proto-persona): not based on an interview with a tester and not o
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-21 13:15:00.000Z - Tester persona checked with a tester
+
+The project lead checked the tester persona with a tester: it is right as it is, without changes; the mark "provisional" is removed (told by the project lead on 2026-12-21; GitHub issue #81, feature feat-81-tester-persona-checked). This meets the condition of the product owner of 2026-12-17 before task 25 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0080 and 0.0081).
 
 ### 2026-12-17 11:56:00.000Z - Confirmed by the product owner
 

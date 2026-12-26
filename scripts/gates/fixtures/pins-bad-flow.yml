@@ -1,0 +1,8 @@
+# Example for test-gates: check-pins must fail (uses in flow style).
+on: push
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - {uses: actions/checkout@v4}
+      - "uses": actions/setup-node@v4

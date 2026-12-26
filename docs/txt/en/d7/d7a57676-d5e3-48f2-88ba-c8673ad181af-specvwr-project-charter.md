@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-20T21:48:07.175+01:00'
+updated: '2026-12-22T11:34:21.941+01:00'
 version: 1.0.0
 ---
 
@@ -73,7 +73,7 @@ project plan).
 title SpecVwr Project Plan
 printscale weekly
 Project starts 2026-11-22
-today is 2026-12-17 and is colored in Orange
+today is 2026-12-22 and is colored in Orange
 
 -- P0 Initiation and elicitation --
 [P0 Initiation and elicitation] as [P0] starts 2026-11-22 and ends 2026-12-18
@@ -178,10 +178,12 @@ today is 2026-12-17 and is colored in Orange
 [T41] is colored in LightGreen
 ' Done late: ticked in the project plan, but after the first day for which
 ' the project plan planned it.
+[T5] is 100% completed
 [T7] is 100% completed
 [T8] is 100% completed
 [T23] is 100% completed
 [T45] is 100% completed
+[T5] is colored in Gold
 [T7] is colored in Gold
 [T8] is colored in Gold
 [T45] is colored in Gold
@@ -189,6 +191,7 @@ today is 2026-12-17 and is colored in Orange
 ' Late: open after the first day for which the project plan planned it.
 [T12] is colored in Tomato
 [T13] is colored in Tomato
+[T14] is colored in Tomato
 @endgantt
 ```
 
@@ -341,6 +344,10 @@ Escalation: when the deadline is at risk, the project lead informs the product o
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-22 10:50:00.000Z - Gantt chart: progress on 2026-12-22
+
+The progress of the Gantt chart is updated to 2026-12-22 with the state of the project plan on `dev` (GitHub issue #90): task 5 is ticked (done on 2026-12-20, PR #42) and is shown as done late, because P0 ended on 2026-12-18; task 14 was planned for 2026-12-18 and is open, so it is shown as late. Tasks 12 and 13 stay late. Task 46 (planned for 2026-12-22) and the new task 47 (PR #87) follow when their pull requests are on `dev`. The other dates and colours are unchanged.
 
 ### 2026-12-18 19:15:00.000Z - Gantt chart: tasks 44 and 45
 

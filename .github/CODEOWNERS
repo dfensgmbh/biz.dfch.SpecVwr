@@ -10,6 +10,11 @@
 # automatically; it is required once branch protection requires the
 # review of a code owner. A second code owner is chosen when branch
 # protection is turned on (product owner, 2026-12-20).
+#
+# The configuration that the gates read, the generator of the test set
+# and the test set: each gate runs the copy in the pull request, so a
+# change to them can weaken a gate (GitHub issue #102, proposed on
+# 2026-12-23 in the review of the repository).
 /.github/                @dfch
 /justfile                @dfch
 /scripts/                @dfch
@@ -17,3 +22,9 @@
 /docs/dec/               @dfch
 /AGENTS.md               @dfch
 /CLAUDE.md               @dfch
+/REUSE.toml              @dfch
+/.mcp.json               @dfch
+/.gitattributes          @dfch
+/.claude/settings.json   @dfch
+/.specmgr/feat/*/bin/    @dfch
+/tests/fixtures/         @dfch

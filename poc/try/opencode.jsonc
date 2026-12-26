@@ -3,7 +3,9 @@
 
 // OpenCode 2 configuration to try the proof of concept (task 13, feat-38).
 // Start `opencode2` in this folder; the relative paths resolve from here.
-// docsDir: the docs folder of this repository (decided by Irene, 2026-12-16).
+// Spike B (feat-83): the plugin has no option for the docs folder any more;
+// it reads SPECMGR_DOCS_DIR from the environment or from the .env file in
+// this folder, as SpecMgr does (REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f).
 //
 // Spike A (feat-58): the SpecMgr MCP server, pinned as in .mcp.json, runs in
 // the root of this repository, so it finds docs/ and .specmgr/ as it does for
@@ -11,7 +13,7 @@
 // global config or with OPENCODE_FLAGS (decided by Irene, 2026-12-20).
 {
   "plugins": [
-    { "package": "../specvwr-poc", "options": { "docsDir": "../../docs" } }
+    { "package": "../specvwr-poc" }
   ],
   "mcp": {
     "servers": {

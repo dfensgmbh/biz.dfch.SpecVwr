@@ -1,0 +1,16 @@
+# Examples for test-gates: one line of a commit message body per line,
+# "pass" or "fail" first, then a tab, then the line. test-gates puts
+# each line below a good subject and an empty line.
+fail	Co-authored-by: Claude <noreply@example.invalid>
+fail	CO-AUTHORED-BY: claude <noreply@example.invalid>
+fail	co-authored-by: Claude Opus <noreply@example.invalid>
+fail	Co-authored-by: Anthropic Claude <noreply@example.invalid>
+fail	Co-authored-by: "Claude" <noreply@example.invalid>
+fail	Co-authored-by: AI <noreply@anthropic.com>
+fail	Generated with Claude Code
+fail	🤖 Generated with [Claude Code](https://claude.com/claude-code)
+fail	GENERATED WITH claude
+pass	Co-authored-by: Jane Doe <jane.doe@example.invalid>
+pass	Co-authored-by: Claudette Muster <claudette@example.invalid>
+pass	The rules are in AGENTS.md and CLAUDE.md.
+pass	Generated with scripts/render-diagrams.sh.

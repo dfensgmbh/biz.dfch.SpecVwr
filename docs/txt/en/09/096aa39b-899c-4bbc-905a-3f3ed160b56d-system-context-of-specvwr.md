@@ -4,7 +4,7 @@ created: '2026-11-30T20:11:13.954+01:00'
 id: 096aa39b-899c-4bbc-905a-3f3ed160b56d
 status: draft
 type: txt
-updated: '2026-12-20T21:47:00.484+01:00'
+updated: '2026-12-25T13:45:06.310+01:00'
 version: 1.0.0
 ---
 
@@ -29,7 +29,7 @@ Until 2026-12-17 this TXT also had the same context as a PlantUML diagram. The p
 | No. | From | To | What goes over the interface | Source |
 |---|---|---|---|---|
 | I1 | User | SpecVwr (TUI part) | keyboard input only; table, doc view, warnings, errors and markers in the terminal | QA 0.0020, 1.0020, 1.0030, 4.0030; REQ 9cd9aa50-cce0-443a-9399-2fbb57b739f7 |
-| I2 | OpenCode 2 | SpecVwr | plugin API (`Plugin.define`, `ctx.options`) for the server part and the TUI part, TUI API; the TUI part calls the server part through the RPC `specvwr`, which is registered per location (folder), so the TUI part passes its location; OpenCode loads the server part lazily, so the first call after a start can fail with `rpc.unavailable` and the TUI part retries; the event `filesystem.changed` and the note when the docs on disk changed are in Vnext, not in the first version (REQ d86aa7cc-c7b5-451c-9745-06e0d4acf46d; QA 9b4d0dec, 1.0020). SpecVwr supports the OpenCode version that is current at the release (QA 9b4d0dec, 3.0010). Tested with OpenCode 2.5.1 on Windows and in WSL 2 | QA 7.0010, 3.0060; QA 9b4d0dec, 1.0020, 3.0010; REQ c61eb452-905b-4133-87f2-ce2aca714e52; TXT 57546c95-4db4-4221-abaf-336607ce7b5e |
+| I2 | OpenCode 2 | SpecVwr | plugin API (`Plugin.define`, `ctx.options`) for the server part and the TUI part, TUI API; the TUI part calls the server part through the RPC `specvwr`, which is registered per location (folder), so the TUI part passes its location; OpenCode loads the server part lazily, so the first call after a start can fail with `rpc.unavailable` and the TUI part retries; the event `filesystem.changed` and the note when the docs on disk changed are in Vnext, not in the first version (REQ d86aa7cc-c7b5-451c-9745-06e0d4acf46d; QA 9b4d0dec, 1.0020). SpecVwr supports the OpenCode version that is current at the release (QA 9b4d0dec, 3.0010). Tested with OpenCode 2.5.1 (proof of concept, task 13) and 2.6.6 (spike B, TXT 7b899d46-8d99-465b-bbd2-f060d635b532) on Windows and in WSL 2 | QA 7.0010, 3.0060; QA 9b4d0dec, 1.0020, 3.0010; REQ c61eb452-905b-4133-87f2-ce2aca714e52; TXT 57546c95-4db4-4221-abaf-336607ce7b5e |
 | I3 | SpecVwr (server part) | docs folder | A1 (recommended): read the Markdown docs and the frontmatter of the SVG docs of the supported types, including the language folders; structured references and UUIDs in the free text. The proof of concept read and parsed 3,285 docs in about 190 ms on Windows and 25 ms in WSL 2 | QA 1.0010, 3.0010, 3.0040; REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3, REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994; TXT 57546c95-4db4-4221-abaf-336607ce7b5e, TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1 |
 | I4 | SpecVwr (server part) | .env | read SPECMGR_DOCS_DIR from the environment, else from the first .env file upward from the location directory of OpenCode, else docs, as SpecMgr does when OpenCode starts it (REQ e445fab2, note of 2026-12-20, with its known limits); no plugin option; an error when the setup is not usable. SpecVwr does not take the docs folder from the SpecMgr MCP server (spike A, TXT 7abbcc52-a11b-41d8-9a4f-296feaf528dc; product owner, 2026-12-20) | QA 3.0010; QA 9b4d0dec, 1.0010, 7.0010; REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f, REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd |
 | I5 | SpecVwr (server part) | specmgr CLI | A3 (optional): one `specmgr lint` call for one doc, in the background; SpecVwr shows the doc at once and adds the result as a warning when it arrives (one call takes about 5.4 s on Windows, 12.5 s for the first call, and 1.3 s in WSL 2). SpecVwr sets `PYTHONUTF8=1`, calls specmgr in the parent folder of the docs folder, and needs specmgr with the extra `[mcp]`. In production, a pinned specmgr must be installed beforehand, because `uvx` cannot download behind the network isolation (TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1). A2 (read all docs through the CLI) is not suitable with specmgr 0.40.0 (GitHub issue #37). SpecVwr must not start a second SpecMgr instance (no MCP server as a child process) | QA 3.0060; DEC d2b567df-ca4d-499b-b1c5-b9420659df25; TXT 57546c95-4db4-4221-abaf-336607ce7b5e, TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1 |
@@ -69,6 +69,10 @@ Answered in the review of 2026-12-18 (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6): 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-25 12:55:00.000Z - OpenCode 2.6.6
+
+Interface I2 and the C4 view VP01 (SVG fb7905c6-9204-41bc-beaa-17cf869b8ff1, exported again from `architecture/workspace.dsl`) name OpenCode 2.6.6, the version of spike B and of the install script since 2026-12-21 (GitHub issue #114, feature feat-114-opencode-2-6-6-leftovers).
 
 ### 2026-12-18 19:35:00.000Z - Reviewed with the maintainer
 

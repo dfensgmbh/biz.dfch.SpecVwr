@@ -4,7 +4,7 @@ created: '2026-12-16T15:40:54.319+01:00'
 id: 57546c95-4db4-4221-abaf-336607ce7b5e
 status: draft
 type: txt
-updated: '2026-12-17T12:57:02.755+01:00'
+updated: '2026-12-21T14:31:27.655+01:00'
 version: 1.0.0
 ---
 
@@ -89,6 +89,10 @@ Added after the review of the product owner (2026-12-17, QA 1e1a7781-19c0-4334-8
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-21 13:55:00.000Z - Measurements removed from the code, path check of the RPC
+
+The method `measure` of the RPC and `measure.ts` are removed from the proof of concept, because the method started `uvx` and the code is the base of the prototype (task 18); the measurements of this TXT were made with `measure.ts` of 7a84992 (PR #39), which stays in git. The parser moved to `parse.ts`. The method `rows` accepts only the docs folder of the configuration or a folder inside it (GitHub issue #48, feature feat-48-rpc-path-check); it still returns the time of the read (`ms`).
 
 ### 2026-12-17 11:56:00.000Z - Limits of the measurements
 

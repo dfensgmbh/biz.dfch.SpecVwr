@@ -15,11 +15,17 @@ in the bodies (all, and those in "## Related Artifacts"), the references
 per pair of types, and the UUIDs that do not resolve to a doc in the
 folder. The script reads only; it changes no file.
 
-Usage:
-  uv run --script scripts/analyse-docs.py [FOLDER] [--git]
+With --plantuml-matrix, it prints only a PlantUML diagram: the matrix of
+the references per pair of types (rows: from, columns: to), with the
+totals and a colour for the size of each count (task 47 of the project
+plan, TXT d11e959d-9b19-4147-974f-eb2d8966d910).
 
-  FOLDER  the docs folder (default: docs)
-  --git   read only the files that git tracks (leaves out ignored files)
+Usage:
+  uv run --script scripts/analyse-docs.py [FOLDER] [--git] [--plantuml-matrix]
+
+  FOLDER             the docs folder (default: docs)
+  --git              read only the files that git tracks (leaves out ignored files)
+  --plantuml-matrix  print the matrix of the types as PlantUML, nothing else
 
 Limits: the frontmatter is read line by line (key: value), not with a
 YAML parser; a UUID is any text in the 8-4-4-4-12 hex form, so example
@@ -40,6 +46,10 @@ FRONTMATTER = re.compile(r"---\r?\n(.*?)\r?\n---\r?\n(.*)", re.S)
 KEY_VALUE = re.compile(r"^(\w+):\s*'?(.*?)'?\s*$", re.M)
 RELATED = re.compile(r"^## Related Artifacts\s*\n(.*?)(?=^## |\Z)", re.S | re.M)
 TITLE = re.compile(r"^# (.*)$", re.M)
+# Sequential ramp (one hue, light to dark) for the cells of the matrix, with
+# the text colour that has the higher contrast on each step (>= 5:1).
+RAMP = [("#84B9F3", "#000000"), ("#519CED", "#000000"), ("#257DE0", "#000000"),
+        ("#1B64BE", "#FFFFFF"), ("#0E3D7E", "#FFFFFF")]
 
 
 def list_files(folder: Path, git: bool) -> list[Path]:
@@ -88,10 +98,89 @@ def read_doc(path: Path, folder: Path) -> dict:
     return doc
 
 
+def references(good: list[dict], ids: dict[str, dict]):
+    """Count the references that resolve; list those that do not."""
+    incoming: collections.Counter[str] = collections.Counter()
+    outgoing: collections.Counter[str] = collections.Counter()
+    pairs: collections.Counter[tuple[str, str]] = collections.Counter()
+    missing = []
+    for d in good:
+        for u in sorted(d["uuids"]):
+            if u in ids:
+                outgoing[d["id"]] += 1
+                incoming[u] += 1
+                pairs[(d["type"], ids[u]["type"])] += 1
+            else:
+                missing.append((d["path"], u))
+    return incoming, outgoing, pairs, missing
+
+
+def step(n: int, top: int) -> int:
+    """The step of the ramp (0 to 4) for a count n > 0; top is the largest count."""
+    return min(len(RAMP) - 1, (n * len(RAMP) - 1) // top)
+
+
+def plantuml_matrix(pairs: collections.Counter, docs: int, refs: int, missing: int) -> str:
+    """The matrix of the references per pair of types as a PlantUML diagram."""
+    out_t: collections.Counter[str] = collections.Counter()
+    in_t: collections.Counter[str] = collections.Counter()
+    for (a, b), n in pairs.items():
+        out_t[a] += n
+        in_t[b] += n
+    # The same order for rows and columns, largest total first (Bertin),
+    # so that the diagonal holds the references inside one type.
+    types = sorted(set(out_t) | set(in_t), key=lambda t: (-(out_t[t] + in_t[t]), t))
+    top = max(pairs.values())
+
+    def cell(n: int) -> str:
+        if not n:
+            return " |"
+        fill, ink = RAMP[step(n, top)]
+        return f"<{fill}><color:{ink}> {n} </color>|"
+
+    lines = [
+        "@startuml",
+        "skinparam defaultFontName sans-serif",
+        "skinparam rectangle {",
+        "  BorderColor transparent",
+        "  BackgroundColor transparent",
+        "}",
+        "title References between the doc types (rows: from, columns: to)",
+        'rectangle matrix [',
+        "|= from \\ to |= " + " |= ".join(t.upper() for t in types) + " |= total out |",
+    ]
+    for a in types:
+        row = "".join(cell(pairs[(a, b)]) for b in types)
+        lines.append(f"|= {a.upper()} |{row}= {out_t[a]} |")
+    total = sum(out_t.values())
+    lines.append("|= total in |" + "".join(f"= {in_t[b]} |" for b in types) + f"= {total} |")
+    lines.append("]")
+    legend = []
+    for k, (fill, ink) in enumerate(RAMP):
+        low = next((n for n in range(1, top + 1) if step(n, top) == k), None)
+        high = max((n for n in range(1, top + 1) if step(n, top) == k), default=None)
+        if low is not None:
+            legend.append(f"|<{fill}><color:{ink}> {low} to {high} </color>|")
+    lines += [
+        'rectangle legend [',
+        "|= references in a cell |",
+        *legend,
+        "| empty: no reference |",
+        "]",
+        "matrix -[hidden]right- legend",
+        f"caption {docs} docs, {refs} UUID references; "
+        f"{missing} do not resolve and are not in the matrix",
+        "@enduml",
+    ]
+    return "\n".join(lines)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("folder", nargs="?", default="docs", type=Path)
     parser.add_argument("--git", action="store_true", help="only files that git tracks")
+    parser.add_argument("--plantuml-matrix", action="store_true",
+                        help="print the matrix of the types as PlantUML, nothing else")
     args = parser.parse_args()
     folder: Path = args.folder.resolve()
     if not folder.is_dir():
@@ -110,6 +199,11 @@ def main() -> int:
             duplicates.append(d["path"])
         ids[d["id"]] = d
     C = collections.Counter
+    incoming, outgoing, pairs, missing = references(good, ids)
+    refs = sum(len(d["uuids"]) for d in good)
+    if args.plantuml_matrix:
+        print(plantuml_matrix(pairs, len(good), refs, len(missing)))
+        return 0
 
     print(f"Folder: {args.folder} ({'files tracked by git' if args.git else 'all files'})")
     print(f"Docs: {len(docs)} (unreadable: {len(bad)}); other files: {dict(others)}")
@@ -139,19 +233,6 @@ def main() -> int:
         for d in by_size[-3:]:
             print(f"  smallest: {d['type']:6} {d['size']:7} bytes {d['lines']:5} lines  {d['title']}")
 
-    incoming: collections.Counter[str] = C()
-    outgoing: collections.Counter[str] = C()
-    pairs: collections.Counter[tuple[str, str]] = C()
-    missing = []
-    for d in good:
-        for u in sorted(d["uuids"]):
-            if u in ids:
-                outgoing[d["id"]] += 1
-                incoming[u] += 1
-                pairs[(d["type"], ids[u]["type"])] += 1
-            else:
-                missing.append((d["path"], u))
-    refs = sum(len(d["uuids"]) for d in good)
     in_related = sum(len(d["related"]) for d in good)
     print(f"UUID references in the bodies (one per doc and UUID): {refs}; "
           f"in '## Related Artifacts': {in_related}; elsewhere in the text: {refs - in_related}")

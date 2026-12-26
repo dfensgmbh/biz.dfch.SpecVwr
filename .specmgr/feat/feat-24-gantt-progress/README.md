@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-15T20:37:20.728+01:00'
 id: feat-24-gantt-progress
-status: progress
+status: done
 type: feat
-updated: '2026-12-17T13:10:13.402+01:00'
+updated: '2026-12-23T21:20:12.924+01:00'
 version: 1.0.0
 ---
 
@@ -68,11 +68,17 @@ PlantUML Gantt supports `is 100% completed`, `is colored in` and `today is`. A t
 
 ### Current Status
 
+**As of 2026-12-23**: Done. PR #25 was merged on 2026-12-17; issue #24 is closed.
+
 **As of 2026-12-17**: All tasks are done. The product owner reviewed PR #25 and changed it himself (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0040, option B): `dev` merged in (tasks 7, 8 and 23 ticked), a new colour for done late, `today` 2026-12-17. Next: the merge of PR #25.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-23 20:19:00.000Z - Done
+
+Status set to `done` in the close-out of the feature plans (feat-100-close-out-feature-plans, issue #100): PR #25 was merged on 2026-12-17, and issue #24 is closed.
 
 #### 2026-12-15 20:55:00.000Z - Committed, PR #25
 

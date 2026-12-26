@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-16T17:20:28.086+01:00'
 id: feat-41-task-5-system-context
-status: review
+status: done
 type: feat
-updated: '2026-12-20T15:24:58.033+01:00'
+updated: '2026-12-23T21:19:36.786+01:00'
 version: 1.0.0
 ---
 
@@ -90,11 +90,17 @@ C4 view (VP01), following the Structurizr mapping of the "Architecture Model" of
 
 ### Current Status
 
+**As of 2026-12-23**: Done. PR #42 was merged on 2026-12-20; issue #41 is closed. Task 5 of the project plan is ticked in feat-90-gantt-chart-2026-12-22 (PR #91).
+
 **As of 2026-12-20**: Phases 100 to 300 done. The review with the maintainer was held on 2026-12-18 and is recorded in TXT 096aa39b; the product owner reviewed the pull request on 2026-12-20, made the changes of his review himself, approved and merged it. One point stays open: the source of the docs folder (spike A, task 45 of the project plan, GitHub issue #58); its result changes I4 in its own work unit. Task 5 of the project plan is ticked in the follow-up unit after 2026-12-21 (comment of the product owner on PR #42, 2026-12-17 14:16Z).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-23 20:19:00.000Z - Done
+
+Status set to `done` in the close-out of the feature plans (feat-100-close-out-feature-plans, issue #100): PR #42 was merged on 2026-12-20, and issue #41 is closed. Task 5 of the project plan is ticked in feat-90-gantt-chart-2026-12-22 (PR #91).
 
 #### 2026-12-20 14:30:00.000Z - Review of the product owner
 

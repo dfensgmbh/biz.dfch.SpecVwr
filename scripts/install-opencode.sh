@@ -33,11 +33,12 @@
 # npm package `opencode2`: it is a security placeholder, not OpenCode.
 #
 # The package has a postinstall script (postinstall.mjs, reviewed on
-# 2026-12-16): it links the binary of the platform package (for example
-# @opencode/cli-windows-arm64) to bin/ and, if that fails, installs the
-# pinned platform package. npm installs with --ignore-scripts, so no
-# install script of any package runs. Then the script runs postinstall.mjs
-# itself, but only when its SHA-256 is the one of the reviewed file
+# 2026-12-16 for 2.5.1 and on 2026-12-21 for 2.6.6): it links the binary
+# of the platform package (for example @opencode/cli-windows-arm64) to
+# bin/ and, if that fails, installs the pinned platform package. npm
+# installs with --ignore-scripts, so no install script of any package
+# runs. Then the script runs postinstall.mjs itself, but only when its
+# SHA-256 is the one of the reviewed file
 # (POSTINSTALL_SHA256). Decided by the product owner on 2026-12-17 (QA
 # 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0010, option B).
 #
@@ -50,9 +51,11 @@
 set -euo pipefail
 
 readonly OPENCODE_PACKAGE="@opencode/cli"
-readonly OPENCODE_VERSION="2.5.1"
-# SHA-256 of the postinstall.mjs of OPENCODE_VERSION, reviewed on 2026-12-16.
-readonly POSTINSTALL_SHA256="0e5498455f4fcb95bf03ee1185e77839eb2465f8c5e86fe0cb1443d17f7eeef5"
+readonly OPENCODE_VERSION="2.6.6"
+# SHA-256 of the postinstall.mjs of OPENCODE_VERSION, reviewed on 2026-12-21
+# (the file of 2.5.1, reviewed on 2026-12-16, plus a check of the CPU
+# features; GitHub issue #69).
+readonly POSTINSTALL_SHA256="0b0d2e4f6f7b06de3652a27f7fdd0e653e6f4e252c65c9a0374e90c327ac4943"
 
 mode="install"
 run_wsl=1
