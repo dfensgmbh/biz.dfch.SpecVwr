@@ -1,0 +1,89 @@
+---
+classification: null
+created: '2026-12-27T19:13:38.824+01:00'
+id: feat-151-security-and-contributing
+status: planning
+type: feat
+updated: '2026-12-27T20:01:24.306+01:00'
+version: 1.0.0
+---
+
+# Feature: SECURITY.md and CONTRIBUTING.md
+
+## Plan
+
+### Overview
+
+Part of task 43 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; work package WP-43.1 of the work breakdown, TXT 5b758a4f-6470-4e12-af12-00922f9f73de): adapt `SECURITY.md` and `CONTRIBUTING.md` from biz.dfch.SpecMgrDemo, with security fixes for the current and the previous version (REQ 73056625-a01a-4e1d-ba9e-a2287bfd9480, REQ a5b71ec1-7e00-44fb-9eda-b43ddbd2c2c5; QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0130). Started in P1 on 2026-12-27 (decided by the project lead). GitHub issue #151.
+
+### Requirements
+
+- REQ-001: `SECURITY.md` says how to report a vulnerability, which versions get security fixes (the current and the previous one), and how fast the project answers, adapted from biz.dfch.SpecMgrDemo.
+- REQ-002: `CONTRIBUTING.md` describes the rules of the repository from `AGENTS.md` for human contributors: branches, pull requests, Conventional Commits with the feature id, the hooks, the gates, the code owners, the SPDX headers.
+- REQ-003: What depends on the open points of task 20 (versions, releases; TXT b097e48c-517f-407e-acda-cd40b83a20b4) is marked as open.
+
+### Acceptance Criteria
+
+- [x] ACC-001: Both files exist with SPDX headers (or a `REUSE.toml` annotation) and pass `just reuse-lint`; Irene checked them. Done on 2026-12-27.
+- [ ] ACC-002: The product owner reviews and merges the pull request, which closes #151.
+
+### Scope
+
+#### Included
+
+- `SECURITY.md` and `CONTRIBUTING.md` in the root of the repository.
+
+#### Explicitly Out Of Scope
+
+- The rest of task 43 (roles, backup, logs protection).
+
+### Dependencies
+
+#### Depends On
+
+- The answers of the product owner on task 20 (2026-12-29) for the supported versions.
+
+#### Blocks
+
+- Task 32 (security review).
+
+### Design Notes
+
+- None yet.
+
+### Task List
+
+#### Phase 100: Draft
+
+- [x] Task 100.100: Draft both files from biz.dfch.SpecMgrDemo. Done on 2026-12-27: biz.dfch.SpecMgrDemo has neither file on any branch, so both are adapted from biz.dfch.SpecMgr (the same maintainer) and from the rules of `AGENTS.md`; REQ 73056625 names biz.dfch.SpecMgr now (decided by Irene; the product owner informs the CISO).
+- [x] Task 100.110: Irene checks them. Done on 2026-12-27, point by point: the supported versions (the current and the previous version); reports through GitHub private vulnerability reporting, until then a private message; a sixth example in scope (the logs without TLS, T15); a fix prepared in a private security advisory, for the previous version on a branch from its tag; in `CONTRIBUTING.md` the exception for the product owner and the release with a merge commit as open; the SPDX headers in the files.
+
+#### Phase 200: Pull request
+
+- [ ] Task 200.100: Commit, push and open the pull request (closes #151).
+
+## Progress
+
+### Current Status
+
+**As of 2026-12-27, 19:01Z**: Both files are drafted and checked by Irene, and REQ 73056625 names biz.dfch.SpecMgr as the model. Open for the product owner:
+- the version scheme (task 20, 2026-12-29)
+- switching on GitHub private vulnerability reporting, and a reaction time
+- private security advisories and the release branches (task 20 and task 31)
+- informing the CISO about the change of REQ 73056625
+
+The requests go into the weekly report 2026-W53. Next: Task 200.100 (draft PR, closes #151).
+
+**As of 2026-12-27**: Work unit created (GitHub issue #151). Next: the draft (Task 100.100).
+
+### Updates
+
+<!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 19:01:02.000Z - Drafted and checked
+
+A subagent drafted both files in its own worktree; biz.dfch.SpecMgrDemo has neither file, so biz.dfch.SpecMgr is the model. Irene decided to change REQ 73056625 without a question to the product owner (he sees it in the review and informs the CISO), and checked both files point by point.
+
+#### 2026-12-27 18:13:25.000Z - Created
+
+Work unit created: GitHub issue #151 and this feature (decided by Irene on 2026-12-27: start in P1).
