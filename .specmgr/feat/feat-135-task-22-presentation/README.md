@@ -4,7 +4,7 @@ created: '2026-12-27T08:49:49.063+01:00'
 id: feat-135-task-22-presentation
 status: planning
 type: feat
-updated: '2026-12-27T10:53:35.908+01:00'
+updated: '2026-12-27T12:18:09.908+01:00'
 version: 1.0.0
 ---
 
@@ -58,7 +58,7 @@ Task 22 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): present 
 #### Phase 100: Preparation
 
 - [x] Task 100.100: Plan the presentation and prepare the material. Done on 2026-12-27: TXT 37bba807-6ad3-42d5-b953-85e0774109a8.
-- [ ] Task 100.110: Irene checks the plan and the material, and sets a date with the maintainer and the client.
+- [x] Task 100.110: Irene checks the plan and the material, and sets a date with the maintainer and the client. Done on 2026-12-27: Irene checked TXT 37bba807 point by point; the maintainer and the client confirmed Thu 2026-12-31.
 
 #### Phase 200: Presentation
 
@@ -71,6 +71,8 @@ Task 22 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): present 
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-27, 11:17Z**: Task 100.110 done: Irene checked the presentation (TXT 37bba807), and the date of Thu 2026-12-31 is confirmed by the maintainer and the client. Added: slide 5a (the changes after the session with the client), slide 9 with the plan as of 2026-12-27, a sentence for the client on slides 4 and 5, five more questions to expect. Next: on the morning of 2026-12-31, check the PR states and the numbers of task 21; then the presentation (Task 200.100).
 
 **As of 2026-12-27, 09:53Z**: TXT 37bba807 has a Part 2: the time jump with the maintainer (task 40, about 15 minutes), because the client did her part on 2026-12-27 (QA eee0d81d); the presentation takes about 60 minutes. Next: Task 100.110.
 

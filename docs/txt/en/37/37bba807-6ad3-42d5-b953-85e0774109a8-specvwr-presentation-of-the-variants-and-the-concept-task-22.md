@@ -4,7 +4,7 @@ created: '2026-12-27T09:42:56.659+01:00'
 id: 37bba807-6ad3-42d5-b953-85e0774109a8
 status: draft
 type: txt
-updated: '2026-12-27T10:53:35.794+01:00'
+updated: '2026-12-27T12:18:09.609+01:00'
 version: 1.0.0
 ---
 
@@ -20,8 +20,8 @@ Status: draft of 2026-12-27. The project lead checks the plan and the material a
 |---|---|---|
 | Goal | The maintainer and the client know which variants were compared, what was decided and why, and how SpecVwr is built; their questions and their feedback are recorded before P2 starts. | Task 22 of the project plan |
 | Audience | The maintainer (also the product owner) and the client (key user, business analyst). The client needs the effect on her work; the maintainer needs the reasons and the risks. | Project charter TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Roles |
-| Date | Thu 2026-12-31 (half day), before the checkpoint (task 42) on the same day. | GitHub issue #5 |
-| Duration | About 60 minutes: 30 minutes of slides, 15 minutes of questions and feedback, and 15 minutes for the time jump with the maintainer (task 40). | Proposal of the project lead |
+| Date | Thu 2026-12-31 (half day), before the checkpoint (task 42) on the same day; confirmed by the maintainer and the client (told by the project lead, 2026-12-27). | GitHub issue #5 |
+| Duration | About 60 minutes: 30 minutes of slides (with slide 5a), 15 minutes of questions and feedback, and 15 minutes for the time jump with the maintainer (task 40). | Proposal of the project lead |
 | Means | The slides of this outline on the screen, the SVG views of the architecture model, and a short live view of the clickable prototype (feat-131, PR #132) when there is time. | This document |
 | Result | The questions and the feedback in the section Feedback of this document; changes that the feedback asks for get their own work units. | Plan of feat-135 |
 
@@ -34,7 +34,7 @@ The presentation shows facts only from the sources in each slide. Decisions that
 - Where the project is: end of P1 (research and concept), P2 (realisation) starts on 2027-01-04; the release 1.0.0 is on 2027-02-20 (project charter TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Time).
 - What this session gives: the variants, the decisions, the concept, and the plan.
 
-Speaker notes: two minutes. Name the audience and what you ask from them: questions and feedback, no new decisions in this session.
+Speaker notes: two minutes. Name the audience and what you ask from them: questions and feedback, no new decisions in this session. On the morning of 2026-12-31, before the session: check the state of PR #44, #46, #56, #115, #129 and #132 and write "merged" or "ready for review" into the speaker notes of slides 3 to 7 and 5a.
 
 ### Slide 2: Three Questions, Three Groups of Variants
 
@@ -60,14 +60,23 @@ Speaker notes: for the client: the table opens in a few seconds even with thousa
 - Main reasons: no dependency on `bun:sqlite` (K4), and the search for a part of a word with umlauts works without extra features (K2, REQ 80be3836-6781-4659-b3c1-d66bb3f51cad).
 - The index is in memory only and is built each time the view opens (TXT 30490230-e764-49f3-acf1-45e597223d25).
 
-Speaker notes: the data model (task 16) follows from B1; it is ready for review in PR #56.
+Speaker notes: for the client: the search finds a part of a word, also with umlauts. The data model (task 16) follows from B1; it is ready for review in PR #56.
 
 ### Slide 5: Group C: OpenTUI TextTable With Own Cleaning (C1)
 
 - C1 4.05, C2 (own table) 3.27, C3 (select list) 2.98; C2 stays the fallback (DEC 1a22ba00-985c-4094-a65f-aa224ba28876).
 - Each cell is cleaned by SpecVwr, against Markdown injection (REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65).
 
-Speaker notes: the three DECs of task 14 are ready for review in PR #44.
+Speaker notes: for the client: no doc can mess up the screen, because each cell is cleaned. The three DECs of task 14 are ready for review in PR #44.
+
+### Slide 5a: What Changed After the Session With the Client (2026-12-27)
+
+- The client used the clickable prototype in the time jump (QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31, PR #129).
+- Done in the prototype (Phase 127 of feat-131, PR #132): calm pastel colours; an empty line between the docs; the trail "You are here" with the type and the title instead of the UUID; Home goes back to the table; the labels "← n in  → n out"; Backspace clears the search; the message "folder not found" says what to do.
+- Planned for P2: the sort by a column (REQ 15c537b0-6922-4690-9eb8-0af7ce4b037c, I2).
+- For the product owner to decide: the search on every screen, also inside a doc (REQ 80be3836-6781-4659-b3c1-d66bb3f51cad covers the columns only), and an optional graphical view of where the user is, which touches DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b (table instead of a diagram).
+
+Speaker notes: three minutes. Show the prototype live for two minutes, so that the client sees her changes; it stays open for Part 2. Added by the project lead on 2026-12-27.
 
 ### Slide 6: How SpecVwr Is Built: the Layer Model
 
@@ -100,8 +109,11 @@ Speaker notes: HK g4.3 (decided by the project lead on 2026-12-27). Ask the main
 
 - Three iterations of two weeks (2027-01-04 to 2027-02-12), then delivery and acceptance (2027-02-15 to 2027-02-20) (project charter TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Time).
 - The work breakdown with the work packages, the milestones and the iteration goals is task 21 (TXT 5b758a4f-6470-4e12-af12-00922f9f73de); its estimates are made with the product owner on 2026-12-30.
+- Iteration goals: I1 (2027-01-04 to 2027-01-15) a walking skeleton: the reader, the index, the RPC, the table with paging, all gates in the CI, the test concept; I2 (2027-01-18 to 2027-01-29) all functions of the table and the references, secured: search, filter and sort, the references in both directions, the doc view, the warnings, the cleaning against Markdown injection, the logs; I3 (2027-02-01 to 2027-02-12) the release candidate: the copy of the UUID, the performance tests, the tests on Windows and Linux, the package, the security concept; P3 (2027-02-15 to 2027-02-20) delivery and acceptance.
+- Effort of the project lead: 106 h planned for P2 and P3 at two days a week, with a reserve of about 6 h; scope and quality targets stay (99 % line coverage, seven viewpoints, all gates from I1).
+- Order of the work: the dependencies and the layers first, then the highest priority; the gates and the security measures in I1; the feedback of the client in the iteration of its work package.
 
-Speaker notes: take the numbers from TXT 5b758a4f after the session of 2026-12-30; do not copy them into this document before.
+Speaker notes: the numbers are the state of 2026-12-27 (checked by the project lead); on the morning of 2026-12-31, check them against TXT 5b758a4f after the session of 2026-12-30.
 
 ### Slide 10: Questions and Feedback
 
@@ -129,6 +141,11 @@ Speaker notes: the answers go into the section Feedback of this document, marked
 | Can SpecVwr show the latest docs after a change? | It reads the docs again each time its view is opened; a refresh key is in Vnext. | Task 13 and task 18 of the project plan |
 | Does any data leave my computer? | No, only the logs over the network when the user switches this on. | REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4 |
 | Can SpecVwr show classified docs to others? | No, it shows only what the logged-in user can read anyway. | QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0070 |
+| Will the search work on every screen, also inside a doc? | Not decided yet: the search covers the columns of the table; the product owner decides whether more comes in the first version or in Vnext. | REQ 80be3836-6781-4659-b3c1-d66bb3f51cad; QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31, 0.0010 |
+| Will there be a graph of where I am? | Not decided yet: the first version shows a table instead of a diagram; the product owner decides. | DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b; QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31, 4.0040 |
+| Can I press F5 to read the docs again? | Not in the first version (Vnext); the docs are read again each time the view is opened. | QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020 |
+| Is the plan realistic with so few hours? | 106 h are planned within the budget, with a reserve of about 6 h; each iteration review checks it, and the product owner hears at once when the reserve is used up. | TXT 5b758a4f-6470-4e12-af12-00922f9f73de |
+| How do I install it? | From the public npm registry, with a pinned version in `opencode.json(c)`; after an upgrade, restart the OpenCode service. | REQ 4234b4d7-8b63-487e-ade3-4afab3e52b82; TXT b097e48c-517f-407e-acda-cd40b83a20b4 |
 
 ## Feedback
 
@@ -137,6 +154,15 @@ To be filled in during the presentation: one line for each question or piece of 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-27 11:17:56.000Z - Checked by the project lead
+
+Irene checked the plan and the slides point by point. The date of 2026-12-31 is confirmed by the maintainer and the client. Changes:
+- new slide 5a with the changes after the session with the client
+- a check of the PR states on the morning of 2026-12-31
+- a sentence for the client on slides 4 and 5
+- slide 9 filled in with the state of 2026-12-27
+- five more questions to expect
 
 ### 2026-12-27 09:53:22.000Z - Time jump with the maintainer
 
