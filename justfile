@@ -117,6 +117,31 @@ check-reference-docs:
 reference-docs:
     uv run --quiet --script scripts/gates/check-reference-docs.py --update
 
+# The code gates of P2 (task 24 of the project plan, feat-144) for the
+# TypeScript code in poc/specvwr-poc. The tools are devDependencies with
+# exact versions in poc/specvwr-poc/package-lock.json (REQ
+# 0eeae506-a7e9-4f41-8bf7-141aaa21c024); `npm ci --ignore-scripts`
+# installs them without install scripts.
+#
+# The minimum line coverage of test-poc. 0 = report only, until P2; set
+# it to 99 at the start of P2 (REQ 5d94e14a-5632-4d7b-ad14-eb27b06bf24c).
+coverage_lines := "0"
+
+# Install the pinned tools of poc/specvwr-poc (not a gate).
+poc-install:
+    cd poc/specvwr-poc && npm ci --ignore-scripts --no-audit --no-fund
+
+# Gate: the TypeScript code of poc/specvwr-poc has no type errors.
+typecheck: poc-install
+    cd poc/specvwr-poc && npx --no-install tsc -p tsconfig.json
+
+# Node counts only the files that the tests load: a file without a test
+# is not in the report.
+
+# Gate: the unit tests of poc/specvwr-poc pass, with the line coverage.
+test-poc: poc-install
+    cd poc/specvwr-poc && node --test --experimental-test-coverage --test-coverage-include='src/**' --test-coverage-exclude='src/**/*.test.ts' --test-coverage-lines={{ coverage_lines }} src/*.test.ts
+
 # Runs the own gates (check-pins, check-sudo, commit-check) on the good
 # and bad examples in scripts/gates/fixtures/.
 
