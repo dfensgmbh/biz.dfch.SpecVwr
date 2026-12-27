@@ -24,17 +24,18 @@
 
 import { RGBA, TextAttributes, TextTableRenderable } from "@opentui/core"
 import { extend } from "@opentui/solid"
-import { createSignal } from "solid-js"
+import { createMemo, createSignal } from "solid-js"
 import { Plugin } from "@opencode/plugin/tui"
 import type { Row } from "./rows.ts"
 import { SpecVwr } from "./rpc.ts"
-import { back, barWindow, bodyLines, clampIndex, clean, columnWidths, nextCell, screenWidth, warningCell, pageCount, pageOf, pageSize as pageSizeFor, push, refItems, refsText, scrollTo, search, shown, trailEntries, warningText, type BodyLine, type CellName, type RefItem, type Step } from "./view.ts"
+import { back, barWindow, bodyLines, clampIndex, clean, columnWidths, hereTail, nextCell, screenWidth, setupHelp, warningCell, pageCount, pageOf, pageSize as pageSizeFor, push, refItems, refsText, scrollTo, search, shown, trailEntries, warningText, type SetupKind, type BodyLine, type CellName, type RefItem, type Step } from "./view.ts"
 
 // TextTable is not a Solid element of OpenTUI; register it (TXT 6eeeb7ec, C1).
 extend({ text_table: TextTableRenderable })
 
 interface RowsResult {
   readonly setupError?: string
+  readonly setupKind?: SetupKind
   readonly docsDir?: string
   readonly source?: string
   readonly readAt: string
@@ -65,7 +66,11 @@ const TYPE_BG: Record<string, string> = { uc: "#A7C7E7", req: "#A7C7E7", rsk: "#
 const STATUS_BG: Record<string, string> = { draft: "#F6E3A8", accepted: "#BFE3C4", open: "#F6E3A8", done: "#BFE3C4" }
 const WARN = hex("#E39A9A")
 const OK = hex("#9CCFA4")
+// The selected row is dark, so its text is light also on a light terminal
+// theme (review of PR #132, finding N1). WARN stays the soft red of the
+// session with the client; on a light theme its contrast is lower.
 const SELECTED_ROW = hex("#2E3A40")
+const SELECTED_ROW_TEXT = hex("#F5F7FA")
 const SELECTED_CELL = hex("#F3E6B3")
 
 type Chunk = { __isChunk: true; text: string; fg?: RGBA; bg?: RGBA; attributes?: number }
@@ -91,8 +96,10 @@ export default Plugin.define({
     const [docVersion, setDocVersion] = createSignal(0)
 
     const all = () => result()?.rows ?? []
-    const byId = () => new Map(all().map((r) => [r.id, r]))
-    const rows = () => search(all(), query())
+    // Memos, so that the index and the result of the search are built once
+    // per change, not on each call (review of PR #132, finding S2).
+    const byId = createMemo(() => new Map(all().map((r) => [r.id, r])))
+    const rows = createMemo(() => search(all(), query()))
     const step = () => trail()[trail().length - 1]
     const width = () => context.renderer.terminalWidth || 113
     const height = () => context.renderer.terminalHeight || 19
@@ -122,6 +129,7 @@ export default Plugin.define({
       slice.forEach((r, i) => {
         const isSel = focus() === "rows" && start + i === selected()
         const bg = isSel ? SELECTED_ROW : undefined
+        const fg = isSel ? SELECTED_ROW_TEXT : undefined
         const pick = (name: CellName) => isSel && cellName() === name
         const sel = (name: CellName, opts: Partial<Omit<Chunk, "__isChunk" | "text">>) => (pick(name) ? { ...opts, fg: BLACK, bg: SELECTED_CELL } : opts)
         const typeBg = TYPE_BG[r.type.toLowerCase()]
@@ -129,20 +137,20 @@ export default Plugin.define({
         const langs = r.languages.map((l) => l.toUpperCase()).join(" ")
         const warn = warningCell(r, warningWidth())
         out.push([
-          cell(` ${shown(r.type.toUpperCase(), 8)} `, typeBg ? { fg: DARK, bg: hex(typeBg) } : { bg }),
-          cell(shown(r.title, titleWidth()), sel("title", { bg, attributes: TextAttributes.BOLD })),
-          cell("", { bg }),
-          cell("", { bg }),
-          cell("", { bg }),
-          cell("", { bg }),
+          cell(` ${shown(r.type.toUpperCase(), 8)} `, typeBg ? { fg: DARK, bg: hex(typeBg) } : { fg, bg }),
+          cell(shown(r.title, titleWidth()), sel("title", { fg, bg, attributes: TextAttributes.BOLD })),
+          cell("", { fg, bg }),
+          cell("", { fg, bg }),
+          cell("", { fg, bg }),
+          cell("", { fg, bg }),
         ])
         out.push([
-          cell(` ${shown(r.status, 12)} `, statusBg ? { fg: BLACK, bg: hex(statusBg) } : { bg }),
-          cell(shown(r.updated, 10), { bg }),
-          cell(shown(langs, 12), { bg }),
-          cell(refsText(r), sel("refs", r.out.some((o) => o.state === "missing") ? { fg: WARN, bg } : { bg })),
-          cell(warn, warn ? { fg: WARN, bg, attributes: TextAttributes.BOLD } : { bg }),
-          cell(short(shown(r.id, 40)), sel("uuid", { bg })),
+          cell(` ${shown(r.status, 12)} `, statusBg ? { fg: BLACK, bg: hex(statusBg) } : { fg, bg }),
+          cell(shown(r.updated, 10), { fg, bg }),
+          cell(shown(langs, 12), { fg, bg }),
+          cell(refsText(r), sel("refs", r.out.some((o) => o.state === "missing") ? { fg: WARN, bg } : { fg, bg })),
+          cell(warn, warn ? { fg: WARN, bg, attributes: TextAttributes.BOLD } : { fg, bg }),
+          cell(short(shown(r.id, 40)), sel("uuid", { fg, bg })),
         ])
         if (i < slice.length - 1) out.push([cell(""), cell(""), cell(""), cell(""), cell(""), cell("")])
       })
@@ -172,20 +180,20 @@ export default Plugin.define({
       `page ${page() + 1} of ${pages()} | ↑ ↓ move | ← → cell (${cellName()}) | Enter ${cellName() === "title" ? "open the doc" : cellName() === "refs" ? "open the references" : "copy the UUID"} | PgUp PgDn page | Esc close`
 
     // ----- references (mockup 3) -----
-    const refList = (): RefItem[] => {
+    const refList = createMemo((): RefItem[] => {
       const s = step()
       if (s.kind !== "refs") return []
       const r = byId().get(s.id)
       if (r === undefined) return []
       const items = refItems(r, byId())
       return [...items.out, ...items.in]
-    }
+    })
     // The lines of the list: the two section headings and the entries
     // (item = the index in refList()). The headings are in the title
     // column, so that the first column stays narrow and the note is not
     // cut (first try, 2026-12-26).
     type ListLine = { readonly head?: string; readonly item?: number; readonly empty?: string }
-    const refLines = (): ListLine[] => {
+    const refLines = createMemo((): ListLine[] => {
       const s = step()
       const r = s.kind === "refs" ? byId().get(s.id) : undefined
       if (r === undefined) return []
@@ -196,17 +204,27 @@ export default Plugin.define({
         { head: `← Docs that refer to this doc (${items.in.length})` },
         ...(items.in.length === 0 ? [{ empty: "No doc refers to this doc." }] : items.in.map((_, k) => ({ item: items.out.length + k }))),
       ]
-    }
+    })
     // Lines around the list: header, "You are here", 2 separators, title
     // bar, data line, table header, footer, message, 2 for OpenCode.
     const listHeight = () => Math.max(3, height() - 11)
-    const [refOffset, setRefOffset] = createSignal(0)
+    // The first line of the window: a memo that starts from its previous
+    // value and from 0 each time the list is opened, without a side effect
+    // in render (review of PR #132, finding S2).
+    const [refsVisit, setRefsVisit] = createSignal(0)
+    const refWindow = createMemo<{ visit: number; offset: number }>(
+      (prev) => {
+        const visit = refsVisit()
+        const selectedLine = refLines().findIndex((l) => l.item === refIndex())
+        return { visit, offset: scrollTo(selectedLine, prev.visit === visit ? prev.offset : 0, listHeight()) }
+      },
+      { visit: -1, offset: 0 },
+    )
+    const refOffset = () => refWindow().offset
     const refsContent = () => {
       const list = refList()
       const lines = refLines()
-      const selectedLine = lines.findIndex((l) => l.item === refIndex())
-      const offset = scrollTo(selectedLine, refOffset(), listHeight())
-      if (offset !== refOffset()) queueMicrotask(() => setRefOffset(offset))
+      const offset = refOffset()
       const head = (t: string) => cell(t, { attributes: TextAttributes.BOLD })
       const out = [[head(""), head("Type"), head("Title"), head("Status"), head("UUID"), head("Note")]]
       for (const l of lines.slice(offset, offset + listHeight())) {
@@ -296,7 +314,7 @@ export default Plugin.define({
       else if (cellName() === "refs") {
         setTrail(push(trail(), { kind: "refs", id: r.id }))
         setRefIndex(0)
-        setRefOffset(0)
+        setRefsVisit(refsVisit() + 1)
       } else copyUuid(r.id)
     }
 
@@ -317,7 +335,7 @@ export default Plugin.define({
     // line is too long.
     const hereParts = () => {
       const entries = trailEntries(trail(), byId())
-      const tail = `   (step ${entries.length} of ${entries.length}, Esc back, Home table)`
+      const tail = hereTail(entries.length)
       const current = `[${entries[entries.length - 1]}]`
       let before = entries.slice(0, -1)
       const all = before.length
@@ -358,14 +376,8 @@ export default Plugin.define({
       if (r === undefined) return undefined
       // Session with the client, 2026-12-27 (QA eee0d81d, 5.0010): the
       // message says what to do.
-      if (r.setupError)
-        return [
-          shown(r.setupError, width() - 4),
-          "SpecVwr cannot show the docs. What to do:",
-          "1. Check in the Explorer that the folder above exists and holds the specmgr docs.",
-          "2. If the folder is wrong: set SPECMGR_DOCS_DIR in the .env file of your project to the docs folder.",
-          "3. Close this view with Esc and type /specvwr again.",
-        ]
+      // Review of PR #132, finding G3: the steps fit the kind of the error.
+      if (r.setupError) return [shown(r.setupError, width() - 4), ...setupHelp(r.setupKind).map((line) => shown(line, width() - 4))]
       if (r.rows.length === 0) return ["The docs folder has no docs.", `Docs folder: ${shown(r.docsDir ?? "", width() - 20)}`]
       return undefined
     }
@@ -434,7 +446,7 @@ export default Plugin.define({
           // Only rpc.unavailable (the server part is still loading) is
           // retried (GitHub issue #48).
           const text = error instanceof Error ? error.message : JSON.stringify(error)
-          setResult({ setupError: `✖ the RPC failed: ${text}`, readAt: new Date().toISOString(), rows: [] })
+          setResult({ setupError: `✖ the RPC failed: ${text}`, setupKind: "rpc", readAt: new Date().toISOString(), rows: [] })
           if (!/unavailable/i.test(`${text} ${JSON.stringify(error)}`)) {
             setLoading("")
             return

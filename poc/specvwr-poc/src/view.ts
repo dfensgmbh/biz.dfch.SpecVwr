@@ -21,7 +21,8 @@ const CONTROL = /[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2
 export function clean(text: string, max = 120): { text: string; changed: boolean } {
   const removed = text.replace(OSC, "").replace(CSI, "").replace(CONTROL, "")
   const changed = removed !== text
-  const cut = removed.length > max ? `${removed.slice(0, max - 1)}…` : removed
+  // No space before the "…" (review of PR #132, finding N1).
+  const cut = removed.length > max ? `${removed.slice(0, max - 1).trimEnd()}…` : removed
   return { text: cut, changed }
 }
 
@@ -266,13 +267,26 @@ export function trailEntries(trail: readonly Step[], byId: ReadonlyMap<string, R
   })
 }
 
-export function trailText(trail: readonly Step[], byId: ReadonlyMap<string, Row>, width = 100): string {
-  const names = trail.map((s) => {
-    if (s.kind === "table") return "Table"
-    const r = byId.get(s.id)
-    const name = r === undefined ? shown(s.id.slice(0, 8), 8) : `${r.type.toUpperCase()} ${shown(r.title, 40)}`
-    return s.kind === "refs" ? `References of ${name}` : name
-  })
-  const text = names.join(" › ")
-  return text.length > width ? `…${text.slice(text.length - width + 1)}` : text
+// What the view says after a setup error (review of PR #132, finding
+// G3): the three steps of mockup 5b only when the docs folder is not
+// found; a short hint for the other errors. "rpc" is the failure of the
+// RPC in the TUI part.
+export type SetupKind = "not-found" | "env-unreadable" | "rpc"
+
+export function setupHelp(kind: SetupKind | undefined): string[] {
+  if (kind === "env-unreadable")
+    return ["SpecVwr cannot show the docs. What to do:", "1. Check that the .env file above exists and can be read.", "2. Close this view with Esc and type /specvwr again."]
+  if (kind === "rpc") return ["SpecVwr cannot show the docs. What to do:", "Close this view with Esc and type /specvwr again."]
+  return [
+    "SpecVwr cannot show the docs. What to do:",
+    "1. Check in the Explorer that the folder above exists and holds the specmgr docs.",
+    "2. If the folder is wrong: set SPECMGR_DOCS_DIR in the .env file of your project to the docs folder.",
+    "3. Close this view with Esc and type /specvwr again.",
+  ]
+}
+
+// The end of the line "You are here" (review of PR #132, finding N1: "of N"
+// said nothing, because the current step is always the last one).
+export function hereTail(steps: number): string {
+  return `   (step ${steps}, Esc back, Home table)`
 }

@@ -7,7 +7,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import type { Row } from "./rows.ts"
-import { back, barWindow, bodyLines, clampIndex, clean, columnWidths, FIXED_COLUMNS, screenWidth, warningCell, scrollTo, trailEntries, wrap, matches, nextCell, pageCount, pageOf, pageSize, push, refItems, refsText, search, shown, trailText, warningText, type Step } from "./view.ts"
+import { back, barWindow, bodyLines, clampIndex, clean, columnWidths, FIXED_COLUMNS, screenWidth, warningCell, scrollTo, trailEntries, wrap, matches, nextCell, pageCount, pageOf, pageSize, push, refItems, refsText, search, shown, setupHelp, hereTail, warningText, type Step } from "./view.ts"
 
 const A = "aaaaaaaa-0000-4000-8000-000000000001"
 const B = "bbbbbbbb-0000-4000-8000-000000000002"
@@ -107,7 +107,7 @@ test("the trail: Esc goes back one step, up to the table", () => {
   t = back(back(t))
   assert.deepEqual(t, [{ kind: "table" }])
   const byId = new Map([[A, row(A, { type: "rsk", title: "Docs folder too large" })]])
-  assert.equal(trailText([{ kind: "table" }, { kind: "refs", id: A }], byId), "Table › References of RSK Docs folder too large")
+  assert.deepEqual(trailEntries([{ kind: "table" }, { kind: "refs", id: A }], byId), ["Table", "References of RSK Docs folder too large"])
 })
 
 test("wrap: long lines wrap at a space and keep the indent of a list item", () => {
@@ -149,7 +149,7 @@ test("trailEntries: short entries with the type and the start of the title, not 
     [B, row(B, { type: "req" })],
   ])
   assert.deepEqual(trailEntries([{ kind: "table" }, { kind: "refs", id: A }, { kind: "doc", id: B }], byId), ["Table", "References of QA Session", "REQ Show the Docs in a Table"])
-  assert.deepEqual(trailEntries([{ kind: "doc", id: B }], byId, 10), ["REQ Show the …"])
+  assert.deepEqual(trailEntries([{ kind: "doc", id: B }], byId, 10), ["REQ Show the…"])
   assert.deepEqual(trailEntries([{ kind: "doc", id: "cccccccc-0000" }], byId), ["? cccccccc"])
 })
 
@@ -181,7 +181,6 @@ test("E3: a UUID that is not in the index is cleaned in the trail", () => {
   const [entry] = trailEntries([{ kind: "doc", id: `${ESC}[2Jabcdefgh` }], new Map())
   assert.ok(!entry.includes(ESC), "no escape character")
   assert.ok(entry.startsWith("? ! "), "marked as changed")
-  assert.ok(!trailText([{ kind: "doc", id: `${ESC}[2Jabcdefgh` }], new Map()).includes(ESC))
 })
 
 test("G1: pageSize: n docs take 3n - 1 lines; 113 × 19 shows 4 docs", () => {
@@ -219,4 +218,26 @@ test("warningCell: the whole warning when it fits, the ⚠ counts as two columns
   assert.ok(warningCell(r, screenWidth(full) - 1).endsWith("…"))
   const two = row(A, { warnings: ["⚠ unsupported type", "⚠ invalid"] })
   assert.ok(warningCell(two, 12).endsWith(" +1"))
+})
+
+test("N1: clean cuts without a space before the …", () => {
+  assert.equal(clean("Show the Docs", 9).text, "Show the…")
+  assert.equal(clean("Show", 9).text, "Show")
+})
+
+test("N1: the tail of \"You are here\" names the step without \"of N\"", () => {
+  assert.equal(hereTail(3), "   (step 3, Esc back, Home table)")
+})
+
+test("G3: the steps of mockup 5b only for a docs folder that is not found", () => {
+  const notFound = setupHelp("not-found")
+  assert.equal(notFound.length, 4)
+  assert.ok(notFound.some((l) => l.includes("SPECMGR_DOCS_DIR")))
+  assert.deepEqual(setupHelp(undefined), notFound)
+  const env = setupHelp("env-unreadable")
+  assert.ok(env.some((l) => l.includes(".env file above exists and can be read")))
+  assert.ok(!env.some((l) => l.includes("Explorer")))
+  const rpc = setupHelp("rpc")
+  assert.ok(rpc.some((l) => l.includes("Esc") && l.includes("/specvwr")))
+  assert.ok(!rpc.some((l) => l.includes("SPECMGR_DOCS_DIR")))
 })

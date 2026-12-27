@@ -46,7 +46,7 @@ export default Plugin.define({
         try {
           found = await findDocsDir(ctx.location.directory)
         } catch (error) {
-          if (error instanceof SetupError) return { setupError: error.message, readAt, rows: [] }
+          if (error instanceof SetupError) return { setupError: error.message, setupKind: error.kind, readAt, rows: [] }
           throw error
         }
         const dir = await inDocsDir(found.dir, ctx.location.directory, (input as { docsDir?: string }).docsDir)
