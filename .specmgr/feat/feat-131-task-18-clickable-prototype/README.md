@@ -4,7 +4,7 @@ created: '2026-12-26T21:35:48.956+01:00'
 id: feat-131-task-18-clickable-prototype
 status: progress
 type: feat
-updated: '2026-12-27T19:34:02.764+01:00'
+updated: '2026-12-27T19:35:11.703+01:00'
 version: 1.0.0
 ---
 
@@ -111,7 +111,7 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 - [x] Task 128.150: G2: the title and the warning share the free width; the warning column is only as wide as the longest warning of the page, and the ⚠ counts two columns (two tries of Irene). Done on 2026-12-27 (da072db).
 - [x] Task 128.160: G4: Backspace on the table rows clears the search. Done on 2026-12-27 (da072db).
 - [x] Task 128.170: Irene tries the fixes in OpenCode on Windows. Done on 2026-12-27: all work; the table fits the window.
-- [ ] Task 128.180: Not fixed, for later: G3 (the steps of 5b also for other setup errors), D2 (Task 127.170 stays open after the merge), S1 (dead `trailText`), S2 (memos instead of rebuilding in render), N1 (small polish).
+- [x] Task 128.180: Not fixed, for later: G3 (the steps of 5b also for other setup errors), D2 (Task 127.170 stays open after the merge), S1 (dead `trailText`), S2 (memos instead of rebuilding in render), N1 (small polish). Done on 2026-12-27 (ba9f30b), tried by Irene in OpenCode: G3 a help text for each kind of setup error (folder not found, `.env` unreadable, RPC failure); S1 `trailText` removed; S2 memos instead of rebuilding, no side effect in render; N1 no space before "…", "step n" without "of N", light text on the selected row. The unit tests: 76 pass, 1 skipped (Linux only). D2: Task 127.170 (the wishes for the product owner) stays open after the merge; the questions are in the weekly report 2026-W52.
 
 #### Phase 130: Try and pull request
 
