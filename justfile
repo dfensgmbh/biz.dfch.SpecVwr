@@ -138,9 +138,13 @@ typecheck: poc-install
 # Node counts only the files that the tests load: a file without a test
 # is not in the report.
 
+# tui.tsx is not counted: it only draws with OpenTUI inside OpenCode and is
+# rendered and tested end-to-end with tui-test (test concept TXT 1267bd9e,
+# point 3); its logic is in tested modules (feat-144, task 100.140).
+
 # Gate: the unit tests of poc/specvwr-poc pass, with the line coverage.
 test-poc: poc-install
-    cd poc/specvwr-poc && node --test --experimental-test-coverage --test-coverage-include='src/**' --test-coverage-exclude='src/**/*.test.ts' --test-coverage-lines={{ coverage_lines }} src/*.test.ts
+    cd poc/specvwr-poc && node --test --experimental-test-coverage --test-coverage-include='src/**' --test-coverage-exclude='src/**/*.test.ts' --test-coverage-exclude='src/tui.tsx' --test-coverage-lines={{ coverage_lines }} src/*.test.ts
 
 # Runs the own gates (check-pins, check-sudo, commit-check) on the good
 # and bad examples in scripts/gates/fixtures/.
