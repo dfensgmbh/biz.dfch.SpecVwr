@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-27T08:49:49.402+01:00'
 id: feat-49-check-reference-docs-per-file
-status: planning
+status: review
 type: feat
-updated: '2026-12-27T11:26:17.785+01:00'
+updated: '2026-12-27T17:33:34.276+01:00'
 version: 1.0.0
 ---
 
@@ -75,6 +75,16 @@ Follow-up of the review of PR #21 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 7.00
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 16:33:02.000Z - Findings of the review of PR #140
+
+A review of PR #140 found 11 points. Irene decided to fix the points in the code; the AI did it and committed 9dc70c5:
+- Finding 1: every row of `CASES.md` after the separator is a case, and a broken row stops the gate.
+- Finding 2: a broken `CASES.md` or pin exits with 2.
+- Finding 7: the pin is read from `.mcp.json` as JSON, with a strict PEP 440 version.
+- Finding 10: the comments are updated.
+
+`test-gates` has 44 tests, all passing. Finding 3 (`type-mismatch`) is a question for the product owner (test concept, PR #147), and finding 4 has its own issue (#148). Status `review`.
 
 #### 2026-12-27 10:25:24.000Z - Per file, pinned version, timeout, feat-8 done
 

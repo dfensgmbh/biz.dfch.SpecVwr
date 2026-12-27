@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-27T08:49:49.551+01:00'
 id: feat-108-test-set-expectations
-status: planning
+status: review
 type: feat
-updated: '2026-12-27T11:26:08.777+01:00'
+updated: '2026-12-27T17:33:34.372+01:00'
 version: 1.0.0
 ---
 
@@ -70,6 +70,15 @@ The expectations in the test set of feat-8 (`tests/fixtures/reference-docs/CASES
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 16:33:02.000Z - Findings of the review of PR #140
+
+Fixed and committed in 086205b:
+- Finding 5: the `unsupported-refs` row cites REQ 87389da8.
+- Finding 8: `ref-linebreak` keeps the fixed text "checked by hand: specmgr 0.40.0".
+- Finding 9: an invalid case without an explicit expectation stops the generator.
+
+In `CASES.md` only 2 rows changed, and `check-reference-docs` shows 0 differences. Open for the product owner: the type in `type-mismatch` (test concept, PR #147). Status `review`.
 
 #### 2026-12-27 10:25:24.000Z - Expectations after the decisions of 2026-12-20
 

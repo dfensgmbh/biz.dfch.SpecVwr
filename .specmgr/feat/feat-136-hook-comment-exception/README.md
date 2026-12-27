@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-27T08:49:49.671+01:00'
 id: feat-136-hook-comment-exception
-status: planning
+status: review
 type: feat
-updated: '2026-12-27T11:26:07.550+01:00'
+updated: '2026-12-27T17:33:19.795+01:00'
 version: 1.0.0
 ---
 

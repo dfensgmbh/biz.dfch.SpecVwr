@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-27T08:49:49.225+01:00'
 id: feat-23-burndown-ci-jobs
-status: planning
+status: review
 type: feat
-updated: '2026-12-27T11:57:25.292+01:00'
+updated: '2026-12-27T17:33:34.462+01:00'
 version: 1.0.0
 ---
 
@@ -76,6 +76,10 @@ The recipes `burndown-check` and `test-burndown` of the `justfile` (feat-14, PR 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 16:33:02.000Z - All CI jobs with a timeout
+
+Finding 11 of the review of PR #140: every one of the 13 jobs in `ci.yml` now has a `timeout-minutes` (0e9c706), so REQ-003 is true for all jobs. Status `review`.
 
 #### 2026-12-27 10:57:08.000Z - PR #140, both jobs pass
 
