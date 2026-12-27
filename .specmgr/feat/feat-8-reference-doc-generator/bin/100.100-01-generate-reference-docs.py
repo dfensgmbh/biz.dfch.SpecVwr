@@ -35,10 +35,18 @@ Usage:
 The ratios of all types must add up to 1.00. A type with ratio 0.00 gets no
 docs. The same arguments give the same files. Never write into the
 repository itself; commit only the edge-case set in tests/fixtures/.
+
+After a raise of the specmgr pin in .mcp.json, the column "Lint" is
+checked again by the gate check-reference-docs, but the claim of the case
+`ref-linebreak` (how many typed references specmgr counts) is not: it
+keeps the version it was checked with by hand, and must be checked again
+by hand (review of PR #140, finding 8).
 """
 
 from __future__ import annotations
 
+import functools
+import json
 import random
 import re
 import uuid
@@ -49,22 +57,31 @@ from typing import Annotated
 
 import typer
 
+# The requirement of specmgr in .mcp.json: the package, optional extras and
+# an exact PEP 440 version (the same pattern as in the gate
+# scripts/gates/check-reference-docs.py; review of PR #140, finding 7).
+PIN = re.compile(r"biz-dfch-specmgr(?:\[[a-z0-9_,-]+\])?==("
+                 r"[0-9]+(?:\.[0-9]+)*(?:(?:a|b|rc)[0-9]+)?(?:\.post[0-9]+)?(?:\.dev[0-9]+)?)")
 
-def pinned_specmgr_version() -> str:
+
+@functools.cache
+def specmgr_version() -> str:
     """The specmgr version that .mcp.json of the repository pins (feat-49).
 
     The texts of CASES.md name the version of `specmgr lint` that the gate
     check-reference-docs uses, so they follow the pin instead of a fixed
-    version.
+    version. Read from mcpServers.specmgr.args only when a text needs it,
+    so that --help and a run without --cases need no .mcp.json.
     """
     mcp = Path(__file__).resolve().parents[4] / ".mcp.json"
-    m = re.search(r"biz-dfch-specmgr\[mcp\]==([0-9][0-9.]*[0-9])", mcp.read_text(encoding="utf-8"))
-    if not m:
-        raise SystemExit(f"no pinned specmgr version (==x.y.z) in {mcp}")
-    return m.group(1)
-
-
-SPECMGR = pinned_specmgr_version()
+    try:
+        args = json.loads(mcp.read_text(encoding="utf-8"))["mcpServers"]["specmgr"]["args"]
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        raise SystemExit(f"cannot read mcpServers.specmgr.args in {mcp}: {e}") from e
+    pins = [m.group(1) for m in (PIN.fullmatch(str(a)) for a in args) if m]
+    if len(pins) != 1:
+        raise SystemExit(f"no single exact pin of biz-dfch-specmgr (==<version>) in mcpServers.specmgr.args of {mcp}")
+    return pins[0]
 
 MAX_TOTAL = 3000
 
@@ -174,7 +191,7 @@ class Case:
     reqs: str
     what: str
     specvwr: str  # what SpecVwr must show
-    lint: str  # result of specmgr 0.40.0 lint: "valid", "invalid" or "not linted"
+    lint: str  # result of the pinned specmgr lint: "valid", "invalid" or "not linted"
     paths: list[str] = field(default_factory=list)
     # The lint result of each file, in the order of paths, when the files of
     # the case have different results (feat-49); empty: lint for all files.
@@ -585,7 +602,7 @@ class Cases:
         g.dangling = old
         text = text.replace("## More Information\n\n", f"## More Information\n\nSee REQ {miss2} and DEC {miss1} for lorem ipsum.\n\n", 1)
         self.add(c, doc_path("req", "en", d.id, d.slug), text)
-        c = self.case("unsupported-refs", "8cc825b6", "A TXT that refers to an ADR and to the SYSRS of this set, and names a FEAT by its id: neutral marker for the ADR and the SYSRS, no warning; the FEAT id is not a reference.", "valid")
+        c = self.case("unsupported-refs", "8cc825b6, 87389da8", "A TXT that refers to an ADR and to the SYSRS of this set, and names a FEAT by its id: neutral marker for the ADR and the SYSRS, no warning; the FEAT id is not a reference.", "valid")
         d = self.doc("unsupported-refs", "txt", "References to Unsupported Types Lorem")
         body = (f"{g.paragraph()}\n\nADR {self.cid('adr-ref')}: Old Decision Lorem\n\n"
                 f"FEAT feat-99-lorem-ipsum: Lorem Feature\n\nSYSRS {self.cid('sysrs')}: System Requirements Specification: Lorem Ipsum System")
@@ -706,7 +723,7 @@ class Cases:
             c = self.case("crlf", "e5afbfa8", "A REQ with CRLF line endings (Windows) and otherwise valid.", "valid")
             d = self.doc("crlf", "req", "Windows Line Endings Lorem Ipsum")
             self.add(c, doc_path("req", "en", d.id, d.slug), g.body(d).replace("\n", "\r\n").encode("utf-8"))
-            c = self.case("bom", "e5afbfa8", f"A REQ that starts with a UTF-8 byte order mark (BOM) before the frontmatter and is otherwise valid; specmgr lint {SPECMGR} does not find the frontmatter.", "invalid")
+            c = self.case("bom", "e5afbfa8", f"A REQ that starts with a UTF-8 byte order mark (BOM) before the frontmatter and is otherwise valid; specmgr lint {specmgr_version()} does not find the frontmatter.", "invalid")
             d = self.doc("bom", "req", "Byte Order Mark Lorem Ipsum")
             self.add(c, doc_path("req", "en", d.id, d.slug), b"\xef\xbb\xbf" + g.body(d).encode("utf-8"))
         finally:
@@ -733,12 +750,14 @@ class Cases:
             g.rng = saved_rng
 
         for c in self.cases:
-            c.specvwr = SPECVWR.get(c.key, SPECVWR_DEFAULT.get(c.lint, "row"))
+            c.specvwr = SPECVWR.get(c.key) or specvwr_default(c)
             c.lint = LINT_MISSES.get(c.key, c.lint)
+            if c.lints and len(c.lints) != len(c.paths):
+                raise SystemExit(f"case {c.key}: {len(c.lints)} lint values for {len(c.paths)} files")
 
     def markdown(self) -> str:
         rows = "\n".join(
-            f"| {c.key} | {c.reqs} | {c.what.replace('|', '/')} | {c.specvwr} | {'<br>'.join(c.lints) if c.lints else c.lint} | "
+            f"| {c.key} | {c.reqs} | {c.what.replace('|', '/')} | {c.specvwr.replace('|', '/')} | {'<br>'.join(c.lints) if c.lints else c.lint} | "
             + "<br>".join(f"`{p}`" for p in c.paths) + " |"
             for c in self.cases
         )
@@ -747,13 +766,22 @@ class Cases:
             "Generated by `.specmgr/feat/feat-8-reference-doc-generator/bin/100.100-01-generate-reference-docs.py --cases`; "
             "do not edit. REQ: the requirements of SpecVwr (first 8 characters of the id) that the case tests. "
             "SpecVwr: what SpecVwr must show; \"open\" marks a question that the requirements do not answer yet. "
-            f"Lint: the result of `specmgr lint` {SPECMGR}; \"valid\" for an invalid doc means that specmgr does not detect the problem.\n\n"
+            f"Lint: the result of `specmgr lint` {specmgr_version()}; \"valid\" for an invalid doc means that specmgr does not detect the problem.\n\n"
             "| Case | REQ | What | SpecVwr | Lint | Files |\n|---|---|---|---|---|---|\n" + rows + "\n"
         )
 
 
-# What SpecVwr must show for a case (default by the lint result below).
-SPECVWR_DEFAULT = {"invalid": "row with a ⚠ warning (REQ e5afbfa8)", "valid": "row"}
+# What SpecVwr must show for a case. A valid case without an entry is a
+# plain row. An invalid case needs its own entry, because since REQ
+# e5afbfa8 (2026-12-20) not every invalid doc gets a warning: SpecVwr does
+# not check the schema (review of PR #140, finding 9).
+def specvwr_default(c: Case) -> str:
+    if c.lint == "valid" and not c.lints:
+        return "row"
+    raise SystemExit(f"case {c.key}: an invalid case needs its own entry in SPECVWR")
+
+
+WARNING = "row with a ⚠ warning (REQ e5afbfa8)"
 SPECVWR = {
     "sysrs": "not shown (REQ 12682c70)",
     "adr-folder": "not shown (REQ 12682c70)",
@@ -761,15 +789,20 @@ SPECVWR = {
     "not-a-doc": "not shown",
     "duplicate-id": "both rows with a ⚠ warning that names the other file; a reference to the id gets a ⚠ warning, because it is ambiguous, and offers both docs (QA 1e1a7781, 1.0040)",
     "layout": "row with a ⚠ warning that names the correct path; references to the doc resolve to it (QA 1e1a7781, 1.0050)",
-    "no-frontmatter": "row with a ⚠ warning (REQ e5afbfa8)",
-    "no-id": "row with a ⚠ warning (REQ e5afbfa8)",
-    "id-mismatch": "row with a ⚠ warning (REQ e5afbfa8)",
+    "no-frontmatter": WARNING,
+    "open-frontmatter": WARNING,
+    "bad-yaml": WARNING,
+    "no-title": WARNING,
+    "empty-file": WARNING,
+    "not-utf8": WARNING,
+    "no-id": WARNING,
+    "id-mismatch": WARNING,
     "bad-status": "row; no ⚠ warning: a status that the type does not allow is a schema problem, which SpecVwr does not check (REQ e5afbfa8)",
     "type-mismatch": "row; no ⚠ warning: a type in the frontmatter that differs from the folder is not one of the problems of REQ e5afbfa8",
     "hub": "row; 40 incoming references",
     "many-out": "row; 60 outgoing references fit into the cell",
     "missing-ref": "row with a ⚠ warning for each missing reference (REQ 19241fc9)",
-    "unsupported-refs": "row; neutral marker for the ADR and the SYSRS reference, no warning (REQ 8cc825b6); `FEAT feat-99-lorem-ipsum` is not a reference, because only a UUID is a specmgr id (product owner, 2026-12-20)",
+    "unsupported-refs": "row; neutral marker for the ADR and the SYSRS reference, no warning (REQ 8cc825b6); `FEAT feat-99-lorem-ipsum` is not a reference, because only a UUID is a specmgr id (REQ 87389da8)",
     "self-and-special-refs": "row; a reference to itself, a UUID in upper case and a UUID inside a word are not references (QA 1e1a7781, 1.0060, 1.0070)",
     "example-uuid": "row; a UUID in a code block is a reference: it resolves to no doc, so a ⚠ warning (REQ 19241fc9; QA 1e1a7781, 1.0080)",
     "en-de": "one row; language cell EN, DE",
@@ -784,7 +817,7 @@ SPECVWR = {
     "large-doc": "row; the content opens and scrolls",
     "inj-cells": "row; the title cell shows the text without the effect of the sequences and controls",
     "crlf": "row; CRLF is not one of the problems of REQ e5afbfa8, and SpecVwr does not repeat the checks of specmgr",
-    "ref-linebreak": f"row; two typed references (REQ and DEC), the same as on one line; specmgr {SPECMGR} counts neither (QA 04c20099, 1.0020; GitHub issue #125)",
+    "ref-linebreak": "row; two typed references (REQ and DEC), the same as on one line; checked by hand: specmgr 0.40.0 counts neither (QA 04c20099, 1.0020; GitHub issue #125)",
     "ref-linebreak-boundary": "row; two untyped references, not a GOL and not an RSK reference (QA 04c20099, 1.0020; GitHub issue #125)",
     "bom": "row; the doc is read without the BOM, and a warning says that specmgr lint does not accept the file because of the BOM (REQ e5afbfa8; product owner, 2026-12-25, GitHub issue #117)",
 }
@@ -793,7 +826,7 @@ for _k in ("inj-ansi", "inj-osc8", "inj-control", "inj-unicode", "inj-links", "i
 for _k in ("cls-internal", "cls-confidential", "cls-secret", "cls-free-text"):
     SPECVWR[_k] = "row like all others; no classification column (REQ 3c3b3a6e)"
 
-# Invalid docs that specmgr lint 0.40.0 does not detect, and valid-looking docs that it rejects.
+# Invalid docs that the pinned specmgr lint does not detect, and valid-looking docs that it rejects.
 LINT_MISSES = {
     "no-frontmatter": "valid",
     "no-id": "valid",
