@@ -1,0 +1,75 @@
+---
+classification: null
+created: '2026-12-27T12:02:11.862+01:00'
+id: feat-142-burndown-hours
+status: planning
+type: feat
+updated: '2026-12-27T12:02:11.862+01:00'
+version: 1.0.0
+---
+
+# Feature: Burndown in Remaining Hours From 2027-W01
+
+## Plan
+
+### Overview
+
+From 2027-W01, the first week of P2, the burndown chart of the weekly reports shows the remaining hours of the work packages of task 21 (TXT 5b758a4f-6470-4e12-af12-00922f9f73de) as a second metric; the line of the open tasks stays until the end of P2 (view of the project lead, 2026-12-27, open question 5 of TXT 5b758a4f; weekly report 2026-W51, TXT f33003f1-3db4-4511-9ff6-5620922810a1). GitHub issue #142. Shares the branch `feat-133-task-21-work-breakdown` and PR #137, because the script reads the work packages of TXT 5b758a4f on that branch (decided by the project lead on 2026-12-27).
+
+### Requirements
+
+- REQ-001: `scripts/burndown.py` reads the work packages of TXT 5b758a4f (hours and done state) and writes the metric `remaining_hours` for a week into `docs/data/burndown.csv`, next to `open_tasks`.
+- REQ-002: The chart of a weekly report shows both metrics from 2027-W01; `just burndown-check` checks both.
+- REQ-003: How a work package is marked as done is defined in TXT 5b758a4f, so that the script can read it.
+
+### Acceptance Criteria
+
+- [ ] ACC-001: Unit tests for the new metric pass (`just test-burndown`); `just burndown-check` passes.
+- [ ] ACC-002: The product owner accepts the switch on 2026-12-30 (open question 5 of TXT 5b758a4f).
+- [ ] ACC-003: The code owner reviews the change; PR #137 closes #142.
+
+### Scope
+
+#### Included
+
+- `scripts/burndown.py`, its tests, the format of the done state in TXT 5b758a4f.
+
+#### Explicitly Out Of Scope
+
+- The values of 2027-W01 and later; they come with each weekly report.
+
+### Dependencies
+
+#### Depends On
+
+- The answer of the product owner on 2026-12-30 (feat-133).
+
+#### Blocks
+
+- The weekly report 2027-W01.
+
+### Design Notes
+
+- The CSV already has the column `metric` (now `open_tasks`), so a second metric fits without a format change.
+
+### Task List
+
+#### Phase 100: Script
+
+- [ ] Task 100.100: Define the done state of a work package in TXT 5b758a4f.
+- [ ] Task 100.110: Read the work packages and write `remaining_hours` in `scripts/burndown.py`, with unit tests.
+- [ ] Task 100.120: Draw both metrics in the chart and check them in `burndown-check`.
+
+## Progress
+
+### Current Status
+
+**As of 2026-12-27**: Work unit created (GitHub issue #142) on the branch `feat-133-task-21-work-breakdown`. Next: the answer of the product owner on 2026-12-30, then Phase 100 in 2026-W53.
+
+### Updates
+
+<!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 11:01:58.000Z - Created
+
+Work unit created: GitHub issue #142 and this feature, on the branch of feat-133 (decided by Irene on 2026-12-27).
