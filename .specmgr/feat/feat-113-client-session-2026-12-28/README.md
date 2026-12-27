@@ -4,7 +4,7 @@ created: '2026-12-25T10:37:03.699+01:00'
 id: feat-113-client-session-2026-12-28
 status: progress
 type: feat
-updated: '2026-12-27T09:52:44.280+01:00'
+updated: '2026-12-27T10:32:07.102+01:00'
 version: 1.0.0
 ---
 
@@ -24,7 +24,7 @@ The session with the client on Sun 2026-12-27 (moved from Mon 2026-12-28 by the 
 ### Acceptance Criteria
 
 - [x] ACC-001: Irene has checked the guide before the session.
-- [ ] ACC-002: The answers of the client are recorded after the session.
+- [x] ACC-002: The answers of the client are recorded after the session. Done on 2026-12-27.
 - [ ] ACC-003: The gates pass (`just validate`, `just reuse-lint`, `just commit-check`); the pull request closes #113.
 
 ### Scope
@@ -62,7 +62,7 @@ The session with the client on Sun 2026-12-27 (moved from Mon 2026-12-28 by the 
 
 #### Phase 200: Session
 
-- [ ] Task 200.100: Session with the client on Sun 2026-12-27 (moved from Mon 2026-12-28); record the answers in QA eee0d81d.
+- [x] Task 200.100: Session with the client on Sun 2026-12-27 (moved from Mon 2026-12-28); record the answers in QA eee0d81d. Done on 2026-12-27, 10:04 to 10:30, with the clickable prototype; the answers are in QA eee0d81d (checked by Irene).
 
 #### Phase 300: Pull request
 
@@ -72,6 +72,8 @@ The session with the client on Sun 2026-12-27 (moved from Mon 2026-12-28 by the 
 
 ### Current Status
 
+**As of 2026-12-27, 09:32Z**: The session was held on 2026-12-27, 10:04 to 10:30, with the clickable prototype; the answers are in QA eee0d81d, checked by Irene. Main results: a calmer, pastel colour palette (0.0020, 4.0020); space between the rows (4.0010); the trail with type and title instead of the UUID and an optional graphical view of where she is (4.0040); labels for ← and → (4.0050); more text on what to do when the folder is not found (5.0010); sort by the columns and search on every screen (0.0010). The changes to the prototype go to feat-131. The part of the maintainer in task 40 is still open. Next: Task 300.100 (PR #129 ready for review).
+
 **As of 2026-12-27**: The session moves to today, Sun 2026-12-27 (decided by Irene). The guide QA eee0d81d has the new date and says that the clickable prototype (feat-131, draft PR #132) is shown, with mockups 2, 5a and 5b as mockups. The maintainer part of task 40 is not in this session and is still open. The feature id, the branch and the file name keep 2026-12-28 because they are ids. Next: the session (Task 200.100).
 
 **As of 2026-12-25**: Phase 100 done; Irene checked the guide. The branch is rebased on `dev` and pushed; draft PR #129 shows the guide before the session. Next: the session with the client on Mon 2026-12-28 (Task 200.100), then the answers in the QA, and the pull request ready for review (Task 300.100).
@@ -79,6 +81,10 @@ The session with the client on Sun 2026-12-27 (moved from Mon 2026-12-28 by the 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 09:31:47.000Z - Session held, answers recorded
+
+The project lead held the session with the client on 2026-12-27, 10:04 to 10:30, with the clickable prototype (feat-131) and mockups 2, 5a and 5b. The answers are in QA eee0d81d; Irene checked the text before it was saved.
 
 #### 2026-12-27 08:52:30.000Z - Session moved to 2026-12-27
 

@@ -4,7 +4,7 @@ created: '2026-12-25T10:36:49.682+01:00'
 id: eee0d81d-fa21-4537-aa1a-1d00eaab8f31
 status: draft
 type: qa
-updated: '2026-12-27T09:52:30.003+01:00'
+updated: '2026-12-27T10:31:42.321+01:00'
 version: 1.0.0
 ---
 
@@ -37,11 +37,19 @@ None. The mockups name the requirements that each element comes from.
 >
 > To observe: does the client sort by the date of the last change (UC 72ed8ae2, step 3), does she use the references in both directions (steps 5 and 6), where does she hesitate, and what does she look for that the mockups do not show.
 
-TODO: answer pending
+Answer (session on Sun 2026-12-27, 10:04 to 10:30, with the clickable prototype of feat-131 instead of mockups 1 to 4; the client works with OpenCode on Windows). Observed by the project lead:
+
+- She looked for the latest changes first (UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934, step 3).
+- She followed the references out and in (steps 5 and 6).
+- First she wanted to sort by the columns; the prototype sorts only by the date of the last change.
+- In a referenced doc she wanted to search for words; in general she wants to search on every screen.
+- She did not understand ← and → in the referenced doc.
+- She got lost when several referenced docs were open: the trail shows UUIDs, and she does not know them by heart. A key "back to the table" and a graphical view next to the table that shows where she is would help; the view is optional, so that she shows it when she needs it and hides it when she needs the space.
+- Keys she used: the arrows, PgUp and PgDn, Esc, Enter and Backspace. She expected Backspace to delete the search text; it was not clear that she must first go back into the search field with Enter.
 
 > **0.0020**: Still in June 2027: what would make you stop using SpecVwr and go back to your old way of working?
 
-TODO: answer pending
+Answer: the colour scheme of the prototype. She really dislikes the hard red, yellow and the other strong colours; they would put her off. She prefers discreet, pastel colours.
 
 ## Functional Suitability
 
@@ -57,11 +65,11 @@ TODO: answer pending
 >
 > View of the project lead (2026-12-25): the order is right for now.
 
-TODO: answer pending
+Answer: the order of line 2 is right. In general there is too much text; she would leave nothing out, but she wants space between the docs, so that they are easier to tell apart.
 
 > **4.0020**: The type and the status have colours (mockup 1). Can you read them in the terminal that you use, also with your colour scheme?
 
-TODO: answer pending
+Answer: she can read the colours in OpenCode on Windows. What is coloured now can stay coloured; only the choice of the colours disturbs her (see 0.0020).
 
 <!-- Audience: client; task 18, mockup 2 -->
 
@@ -69,7 +77,7 @@ TODO: answer pending
 >
 > View of the project lead (2026-12-25): a panel above the table, as in the mockup.
 
-TODO: answer pending
+Answer (shown as mockup 2; the filter is not in the prototype): the panel above the table is good. The filter and the search can be in the same field.
 
 <!-- Audience: client; task 18, mockup 4 -->
 
@@ -77,7 +85,7 @@ TODO: answer pending
 >
 > View of the project lead (2026-12-25): yes.
 
-TODO: answer pending
+Answer: the trail helps, but it shows UUIDs, so she does not know which docs they are; it should show the type and the title. A graphical view of where she is would help, as an option that she can show and hide (see 0.0010).
 
 <!-- Audience: client; task 18, mockups 1 and 3 -->
 
@@ -85,7 +93,7 @@ TODO: answer pending
 >
 > For information: the number "→ n" counts all references of a doc, also those with "FEAT - not shown", so that the number and the list match (decided by the project lead on 2026-12-25).
 
-TODO: answer pending
+Answer: the warnings are clear. ← and → are clear after the explanation of the project lead; a label would help (see 0.0010).
 
 ## Reliability
 
@@ -93,7 +101,7 @@ TODO: answer pending
 
 > **5.0010**: When the docs folder is empty, SpecVwr shows an empty table with a note (mockup 5a); when it is not found, an error marked ✖ that names the folder and where it comes from (mockup 5b). Do these messages tell you what to do?
 
-TODO: answer pending
+Answer (shown as mockups 5a and 5b): 5a (empty folder) is clear. 5b (folder not found): she does not know what to do; she would open the folder in the Explorer. Some more text on what to do would already be good.
 
 ## Security
 
@@ -106,3 +114,5 @@ TODO: answer pending
 ## More Information
 
 The name of the command and the keys other than the arrow keys, Enter, Esc and F5 are not decided yet (task 19); the mockups show them as open. If the client names keys that she needs, they are written below the question where she names them, as input for task 19.
+
+Keys named in the session of 2026-12-27: she missed F5 (read the docs again), which is in Vnext (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020); the other keys she used are under 0.0010. Her summary: "In general this will be helping."
