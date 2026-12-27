@@ -33,6 +33,7 @@ difference; 2: a usage or setup error.
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import shutil
@@ -49,16 +50,33 @@ GENERATED = ("docs", "CASES.md")
 BATCH = 150
 
 
+class SetupError(Exception):
+    """A usage or setup error: exit code 2 (a broken CASES.md, no pin, the generator fails)."""
+
+
 def repo_root() -> Path:
     out = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True, check=True)
     return Path(out.stdout.strip())
 
 
+# The requirement of specmgr in .mcp.json: the package, optional extras and
+# an exact PEP 440 version, for example biz-dfch-specmgr[mcp]==0.40.0 or
+# ==0.41.0rc1 (review of PR #140, finding 7: a pre-release must not be cut
+# to its release). The generator of feat-8 reads the pin the same way.
+PIN = re.compile(r"biz-dfch-specmgr(?:\[[a-z0-9_,-]+\])?==("
+                 r"[0-9]+(?:\.[0-9]+)*(?:(?:a|b|rc)[0-9]+)?(?:\.post[0-9]+)?(?:\.dev[0-9]+)?)")
+
+
 def specmgr_version(root: Path) -> str:
-    m = re.search(r"biz-dfch-specmgr\[mcp\]==([0-9][0-9.]*[0-9])", (root / ".mcp.json").read_text(encoding="utf-8"))
-    if not m:
-        sys.exit("check-reference-docs: no pinned specmgr version (==x.y.z) in .mcp.json")
-    return m.group(1)
+    """The specmgr version that .mcp.json pins (mcpServers.specmgr.args)."""
+    try:
+        args = json.loads((root / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]["specmgr"]["args"]
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        raise SetupError(f"cannot read mcpServers.specmgr.args in .mcp.json: {e}") from e
+    pins = [m.group(1) for m in (PIN.fullmatch(str(a)) for a in args) if m]
+    if len(pins) != 1:
+        raise SetupError("no single exact pin of biz-dfch-specmgr (==<version>) in mcpServers.specmgr.args of .mcp.json")
+    return pins[0]
 
 
 def generate(root: Path, out: Path) -> None:
@@ -67,7 +85,7 @@ def generate(root: Path, out: Path) -> None:
                        cwd=root, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         print(r.stdout + r.stderr, file=sys.stderr)
-        sys.exit("check-reference-docs: the generator failed")
+        raise SetupError("the generator failed")
 
 
 def files(base: Path) -> dict[str, bytes]:
@@ -131,22 +149,38 @@ def expected_lint(cases_md: str) -> dict[str, tuple[str, str]]:
     The column "Lint" has one value for the whole case, or one value for
     each file, in the order of the column "Files", separated by <br>
     (feat-49: a case with an EN and a DE file is compared per file).
+
+    Every row of the table after the line |---| is a case; a row with
+    another number of columns, an unknown lint value or no file stops the
+    gate with a setup error, so that no case is skipped without notice
+    (review of PR #140, finding 1).
     """
     expected: dict[str, tuple[str, str]] = {}
-    for row in cases_md.splitlines():
-        cols = [c.strip() for c in row.split("|")]
-        if len(cols) <= 6:
-            continue
+    lines = cases_md.splitlines()
+    try:
+        start = next(i for i, line in enumerate(lines) if re.fullmatch(r"\|(-+\|){6}", line.strip()))
+    except StopIteration:
+        raise SetupError("CASES.md has no table with 6 columns (no line |---|---|---|---|---|---|)") from None
+    for n, row in enumerate(lines[start + 1:], start + 2):
+        if not row.strip().startswith("|"):
+            break
+        cols = [c.strip() for c in row.strip().split("|")]
+        if len(cols) != 8 or cols[0] or cols[7]:
+            raise SetupError(f"CASES.md line {n}: {len(cols) - 2} columns instead of 6 (a '|' in a cell?)")
+        case = cols[1]
         values = [v.strip() for v in cols[5].split("<br>")]
-        if not all(v in LINT_VALUES for v in values):
-            continue
+        unknown = [v for v in values if v not in LINT_VALUES]
+        if unknown:
+            raise SetupError(f"CASES.md line {n}: case {case}: unknown lint value {unknown} (allowed: {', '.join(LINT_VALUES)})")
         paths = re.findall(r"`([^`]+)`", cols[6])
+        if not paths:
+            raise SetupError(f"CASES.md line {n}: case {case}: no file")
         if len(values) == 1:
             values = values * len(paths)
         if len(values) != len(paths):
-            sys.exit(f"check-reference-docs: case {cols[1]}: {len(values)} lint values for {len(paths)} files in CASES.md")
+            raise SetupError(f"CASES.md line {n}: case {case}: {len(values)} lint values for {len(paths)} files")
         for p, v in zip(paths, values):
-            expected[p] = (cols[1], v)
+            expected[p] = (case, v)
     return expected
 
 
@@ -173,6 +207,14 @@ def compare_lint(paths: list[str], failed: set[str], cases_md: str) -> int:
 
 
 def main() -> int:
+    try:
+        return run()
+    except SetupError as e:
+        print(f"check-reference-docs: {e}", file=sys.stderr)
+        return 2
+
+
+def run() -> int:
     if sys.argv[1:2] == ["--compare-lint"]:
         # For test-gates.sh: compare a given lint result with a CASES.md,
         # without the generator and without specmgr.
