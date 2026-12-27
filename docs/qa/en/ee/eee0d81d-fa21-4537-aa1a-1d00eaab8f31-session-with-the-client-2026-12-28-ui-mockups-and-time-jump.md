@@ -4,19 +4,19 @@ created: '2026-12-25T10:36:49.682+01:00'
 id: eee0d81d-fa21-4537-aa1a-1d00eaab8f31
 status: draft
 type: qa
-updated: '2026-12-25T10:36:49.682+01:00'
+updated: '2026-12-27T09:52:30.003+01:00'
 version: 1.0.0
 ---
 
-# Session With the Client 2026-12-28: UI Mockups and Time Jump
+# Session With the Client 2026-12-27: UI Mockups and Time Jump
 
 ## General
 
 ### Introduction
 
-This guide is for the session of the project lead with the client (key user) on Mon 2026-12-28 (GitHub issue #113, feature feat-113-client-session-2026-12-28). It covers two tasks of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
+This guide is for the session of the project lead with the client (key user) on Sun 2026-12-27 (moved from Mon 2026-12-28 by the project lead on 2026-12-27; GitHub issue #113, feature feat-113-client-session-2026-12-28). It covers two tasks of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 
-- Task 18: the review of the UI mockups of SpecVwr (TXT 9d185645 in PR #112): the table, the search and the filter, the references of a doc, the doc view, and the special states. The clickable prototype is not ready for this session; it builds on the code of the proof of concept after the merge of PR #88 and PR #85.
+- Task 18: the review of the UI mockups of SpecVwr (TXT 9d185645 in PR #112): the table, the search and the filter, the references of a doc, the doc view, and the special states. The clickable prototype of task 18 (feat-131, draft PR #132) is ready and is shown in the session; the filter panel (mockup 2) and the special states (mockups 5a and 5b) are not in the prototype and are shown as mockups.
 - Task 40: the time jump ("imagine it is June 2027 …") along the to-be process of the first version (UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934, TXT b2f03546-0ead-40e9-8dea-b175e5791c7c, second diagram). Task 40 also names the maintainer; his part is not in this session.
 
 Interviewer: Irene Hofstetter. Interviewee: the client.

@@ -4,17 +4,17 @@ created: '2026-12-25T10:37:03.699+01:00'
 id: feat-113-client-session-2026-12-28
 status: progress
 type: feat
-updated: '2026-12-25T16:29:57.708+01:00'
+updated: '2026-12-27T09:52:44.280+01:00'
 version: 1.0.0
 ---
 
-# Feature: QA for the Session With the Client on 2026-12-28
+# Feature: QA for the Session With the Client on 2026-12-27
 
 ## Plan
 
 ### Overview
 
-The session with the client on Mon 2026-12-28 (GitHub issue #5) covers the review of the UI mockups of task 18 (TXT 9d185645 in PR #112) and the time jump of task 40 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3). This unit writes the guide for the session as QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31 and, after the session, the answers of the client. GitHub issue #113.
+The session with the client on Sun 2026-12-27 (moved from Mon 2026-12-28 by the project lead on 2026-12-27; GitHub issue #5) covers the review of the UI mockups of task 18 (TXT 9d185645 in PR #112) and the time jump of task 40 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3). This unit writes the guide for the session as QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31 and, after the session, the answers of the client. GitHub issue #113.
 
 ### Requirements
 
@@ -62,7 +62,7 @@ The session with the client on Mon 2026-12-28 (GitHub issue #5) covers the revie
 
 #### Phase 200: Session
 
-- [ ] Task 200.100: Session with the client on Mon 2026-12-28; record the answers in QA eee0d81d.
+- [ ] Task 200.100: Session with the client on Sun 2026-12-27 (moved from Mon 2026-12-28); record the answers in QA eee0d81d.
 
 #### Phase 300: Pull request
 
@@ -72,11 +72,17 @@ The session with the client on Mon 2026-12-28 (GitHub issue #5) covers the revie
 
 ### Current Status
 
+**As of 2026-12-27**: The session moves to today, Sun 2026-12-27 (decided by Irene). The guide QA eee0d81d has the new date and says that the clickable prototype (feat-131, draft PR #132) is shown, with mockups 2, 5a and 5b as mockups. The maintainer part of task 40 is not in this session and is still open. The feature id, the branch and the file name keep 2026-12-28 because they are ids. Next: the session (Task 200.100).
+
 **As of 2026-12-25**: Phase 100 done; Irene checked the guide. The branch is rebased on `dev` and pushed; draft PR #129 shows the guide before the session. Next: the session with the client on Mon 2026-12-28 (Task 200.100), then the answers in the QA, and the pull request ready for review (Task 300.100).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 08:52:30.000Z - Session moved to 2026-12-27
+
+Decided by Irene: the session with the client is today. The guide and this plan have the new date; the guide says that the prototype of feat-131 is shown.
 
 #### 2026-12-25 15:29:40.000Z - Draft PR #129
 
