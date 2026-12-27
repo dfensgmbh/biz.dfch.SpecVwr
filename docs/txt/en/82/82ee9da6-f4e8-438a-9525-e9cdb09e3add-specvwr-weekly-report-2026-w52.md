@@ -4,7 +4,7 @@ created: '2026-12-21T13:23:24.739+01:00'
 id: 82ee9da6-f4e8-438a-9525-e9cdb09e3add
 status: draft
 type: txt
-updated: '2026-12-27T10:52:22.842+01:00'
+updated: '2026-12-27T20:04:19.377+01:00'
 version: 1.0.0
 ---
 
@@ -62,6 +62,14 @@ The answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f
 - 2026-12-26: A status review of the repository; a feature with the open points (issue #128) was closed again, because it would repeat the project plan, which is the only task list.
 - 2026-12-27: New work units, each with a GitHub issue and a feature: task 21, the work breakdown, with a draft for the session with the product owner on 2026-12-30 (issue #133, feature feat-133-task-21-work-breakdown); task 20, platform and deployment (issue #134); task 22, the presentation (issue #135); and on one branch the gates and the test set: the CI jobs for the burndown (issue #23), the gate check-reference-docs per file (issue #49), the expectations in `CASES.md` (issue #108) and the comment at the hook of PR #96 (issue #136).
 - 2026-12-27: Session with the client, 10:04 to 10:30, moved from 2026-12-28 (tasks 18 and 40): she used the clickable prototype in the time jump ("June 2027"); she looked for the latest changes first and followed the references out and in (UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934, steps 3, 5 and 6). Her main points: a calmer, pastel colour palette (the hard colours would put her off), space between the docs, the trail with the type and the title instead of the UUID, a key back to the table, labels for ← and →, more text on what to do when the folder is not found, sort by the columns, search on every screen, and an optional graphical view of where she is. Answers in QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31 (PR #129); the changes are Phase 127 of feat-131 (PR #132); the search on every screen and the graphical view go to the product owner, because the graph touches DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b. The part of the maintainer in task 40 is still open.
+- 2026-12-27: Task 21: the project lead checked the draft of the work breakdown point by point: the rest of P1 13 h; 106 h for P2 and P3 with a reserve of about 6 h; five rules for the order of the work; about 25 h for the other roles; the burndown in hours from 2027-W01, with the script prepared (issue #142) (TXT 5b758a4f-6470-4e12-af12-00922f9f73de; PR #137).
+- 2026-12-27: Task 20: the project lead gave her view on the eight open points of the platform and deployment draft, among them SemVer, a merge commit from `dev` to `main` with a tag, publishing by the CI with npm trusted publishing and provenance, and a CHANGELOG as in biz.dfch.SpecMgr (TXT b097e48c-517f-407e-acda-cd40b83a20b4; PR #137; REQ 4234b4d7, issue #141).
+- 2026-12-27: Task 22: the presentation for 2026-12-31 is checked, with a slide on the changes after the session with the client and Part 2, the time jump with the maintainer (task 40); the date is confirmed by both (TXT 37bba807-6ad3-42d5-b953-85e0774109a8; PR #137).
+- 2026-12-27: Task 25, started early: the test concept with 56 test cases from the five use cases, `@microsoft/tui-test` for the end-to-end tests after a try with OpenCode, all tests on Windows and Linux, and a short list for the acceptance test; UC 88392659 follows the decision of the product owner on the format version (TXT 1267bd9e-7d27-45cb-8732-dc52a1e3650b; issues #143, #146, #148; draft PR #147).
+- 2026-12-27: Reviews of the prototype (PR #132) and of the gates (PR #140): 3 bugs and 8 smaller findings in the prototype, 11 findings in the gates. The bugs and most findings are fixed, with regression tests; the project lead tried the prototype after each round in OpenCode and found two display errors with screenshots. PR #132 and PR #140 are ready for review again.
+- 2026-12-27: The OpenTelemetry library for the logs (time box WP-26.0): the official OpenTelemetry JS logs SDK, line 3.x, with OTLP/HTTP only; a smoke test in OpenCode 2.6.6 (Bun 1.4.4) passed (DEC 33c0b2c6-04b4-4182-9302-ea72307c29a6; issue #145; draft PR #149).
+- 2026-12-27: Task 24, prepared: CI jobs for the type check and the unit tests with coverage (report-only; 98.83 % today) (issue #144; draft PR #150).
+- 2026-12-27: Part of task 43: SECURITY.md and CONTRIBUTING.md, checked by the project lead; biz.dfch.SpecMgrDemo has neither file, so they follow biz.dfch.SpecMgr, and REQ 73056625-a01a-4e1d-ba9e-a2287bfd9480 says so (issue #151; draft PR #152).
 
 ## Decisions This Week
 
@@ -80,6 +88,10 @@ The answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f
 - 2026-12-26, the project lead: `dev` is merged into a branch, not rebased, so that a push needs no force (PR #93).
 - 2026-12-27, the project lead: issues #23, #49, #108 and #136 share one branch and one pull request, each with its own feature, because they change the same gates, the generator of the test set and the CI (AGENTS.md, "Work units"; issue #119).
 - 2026-12-27, the project lead: the work breakdown (task 21) starts as a draft of the project lead, and the estimates are made with the product owner on 2026-12-30 (issue #133).
+- 2026-12-27, the project lead: tasks 24 and 25 and parts of tasks 26 and 43 start in P1, so that P2 begins with tests and gates; the hours count against the 106 h of P2 and P3 (issues #143, #144, #145, #151).
+- 2026-12-27, the project lead: the findings of a review are fixed before the review of the product owner, each bug with a regression test (PR #132, PR #140).
+- 2026-12-27, the project lead: the logs use the OpenTelemetry library and format, the line 3.x and OTLP/HTTP only; the last point is a question to the product owner (DEC 33c0b2c6-04b4-4182-9302-ea72307c29a6).
+- 2026-12-27, the project lead: a UC or a REQ that only follows an earlier decision of the product owner is changed without a new question to him (UC 88392659, issue #146; REQ 73056625, issue #151).
 
 ## Milestones
 
@@ -143,6 +155,10 @@ Tasks of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3), after the 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-27 19:03:42.000Z - Afternoon and evening of 2026-12-27
+
+Added the checks of tasks 20, 21 and 22, the test concept (task 25), the reviews of PR #132 and PR #140 and their fixes, the OpenTelemetry decision, task 24, SECURITY.md and CONTRIBUTING.md, and four decisions of the project lead.
 
 ### 2026-12-27 09:52:13.000Z - Requests after the session with the client
 
