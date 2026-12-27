@@ -4,7 +4,7 @@ created: '2026-12-27T08:53:05.500+01:00'
 id: 5b758a4f-6470-4e12-af12-00922f9f73de
 status: draft
 type: txt
-updated: '2026-12-27T11:52:23.369+01:00'
+updated: '2026-12-27T19:27:44.707+01:00'
 version: 1.0.0
 ---
 
@@ -61,7 +61,7 @@ Iteration goals (proposal):
 
 ## Work Packages
 
-Type: code (with its unit tests for 99 % line coverage, REQ 5d94e14a-5632-4d7b-ad14-eb27b06bf24c), test, doc, ci, review or meeting. Hours: effort of the project lead; proposal, to be estimated with the product owner. The scope and the quality targets do not change (decided by the project lead on 2026-12-27); the estimates are planned so that the work fits the hours that are left (section Sum and Budget).
+Type: code (with its unit tests for 99 % line coverage, REQ 5d94e14a-5632-4d7b-ad14-eb27b06bf24c), test, doc, ci, review or meeting. Hours: effort of the project lead; proposal, to be estimated with the product owner. The scope and the quality targets do not change (decided by the project lead on 2026-12-27); the estimates are planned so that the work fits the hours that are left (section Sum and Budget). Done: when a work package is done, its id in the first cell is struck through, for example `~~WP-26.1~~`, and nothing else in the row changes; `scripts/burndown.py` counts the hours of the work packages that are not struck through as the remaining hours (feat-142; proposal of the project lead of 2026-12-27, for the product owner on 2026-12-30, open question 5).
 
 | WP | Task | Content | Type | Hours | Depends on | Iteration |
 |---|---|---|---|---|---|---|
@@ -167,6 +167,10 @@ The hours of the other roles in P0 and P1 are not recorded; only those of the pr
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-27 18:27:28.000Z - Done marker of a work package
+
+The project lead proposes the marker of a done work package: a struck-through id. `scripts/burndown.py` reads it for the remaining hours (feat-142); the table gives 106 h today.
 
 ### 2026-12-27 10:52:13.000Z - Checked by the project lead
 

@@ -4,7 +4,7 @@ created: '2026-12-27T12:02:11.862+01:00'
 id: feat-142-burndown-hours
 status: planning
 type: feat
-updated: '2026-12-27T12:02:11.862+01:00'
+updated: '2026-12-27T19:27:59.556+01:00'
 version: 1.0.0
 ---
 
@@ -56,19 +56,25 @@ From 2027-W01, the first week of P2, the burndown chart of the weekly reports sh
 
 #### Phase 100: Script
 
-- [ ] Task 100.100: Define the done state of a work package in TXT 5b758a4f.
-- [ ] Task 100.110: Read the work packages and write `remaining_hours` in `scripts/burndown.py`, with unit tests.
-- [ ] Task 100.120: Draw both metrics in the chart and check them in `burndown-check`.
+- [x] Task 100.100: Define the done state of a work package in TXT 5b758a4f. Done on 2026-12-27: a struck-through id (`~~WP-26.1~~`), proposal of the project lead for the product owner.
+- [x] Task 100.110: Read the work packages and write `remaining_hours` in `scripts/burndown.py`, with unit tests. Done on 2026-12-27 (32a9c8d): `add --metric remaining_hours`, the default stays `open_tasks`; the table gives 106 h; errors on a wrong table stop the script; 33 tests, 13 new.
+- [x] Task 100.120: Draw both metrics in the chart and check them in `burndown-check`. Done on 2026-12-27 (32a9c8d): a second chart only for a week with a value of remaining hours, so the existing reports stay unchanged; `check` checks both.
 
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-27, 18:27Z**: Phase 100 prepared before the answer of the product owner (decided by Irene on 2026-12-27): the script, the tests and the done marker (TXT 5b758a4f). `just burndown-check`, `just test-burndown`, `just test-gates`, `just reuse-lint` and `just check-sudo` pass. It is used from 2027-W01 only if the product owner agrees on 2026-12-30 (ACC-002); the code owner reviews the script (ACC-003).
 
 **As of 2026-12-27**: Work unit created (GitHub issue #142) on the branch `feat-133-task-21-work-breakdown`. Next: the answer of the product owner on 2026-12-30, then Phase 100 in 2026-W53.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 18:27:28.000Z - Prepared
+
+A subagent wrote the second metric in its own worktree. Irene decided to commit it before the answer of the product owner, and to use the struck-through id as the done marker.
 
 #### 2026-12-27 11:01:58.000Z - Created
 
