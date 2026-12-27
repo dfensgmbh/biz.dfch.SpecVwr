@@ -4,7 +4,7 @@ created: '2026-12-26T21:35:48.956+01:00'
 id: feat-131-task-18-clickable-prototype
 status: progress
 type: feat
-updated: '2026-12-27T11:13:23.910+01:00'
+updated: '2026-12-27T15:01:12.155+01:00'
 version: 1.0.0
 ---
 
@@ -23,13 +23,13 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 - REQ-003: The doc view of mockup 4: the frontmatter fields without the classification, the title and the body as cleaned plain text with the headings marked, the trail at the top, Esc one step back up to the table, and the copy of the UUID; when the copy is not possible, the UUID is shown.
 - REQ-004: The special states of mockups 5a and 5b: an empty docs folder, and a docs folder that is not found.
 - REQ-005: A simple search over the values of all columns (a part of a word, upper and lower case ignored; REQ 80be3836-6781-4659-b3c1-d66bb3f51cad); the header shows "n of m docs".
-- REQ-006: Only the arrows, Enter and Esc (and PgUp and PgDn for the pages); ← and → select a cell of the selected row: Enter on the title opens the doc, on the references opens their list, on the UUID copies it (decided by the project lead on 2026-12-26).
+- REQ-006: Only the arrows, Enter and Esc (and PgUp and PgDn for the pages); ← and → select a cell of the selected row: Enter on the title opens the doc, on the references opens their list, on the UUID copies it (decided by the project lead on 2026-12-26). After the session with the client (QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31, 0.0010): Home goes back to the table, and Backspace clears the search on the search line and on the table rows (decided by Irene on 2026-12-27).
 - REQ-007: Each time the view is opened, the server part reads the docs again; the header shows the time of the read, so that the client and the tester see it.
 - REQ-008: Every value that the prototype shows is cleaned (REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65; the cleaning of the proof of concept).
 
 ### Acceptance Criteria
 
-- [x] ACC-001: The logic (rows, search, references, trail) has unit tests with `node --test`; they pass. Done on 2026-12-26: 65 pass, 1 skipped (Linux only).
+- [x] ACC-001: The logic (rows, search, references, trail) has unit tests with `node --test`; they pass. Done on 2026-12-26: 65 pass, 1 skipped (Linux only). On 2026-12-27, after the fixes of the review: 73 pass, 1 skipped (Linux only).
 - [x] ACC-002: Irene tried the prototype in OpenCode 2.6.6 (`poc/try`) on Windows: the table, the search, the references, the doc view, the way back and the copy of the UUID work, and the read time changes each time the view is opened.
 - [x] ACC-003: The gates pass (`just validate`, `just reuse-lint`, `just commit-check`). Done on 2026-12-27: all 11 CI checks of PR #132 pass.
 
@@ -78,10 +78,10 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 
 #### Phase 120: TUI part
 
-- [ ] Task 120.100: The table, the selected row and cell, the pages, the header and the footer (mockup 1).
-- [ ] Task 120.110: The search (REQ-005).
-- [ ] Task 120.120: The references (mockup 3) and the doc view with the trail and the copy of the UUID (mockup 4).
-- [ ] Task 120.130: The special states (mockups 5a and 5b).
+- [x] Task 120.100: The table, the selected row and cell, the pages, the header and the footer (mockup 1). Done on 2026-12-26 (tries of Irene, ACC-002).
+- [x] Task 120.110: The search (REQ-005). Done on 2026-12-26 (tries of Irene, ACC-002).
+- [x] Task 120.120: The references (mockup 3) and the doc view with the trail and the copy of the UUID (mockup 4). Done on 2026-12-26 (tries of Irene, ACC-002).
+- [x] Task 120.130: The special states (mockups 5a and 5b). Done on 2026-12-26 (tries of Irene, ACC-002).
 
 #### Phase 125: Changes after the first try
 
@@ -101,6 +101,18 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 - [x] Task 127.165: Irene tries the changes of Tasks 127.110 to 127.160 in OpenCode on Windows: the colours, 3 docs per page at 113 × 19, the trail with titles, Home, the labels, Backspace on the search line, and mockup 5b with a wrong SPECMGR_DOCS_DIR (undo the change of `poc/try/.env` afterwards). Done on 2026-12-27: all changes work (told by Irene); Home is the key "Pos1" on a Swiss keyboard.
 - [ ] Task 127.170: Wishes outside the prototype, for the product owner: search on every screen, also inside a doc (0.0010; REQ 80be3836-6781-4659-b3c1-d66bb3f51cad covers the columns only); an optional graphical view of where she is (0.0010, 4.0040), which touches DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b (table instead of a diagram). Sort by the columns is already REQ 15c537b0-6922-4690-9eb8-0af7ce4b037c (task 27); F5 is in Vnext (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020).
 
+#### Phase 128: Findings of the review of PR #132
+
+- [x] Task 128.100: Review of the implementation against the plan (2026-12-27): 3 bugs, 4 gaps, 2 discrepancies, 2 smells, 1 nit. Irene decided to fix E1 to E3, G1, G2 and G4 before the review of the product owner, and to put PR #132 back to draft meanwhile.
+- [x] Task 128.110: E1: the labels of the references are not searched ("in" and "out" matched every doc). Done on 2026-12-27 (da072db).
+- [x] Task 128.120: E2: the selection never goes below 0, so the search line can be reached after a search without hits. Done on 2026-12-27 (da072db).
+- [x] Task 128.130: E3: the UUID in the references list and in the trail is cleaned (REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65). Done on 2026-12-27 (da072db).
+- [x] Task 128.140: G1: 4 docs per page at 113 × 19; the header line is cut to the width. Done on 2026-12-27 (da072db).
+- [x] Task 128.150: G2: the title and the warning share the free width; the warning column is only as wide as the longest warning of the page, and the ⚠ counts two columns (two tries of Irene). Done on 2026-12-27 (da072db).
+- [x] Task 128.160: G4: Backspace on the table rows clears the search. Done on 2026-12-27 (da072db).
+- [x] Task 128.170: Irene tries the fixes in OpenCode on Windows. Done on 2026-12-27: all work; the table fits the window.
+- [ ] Task 128.180: Not fixed, for later: G3 (the steps of 5b also for other setup errors), D2 (Task 127.170 stays open after the merge), S1 (dead `trailText`), S2 (memos instead of rebuilding in render), N1 (small polish).
+
 #### Phase 130: Try and pull request
 
 - [x] Task 130.100: Irene tries the prototype in OpenCode (ACC-002). Done on 2026-12-26: two tries on Windows (see Updates).
@@ -109,6 +121,8 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-27, 14:00Z**: The review of 2026-12-27 found 3 bugs (E1 to E3); PR #132 went back to draft. Phase 128: E1 to E3, G1, G2 and G4 are fixed (da072db), with 73 unit tests passing, and Irene tried them in OpenCode. PR #132 is ready for the review of the product owner again. Open for later: Task 128.180 and Task 127.170 (the wishes for the product owner).
 
 **As of 2026-12-27, 10:10Z**: Phase 127 done: Irene tried all changes in OpenCode on Windows, and they work (Task 127.165). PR #132 is ready for the review of the product owner (10:12Z). Next: his review and merge; then task 18 of the project plan can be ticked together with PR #129.
 
@@ -125,6 +139,10 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 14:00:39.000Z - Review findings fixed
+
+A review of the implementation found 3 bugs; one (E1) came from the labels of Phase 127. Irene decided to fix E1 to E3, G1, G2 and G4 and to put PR #132 back to draft. After the fixes, Irene tried the prototype twice: the first try showed the title column too narrow on a wide terminal, the second the warning cut by its ⚠; both fixed. 73 unit tests pass.
 
 #### 2026-12-27 10:12:53.000Z - PR #132 ready for review
 
