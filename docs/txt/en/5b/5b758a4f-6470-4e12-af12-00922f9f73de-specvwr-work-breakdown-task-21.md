@@ -4,7 +4,7 @@ created: '2026-12-27T08:53:05.500+01:00'
 id: 5b758a4f-6470-4e12-af12-00922f9f73de
 status: draft
 type: txt
-updated: '2026-12-27T09:43:37.304+01:00'
+updated: '2026-12-27T11:52:23.369+01:00'
 version: 1.0.0
 ---
 
@@ -34,9 +34,12 @@ The product owner answered that a MUST requirement is a MUST regardless of its p
 Proposal of the project lead for the rule, **open for the product owner on 2026-12-30**:
 
 1. A work package starts only when the work packages it depends on are done; the layers are built from the bottom up (file system, docs index, server part, RPC, TUI part; TXT f66c44fd-04ff-424d-8a9d-dd6726404988, Layer Model).
-2. Among the work packages that can start, the one with the requirement of the lowest priority number goes first (0 is the highest priority).
+2. Among the work packages that can start, the one whose requirement has the highest priority goes first. In specmgr a lower number is a higher priority (0 to 99; the REQs of SpecVwr use 5 to 40; DEC 31b07d53, More Information); for a use case, its priority in words applies (for example Top before High).
 3. The gates, the test concept and the security measures of priority 10 go into iteration 1, because the gates are active from the start of P2 (task 24) and the security measures are cheaper when they are built in from the start.
 4. The requirements with the tag `vnext` (REQ 21b5b56d-04bb-4a39-b468-e4cb5933cd02, REQ 7a88b78e-a8f4-401a-bde3-1b4413540f61, REQ c8844346-90d4-4dd7-a1bb-ee6b0c509b73, REQ d86aa7cc-c7b5-451c-9745-06e0d4acf46d) and A3 (QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0010) are not planned.
+5. The feedback of the client goes into the iteration of its work package, not into a new one: the sort by a column (REQ 15c537b0-6922-4690-9eb8-0af7ce4b037c) and the search (REQ 80be3836-6781-4659-b3c1-d66bb3f51cad) stay in I2 (WP-27.2). The two wishes of the client outside the REQs (search on every screen, an optional graphical view; QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31, 0.0010 and 4.0040) are planned only after the product owner decides them.
+
+Rules 1 to 5 are the view of the project lead of 2026-12-27; the product owner accepts or changes them on 2026-12-30.
 
 ## Iterations and Milestones
 
@@ -62,6 +65,7 @@ Type: code (with its unit tests for 99 % line coverage, REQ 5d94e14a-5632-4d7b-a
 
 | WP | Task | Content | Type | Hours | Depends on | Iteration |
 |---|---|---|---|---|---|---|
+| WP-26.0 | 26 | Time box: choose the OpenTelemetry library for the logs to a file and over the network (for WP-26.6), with a short note of the choice and its reason | doc | 1 | — | I1 |
 | WP-24.1 | 24 | CI pipeline: build, type check, unit tests with the 99 % coverage gate, the gates of biz.dfch.SpecMgrDemo except Java, the diagram check (REQ 0eeae506-a7e9-4f41-8bf7-141aaa21c024); prepared at the end of P1 | ci | 4 | task 20 | I1 |
 | WP-25.1 | 25 | Test concept: environment, test types, test cases from the five UCs of the first version with expected results | doc | 3 | — | I1 |
 | WP-26.1 | 26 | Reader A1 light from spike B: docs folder (REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f), safe frontmatter (REQ 4147c66b-6f56-4753-b909-2b8d5dfe4ff7), title, types (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3), typed and untyped references with the line-break rule (REQ 87389da8-30de-42ef-929c-1fac77c9dea4), read-only (REQ c2f70569-d631-49ed-8d81-060b5e4334f4) | code | 6 | WP-24.1 | I1 |
@@ -106,53 +110,74 @@ How the estimates are lower than in the first draft of 2026-12-27 (129 h), witho
 Tight estimates; the iteration reviews check them first:
 
 - WP-26.5 (4 h): the protection against Markdown injection is the main threat (REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65); the cases of the test set exist, but each cell must be cleaned and tested.
-- WP-26.6 (5 h): OpenTelemetry to a file and over the network had no spike.
-- WP-24.1 (4 h) and WP-25.1 (3 h): only if issues #23 and #49 and task 20 are done before P2.
+- WP-26.6 (5 h): OpenTelemetry to a file and over the network had no spike; WP-26.0 (1 h, time box in I1, from the reserve; decided by the project lead on 2026-12-27) chooses the library first, so that the 5 h in I2 rest on a known library.
+- WP-24.1 (4 h) and WP-25.1 (3 h): only if issues #23 and #49 and task 20 are done before P2. State of 2026-12-27: #23 and #49 are done (PR #140, review of the code owner open); the view of the project lead on the open points of task 20 is written (TXT b097e48c-517f-407e-acda-cd40b83a20b4), the session with the product owner is on 2026-12-29.
 - WP-PM.2 (8 h): the reviews of P1 often had several rounds.
-- I1 and I2 are planned with 31 h of about 32 h each; the reserve is mainly in I3.
+- I1 is planned with 32 h of about 32 h and I2 with 31 h; the reserve is mainly in I3.
 
 ## Sum and Budget
 
 Budget of the project lead (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Cost): about 263 h until the release. Used until the end of 2026-W52: 126 h (98 h until 2026-W51, weekly report TXT f33003f1-3db4-4511-9ff6-5620922810a1, plus 28 h in 2026-W52, weekly report TXT 82ee9da6-f4e8-438a-9525-e9cdb09e3add). Left: about **137 h**.
 
-The rest of P1 (2026-12-28 to 2027-01-01), proposal of the project lead: about **16 h**. The session with the client moved to 2026-12-27, in 2026-W52.
+The rest of P1 (2026-12-28 to 2027-01-01), proposal of the project lead: about **13 h** (decided by the project lead on 2026-12-27). The session with the client and the changes of the prototype after it were done on 2026-12-27, in 2026-W52 (QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31, PR #129; Phase 127 of feat-131, PR #132), and so were the last CI jobs of the gates (issues #23 and #49, PR #140); the 28 h of 2026-W52 include them.
 
 | Rest of P1 | Hours |
 |---|---|
-| Mon 2026-12-28: changes after the session with the client (tasks 18 and 40) | 3 |
 | Tue 2026-12-29: session on task 20; task 19 after the review | 4 |
 | Wed 2026-12-30: session on task 21; preparation of task 22 | 4 |
 | Thu 2026-12-31 (half day): presentation (task 22) and checkpoint (task 42) | 3 |
 | Weekly report 2026-W53; the last preparation of the gates (task 24) | 2 |
-| **Sum** | **16** |
+| **Sum** | **13** |
 
-So about **121 h** are left for P2 and P3 (137 h − 16 h). At two days a week (project charter, Cost), each iteration has about 32 h and P3 about 16 h, together about 112 h.
+So about **124 h** are left for P2 and P3 (137 h − 13 h). At two days a week (project charter, Cost), each iteration has about 32 h and P3 about 16 h, together about 112 h.
 
 | Iteration | Work packages | Project management (WP-PM.1, WP-PM.2) | Sum | Time at two days a week |
 |---|---|---|---|---|
-| I1 | 27 | 4 | 31 | 32 |
+| I1 (with WP-26.0) | 28 | 4 | 32 | 32 |
 | I2 | 26 | 5 | 31 | 32 |
 | I3 (with WP-44.1) | 24 | 4 | 28 | 32 |
 | P3 | 13 | 2 | 15 | 16 |
-| **Sum of the proposals for P2 and P3** | **90** | **15** | **105** | **112** |
+| **Sum of the proposals for P2 and P3** | **91** | **15** | **106** | **112** |
 
-The plan fits the budget: 105 h of proposals and a reserve of about 7 h (about 6 %) fit into the 112 h at two days a week; the other 9 h of the budget (121 h − 112 h) are not planned. The project lead decided on 2026-12-27 that the scope and the quality targets (99 % line coverage, seven viewpoints, all gates from iteration 1) stay. The checkpoint (task 42, RSK 77136291-c264-4a44-9e09-e00e7d3a711f) checks this plan; if an iteration review shows that the plan does not hold, the product owner decides at that time (DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9).
+The plan fits the budget: 106 h of proposals and a reserve of about 6 h (about 5 %) fit into the 112 h at two days a week; the other 12 h of the budget (124 h − 112 h) are not planned.
+
+Rule for the reserve (decided by the project lead on 2026-12-27): when an iteration review (task 29) shows that a work package takes more hours, the extra hours come first from the reserve of about 6 h; when the reserve is used up, the project lead tells the product owner at once (project charter TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Escalation). The project lead decided on 2026-12-27 that the scope and the quality targets (99 % line coverage, seven viewpoints, all gates from iteration 1) stay. The checkpoint (task 42, RSK 77136291-c264-4a44-9e09-e00e7d3a711f) checks this plan; if an iteration review shows that the plan does not hold, the product owner decides at that time (DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9).
 
 ## Effort of the Other Roles
 
-Not estimated in this draft. The charter has about 48 h for the maintainer until the release, with the reviews of each pull request, the three iteration reviews, the security approval (task 32) and the acceptance (tasks 33 and 35). Open for 2026-12-30.
+The project charter (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Cost) has about 329 h for all roles, 263 h of them for the project lead, so about 66 h for the other roles. Proposal of the project lead (2026-12-27) for P2 and P3, open for 2026-12-30:
+
+| Role | Work in P2 and P3 | Proposal |
+|---|---|---|
+| Product owner | about 25 reviews of pull requests of 0.5 h, three iteration reviews of 1 h (task 29), the security approval (task 32) 1 h, the acceptance (tasks 33 and 35) 2 h | about 19 h |
+| Client | three iteration reviews of 0.5 h, the training (task 34) 1 h, the acceptance test (task 35) 2 h | about 4.5 h |
+| CISO | the security review before the release 1 h (project charter, Communication) | about 1 h |
+| **Sum** | | **about 25 h** |
+
+The hours of the other roles in P0 and P1 are not recorded; only those of the project lead are.
 
 ## Open Questions for 2026-12-30
 
 1. The rule for the order of the work (section Order of the Work): accepted, changed or replaced?
 2. The estimate of each work package, especially the tight ones (section Work Packages).
-3. The hours of the product owner, the client and the CISO in P2 and P3.
-4. Does the product owner agree that the plan fits the budget with these estimates and a reserve of about 7 h? The checkpoint on 2026-12-31 checks it.
-5. From when the burndown of the weekly reports shows the remaining estimated hours instead of the open tasks (weekly report 2026-W51, TXT f33003f1-3db4-4511-9ff6-5620922810a1).
+3. The hours of the product owner, the client and the CISO in P2 and P3 (section Effort of the Other Roles, about 25 h); and should the hours of the other roles in P0 and P1 be recorded, so that the 329 h of the charter can be compared?
+4. Does the product owner agree that the plan fits the budget with these estimates, the time box WP-26.0 and a reserve of about 6 h, and with the rule for the reserve? The checkpoint on 2026-12-31 checks it.
+5. The burndown (weekly report 2026-W51, TXT f33003f1-3db4-4511-9ff6-5620922810a1). View of the project lead (2026-12-27): the reports 2026-W52 and 2026-W53 still count the open tasks; from 2027-W01, the first week of P2, the chart shows the remaining hours of the work packages of this document (the sum of the estimates of the work packages that are not done) as a second metric in `docs/data/burndown.csv`, and both lines stay until the end of P2; the change of `scripts/burndown.py` is an own work unit in 2026-W53, after the merge of PR #137 (review of the code owner).
 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-27 10:52:13.000Z - Checked by the project lead
+
+Irene checked the draft point by point and decided:
+- The rest of P1 is 13 h, so 124 h are left.
+- Rules 1 to 5 for the order of the work: rule 2 says that a lower number is a higher priority, and rule 5 covers the feedback of the client.
+- The time box WP-26.0 (1 h, OpenTelemetry) comes from the reserve, which is now about 6 h; a rule says how the reserve is used.
+- The proposal for the other roles is about 25 h.
+- The burndown counts the remaining hours from 2027-W01.
+
+The plan has 106 h for P2 and P3.
 
 ### 2026-12-27 08:42:00.000Z - Fit to the budget
 
