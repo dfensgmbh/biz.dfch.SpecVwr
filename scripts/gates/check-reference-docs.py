@@ -15,13 +15,17 @@ Checks tests/fixtures/reference-docs/ (feat-8):
    feat-8 and the arguments below, and compares docs/ and CASES.md byte
    for byte with the committed files (ACC-006 of feat-8).
 2. Lints every doc with `specmgr lint` (the version that .mcp.json pins)
-   and compares the result of each case with the column "Lint" of
-   CASES.md; every generated doc must be valid (ACC-004 of feat-8).
+   and compares the result of each file with the column "Lint" of
+   CASES.md (one value for the case, or one value for each file;
+   feat-49); every generated doc must be valid (ACC-004 of feat-8).
 
 Usage:
   uv run --script scripts/gates/check-reference-docs.py           check
   uv run --script scripts/gates/check-reference-docs.py --update  make the
       set again in place (docs/ and CASES.md; README.md stays)
+  uv run --script scripts/gates/check-reference-docs.py --compare-lint CASES FILES FAILED
+      compare a given lint result (FILES: all linted files, FAILED: the
+      invalid ones, one path per line) with CASES; for test-gates.sh
 
 Needs git and uv (uvx) on the PATH. Exit code 0: no difference; 1: a
 difference; 2: a usage or setup error.
@@ -87,6 +91,12 @@ def compare(new: Path, fixture: Path) -> int:
 
 
 def lint(fixture: Path, version: str) -> int:
+    rel, failed = run_lint(fixture, version)
+    return compare_lint(["docs/" + r for r in rel], failed, (fixture / "CASES.md").read_text(encoding="utf-8"))
+
+
+def run_lint(fixture: Path, version: str) -> tuple[list[str], set[str]]:
+    """The linted files (relative to docs/) and the files that specmgr lint marks."""
     docs = fixture / "docs"
     paths = sorted(p for p in docs.rglob("*") if p.is_file() and p.suffix in (".md", ".svg") and p != docs / "README.md")
     rel = [p.relative_to(docs).as_posix() for p in paths]
@@ -109,30 +119,69 @@ def lint(fixture: Path, version: str) -> int:
                   f"(exit code {r.returncode}, {len(batch)} files, {len(marked)} marked)", file=sys.stderr)
             sys.exit(2)
         failed.update("docs/" + p.replace("\\", "/") for p in marked)
+    return rel, failed
 
-    expected: dict[str, tuple[str, str]] = {}  # path -> (case, lint)
-    for row in (fixture / "CASES.md").read_text(encoding="utf-8").splitlines():
+
+LINT_VALUES = ("valid", "invalid", "not linted")
+
+
+def expected_lint(cases_md: str) -> dict[str, tuple[str, str]]:
+    """path -> (case, expected lint result) from the table of CASES.md.
+
+    The column "Lint" has one value for the whole case, or one value for
+    each file, in the order of the column "Files", separated by <br>
+    (feat-49: a case with an EN and a DE file is compared per file).
+    """
+    expected: dict[str, tuple[str, str]] = {}
+    for row in cases_md.splitlines():
         cols = [c.strip() for c in row.split("|")]
-        if len(cols) > 6 and cols[5] in ("valid", "invalid", "not linted"):
-            for p in re.findall(r"`([^`]+)`", cols[6]):
-                expected[p] = (cols[1], cols[5])
+        if len(cols) <= 6:
+            continue
+        values = [v.strip() for v in cols[5].split("<br>")]
+        if not all(v in LINT_VALUES for v in values):
+            continue
+        paths = re.findall(r"`([^`]+)`", cols[6])
+        if len(values) == 1:
+            values = values * len(paths)
+        if len(values) != len(paths):
+            sys.exit(f"check-reference-docs: case {cols[1]}: {len(values)} lint values for {len(paths)} files in CASES.md")
+        for p, v in zip(paths, values):
+            expected[p] = (cols[1], v)
+    return expected
 
-    result: dict[str, list[str]] = {}  # case -> [expected, got]
-    for r in rel:
-        path = "docs/" + r
-        case, exp = expected.get(path, ("generated: " + path, "valid"))
-        got = result.setdefault(case, [exp, "valid"])
-        if path in failed:
-            got[1] = "invalid"
-    bad = [(c, e, g) for c, (e, g) in sorted(result.items()) if e != "not linted" and e != g]
-    for c, e, g in bad:
-        print(f"  {c}: expected {e}, specmgr lint says {g}")
-    cases = sum(1 for c in result if not c.startswith("generated: "))
-    print(f"linted: {len(rel)} files, {cases} cases, differences: {len(bad)}")
+
+def compare_lint(paths: list[str], failed: set[str], cases_md: str) -> int:
+    """Compare the lint result of each file with CASES.md; return the number of differences.
+
+    paths are all linted files (docs/...); failed are the files that specmgr
+    lint marks as invalid. A file that is in no case must be valid.
+    """
+    expected = expected_lint(cases_md)
+    bad = []
+    cases = set()
+    for path in sorted(paths):
+        case, exp = expected.get(path, ("generated", "valid"))
+        if case != "generated":
+            cases.add(case)
+        got = "invalid" if path in failed else "valid"
+        if exp != "not linted" and exp != got:
+            bad.append((case, path, exp, got))
+    for c, p, e, g in bad:
+        print(f"  {c}: {p}: expected {e}, specmgr lint says {g}")
+    print(f"linted: {len(paths)} files, {len(cases)} cases, differences: {len(bad)}")
     return len(bad)
 
 
 def main() -> int:
+    if sys.argv[1:2] == ["--compare-lint"]:
+        # For test-gates.sh: compare a given lint result with a CASES.md,
+        # without the generator and without specmgr.
+        if len(sys.argv) != 5:
+            print(__doc__, file=sys.stderr)
+            return 2
+        cases_md, files_txt, failed_txt = (Path(a) for a in sys.argv[2:5])
+        lines = lambda p: [x.strip() for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
+        return 1 if compare_lint(lines(files_txt), set(lines(failed_txt)), cases_md.read_text(encoding="utf-8")) else 0
     update = sys.argv[1:] == ["--update"]
     if sys.argv[1:] and not update:
         print(__doc__, file=sys.stderr)

@@ -8,6 +8,8 @@
 #
 #   check-pins    pins-good.yml, pins-bad-*.yml
 #   check-sudo    sudo-good.*, sudo-bad*
+#   check-reference-docs  refdocs-cases.md, refdocs-files.txt,
+#                 refdocs-failed-good.txt, refdocs-failed-bad-*.txt
 #   commit-check  commit-messages.txt (subjects) and commit-trailers.txt
 #                 (body lines) for the commit-msg hooks, and
 #                 check-commit-messages.sh on a temporary repository
@@ -92,6 +94,14 @@ g commit -q --allow-empty -m "fix(feat-1): a change on a topic branch"
 g switch -q -
 g merge -q --no-ff --no-edit -m "Merge pull request #1 from user/topic" topic
 expect pass "check-commit-messages.sh: merge commit skipped" check_range HEAD~1..HEAD
+
+# check-reference-docs: the lint result is compared per file, also in a
+# case with an EN and a DE file (feat-49); no generator, no specmgr.
+refdocs() { uv run --quiet --script scripts/gates/check-reference-docs.py --compare-lint "$fx/refdocs-cases.md" "$fx/refdocs-files.txt" "$1"; }
+expect pass "check-reference-docs: refdocs-failed-good.txt" refdocs "$fx/refdocs-failed-good.txt"
+for f in "$fx"/refdocs-failed-bad-*.txt; do
+  expect fail "check-reference-docs: $(basename "$f")" refdocs "$f"
+done
 
 echo "tests: $tests, failed: $failed"
 [ "$failed" -eq 0 ]

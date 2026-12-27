@@ -4,7 +4,7 @@ created: '2026-12-27T08:49:49.402+01:00'
 id: feat-49-check-reference-docs-per-file
 status: planning
 type: feat
-updated: '2026-12-27T08:49:49.402+01:00'
+updated: '2026-12-27T11:26:17.785+01:00'
 version: 1.0.0
 ---
 
@@ -24,8 +24,8 @@ Follow-up of the review of PR #21 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 7.00
 
 ### Acceptance Criteria
 
-- [ ] ACC-001: A test shows that a changed lint result of one file in a case with two files makes the gate fail.
-- [ ] ACC-002: `just reference-docs` gives the same test set, with the pinned version in the output; `just check-reference-docs` passes.
+- [x] ACC-001: A test shows that a changed lint result of one file in a case with two files makes the gate fail. Done on 2026-12-27: `just test-gates` runs the gate with `--compare-lint` on `scripts/gates/fixtures/refdocs-*`: it passes on the good result and fails when the EN file of a per-file case becomes invalid, when its DE file becomes valid, and when a generated doc outside a case becomes invalid.
+- [x] ACC-002: `just reference-docs` gives the same test set, with the pinned version in the output; `just check-reference-docs` passes. Done on 2026-12-27: no doc file changes; `CASES.md` changes only in the rows of feat-108 and the column "Lint" of `de-invalid` (`valid<br>invalid`); the version texts are the same, because the pin is 0.40.0; `just check-reference-docs`: 202 files generated again, 0 differences; 199 files in 49 cases linted, 0 differences.
 - [ ] ACC-003: The code owner reviews and merges the pull request, which closes #49.
 
 ### Scope
@@ -56,23 +56,29 @@ Follow-up of the review of PR #21 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 7.00
 
 #### Phase 100: Changes
 
-- [ ] Task 100.100: Compare per file in the gate, with a test.
-- [ ] Task 100.110: Read the pinned version in the generator.
-- [ ] Task 100.120: Add `timeout-minutes` and correct the status of feat-8.
+- [x] Task 100.100: Compare per file in the gate, with a test. Done on 2026-12-27: `scripts/gates/check-reference-docs.py` (`expected_lint`, `compare_lint`, option `--compare-lint`); the column "Lint" of `CASES.md` has one value for the case or one value for each file, separated by `<br>`; the fixtures `scripts/gates/fixtures/refdocs-*` and four tests in `scripts/gates/test-gates.sh`.
+- [x] Task 100.110: Read the pinned version in the generator. Done on 2026-12-27: `pinned_specmgr_version()` reads `.mcp.json`; the texts of `CASES.md` (the description, the cases `bom` and `ref-linebreak`) use it.
+- [x] Task 100.120: Add `timeout-minutes` and correct the status of feat-8. Done on 2026-12-27: `timeout-minutes: 10` on the job `check-reference-docs` (it takes about 25 s); feat-8 is `done`.
 
 #### Phase 200: Gates
 
-- [ ] Task 200.100: Run `just reference-docs`, `just check-reference-docs` and `just test-gates`.
+- [x] Task 200.100: Run `just reference-docs`, `just check-reference-docs` and `just test-gates`. Done on 2026-12-27: all pass (`test-gates`: 40 tests).
 
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-27, 10:25Z**: Phases 100 and 200 done; not committed yet. Next: the commit with the other units of the branch (Irene asks), then the review of the code owner (ACC-003).
 
 **As of 2026-12-27**: Work unit created on the branch `feat-23-burndown-ci-jobs`. Next: Task 100.100.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 10:25:24.000Z - Per file, pinned version, timeout, feat-8 done
+
+The gate compares the lint result of each file; the generator writes the pinned specmgr version and one lint value for each file of `de-invalid`; the CI job has a timeout; feat-8 is `done`. All gates pass locally.
 
 #### 2026-12-27 07:50:00.000Z - Created
 
