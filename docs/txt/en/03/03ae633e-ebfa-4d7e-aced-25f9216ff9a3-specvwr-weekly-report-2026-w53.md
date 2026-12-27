@@ -4,7 +4,7 @@ created: '2026-12-27T09:18:13.175+01:00'
 id: 03ae633e-ebfa-4d7e-aced-25f9216ff9a3
 status: draft
 type: txt
-updated: '2026-12-27T09:18:13.175+01:00'
+updated: '2026-12-27T17:23:20.862+01:00'
 version: 1.0.0
 ---
 
@@ -51,7 +51,10 @@ Open tasks of P1 in the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 
 ## Requests to the Product Owner
 
-- TODO.
+- Logs over the network (GitHub issue #145, feature feat-145-opentelemetry-library): the view of the project lead of 2026-12-27 is OTLP/HTTP with JSON over HTTPS only, no gRPC, so that the dependencies stay small (threat T11) and TLS works as standard (T15); a log server that accepts only gRPC gets an OpenTelemetry Collector in between. Do you agree (REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b)?
+- The test concept (TXT 1267bd9e-7d27-45cb-8732-dc52a1e3650b, PR #147), section "Open for the Product Owner": the raw Markdown of a doc of an unknown type in the doc view only (UC 88392659, extension 4c); the end-to-end tool `@microsoft/tui-test`; the type of the folder in the case `type-mismatch`. Each has the view of the project lead.
+- REQ 8cc825b6-57c1-4282-9f0b-fc2d6f46982f still names references to a FEAT, which REQ 87389da8-30de-42ef-929c-1fac77c9dea4 no longer allows (GitHub issue #148): narrow it to ADR and SYSRS (view of the project lead), or name where a reference to a FEAT can still appear?
+- TODO: the requests of the rest of the week.
 
 ## Plan for Next Week (2027-01-04 to 2027-01-10)
 
@@ -69,6 +72,10 @@ Open tasks of P1 in the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-27 16:23:13.000Z - First requests to the product owner
+
+Added three requests: OTLP/HTTP only for the logs over the network (issue #145), the open questions of the test concept (PR #147), and the FEAT clause of REQ 8cc825b6 (issue #148).
 
 ### 2026-12-27 08:35:00.000Z - Created, decisions of 2026-12-27
 
