@@ -4,7 +4,7 @@ created: '2026-12-27T08:49:48.910+01:00'
 id: feat-134-task-20-platform-and-deployment
 status: planning
 type: feat
-updated: '2026-12-27T09:43:13.381+01:00'
+updated: '2026-12-27T11:40:57.589+01:00'
 version: 1.0.0
 ---
 
@@ -57,7 +57,7 @@ Task 20 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): define t
 #### Phase 100: Draft
 
 - [x] Task 100.100: Write the draft TXT. Done on 2026-12-27: TXT b097e48c-517f-407e-acda-cd40b83a20b4.
-- [ ] Task 100.110: Irene checks the draft.
+- [x] Task 100.110: Irene checks the draft. Done on 2026-12-27: Irene went through the draft and gave her view on each of the eight open points (TXT b097e48c, section "View of the Project Lead").
 
 #### Phase 200: Review
 
@@ -70,6 +70,8 @@ Task 20 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): define t
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-27, 10:40Z**: Task 100.110 done: TXT b097e48c has the view of the project lead on the eight open points (SemVer; merge commit from `dev` to `main` and a tag; the CI publishes with trusted publishing and provenance, approved through a protected environment; CHANGELOG as in biz.dfch.SpecMgr; the traceability chain; REQ 4234b4d7 changes in an own work unit; no unpublish, deprecate instead; the backup script with a restore test, the storage open). Next: the review with the product owner on Tue 2026-12-29 (Task 200.100).
 
 **As of 2026-12-27, 08:43Z**: draft TXT b097e48c-517f-407e-acda-cd40b83a20b4 written: platform, integration, deployment and artifact management from their sources, and eight open points for the product owner (versions, release branch and tag, release job, release notes, traceability, REQ 4234b4d7 and the local plugin folder, retention, backup). Next: Irene checks the draft (Task 100.110), then the review with the product owner on Tue 2026-12-29 (Task 200.100).
 
