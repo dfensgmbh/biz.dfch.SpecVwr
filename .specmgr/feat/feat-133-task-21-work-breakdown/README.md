@@ -4,7 +4,7 @@ created: '2026-12-27T08:49:48.700+01:00'
 id: feat-133-task-21-work-breakdown
 status: planning
 type: feat
-updated: '2026-12-27T09:06:49.890+01:00'
+updated: '2026-12-27T09:43:47.767+01:00'
 version: 1.0.0
 ---
 
@@ -73,11 +73,15 @@ Task 21 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): the work
 
 ### Current Status
 
-**As of 2026-12-27**: draft TXT 5b758a4f-6470-4e12-af12-00922f9f73de written: 30 work packages, 129 h of proposals for P2 and P3 against about 95 h left for the project lead (123 h left of the budget minus about 28 h for the rest of P1), a gap of about 34 h; a proposed rule for the order of the work and five open questions for 2026-12-30. Next: Irene checks it (Task 100.110).
+**As of 2026-12-27, 08:45Z**: draft TXT 5b758a4f-6470-4e12-af12-00922f9f73de fitted to the budget after the decisions of Irene of 2026-12-27 (28 h in 2026-W52, so 126 h used and 137 h left; fewer hours for the rest of P1; scope and quality targets stay): about 16 h for the rest of P1, 121 h left for P2 and P3; 31 work packages with 105 h of proposals (I1 31 h, I2 31 h, I3 28 h, P3 15 h, project management included), within 112 h at two days a week, reserve about 7 h; five tight estimates named; a proposed rule for the order of the work and five open questions for 2026-12-30. Next: Irene checks it (Task 100.110).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 08:45:00.000Z - Draft fitted to the budget
+
+Decided by Irene on 2026-12-27: 28 h in 2026-W52, not 42 h; fewer hours for the rest of P1; the scope and the quality targets do not change, so the hours are planned to fit. TXT 5b758a4f: the rest of P1 about 16 h (the session with the client moved to 2026-12-27); lower estimates with their reasons (reuse of the code of spike B and of the prototype, the existing gates, shorter reviews and reports); WP-43.1 moved to I3; WP-34.1 split into the user guide (I3) and the training (WP-34.2, P3); 105 h of proposals and a reserve of about 7 h within 112 h; the options of the first draft (more days, lower quality, less scope) removed; open question 4 rephrased.
 
 #### 2026-12-27 07:54:00.000Z - Draft written
 

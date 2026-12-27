@@ -4,7 +4,7 @@ created: '2026-12-27T08:53:05.500+01:00'
 id: 5b758a4f-6470-4e12-af12-00922f9f73de
 status: draft
 type: txt
-updated: '2026-12-27T08:53:17.967+01:00'
+updated: '2026-12-27T09:43:37.304+01:00'
 version: 1.0.0
 ---
 
@@ -12,7 +12,7 @@ version: 1.0.0
 
 <!-- Task 21 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK a4.1 to a4.5, g1.6), not task 21 of TSK 99136108. Feature feat-133-task-21-work-breakdown, GitHub issue #133. Draft of the project lead of 2026-12-27; the estimates are made in a team with the product owner on Wed 2026-12-30 (GitHub issue #5). The checkpoint (task 42) on Thu 2026-12-31 uses the result. -->
 
-Status: draft of 2026-12-27. **All hours in this document are proposals of the project lead, to be estimated with the product owner on 2026-12-30.** Nothing in it is decided yet.
+Status: draft of 2026-12-27. **All hours in this document are proposals of the project lead, to be estimated with the product owner on 2026-12-30.** Nothing in it is decided yet, except that the scope and the quality targets stay (decided by the project lead on 2026-12-27).
 
 ## Purpose
 
@@ -52,67 +52,91 @@ Proposal of the project lead for the rule, **open for the product owner on 2026-
 Iteration goals (proposal):
 
 - **I1 (2027-01-04 to 2027-01-15): walking skeleton.** The server part reads the docs folder with A1 light, builds the index B1 and sends all rows through the RPC; the TUI part shows them in the table with paging and the number of docs; all gates of task 24 run in the CI; the test concept is written.
-- **I2 (2027-01-18 to 2027-01-29): all functions of the table and the references, secured.** Search, filter and sort; the references in both directions and the navigation; the doc view and the languages; the warnings; the cleaning of each value against Markdown injection; the logs with OpenTelemetry; the data security and roles concept with SECURITY.md and CONTRIBUTING.md.
-- **I3 (2027-02-01 to 2027-02-12): release candidate.** The clipboard and the rest of the keyboard; the performance tests with some thousand docs; the tests on Windows and Linux; the package and its versioning; the architecture model and the concept up to date.
-- **P3 (2027-02-15 to 2027-02-20): delivery and acceptance.** Security review, acceptance criteria and procedure, release 1.0.0, training and user guide, advice on classified docs and logs, acceptance test and its protocol.
+- **I2 (2027-01-18 to 2027-01-29): all functions of the table and the references, secured.** Search, filter and sort; the references in both directions and the navigation; the doc view and the languages; the warnings; the cleaning of each value against Markdown injection; the logs with OpenTelemetry.
+- **I3 (2027-02-01 to 2027-02-12): release candidate.** The clipboard and the rest of the keyboard; the performance tests with some thousand docs; the tests on Windows and Linux; the package and its versioning; the data security and roles concept with SECURITY.md and CONTRIBUTING.md; the user guide; the architecture model and the concept up to date.
+- **P3 (2027-02-15 to 2027-02-20): delivery and acceptance.** Security review, acceptance criteria and procedure, release 1.0.0, the short training with the user guide, advice on classified docs and logs, acceptance test and its protocol.
 
 ## Work Packages
 
-Type: code (with its unit tests for 99 % line coverage, REQ 5d94e14a-5632-4d7b-ad14-eb27b06bf24c), test, doc, ci, review or meeting. Hours: effort of the project lead; proposal, to be estimated with the product owner.
+Type: code (with its unit tests for 99 % line coverage, REQ 5d94e14a-5632-4d7b-ad14-eb27b06bf24c), test, doc, ci, review or meeting. Hours: effort of the project lead; proposal, to be estimated with the product owner. The scope and the quality targets do not change (decided by the project lead on 2026-12-27); the estimates are planned so that the work fits the hours that are left (section Sum and Budget).
 
 | WP | Task | Content | Type | Hours | Depends on | Iteration |
 |---|---|---|---|---|---|---|
-| WP-24.1 | 24 | CI pipeline: build, type check, unit tests with the 99 % coverage gate, the gates of biz.dfch.SpecMgrDemo except Java, the diagram check (REQ 0eeae506-a7e9-4f41-8bf7-141aaa21c024); prepared at the end of P1 | ci | 6 | task 20 | I1 |
-| WP-25.1 | 25 | Test concept: environment, test types, test cases from the five UCs of the first version with expected results | doc | 5 | — | I1 |
-| WP-26.1 | 26 | Reader A1 light from spike B: docs folder (REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f), safe frontmatter (REQ 4147c66b-6f56-4753-b909-2b8d5dfe4ff7), title, types (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3), typed and untyped references with the line-break rule (REQ 87389da8-30de-42ef-929c-1fac77c9dea4), read-only (REQ c2f70569-d631-49ed-8d81-060b5e4334f4) | code | 8 | WP-24.1 | I1 |
-| WP-26.2 | 26 | Docs index B1 in memory: variants, references in both directions, findings, built each time the view opens (TXT 30490230-e764-49f3-acf1-45e597223d25) | code | 6 | WP-26.1 | I1 |
-| WP-26.3 | 26 | RPC methods and the path check (GitHub issue #48); the server part sends all rows (QA 04c20099, 1.0040) | code | 4 | WP-26.2 | I1 |
-| WP-27.1 | 27 | TUI table from the prototype: command (REQ fba74ea5-eef9-402d-a90c-8f6be85a1e90), rows and columns (REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd), paging (REQ f37bc57a-0585-42ef-aab2-69d1e418fb58), number of docs (REQ 303c5812-5deb-487f-8a98-6f8bbbab7694), 113 × 19 (REQ a01a22dc-2a00-4301-b8ce-287302ffc76a), keyboard only (REQ 9cd9aa50-cce0-443a-9399-2fbb57b739f7, REQ 8533534e-649e-4d14-864d-81fd9dd403db), empty folder (REQ f01dad12-61b1-4ffd-a50f-c6f511188409) | code | 6 | WP-26.3 | I1 |
-| WP-29.1 | 29 | Iteration review I1 with burndown and corrective actions | meeting | 2 | I1 | I1 |
-| WP-27.2 | 27 | Search, filter and sort (REQ 80be3836-6781-4659-b3c1-d66bb3f51cad, REQ 472493f8-07c9-43b9-8dba-c187a2362bf1, REQ 15c537b0-6922-4690-9eb8-0af7ce4b037c, REQ 10e41b79-c642-4adf-8fec-9f2060315680) | code | 6 | WP-27.1 | I2 |
-| WP-27.3 | 27 | References and navigation: follow (REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994), incoming (REQ d3310bd9-8c77-48d1-9073-6b05127dfb62), trail (REQ dc61158b-38ce-4236-8be3-4a4e5613fe38), back to the table (REQ 068f7348-209a-469c-a024-8f6a97aa33df, REQ 0890636c-5b70-4ffa-ac48-ebeb312744a4), neutral marker (REQ 8cc825b6-57c1-4282-9f0b-fc2d6f46982f) | code | 6 | WP-27.1 | I2 |
+| WP-24.1 | 24 | CI pipeline: build, type check, unit tests with the 99 % coverage gate, the gates of biz.dfch.SpecMgrDemo except Java, the diagram check (REQ 0eeae506-a7e9-4f41-8bf7-141aaa21c024); prepared at the end of P1 | ci | 4 | task 20 | I1 |
+| WP-25.1 | 25 | Test concept: environment, test types, test cases from the five UCs of the first version with expected results | doc | 3 | — | I1 |
+| WP-26.1 | 26 | Reader A1 light from spike B: docs folder (REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f), safe frontmatter (REQ 4147c66b-6f56-4753-b909-2b8d5dfe4ff7), title, types (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3), typed and untyped references with the line-break rule (REQ 87389da8-30de-42ef-929c-1fac77c9dea4), read-only (REQ c2f70569-d631-49ed-8d81-060b5e4334f4) | code | 6 | WP-24.1 | I1 |
+| WP-26.2 | 26 | Docs index B1 in memory: variants, references in both directions, findings, built each time the view opens (TXT 30490230-e764-49f3-acf1-45e597223d25) | code | 5 | WP-26.1 | I1 |
+| WP-26.3 | 26 | RPC methods and the path check (GitHub issue #48); the server part sends all rows (QA 04c20099, 1.0040) | code | 3 | WP-26.2 | I1 |
+| WP-27.1 | 27 | TUI table from the prototype: command (REQ fba74ea5-eef9-402d-a90c-8f6be85a1e90), rows and columns (REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd), paging (REQ f37bc57a-0585-42ef-aab2-69d1e418fb58), number of docs (REQ 303c5812-5deb-487f-8a98-6f8bbbab7694), 113 × 19 (REQ a01a22dc-2a00-4301-b8ce-287302ffc76a), keyboard only (REQ 9cd9aa50-cce0-443a-9399-2fbb57b739f7, REQ 8533534e-649e-4d14-864d-81fd9dd403db), empty folder (REQ f01dad12-61b1-4ffd-a50f-c6f511188409) | code | 5 | WP-26.3 | I1 |
+| WP-29.1 | 29 | Iteration review I1 with burndown and corrective actions | meeting | 1 | I1 | I1 |
+| WP-27.2 | 27 | Search, filter and sort (REQ 80be3836-6781-4659-b3c1-d66bb3f51cad, REQ 472493f8-07c9-43b9-8dba-c187a2362bf1, REQ 15c537b0-6922-4690-9eb8-0af7ce4b037c, REQ 10e41b79-c642-4adf-8fec-9f2060315680) | code | 5 | WP-27.1 | I2 |
+| WP-27.3 | 27 | References and navigation: follow (REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994), incoming (REQ d3310bd9-8c77-48d1-9073-6b05127dfb62), trail (REQ dc61158b-38ce-4236-8be3-4a4e5613fe38), back to the table (REQ 068f7348-209a-469c-a024-8f6a97aa33df, REQ 0890636c-5b70-4ffa-ac48-ebeb312744a4), neutral marker (REQ 8cc825b6-57c1-4282-9f0b-fc2d6f46982f) | code | 5 | WP-27.1 | I2 |
 | WP-27.4 | 27 | Doc view and languages (REQ 58c1fdb8-871a-4bd7-99d3-13e95d29474a, REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0, REQ 884270b0-5c16-4827-acd5-2e72f3835012) | code | 3 | WP-27.1 | I2 |
-| WP-26.4 | 26 | Warnings and errors: invalid doc and format version (REQ e5afbfa8-8c8b-4a58-a047-e17275703744, REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd), missing doc (REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937), unknown type (REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9), filter and number (REQ 840cc1d4-081c-48ed-92a7-0e1a77a441a8) | code | 4 | WP-26.2 | I2 |
+| WP-26.4 | 26 | Warnings and errors: invalid doc and format version (REQ e5afbfa8-8c8b-4a58-a047-e17275703744, REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd), missing doc (REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937), unknown type (REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9), filter and number (REQ 840cc1d4-081c-48ed-92a7-0e1a77a441a8) | code | 3 | WP-26.2 | I2 |
 | WP-26.5 | 26 | Protection against Markdown injection: cleaning of each value and cell (REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65, DEC 1a22ba00-985c-4094-a65f-aa224ba28876), with the cases of the test set | code | 4 | WP-27.1 | I2 |
-| WP-26.6 | 26 | Logs with OpenTelemetry to a file and over the network (REQ aac19c4e-4b6b-4d52-adfd-07a739ccd5e0, REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b, REQ 83ba66d1-a64a-4537-96b7-93f862930d1b, REQ 343d6750-6cfe-4491-bab9-51ffb6fa033d, REQ 3d8e233b-3b28-4210-be16-974a0ca703e8) | code | 6 | WP-26.3 | I2 |
-| WP-43.1 | 43 | Data security and roles concept; SECURITY.md and CONTRIBUTING.md from biz.dfch.SpecMgrDemo, fixes for two versions (REQ 73056625-a01a-4e1d-ba9e-a2287bfd9480, REQ a5b71ec1-7e00-44fb-9eda-b43ddbd2c2c5); backup with restore test | doc | 5 | task 20 | I2 |
-| WP-29.2 | 29 | Iteration review I2 | meeting | 2 | I2 | I2 |
-| WP-27.5 | 27 | Copy of the UUID and its confirmation (REQ 0e5b76b5-a109-4b53-8339-e25586372c77, REQ 7a9e0259-9eb4-4ede-87fe-64396fa6a393) | code | 3 | WP-27.4 | I3 |
+| WP-26.6 | 26 | Logs with OpenTelemetry to a file and over the network (REQ aac19c4e-4b6b-4d52-adfd-07a739ccd5e0, REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b, REQ 83ba66d1-a64a-4537-96b7-93f862930d1b, REQ 343d6750-6cfe-4491-bab9-51ffb6fa033d, REQ 3d8e233b-3b28-4210-be16-974a0ca703e8) | code | 5 | WP-26.3 | I2 |
+| WP-29.2 | 29 | Iteration review I2 | meeting | 1 | I2 | I2 |
+| WP-27.5 | 27 | Copy of the UUID and its confirmation (REQ 0e5b76b5-a109-4b53-8339-e25586372c77, REQ 7a9e0259-9eb4-4ede-87fe-64396fa6a393) | code | 2 | WP-27.4 | I3 |
 | WP-28.1 | 28 | Performance tests with a generated and anonymised corpus of some thousand docs (REQ 316a93c5-4a82-4ebf-8937-36d731c36924, REQ a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e) and the record of the results | test | 4 | I2 | I3 |
-| WP-28.2 | 28 | Tests from the test concept on Windows and Linux (REQ 055b79d7-6787-4607-a178-c9b59f8c527d) | test | 4 | WP-25.1, I2 | I3 |
+| WP-28.2 | 28 | Tests from the test concept on Windows and Linux (REQ 055b79d7-6787-4607-a178-c9b59f8c527d) | test | 3 | WP-25.1, I2 | I3 |
+| WP-43.1 | 43 | Data security and roles concept; SECURITY.md and CONTRIBUTING.md from biz.dfch.SpecMgrDemo, fixes for two versions (REQ 73056625-a01a-4e1d-ba9e-a2287bfd9480, REQ a5b71ec1-7e00-44fb-9eda-b43ddbd2c2c5); backup with restore test | doc | 4 | task 20 | I3 |
 | WP-31.1 | 31 | Package and versioning: OpenCode plugin package on npm with provenance (REQ 4234b4d7-8b63-487e-ade3-4afab3e52b82, REQ 3c42b28e-8e91-4235-bf4b-e5597e95108f, REQ c123cdb2-e89f-410a-9bc6-5a58ea25c319) | ci | 4 | WP-24.1, task 20 | I3 |
 | WP-30.1 | 30 | Changes to the realisation concept with their reasons; architecture model with the seven viewpoints up to date (REQ 37f868d0-a671-4a02-8316-0a46c52b3007) | doc | 2 | — | I3 |
+| WP-34.1 | 34 | User guide for the client | doc | 2 | I2 | I3 |
 | WP-44.1 | 44 | Format version 2.0.0 for QA and UC, only if the specmgr pin goes above 0.40.0 | doc | 2 | — | I3 (if needed) |
-| WP-29.3 | 29 | Iteration review I3 | meeting | 2 | I3 | I3 |
+| WP-29.3 | 29 | Iteration review I3 | meeting | 1 | I3 | I3 |
 | WP-32.1 | 32 | Security review against the concept and fixes | review | 4 | WP-43.1, I3 | P3 |
-| WP-33.1 | 33 | Acceptance criteria and procedure with the maintainer; release 1.0.0 and documentation | doc | 4 | WP-31.1 | P3 |
-| WP-34.1 | 34 | Training for the client with a user guide | doc | 4 | WP-33.1 | P3 |
-| WP-38.1 | 38 | Advice on classified docs in OpenCode and on the logs, with the training | meeting | 1 | WP-34.1 | P3 |
+| WP-33.1 | 33 | Acceptance criteria and procedure with the maintainer; release 1.0.0 and documentation | doc | 3 | WP-31.1 | P3 |
+| WP-34.2 | 34 | Short training for the client with the user guide | meeting | 1 | WP-34.1, WP-33.1 | P3 |
+| WP-38.1 | 38 | Advice on classified docs in OpenCode and on the logs, with the training | meeting | 1 | WP-34.2 | P3 |
 | WP-35.1 | 35 | Acceptance test, protocol, archive of the results | test | 3 | WP-33.1 | P3 |
 | WP-37.1 | 37 | Support log set up for the requests from the acceptance on | doc | 1 | WP-35.1 | P3 |
-| WP-PM.1 | — | Weekly reports and burndown, 2027-W01 to 2027-W07 (about 1.5 h a week) | doc | 10 | — | all |
+| WP-PM.1 | — | Weekly reports and burndown, 2027-W01 to 2027-W07 (about 1 h a week) | doc | 7 | — | all |
 | WP-PM.2 | — | Changes after the reviews of the pull requests | code | 8 | — | all |
 
 Task 36 (dependency monitoring) is in P4 and not in this breakdown.
 
+How the estimates are lower than in the first draft of 2026-12-27 (129 h), without a change of scope or quality targets:
+
+- The server part starts from the reader of spike B (44 unit tests) and the RPC with the path check of the prototype (PR #85, PR #132), the TUI part from the table, the references list and the doc view of the prototype (WP-26.1, WP-26.3, WP-27.1, WP-27.3): less new code, but the code must still reach 99 % line coverage.
+- The gates exist since P0 and get their last CI jobs before P2 (issues #23 and #49), so WP-24.1 only joins them for the code (WP-24.1).
+- Smaller documents that reuse what exists: the test concept from the UCs and the test set of feat-8 (WP-25.1), the security concept from the threat model TXT 1d93c08a-effd-4bda-9277-385b80143147 and from biz.dfch.SpecMgrDemo (WP-43.1, moved to I3 so that I2 fits).
+- Shorter iteration reviews (1 h each, with the burndown of the weekly report), weekly reports of about 1 h, and the user guide written in I3 so that P3 has only the short training (WP-29.x, WP-PM.1, WP-34.1, WP-34.2).
+
+Tight estimates; the iteration reviews check them first:
+
+- WP-26.5 (4 h): the protection against Markdown injection is the main threat (REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65); the cases of the test set exist, but each cell must be cleaned and tested.
+- WP-26.6 (5 h): OpenTelemetry to a file and over the network had no spike.
+- WP-24.1 (4 h) and WP-25.1 (3 h): only if issues #23 and #49 and task 20 are done before P2.
+- WP-PM.2 (8 h): the reviews of P1 often had several rounds.
+- I1 and I2 are planned with 31 h of about 32 h each; the reserve is mainly in I3.
+
 ## Sum and Budget
 
-| | Hours |
+Budget of the project lead (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Cost): about 263 h until the release. Used until the end of 2026-W52: 126 h (98 h until 2026-W51, weekly report TXT f33003f1-3db4-4511-9ff6-5620922810a1, plus 28 h in 2026-W52, weekly report TXT 82ee9da6-f4e8-438a-9525-e9cdb09e3add). Left: about **137 h**.
+
+The rest of P1 (2026-12-28 to 2027-01-01), proposal of the project lead: about **16 h**. The session with the client moved to 2026-12-27, in 2026-W52.
+
+| Rest of P1 | Hours |
 |---|---|
-| I1 | 37 |
-| I2 | 36 |
-| I3 (with WP-44.1) | 21 |
-| P3 | 17 |
-| Project management in all iterations | 18 |
-| **Sum of the proposals for P2 and P3** | **129** |
+| Mon 2026-12-28: changes after the session with the client (tasks 18 and 40) | 3 |
+| Tue 2026-12-29: session on task 20; task 19 after the review | 4 |
+| Wed 2026-12-30: session on task 21; preparation of task 22 | 4 |
+| Thu 2026-12-31 (half day): presentation (task 22) and checkpoint (task 42) | 3 |
+| Weekly report 2026-W53; the last preparation of the gates (task 24) | 2 |
+| **Sum** | **16** |
 
-Budget of the project lead (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Cost): about 263 h until the release. Used until the end of 2026-W52: 140 h (98 h until 2026-W51, weekly report TXT f33003f1-3db4-4511-9ff6-5620922810a1, plus 42 h in 2026-W52). Left: about **123 h**.
+So about **121 h** are left for P2 and P3 (137 h − 16 h). At two days a week (project charter, Cost), each iteration has about 32 h and P3 about 16 h, together about 112 h.
 
-The rest of P1 (2026-12-28 to 2027-01-01) is planned full time with about **28 h** (three full days and the half day of 2026-12-31; 2027-01-01 is free): the session with the client on 2026-12-28 and its changes (tasks 18 and 40), task 21 with the product owner on 2026-12-30, the checkpoint on 2026-12-31 (task 42), tasks 20 and 22, the preparation of the gates (task 24) and the weekly report.
+| Iteration | Work packages | Project management (WP-PM.1, WP-PM.2) | Sum | Time at two days a week |
+|---|---|---|---|---|
+| I1 | 27 | 4 | 31 | 32 |
+| I2 | 26 | 5 | 31 | 32 |
+| I3 (with WP-44.1) | 24 | 4 | 28 | 32 |
+| P3 | 13 | 2 | 15 | 16 |
+| **Sum of the proposals for P2 and P3** | **90** | **15** | **105** | **112** |
 
-So about **95 h** are left for P2 and P3 (123 h − 28 h), against **129 h** of proposals: **a gap of about 34 h** (about 36 %). The charter planned about 115 h for 2027-01-01 to 2027-02-20 (two days a week); P0 and P1 used more hours than planned. At two days a week, each iteration has about 32 h and P3 about 16 h, so I1 and I2 are each a few hours over.
-
-The checkpoint (task 42, RSK 77136291-c264-4a44-9e09-e00e7d3a711f) has these options for the product owner, for example: more days of the project lead in 2027, a lower quality target (99 % line coverage, seven viewpoints), or less scope with a decision per requirement (DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9). The draft does not choose one.
+The plan fits the budget: 105 h of proposals and a reserve of about 7 h (about 6 %) fit into the 112 h at two days a week; the other 9 h of the budget (121 h − 112 h) are not planned. The project lead decided on 2026-12-27 that the scope and the quality targets (99 % line coverage, seven viewpoints, all gates from iteration 1) stay. The checkpoint (task 42, RSK 77136291-c264-4a44-9e09-e00e7d3a711f) checks this plan; if an iteration review shows that the plan does not hold, the product owner decides at that time (DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9).
 
 ## Effort of the Other Roles
 
@@ -121,14 +145,18 @@ Not estimated in this draft. The charter has about 48 h for the maintainer until
 ## Open Questions for 2026-12-30
 
 1. The rule for the order of the work (section Order of the Work): accepted, changed or replaced?
-2. The estimate of each work package.
+2. The estimate of each work package, especially the tight ones (section Work Packages).
 3. The hours of the product owner, the client and the CISO in P2 and P3.
-4. How the gap of about 34 h is handled; the checkpoint on 2026-12-31 decides.
+4. Does the product owner agree that the plan fits the budget with these estimates and a reserve of about 7 h? The checkpoint on 2026-12-31 checks it.
 5. From when the burndown of the weekly reports shows the remaining estimated hours instead of the open tasks (weekly report 2026-W51, TXT f33003f1-3db4-4511-9ff6-5620922810a1).
 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-27 08:42:00.000Z - Fit to the budget
+
+After the decisions of the project lead of 2026-12-27: 28 h in 2026-W52, not 42 h (126 h used, 137 h left); fewer hours for the rest of P1 (about 16 h, the session with the client moved to 2026-12-27); scope and quality targets stay, so the work packages are planned with lower estimates (105 h, reserve about 7 h, within 112 h at two days a week). WP-43.1 moved to I3; WP-34.1 split into the user guide (I3) and the training (P3, WP-34.2). The options of the first draft (more days, lower quality, less scope) are removed.
 
 ### 2026-12-27 07:53:05.000Z - Draft
 

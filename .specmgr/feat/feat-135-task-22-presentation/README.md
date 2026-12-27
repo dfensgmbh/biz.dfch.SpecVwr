@@ -4,7 +4,7 @@ created: '2026-12-27T08:49:49.063+01:00'
 id: feat-135-task-22-presentation
 status: planning
 type: feat
-updated: '2026-12-27T09:06:50.156+01:00'
+updated: '2026-12-27T09:43:17.690+01:00'
 version: 1.0.0
 ---
 
@@ -50,13 +50,14 @@ Task 22 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): present 
 
 ### Design Notes
 
-- The format of the material (for example a specmgr TXT with PlantUML diagrams) is open; Irene decides it.
+- The format of the material (for example a specmgr TXT with PlantUML diagrams) is open; Irene decides it. The draft is a specmgr TXT with a slide outline and speaker notes; it shows the existing SVG views of the architecture model and adds no new diagram.
+- Slide 8 "Ethical and Legal Points" gives the evidence for HK g4.3 (decided by Irene on 2026-12-27): local only (REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4), read-only (REQ c2f70569-d631-49ed-8d81-060b5e4334f4), classified docs and the AI model provider (QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0070; task 38), no doc content in the logs (REQ 3d8e233b-3b28-4210-be16-974a0ca703e8, PR #46), the licence AGPL-3.0-only, and the Grundschutz and the Cyber Security Weisung of the Kanton Bern (QA f1070db2, 6.0040).
 
 ### Task List
 
 #### Phase 100: Preparation
 
-- [ ] Task 100.100: Plan the presentation and prepare the material.
+- [x] Task 100.100: Plan the presentation and prepare the material. Done on 2026-12-27: TXT 37bba807-6ad3-42d5-b953-85e0774109a8.
 - [ ] Task 100.110: Irene checks the plan and the material, and sets a date with the maintainer and the client.
 
 #### Phase 200: Presentation
@@ -71,11 +72,17 @@ Task 22 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): present 
 
 ### Current Status
 
+**As of 2026-12-27, 08:43Z**: Task 100.100 done: the plan and the material are in TXT 37bba807-6ad3-42d5-b953-85e0774109a8 (ten slides with speaker notes, slide 8 for HK g4.3, the questions to expect, a section for the feedback). Next: Irene checks the plan and the material and confirms the date (Thu 2026-12-31, issue #5) with the maintainer and the client (Task 100.110). The figures of slide 9 come from TXT 5b758a4f after the session of 2026-12-30.
+
 **As of 2026-12-27**: Work unit created (GitHub issue #135). Next: the plan, after PR #44 and PR #115 are merged.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 08:43:01.000Z - Plan and material drafted
+
+TXT 37bba807-6ad3-42d5-b953-85e0774109a8 has the plan of the presentation (goal, audience, date, duration, means, result) and ten slides with speaker notes: the groups A, B and C with the scores and reasons (DEC d2b567df, DEC 8237ddad, DEC 1a22ba00), spikes A and B, the layer model and the views, the threat model, the ethical and legal points (HK g4.3, decided by Irene on 2026-12-27), and the plan for P2 and P3 without copied hours. The sources of the slide on ethical and legal points were checked.
 
 #### 2026-12-27 07:50:00.000Z - Created
 

@@ -4,7 +4,7 @@ created: '2026-12-27T08:49:48.910+01:00'
 id: feat-134-task-20-platform-and-deployment
 status: planning
 type: feat
-updated: '2026-12-27T09:06:50.040+01:00'
+updated: '2026-12-27T09:43:13.381+01:00'
 version: 1.0.0
 ---
 
@@ -56,7 +56,7 @@ Task 20 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): define t
 
 #### Phase 100: Draft
 
-- [ ] Task 100.100: Write the draft TXT.
+- [x] Task 100.100: Write the draft TXT. Done on 2026-12-27: TXT b097e48c-517f-407e-acda-cd40b83a20b4.
 - [ ] Task 100.110: Irene checks the draft.
 
 #### Phase 200: Review
@@ -71,11 +71,17 @@ Task 20 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): define t
 
 ### Current Status
 
+**As of 2026-12-27, 08:43Z**: draft TXT b097e48c-517f-407e-acda-cd40b83a20b4 written: platform, integration, deployment and artifact management from their sources, and eight open points for the product owner (versions, release branch and tag, release job, release notes, traceability, REQ 4234b4d7 and the local plugin folder, retention, backup). Next: Irene checks the draft (Task 100.110), then the review with the product owner on Tue 2026-12-29 (Task 200.100).
+
 **As of 2026-12-27**: Work unit created (GitHub issue #134). Next: the draft (Task 100.100), after task 21 is prepared.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 08:43:03.000Z - Draft written
+
+Draft TXT b097e48c-517f-407e-acda-cd40b83a20b4 (Task 100.100), from the realisation concept TXT f66c44fd (VP05 to VP07), `AGENTS.md`, `ci.yml`, the `justfile`, `.github/CODEOWNERS` and the answers in QA 850d1d09, QA f1070db2, QA 04c20099 and QA 9b4d0dec. No PlantUML block. Eight points are open for the product owner.
 
 #### 2026-12-27 07:50:00.000Z - Created
 
