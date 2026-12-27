@@ -4,7 +4,7 @@ created: '2026-12-21T13:23:24.739+01:00'
 id: 82ee9da6-f4e8-438a-9525-e9cdb09e3add
 status: draft
 type: txt
-updated: '2026-12-27T08:51:58.137+01:00'
+updated: '2026-12-27T09:38:26.647+01:00'
 version: 1.0.0
 ---
 
@@ -16,7 +16,7 @@ Report for the week from 2026-12-21 to 2026-12-27, phase P1 (research and concep
 
 ## Summary
 
-Overall status: slightly behind; the end of P1 on 2027-01-01 is still reachable.
+Overall status: at risk. The end of P1 on 2027-01-01 is still reachable, but four tasks of P1 wait for the review of the product owner, and the work of P2 and P3 must fit into the hours that are left (draft of task 21, TXT 5b758a4f-6470-4e12-af12-00922f9f73de, PR #137).
 
 The answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f8b10f70) decided the variants: "A1 light", B1 and C1 (DEC d2b567df-ca4d-499b-b1c5-b9420659df25, DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f, DEC 1a22ba00-985c-4094-a65f-aa224ba28876). Tasks 14, 16, 17 and 19 are done in content and wait for his review (PR #44, #56, #46, #115); until their merge they are late by the schedule of issue #5. Spike B (task 46, PR #88) shows that the reader reads 3,345 files in 0.3 to 3.5 s, far below the 20 s of REQ 316a93c5-4a82-4ebf-8937-36d731c36924, and the clickable prototype of task 18 is ready for the client on 2026-12-28 (draft PR #132). The burndown on `dev` is 27, provisional (29 in W51; the ideal line is 25.5); with the tick of tasks 12 and 13 (PR #93) it falls to 25.
 
@@ -84,7 +84,7 @@ The answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f
 
 | Milestone | Date | Status |
 |---|---|---|
-| Concept and proof of concept (end of P1), with the checkpoint (task 42) | 2027-01-01 | slightly behind: tasks 12, 13, 14, 16, 17 and 19 are done in content and wait for the review of the product owner (PR #93, #44, #56, #46, #115); tasks 18, 20, 21, 22, 40 and 42 are planned for 2026-12-28 to 2026-12-31 (issue #5) |
+| Concept and proof of concept (end of P1), with the checkpoint (task 42) | 2027-01-01 | at risk: tasks 12, 13, 14, 16, 17 and 19 are done in content and wait for the review of the product owner (PR #93, #44, #56, #46, #115); tasks 18, 20, 21, 22, 40 and 42 are planned for 2026-12-28 to 2026-12-31 (issue #5) |
 | Three iterations (P2) | 2027-01-04 to 2027-02-12 | planned; iteration goals from task 21 (issue #133) |
 | Release 1.0.0 accepted (P3) | 2027-02-20 | planned (fixed) |
 
@@ -96,14 +96,14 @@ Burndown of the project plan: open tasks of P0 to P3 on `dev`. Provisional on Su
 
 | | Hours this week | Hours since the start | Budget until the release |
 |---|---|---|---|
-| Project lead | 42 h | 140 h (98 h until 2026-W51 plus 42 h) | about 263 h (project charter, Cost); 123 h left |
+| Project lead | 28 h | 126 h (98 h until 2026-W51 plus 28 h) | about 263 h (project charter, Cost); 137 h left |
 | All roles | | | about 329 h (project charter, Cost) |
 
-The week had fewer hours than W51 (48 h): 24 December was a half day and 25 December was free (issue #5).
+The week had 28 h, fewer than W51 (48 h): 24 December was a half day and 25 December was free (issue #5).
 
 ## Risks and Issues
 
-- RSK 77136291-c264-4a44-9e09-e00e7d3a711f (no scope buffer before the fixed deadline): unchanged (probability 2, impact 4). The load times of spike B are far below the limit (TXT 7b899d46-8d99-465b-bbd2-f060d635b532), and A3 moved to Vnext (QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0010). But 123 h of the project lead are left for P1 to P3, and the effort of P2 and P3 is only known after task 21 (issue #133); the checkpoint on 2026-12-31 (task 42) compares them.
+- RSK 77136291-c264-4a44-9e09-e00e7d3a711f (no scope buffer before the fixed deadline): unchanged (probability 2, impact 4). The load times of spike B are far below the limit (TXT 7b899d46-8d99-465b-bbd2-f060d635b532), and A3 moved to Vnext (QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0010). But 137 h of the project lead are left for P1 to P3, and the scope and the quality targets do not change (the project lead, 2026-12-27), so the work of P2 and P3 must be planned within these hours (task 21, issue #133); the checkpoint on 2026-12-31 (task 42) checks it.
 - RSK 4d714447-4ab2-484f-9d81-995a01ad2046 (only one reviewer): unchanged (probability 3, impact 3, accepted). The sessions of 2026-12-21 did not take place; the product owner answered the questions in writing on 2026-12-25 and merged 16 pull requests that day. Five pull requests, ready since 2026-12-26, wait for his review (PR #44, #46, #56, #93, #115); four tasks of P1 stay late until then.
 - New, proposed in PR #46 (not merged yet): RSK 5699d19b-1c4e-48e9-96eb-1a4e1b3201b5 (T11), probability 3 and impact 4, residual 2 and 4, owner the project lead.
 - Tasks 14, 16, 17, 18 and 19 are late by the schedule of issue #5 (Gantt chart, PR #93).
@@ -143,7 +143,7 @@ Tasks of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3), after the 
 
 ### 2026-12-27 08:05:00.000Z - Entries of 2026-12-27, summary, effort, risks, plan
 
-Added the work units of 2026-12-27 (issues #133 to #136, #23, #49, #108) and two decisions of the project lead; the summary and the overall status; the milestones, the open tasks of P1 and the provisional burndown value (27); the effort (42 h, 140 h since the start); the risks; the requests; the plan for 2026-W53. Open: the final burndown value and the chart after Sun 2026-12-27 23:59, and the checklist.
+Added the work units of 2026-12-27 (issues #133 to #136, #23, #49, #108) and two decisions of the project lead; the summary and the overall status; the milestones, the open tasks of P1 and the provisional burndown value (27); the effort (28 h, 126 h since the start; corrected from 42 h by the project lead on 2026-12-27); the overall status "at risk" (decided by the project lead); the risks; the requests; the plan for 2026-W53. Open: the final burndown value and the chart after Sun 2026-12-27 23:59, and the checklist.
 
 ### 2026-12-26 22:15:39.000Z - Entries of 2026-12-26
 
