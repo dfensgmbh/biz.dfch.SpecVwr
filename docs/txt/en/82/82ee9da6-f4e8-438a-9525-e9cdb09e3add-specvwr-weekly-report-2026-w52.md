@@ -4,7 +4,7 @@ created: '2026-12-21T13:23:24.739+01:00'
 id: 82ee9da6-f4e8-438a-9525-e9cdb09e3add
 status: draft
 type: txt
-updated: '2026-12-27T20:04:19.377+01:00'
+updated: '2026-12-27T20:12:33.639+01:00'
 version: 1.0.0
 ---
 
@@ -18,7 +18,7 @@ Report for the week from 2026-12-21 to 2026-12-27, phase P1 (research and concep
 
 Overall status: at risk. The end of P1 on 2027-01-01 is still reachable, but four tasks of P1 wait for the review of the product owner, and the work of P2 and P3 must fit into the hours that are left (draft of task 21, TXT 5b758a4f-6470-4e12-af12-00922f9f73de, PR #137).
 
-The answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f8b10f70) decided the variants: "A1 light", B1 and C1 (DEC d2b567df-ca4d-499b-b1c5-b9420659df25, DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f, DEC 1a22ba00-985c-4094-a65f-aa224ba28876). Tasks 14, 16, 17 and 19 are done in content and wait for his review (PR #44, #56, #46, #115); until their merge they are late by the schedule of issue #5. Spike B (task 46, PR #88) shows that the reader reads 3,345 files in 0.3 to 3.5 s, far below the 20 s of REQ 316a93c5-4a82-4ebf-8937-36d731c36924, and the clickable prototype of task 18 is ready for the session with the client, moved to Sun 2026-12-27 (draft PR #132). The burndown on `dev` is 27, provisional (29 in W51; the ideal line is 25.5); with the tick of tasks 12 and 13 (PR #93) it falls to 25.
+The answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f8b10f70) decided the variants: "A1 light", B1 and C1 (DEC d2b567df-ca4d-499b-b1c5-b9420659df25, DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f, DEC 1a22ba00-985c-4094-a65f-aa224ba28876). Tasks 14, 16, 17 and 19 are done in content and wait for his review (PR #44, #56, #46, #115); until their merge they are late by the schedule of issue #5. Spike B (task 46, PR #88) shows that the reader reads 3,345 files in 0.3 to 3.5 s, far below the 20 s of REQ 316a93c5-4a82-4ebf-8937-36d731c36924, and the clickable prototype of task 18 is ready for the session with the client, moved to Sun 2026-12-27 (draft PR #132). The burndown on `dev` is 27 (29 in W51; the ideal line is 25.5); with the tick of tasks 12 and 13 (PR #93) it falls to 25.
 
 ## Done This Week
 
@@ -103,7 +103,22 @@ The answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f
 
 Open tasks of P1 in the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) on `dev` (7e36b7a): 12, 13, 14, 16, 17, 18, 19, 20, 21, 22, 40 and 42. Tasks 45, 46 and 47 were done this week or last week and are ticked.
 
-Burndown of the project plan: open tasks of P0 to P3 on `dev`. Provisional on Sun 2026-12-27, 08:00Z: W52 = 27 (`dev` at 7e36b7a; W51 = 29). TODO: the final value after Sun 2026-12-27 23:59 with `just burndown 2026-W52`, and the chart.
+Burndown of the project plan: open tasks of P0 to P3 on `dev`. W52 = 27, taken with `just burndown 2026-W52` on Sun 2026-12-27 at 19:09Z, before 23:59, because the project lead finished the report in the evening (decided by the project lead on 2026-12-27); `dev` is at 7e36b7a (the last merge on 2026-12-25), so the value is the count of the end of the week unless a pull request is merged before midnight; then it is corrected on Mon 2026-12-28 (W51 = 29). The ideal line is at 25.5: four tasks of P1 are done in content and wait for the review of the product owner (PR #44, #46, #56, #115), and the tick of tasks 12 and 13 (PR #93) would bring the value to 25.
+
+<!-- burndown:start 2026-W52 -->
+```plantuml
+@startchart
+title Burndown of the project plan to release 1.0.0 (2027-02-20)
+h-axis "Week (2026-W49 to 2027-W07)" [W49, W50, W51, W52, W53, W01, W02, W03, W04, W05, W06, W07]
+v-axis "Open tasks of P0 to P3" 0 --> 40
+line "Ideal" [35, 31.8, 28.6, 25.5, 22.3, 19.1, 15.9, 12.7, 9.5, 6.4, 3.2, 0] #999999
+line "Actual" [35, 32, 29, 27] #1f77b4
+legend right
+@endchart
+```
+
+![Burndown chart of the project plan, 2026-W52](../../../img/82ee9da6-f4e8-438a-9525-e9cdb09e3add-specvwr-weekly-report-2026-w52.svg)
+<!-- burndown:end -->
 
 ## Effort
 
