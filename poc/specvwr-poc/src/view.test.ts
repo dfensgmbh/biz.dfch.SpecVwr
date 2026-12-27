@@ -7,7 +7,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import type { Row } from "./rows.ts"
-import { back, barWindow, bodyLines, clean, scrollTo, trailEntries, wrap, matches, nextCell, pageCount, pageOf, push, refItems, refsText, search, shown, trailText, warningText, type Step } from "./view.ts"
+import { back, barWindow, bodyLines, clampIndex, clean, columnWidths, FIXED_COLUMNS, screenWidth, warningCell, scrollTo, trailEntries, wrap, matches, nextCell, pageCount, pageOf, pageSize, push, refItems, refsText, search, shown, trailText, warningText, type Step } from "./view.ts"
 
 const A = "aaaaaaaa-0000-4000-8000-000000000001"
 const B = "bbbbbbbb-0000-4000-8000-000000000002"
@@ -155,4 +155,68 @@ test("trailEntries: short entries with the type and the start of the title, not 
 
 test("refsText: the arrows have labels", () => {
   assert.equal(refsText(row(A, { in: [B, B], out: [] })), "← 2 in  → 0 out")
+})
+
+// Review of PR #132, 2026-12-27.
+
+test("E1: the search does not match the labels or the counts of the references cell", () => {
+  const r = row(A, { title: "Show the Docs", in: [B, B], out: [] })
+  assert.equal(matches(r, "in"), false)
+  assert.equal(matches(r, "out"), false)
+  assert.equal(matches(r, "2"), true, "the date 2026-12-20 holds a 2")
+  assert.equal(matches(row(A, { updated: "x", title: "y" }), "2"), false, "the count 2 of the references is not searched")
+  assert.equal(matches(r, "docs"), true)
+})
+
+test("E2: clampIndex is never negative, also for an empty list", () => {
+  assert.equal(clampIndex(-1, 0), 0)
+  assert.equal(clampIndex(5, 0), 0)
+  assert.equal(clampIndex(5, 3), 2)
+  assert.equal(clampIndex(-4, 3), 0)
+  assert.equal(clampIndex(1, 3), 1)
+})
+
+test("E3: a UUID that is not in the index is cleaned in the trail", () => {
+  const ESC = String.fromCharCode(27)
+  const [entry] = trailEntries([{ kind: "doc", id: `${ESC}[2Jabcdefgh` }], new Map())
+  assert.ok(!entry.includes(ESC), "no escape character")
+  assert.ok(entry.startsWith("? ! "), "marked as changed")
+  assert.ok(!trailText([{ kind: "doc", id: `${ESC}[2Jabcdefgh` }], new Map()).includes(ESC))
+})
+
+test("G1: pageSize: n docs take 3n - 1 lines; 113 × 19 shows 4 docs", () => {
+  assert.equal(pageSize(19), 4)
+  assert.equal(pageSize(18), 3)
+  assert.equal(pageSize(40), 11)
+  assert.equal(pageSize(5), 2)
+  for (const h of [19, 25, 40]) assert.ok(8 + 3 * pageSize(h) - 1 <= h, `fits ${h}`)
+})
+
+test("G2: columnWidths: at 113 columns the table fits, with a title of at least 20", () => {
+  const w = columnWidths(113)
+  assert.deepEqual(w, { title: 20, warning: 26 })
+  assert.equal(FIXED_COLUMNS + w.title + w.warning + 6 * 2 + 2, 113)
+  const wide = columnWidths(200)
+  assert.equal(wide.warning, 47)
+  assert.equal(FIXED_COLUMNS + wide.title + wide.warning + 6 * 2 + 2, 200)
+  assert.ok(columnWidths(60).title >= 20)
+})
+
+test("columnWidths: the warning column is only as wide as the longest warning of the page", () => {
+  const short = columnWidths(150, 27)
+  assert.equal(short.warning, 27)
+  assert.equal(short.title, columnWidths(150).title + columnWidths(150).warning - 27)
+  assert.equal(columnWidths(150, 0).warning, 10)
+  assert.equal(columnWidths(150, 80).warning, 47)
+  assert.equal(columnWidths(113, 27).warning, 26)
+})
+
+test("warningCell: the whole warning when it fits, the ⚠ counts as two columns", () => {
+  const r = row(A, { warnings: ["⚠ missing doc in → (5 of 27)"] })
+  const full = warningText(r)
+  assert.equal(screenWidth(full), [...full].length + 1)
+  assert.equal(warningCell(r, screenWidth(full)), full)
+  assert.ok(warningCell(r, screenWidth(full) - 1).endsWith("…"))
+  const two = row(A, { warnings: ["⚠ unsupported type", "⚠ invalid"] })
+  assert.ok(warningCell(two, 12).endsWith(" +1"))
 })

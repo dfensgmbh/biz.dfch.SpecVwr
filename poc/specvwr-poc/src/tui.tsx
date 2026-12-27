@@ -7,14 +7,15 @@
 // - `/specvwr [search]` opens the table (mockup 1); each time the view is
 //   opened, the server part reads the docs again, and the header shows the
 //   time of the read (UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934, step 1).
-// - Keys: only the arrows, Enter and Esc, and PgUp PgDn for the pages
-//   (decided by the project lead on 2026-12-26). ↑ ↓ select a doc, ← → a
+// - Keys: the arrows, Enter and Esc, PgUp PgDn for the pages (decided by
+//   the project lead on 2026-12-26), and Home and Backspace (below). ↑ ↓ select a doc, ← → a
 //   cell of it: Enter on the title opens the doc (mockup 4), on the
 //   references their list (mockup 3), on the UUID copies it. ↑ on the first
 //   row selects the search; Enter there starts to type, Enter or Esc ends.
 // - Esc goes back one step, up to the table, and then closes the view;
 //   Home goes straight back to the table, and Backspace on the search line
-//   clears the search (session with the client, 2026-12-27, QA eee0d81d).
+//   or on the table rows clears the search (session with the client,
+//   2026-12-27, QA eee0d81d, 0.0010); while typing, it deletes one character.
 // The logic is in view.ts and rows.ts (tested with node --test); this file
 // only draws. Every value is cleaned (REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65).
 // Spike A (feat-58): the slash commands `/specvwr-mcp` and
@@ -27,7 +28,7 @@ import { createSignal } from "solid-js"
 import { Plugin } from "@opencode/plugin/tui"
 import type { Row } from "./rows.ts"
 import { SpecVwr } from "./rpc.ts"
-import { back, barWindow, bodyLines, clean, nextCell, pageCount, pageOf, push, refItems, refsText, scrollTo, search, shown, trailEntries, warningText, type BodyLine, type CellName, type RefItem, type Step } from "./view.ts"
+import { back, barWindow, bodyLines, clampIndex, clean, columnWidths, nextCell, screenWidth, warningCell, pageCount, pageOf, pageSize as pageSizeFor, push, refItems, refsText, scrollTo, search, shown, trailEntries, warningText, type BodyLine, type CellName, type RefItem, type Step } from "./view.ts"
 
 // TextTable is not a Solid element of OpenTUI; register it (TXT 6eeeb7ec, C1).
 extend({ text_table: TextTableRenderable })
@@ -95,17 +96,19 @@ export default Plugin.define({
     const step = () => trail()[trail().length - 1]
     const width = () => context.renderer.terminalWidth || 113
     const height = () => context.renderer.terminalHeight || 19
-    // Lines: header, trail or search, footer, message; the table has an
-    // outer border (2 lines) and a header of 2 lines; each doc has 2 lines.
-    // One screen line for each table row (no frame, no inner lines; 2026-12-26: with border={true} the table kept an empty line between the rows, and the page did not fit). Lines: header, search or trail, footer, message, 2 for OpenCode, and the 2 lines of the table header; each doc has 2 lines.
-    // Session with the client, 2026-12-27 (QA eee0d81d, 4.0010): an empty
-    // line between the docs, so that they are easier to tell apart; each doc
-    // now takes 3 lines (at 113 × 19: 3 docs per page instead of 5).
-    const LINES_PER_DOC = 3
-    const pageSize = () => Math.max(2, Math.floor((height() - 6 - 2) / LINES_PER_DOC))
+    // One screen line for each table row (no frame, no inner lines;
+    // 2026-12-26: with border={true} the table kept an empty line between
+    // the rows, and the page did not fit). The docs per page and the widths
+    // of the title and the warning are in view.ts (pageSize, columnWidths;
+    // review of PR #132, findings G1 and G2).
+    const pageSize = () => pageSizeFor(height())
     const page = () => pageOf(selected(), pageSize())
     const pages = () => pageCount(rows().length, pageSize())
-    const titleWidth = () => Math.max(20, width() - 70)
+    // The warning column is as wide as the longest warning of the page.
+    const pageRows = () => rows().slice(page() * pageSize(), page() * pageSize() + pageSize())
+    const neededWarning = () => Math.max(0, ...pageRows().map((r) => screenWidth(warningText(r))))
+    const titleWidth = () => columnWidths(width(), neededWarning()).title
+    const warningWidth = () => columnWidths(width(), neededWarning()).warning
 
     // ----- table (mockup 1) -----
     const tableContent = () => {
@@ -124,7 +127,7 @@ export default Plugin.define({
         const typeBg = TYPE_BG[r.type.toLowerCase()]
         const statusBg = STATUS_BG[r.status.toLowerCase()]
         const langs = r.languages.map((l) => l.toUpperCase()).join(" ")
-        const warn = warningText(r)
+        const warn = warningCell(r, warningWidth())
         out.push([
           cell(` ${shown(r.type.toUpperCase(), 8)} `, typeBg ? { fg: DARK, bg: hex(typeBg) } : { bg }),
           cell(shown(r.title, titleWidth()), sel("title", { bg, attributes: TextAttributes.BOLD })),
@@ -152,14 +155,17 @@ export default Plugin.define({
       const time = r.readAt.slice(11, 19)
       const warnings = rows().filter((x) => x.warnings.length > 0).length
       const docsDir = r.docsDir ? shown(r.docsDir, 40) : ""
-      return `SpecVwr | Docs folder: ${docsDir} | Language: EN | ${rows().length} of ${all().length} docs | ${warnings > 0 ? `⚠ ${warnings} warnings` : "no warnings"} | read at ${time} UTC${loading() ? ` | ${loading()}` : ""}`
+      // Cut to the width, so that the header is always one line (review of
+      // PR #132, finding G1).
+      const text = `SpecVwr | ${rows().length} of ${all().length} docs | ${warnings > 0 ? `⚠ ${warnings} warnings` : "no warnings"} | read at ${time} UTC | Language: EN | Docs folder: ${docsDir}${loading() ? ` | ${loading()}` : ""}`
+      return text.length > width() - 2 ? `${text.slice(0, width() - 3)}…` : text
     }
 
     const searchText = () => {
       const q = shown(query(), 40)
       if (focus() === "typing") return `Search: ${q}█   (type, then Enter or Esc)`
       if (focus() === "search") return `▶ Search: ${q || "(empty)"}   (Enter to type, Backspace to clear, ↓ back to the table)`
-      return `Search: ${q || "(empty)"}   (↑ on the first row to search)`
+      return q ? `Search: ${q}   (Backspace to clear, ↑ on the first row to change it)` : `Search: (empty)   (↑ on the first row to search)`
     }
 
     const tableFooter = () =>
@@ -211,7 +217,7 @@ export default Plugin.define({
           const isSel = l.item === refIndex()
           const opts = isSel ? { fg: BLACK, bg: SELECTED_CELL } : {}
           const warn = i.note.startsWith("⚠") ? { fg: WARN } : {}
-          out.push([cell(i.direction === "out" ? "→" : "←", opts), cell(shown(i.type, 8), opts), cell(shown(i.title, titleWidth()), opts), cell(shown(i.status, 12), opts), cell(short(i.id), opts), cell(shown(i.note, 30), { ...opts, ...warn })])
+          out.push([cell(i.direction === "out" ? "→" : "←", opts), cell(shown(i.type, 8), opts), cell(shown(i.title, titleWidth()), opts), cell(shown(i.status, 12), opts), cell(short(shown(i.id, 40)), opts), cell(shown(i.note, 30), { ...opts, ...warn })])
         }
       }
       return out
@@ -259,7 +265,7 @@ export default Plugin.define({
         const renderer = context.renderer as unknown as { copyToClipboardOSC52?: (t: string) => boolean }
         if (typeof renderer.copyToClipboardOSC52 === "function") renderer.copyToClipboardOSC52(text)
         else process.stdout.write(`\u001b]52;c;${Buffer.from(text, "utf8").toString("base64")}\u0007`)
-        setMessage(`✔ UUID ${text} copied to the clipboard (if the terminal allows it; else select it here)`)
+        setMessage(`✔ UUID ${text} copied (if the terminal allows it; else select it here)`)
       } catch {
         setMessage(`UUID ${text} - the copy is not possible; select it here`)
       }
@@ -592,8 +598,8 @@ export default Plugin.define({
       const s = step().kind
       if (s === "table") {
         if (focus() === "search") return
-        if (selected() === 0) setFocus("search")
-        else setSelected(selected() - 1)
+        if (selected() <= 0) setFocus("search")
+        else setSelected(clampIndex(selected() - 1, rows().length))
       } else if (s === "refs") setRefIndex(Math.max(0, refIndex() - 1))
       else setScroll(Math.max(0, scroll() - 1))
     }
@@ -601,13 +607,13 @@ export default Plugin.define({
       const s = step().kind
       if (s === "table") {
         if (focus() === "search") setFocus("rows")
-        else setSelected(Math.min(rows().length - 1, selected() + 1))
-      } else if (s === "refs") setRefIndex(Math.min(refList().length - 1, refIndex() + 1))
+        else setSelected(clampIndex(selected() + 1, rows().length))
+      } else if (s === "refs") setRefIndex(clampIndex(refIndex() + 1, refList().length))
       else setScroll(Math.min(Math.max(0, docLines().length - bodyHeight()), scroll() + 1))
     }
     const pageMove = (dir: 1 | -1) => {
       const s = step().kind
-      if (s === "table") setSelected(Math.min(rows().length - 1, Math.max(0, selected() + dir * pageSize())))
+      if (s === "table") setSelected(clampIndex(selected() + dir * pageSize(), rows().length))
       else if (s === "doc") setScroll(Math.min(Math.max(0, docLines().length - bodyHeight()), Math.max(0, scroll() + dir * bodyHeight())))
     }
     const side = (dir: 1 | -1) => {
@@ -686,9 +692,10 @@ export default Plugin.define({
         { id: "specvwr.enter", title: "SpecVwr: open", bind: "return", enabled: keysActive, run: enter },
         { id: "specvwr.back", title: "SpecVwr: back", bind: "escape", enabled: keysActive, run: escape },
         { id: "specvwr.table", title: "SpecVwr: back to the table", bind: "home", enabled: () => keysActive() && step().kind !== "table", run: toTable },
-        // Backspace on the search line clears the search (session with the
-        // client, 2026-12-27, QA eee0d81d, 0.0010).
-        { id: "specvwr.clear", title: "SpecVwr: clear the search", bind: "backspace", enabled: () => onPage() && focus() === "search", run: () => { setQuery(""); setSelected(0) } },
+        // Backspace on the search line, or on the table rows when there is a
+        // search, clears the search (session with the client, 2026-12-27,
+        // QA eee0d81d, 0.0010; review of PR #132, finding G4).
+        { id: "specvwr.clear", title: "SpecVwr: clear the search", bind: "backspace", enabled: () => onPage() && step().kind === "table" && (focus() === "search" || (focus() === "rows" && query() !== "")), run: () => { setQuery(""); setSelected(0) } },
         { id: "specvwr.mcpBack", title: "SpecVwr PoC: back", bind: "escape", enabled: onMcp, run: () => context.ui.router.navigate({ type: "home" }) },
         ...typingKeys,
       ],
