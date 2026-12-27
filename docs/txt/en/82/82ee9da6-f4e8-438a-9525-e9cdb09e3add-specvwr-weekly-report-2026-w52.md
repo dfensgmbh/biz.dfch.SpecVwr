@@ -4,7 +4,7 @@ created: '2026-12-21T13:23:24.739+01:00'
 id: 82ee9da6-f4e8-438a-9525-e9cdb09e3add
 status: draft
 type: txt
-updated: '2026-12-27T10:40:23.859+01:00'
+updated: '2026-12-27T10:52:22.842+01:00'
 version: 1.0.0
 ---
 
@@ -114,6 +114,8 @@ The week had 28 h, fewer than W51 (48 h): 24 December was a half day and 25 Dece
 - Done on 2026-12-25: the answers to QA 04c20099-b200-46ad-a919-2e82f8b10f70 (PR #79); the reviews of PR #18, #80, #82, #84, #85, #87, #88, #91, #96, #97, #99, #101, #103, #106, #107 and #112; the three questions in the pull requests (PR #96 approved, PR #103 approved with the six paths, the BOM in PR #118).
 - Reviews, ready since 2026-12-26: PR #44 (task 14), PR #56 (task 16; please note the type of a variant, section "For the product owner"), PR #46 (task 17), PR #115 (task 19, with issue #130) and PR #93 (tasks 12 and 13). Tasks 14, 16, 17 and 19 are late until their merge.
 - Drafts until the session with the client on 2026-12-27 (moved from 2026-12-28): PR #129 (the guide) and PR #132 (the clickable prototype).
+- Decide two wishes of the client from the session of 2026-12-27 (QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31, 0.0010 and 4.0040; Task 127.170 of feat-131): (1) search on every screen, also inside a doc; REQ 80be3836-6781-4659-b3c1-d66bb3f51cad covers the columns of the table only. (2) An optional graphical view next to the table that shows where she is, which she shows and hides; it touches DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b (table instead of a diagram). For each: first version, Vnext, or not at all.
+- Review PR #129 (the answers of the client, QA eee0d81d), ready since 2026-12-27.
 - Still open from 2026-W51: agree to the new risk "OpenCode updates change the plugin API" (report 2026-W51, TXT f33003f1-3db4-4511-9ff6-5620922810a1).
 - Sessions in 2026-W53 (issue #5): Tue 2026-12-29, platform, integration and deployment (task 20, issue #134); Wed 2026-12-30, the estimates of the work breakdown (task 21, issue #133); Thu 2026-12-31, the presentation (task 22, issue #135) and the checkpoint (task 42, PR #77).
 - Review, when the work is done: the pull request for issues #23, #49, #108 and #136 (gates and test set, code owner).
@@ -141,6 +143,10 @@ Tasks of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3), after the 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-27 09:52:13.000Z - Requests after the session with the client
+
+Added two requests to the product owner: the two wishes of the client outside the prototype, and the review of PR #129.
 
 ### 2026-12-27 09:40:07.000Z - Session with the client
 
