@@ -4,7 +4,7 @@ created: '2026-12-26T21:35:48.956+01:00'
 id: feat-131-task-18-clickable-prototype
 status: progress
 type: feat
-updated: '2026-12-27T11:10:54.865+01:00'
+updated: '2026-12-27T11:13:23.910+01:00'
 version: 1.0.0
 ---
 
@@ -31,7 +31,7 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 
 - [x] ACC-001: The logic (rows, search, references, trail) has unit tests with `node --test`; they pass. Done on 2026-12-26: 65 pass, 1 skipped (Linux only).
 - [x] ACC-002: Irene tried the prototype in OpenCode 2.6.6 (`poc/try`) on Windows: the table, the search, the references, the doc view, the way back and the copy of the UUID work, and the read time changes each time the view is opened.
-- [ ] ACC-003: The gates pass (`just validate`, `just reuse-lint`, `just commit-check`).
+- [x] ACC-003: The gates pass (`just validate`, `just reuse-lint`, `just commit-check`). Done on 2026-12-27: all 11 CI checks of PR #132 pass.
 
 ### Scope
 
@@ -104,13 +104,13 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 #### Phase 130: Try and pull request
 
 - [x] Task 130.100: Irene tries the prototype in OpenCode (ACC-002). Done on 2026-12-26: two tries on Windows (see Updates).
-- [ ] Task 130.110: Run the gates, commit, push and open the pull request (closes #131).
+- [x] Task 130.110: Run the gates, commit, push and open the pull request (closes #131). Done on 2026-12-27: all 11 CI checks of PR #132 pass; PR #132 is ready for the review of the product owner.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-27, 10:10Z**: Phase 127 done: Irene tried all changes in OpenCode on Windows, and they work (Task 127.165). Next: Task 130.110 (the gates, PR #132 ready for the review of the product owner, closes #131).
+**As of 2026-12-27, 10:10Z**: Phase 127 done: Irene tried all changes in OpenCode on Windows, and they work (Task 127.165). PR #132 is ready for the review of the product owner (10:12Z). Next: his review and merge; then task 18 of the project plan can be ticked together with PR #129.
 
 **As of 2026-12-27, 09:57Z**: Tasks 127.100 to 127.160 done in the code (`src/view.ts`, `src/view.test.ts`, `src/tui.tsx`); `node --test src/*.test.ts`: 66 pass, 1 skipped (Linux only); `just test-gates` and `just reuse-lint` pass. `src/tui.tsx` compiles only in OpenCode, so the try is the test (Task 127.165). Next: Irene tries the prototype.
 
@@ -125,6 +125,10 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 10:12:53.000Z - PR #132 ready for review
+
+All 11 CI checks pass. PR #132 is ready for the review of the product owner (decided by Irene).
 
 #### 2026-12-27 10:10:41.000Z - Third try by Irene
 
