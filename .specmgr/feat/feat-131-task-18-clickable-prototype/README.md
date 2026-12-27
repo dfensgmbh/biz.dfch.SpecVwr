@@ -4,7 +4,7 @@ created: '2026-12-26T21:35:48.956+01:00'
 id: feat-131-task-18-clickable-prototype
 status: progress
 type: feat
-updated: '2026-12-27T15:01:12.155+01:00'
+updated: '2026-12-27T19:34:02.764+01:00'
 version: 1.0.0
 ---
 
@@ -121,6 +121,8 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-27, 18:33Z**: All findings of the review are done (Phase 128, ba9f30b), tried by Irene. PR #132 is ready for the review of the product owner. Open after the merge: Task 127.170.
 
 **As of 2026-12-27, 14:00Z**: The review of 2026-12-27 found 3 bugs (E1 to E3); PR #132 went back to draft. Phase 128: E1 to E3, G1, G2 and G4 are fixed (da072db), with 73 unit tests passing, and Irene tried them in OpenCode. PR #132 is ready for the review of the product owner again. Open for later: Task 128.180 and Task 127.170 (the wishes for the product owner).
 
