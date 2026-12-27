@@ -4,7 +4,7 @@ created: '2026-12-27T08:49:49.551+01:00'
 id: feat-108-test-set-expectations
 status: planning
 type: feat
-updated: '2026-12-27T08:49:49.551+01:00'
+updated: '2026-12-27T11:26:08.777+01:00'
 version: 1.0.0
 ---
 
@@ -24,8 +24,8 @@ The expectations in the test set of feat-8 (`tests/fixtures/reference-docs/CASES
 
 ### Acceptance Criteria
 
-- [ ] ACC-001: The generator has the new expectations; `just reference-docs` changes only the rows of `CASES.md` of these cases.
-- [ ] ACC-002: `just check-reference-docs` passes.
+- [x] ACC-001: The generator has the new expectations; `just reference-docs` changes only the rows of `CASES.md` of these cases. Done on 2026-12-27: six rows change (bad-status, type-mismatch, unsupported-refs, de-invalid, inj-html, inj-svg); no doc file changes.
+- [x] ACC-002: `just check-reference-docs` passes. Done on 2026-12-27.
 - [ ] ACC-003: The code owner reviews and merges the pull request, which closes #108.
 
 ### Scope
@@ -56,18 +56,24 @@ The expectations in the test set of feat-8 (`tests/fixtures/reference-docs/CASES
 
 #### Phase 100: Changes
 
-- [ ] Task 100.100: Change the expectations in the generator.
-- [ ] Task 100.110: Generate the test set again and run `just check-reference-docs`.
+- [x] Task 100.100: Change the expectations in the generator. Done on 2026-12-27: bad-status, type-mismatch and de-invalid expect no warning (REQ e5afbfa8: no schema check; a type that differs from the folder is not in its list); inj-html and inj-svg expect a safe display and no warning (REQ 6d2bb968, REQ e5afbfa8); unsupported-refs expects a neutral marker for the ADR and the SYSRS only, the FEAT id is not a reference.
+- [x] Task 100.110: Generate the test set again and run `just check-reference-docs`. Done on 2026-12-27: passes.
 
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-27, 10:25Z**: Phase 100 done; not committed yet. Open question for the review: which type SpecVwr shows for `type-mismatch` (the frontmatter or the folder); the row does not say it. Next: the commit with the other units of the branch (Irene asks), then the review of the code owner (ACC-003).
 
 **As of 2026-12-27**: Work unit created on the branch `feat-23-burndown-ci-jobs`. Next: Task 100.100, after feat-49.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 10:25:24.000Z - Expectations after the decisions of 2026-12-20
+
+The six rows of `CASES.md` follow REQ e5afbfa8 (no schema check), REQ 6d2bb968 (safe display) and "only a UUID is a specmgr id"; spike B finding 2 lists the same five cases (TXT 7b899d46-8d99-465b-bbd2-f060d635b532).
 
 #### 2026-12-27 07:50:00.000Z - Created
 
