@@ -4,7 +4,7 @@ created: '2026-12-26T21:35:48.956+01:00'
 id: feat-131-task-18-clickable-prototype
 status: progress
 type: feat
-updated: '2026-12-27T09:54:11.060+01:00'
+updated: '2026-12-27T10:33:46.763+01:00'
 version: 1.0.0
 ---
 
@@ -89,6 +89,17 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 - [x] Task 125.110: Doc view (mockup 4): long lines wrap instead of being cut; the bar of the references is one line with the label "Choose with ← →".
 - [x] Task 125.120: Orientation (Irene, 2026-12-26: "I find it very hard to orientate myself"): the trail as its own line "You are here:" with a short entry for each step (type and the first 8 characters of the UUID), the current step in brackets and in colour and "step n of n"; a title bar with the coloured type and the title in bold; separator lines between the trail, the title area and the text. Agreed by Irene on 2026-12-26.
 
+#### Phase 127: Changes after the session with the client
+
+- [ ] Task 127.100: Irene decides which answers of the client of 2026-12-27 (QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31, feat-113, PR #129) the prototype gets before the pull request; the rest goes to task 27 of the project plan or to the product owner.
+- [ ] Task 127.110: Colours: a calmer, pastel palette for what is coloured now (0.0020, 4.0020).
+- [ ] Task 127.120: Space between the docs in the table (4.0010), checked against the minimum size of 113 × 19 (REQ a01a22dc-2a00-4301-b8ce-287302ffc76a).
+- [ ] Task 127.130: The trail "You are here" with the type and the title of each doc instead of the UUID (4.0040); a key "back to the table" (0.0010).
+- [ ] Task 127.140: Labels for ← and → (4.0050).
+- [ ] Task 127.150: The search field: Backspace deletes the search text, and it is clear how to go back into the field (0.0010).
+- [ ] Task 127.160: Mockup 5b (folder not found): text that says what to do (5.0010; TXT 9d185645-99f7-482f-b0c7-66e1b116da60).
+- [ ] Task 127.170: Wishes outside the prototype, for the product owner: search on every screen, also inside a doc (0.0010; REQ 80be3836-6781-4659-b3c1-d66bb3f51cad covers the columns only); an optional graphical view of where she is (0.0010, 4.0040), which touches DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b (table instead of a diagram). Sort by the columns is already REQ 15c537b0-6922-4690-9eb8-0af7ce4b037c (task 27); F5 is in Vnext (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020).
+
 #### Phase 130: Try and pull request
 
 - [x] Task 130.100: Irene tries the prototype in OpenCode (ACC-002). Done on 2026-12-26: two tries on Windows (see Updates).
@@ -97,6 +108,8 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-27, 09:33Z**: The session with the client was held on 2026-12-27, 10:04 to 10:30, with this prototype; her answers are in QA eee0d81d (feat-113, PR #129). Phase 127 lists the changes. Next: Irene decides which of them the prototype gets (Task 127.100).
 
 **As of 2026-12-27**: The session with the client moves to today, Sun 2026-12-27 (decided by Irene; guide QA eee0d81d, PR #129). The prototype is shown in it; mockups 2, 5a and 5b are shown as mockups. Not tried yet: scrolling a references list that is longer than the screen. Next: the session; then her changes on this branch as a new phase.
 
@@ -107,6 +120,10 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 09:33:29.000Z - Session with the client held; Phase 127
+
+The client used the prototype in the session of 2026-12-27 (QA eee0d81d). Her answers became Phase 127: the colours, the space between the docs, the trail with titles, a key back to the table, labels for ← and →, the search field, and the text of mockup 5b; the wishes outside the prototype go to the product owner (Task 127.170).
 
 #### 2026-12-27 08:53:59.000Z - Session moved to 2026-12-27
 
