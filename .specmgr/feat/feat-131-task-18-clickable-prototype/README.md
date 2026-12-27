@@ -4,7 +4,7 @@ created: '2026-12-26T21:35:48.956+01:00'
 id: feat-131-task-18-clickable-prototype
 status: progress
 type: feat
-updated: '2026-12-26T23:28:36.543+01:00'
+updated: '2026-12-27T09:54:11.060+01:00'
 version: 1.0.0
 ---
 
@@ -14,7 +14,7 @@ version: 1.0.0
 
 ### Overview
 
-Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 to g2.5), second part: a clickable prototype of the table and the doc view on the code of the proof of concept (`poc/specvwr-poc`; decided by the project lead on 2026-12-16, GitHub issue #5), for the session with the client on Mon 2026-12-28 (QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31, PR #129). It follows the UI mockups TXT 9d185645-99f7-482f-b0c7-66e1b116da60 (PR #112) and checks that SpecVwr reads the docs again each time its view is opened, also when OpenCode keeps the server part loaded (UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934, step 1). GitHub issue #131.
+Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 to g2.5), second part: a clickable prototype of the table and the doc view on the code of the proof of concept (`poc/specvwr-poc`; decided by the project lead on 2026-12-16, GitHub issue #5), for the session with the client on Sun 2026-12-27 (moved from Mon 2026-12-28 by the project lead on 2026-12-27; QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31, PR #129). It follows the UI mockups TXT 9d185645-99f7-482f-b0c7-66e1b116da60 (PR #112) and checks that SpecVwr reads the docs again each time its view is opened, also when OpenCode keeps the server part loaded (UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934, step 1). GitHub issue #131.
 
 ### Requirements
 
@@ -57,7 +57,7 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 
 #### Blocks
 
-- Task 40 of the project plan (time jump with the prototype) in the session of 2026-12-28.
+- Task 40 of the project plan (time jump with the prototype) in the session of 2026-12-27.
 
 ### Design Notes
 
@@ -98,6 +98,8 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 
 ### Current Status
 
+**As of 2026-12-27**: The session with the client moves to today, Sun 2026-12-27 (decided by Irene; guide QA eee0d81d, PR #129). The prototype is shown in it; mockups 2, 5a and 5b are shown as mockups. Not tried yet: scrolling a references list that is longer than the screen. Next: the session; then her changes on this branch as a new phase.
+
 **As of 2026-12-26, evening**: Both tries by Irene passed (ACC-001, ACC-002); the prototype is ready for the session with the client on 2026-12-28. Committed (2bbacf9) and pushed; draft PR #132 (decided by Irene: draft until the review with the client, whose changes may come on this branch). Next: the session on 2026-12-28. To start the prototype: check out this branch, then in `poc/try`: `opencode2 service stop`, `opencode2 service start`, `opencode2`, then `/specvwr` (the message "MCP server failed: asdste100" comes from the global configuration and does not matter). After the session: the answers of the client in QA eee0d81d (PR #129), her changes on this branch (a new phase), a short note in this plan; then PR #132 for the review of the product owner. Not tried yet: the scroll of a references list that is longer than the screen.
 
 **As of 2026-12-26**: Phases 100 and 110 done. Phase 120 is written in `src/tui.tsx` but not compiled yet: this computer has no TypeScript compiler, esbuild or Bun outside OpenCode, so the first compile is the try in OpenCode (Task 130.100). The command `/specvwr-raw` of the proof of concept is removed; the search text is the argument of `/specvwr` (the argument was the docs folder before). Next: Irene tries the prototype in `poc/try`.
@@ -105,6 +107,10 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 08:53:59.000Z - Session moved to 2026-12-27
+
+Decided by Irene: the session with the client is today, not on Mon 2026-12-28. The dates in this plan are changed.
 
 #### 2026-12-26 22:10:50.000Z - Second try by Irene
 
