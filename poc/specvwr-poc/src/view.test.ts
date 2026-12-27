@@ -7,7 +7,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import type { Row } from "./rows.ts"
-import { back, barWindow, bodyLines, clean, scrollTo, trailEntries, wrap, matches, nextCell, pageCount, pageOf, push, refItems, search, shown, trailText, warningText, type Step } from "./view.ts"
+import { back, barWindow, bodyLines, clean, scrollTo, trailEntries, wrap, matches, nextCell, pageCount, pageOf, push, refItems, refsText, search, shown, trailText, warningText, type Step } from "./view.ts"
 
 const A = "aaaaaaaa-0000-4000-8000-000000000001"
 const B = "bbbbbbbb-0000-4000-8000-000000000002"
@@ -143,10 +143,16 @@ test("barWindow: one line with the selected item, … where items are cut off", 
   assert.equal(barWindow([], 0, 40).text, "")
 })
 
-test("trailEntries: short entries, the type and 8 characters of the UUID", () => {
+test("trailEntries: short entries with the type and the start of the title, not the UUID", () => {
   const byId = new Map([
-    [A, row(A, { type: "qa" })],
+    [A, row(A, { type: "qa", title: "Session" })],
     [B, row(B, { type: "req" })],
   ])
-  assert.deepEqual(trailEntries([{ kind: "table" }, { kind: "refs", id: A }, { kind: "doc", id: B }], byId), ["Table", "References of QA aaaaaaaa", "REQ bbbbbbbb"])
+  assert.deepEqual(trailEntries([{ kind: "table" }, { kind: "refs", id: A }, { kind: "doc", id: B }], byId), ["Table", "References of QA Session", "REQ Show the Docs in a Table"])
+  assert.deepEqual(trailEntries([{ kind: "doc", id: B }], byId, 10), ["REQ Show the …"])
+  assert.deepEqual(trailEntries([{ kind: "doc", id: "cccccccc-0000" }], byId), ["? cccccccc"])
+})
+
+test("refsText: the arrows have labels", () => {
+  assert.equal(refsText(row(A, { in: [B, B], out: [] })), "← 2 in  → 0 out")
 })

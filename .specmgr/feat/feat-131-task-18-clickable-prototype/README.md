@@ -4,7 +4,7 @@ created: '2026-12-26T21:35:48.956+01:00'
 id: feat-131-task-18-clickable-prototype
 status: progress
 type: feat
-updated: '2026-12-27T10:33:46.763+01:00'
+updated: '2026-12-27T11:10:54.865+01:00'
 version: 1.0.0
 ---
 
@@ -91,13 +91,14 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 
 #### Phase 127: Changes after the session with the client
 
-- [ ] Task 127.100: Irene decides which answers of the client of 2026-12-27 (QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31, feat-113, PR #129) the prototype gets before the pull request; the rest goes to task 27 of the project plan or to the product owner.
-- [ ] Task 127.110: Colours: a calmer, pastel palette for what is coloured now (0.0020, 4.0020).
-- [ ] Task 127.120: Space between the docs in the table (4.0010), checked against the minimum size of 113 × 19 (REQ a01a22dc-2a00-4301-b8ce-287302ffc76a).
-- [ ] Task 127.130: The trail "You are here" with the type and the title of each doc instead of the UUID (4.0040); a key "back to the table" (0.0010).
-- [ ] Task 127.140: Labels for ← and → (4.0050).
-- [ ] Task 127.150: The search field: Backspace deletes the search text, and it is clear how to go back into the field (0.0010).
-- [ ] Task 127.160: Mockup 5b (folder not found): text that says what to do (5.0010; TXT 9d185645-99f7-482f-b0c7-66e1b116da60).
+- [x] Task 127.100: Irene decides which answers of the client of 2026-12-27 (QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31, feat-113, PR #129) the prototype gets before the pull request; the rest goes to task 27 of the project plan or to the product owner. Done on 2026-12-27: all of Tasks 127.110 to 127.160 (decided by Irene).
+- [x] Task 127.110: Colours: a calmer, pastel palette for what is coloured now (0.0020, 4.0020). Done on 2026-12-27 in `src/tui.tsx`: pastel backgrounds with dark text, a soft red for warnings, a pale yellow for the selected cell.
+- [x] Task 127.120: Space between the docs in the table (4.0010), checked against the minimum size of 113 × 19 (REQ a01a22dc-2a00-4301-b8ce-287302ffc76a). Done on 2026-12-27: an empty line between the docs; each doc takes 3 lines, so 113 × 19 shows 3 docs per page instead of 5.
+- [x] Task 127.130: The trail "You are here" with the type and the title of each doc instead of the UUID (4.0040); a key "back to the table" (0.0010). Done on 2026-12-27: `trailEntries` in `src/view.ts` shows the type and the first 24 characters of the title (unit test); Home goes straight back to the table.
+- [x] Task 127.140: Labels for ← and → (4.0050). Done on 2026-12-27: the table shows "← n in  → n out" (unit test); the bar of the doc view says "Keys ← → choose".
+- [x] Task 127.150: The search field: Backspace deletes the search text, and it is clear how to go back into the field (0.0010). Done on 2026-12-27: Backspace on the search line clears the search; the search line names ↑, Enter, Backspace and ↓.
+- [x] Task 127.160: Mockup 5b (folder not found): text that says what to do (5.0010; TXT 9d185645-99f7-482f-b0c7-66e1b116da60). Done on 2026-12-27: three steps (check the folder in the Explorer, set SPECMGR_DOCS_DIR in the .env file, open the view again).
+- [x] Task 127.165: Irene tries the changes of Tasks 127.110 to 127.160 in OpenCode on Windows: the colours, 3 docs per page at 113 × 19, the trail with titles, Home, the labels, Backspace on the search line, and mockup 5b with a wrong SPECMGR_DOCS_DIR (undo the change of `poc/try/.env` afterwards). Done on 2026-12-27: all changes work (told by Irene); Home is the key "Pos1" on a Swiss keyboard.
 - [ ] Task 127.170: Wishes outside the prototype, for the product owner: search on every screen, also inside a doc (0.0010; REQ 80be3836-6781-4659-b3c1-d66bb3f51cad covers the columns only); an optional graphical view of where she is (0.0010, 4.0040), which touches DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b (table instead of a diagram). Sort by the columns is already REQ 15c537b0-6922-4690-9eb8-0af7ce4b037c (task 27); F5 is in Vnext (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020).
 
 #### Phase 130: Try and pull request
@@ -108,6 +109,10 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-27, 10:10Z**: Phase 127 done: Irene tried all changes in OpenCode on Windows, and they work (Task 127.165). Next: Task 130.110 (the gates, PR #132 ready for the review of the product owner, closes #131).
+
+**As of 2026-12-27, 09:57Z**: Tasks 127.100 to 127.160 done in the code (`src/view.ts`, `src/view.test.ts`, `src/tui.tsx`); `node --test src/*.test.ts`: 66 pass, 1 skipped (Linux only); `just test-gates` and `just reuse-lint` pass. `src/tui.tsx` compiles only in OpenCode, so the try is the test (Task 127.165). Next: Irene tries the prototype.
 
 **As of 2026-12-27, 09:33Z**: The session with the client was held on 2026-12-27, 10:04 to 10:30, with this prototype; her answers are in QA eee0d81d (feat-113, PR #129). Phase 127 lists the changes. Next: Irene decides which of them the prototype gets (Task 127.100).
 
@@ -120,6 +125,14 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 10:10:41.000Z - Third try by Irene
+
+Irene tried the changes of Phase 127 in OpenCode on Windows: all work. Home (the key "Pos1" on her Swiss keyboard) goes back to the table.
+
+#### 2026-12-27 09:57:22.000Z - Changes after the session with the client
+
+Irene decided that the prototype gets all changes of Tasks 127.110 to 127.160. The AI changed the code: pastel colours; an empty line between the docs; the trail with the type and the title; Home back to the table; labels "← n in  → n out" and "Keys ← → choose"; Backspace clears the search; three steps in the message when the folder is not found. Two new or changed unit tests; 66 pass. Not tried in OpenCode yet (Task 127.165).
 
 #### 2026-12-27 09:33:29.000Z - Session with the client held; Phase 127
 

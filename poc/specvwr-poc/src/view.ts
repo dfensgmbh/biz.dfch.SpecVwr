@@ -45,8 +45,10 @@ export function search(rows: readonly Row[], query: string): Row[] {
   return rows.filter((r) => matches(r, query))
 }
 
+// With labels (session with the client, 2026-12-27, QA eee0d81d, 4.0050):
+// ← the docs that refer to this doc, → the docs that this doc refers to.
 export function refsText(row: Row): string {
-  return `← ${row.in.length}  → ${row.out.length}`
+  return `← ${row.in.length} in  → ${row.out.length} out`
 }
 
 // The first warning, and "+n" when there are more.
@@ -198,11 +200,14 @@ export function back(trail: readonly Step[]): Step[] {
 // the first 8 characters of the UUID (first try by the project lead,
 // 2026-12-26: "I find it very hard to orientate myself"). The last entry
 // is the current step.
-export function trailEntries(trail: readonly Step[], byId: ReadonlyMap<string, Row>): string[] {
+// Session with the client, 2026-12-27 (QA eee0d81d, 4.0040): she does not
+// know the UUIDs by heart, so each entry shows the type and the start of
+// the title; the UUID is used only when the doc is not in the index.
+export function trailEntries(trail: readonly Step[], byId: ReadonlyMap<string, Row>, titleWidth = 24): string[] {
   return trail.map((s) => {
     if (s.kind === "table") return "Table"
     const r = byId.get(s.id)
-    const name = `${shown((r?.type ?? "?").toUpperCase(), 8)} ${s.id.slice(0, 8)}`
+    const name = r === undefined ? `? ${s.id.slice(0, 8)}` : `${shown(r.type.toUpperCase(), 8)} ${shown(r.title, titleWidth)}`
     return s.kind === "refs" ? `References of ${name}` : name
   })
 }

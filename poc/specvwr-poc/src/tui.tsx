@@ -12,7 +12,9 @@
 //   cell of it: Enter on the title opens the doc (mockup 4), on the
 //   references their list (mockup 3), on the UUID copies it. ↑ on the first
 //   row selects the search; Enter there starts to type, Enter or Esc ends.
-// - Esc goes back one step, up to the table, and then closes the view.
+// - Esc goes back one step, up to the table, and then closes the view;
+//   Home goes straight back to the table, and Backspace on the search line
+//   clears the search (session with the client, 2026-12-27, QA eee0d81d).
 // The logic is in view.ts and rows.ts (tested with node --test); this file
 // only draws. Every value is cleaned (REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65).
 // Spike A (feat-58): the slash commands `/specvwr-mcp` and
@@ -50,16 +52,20 @@ interface DocResult {
   readonly body: string
 }
 
-// Colours of the mockups (type and status are colour coded, and their text
-// stays visible, so the table is clear without colour).
+// Colours (type and status are colour coded, and their text stays visible,
+// so the table is clear without colour). Session with the client,
+// 2026-12-27 (QA eee0d81d, 0.0020 and 4.0020): the same things stay
+// coloured, but in calm pastel colours instead of the hard red and yellow;
+// the text on a pastel background is dark.
 const hex = (h: string) => RGBA.fromHex(h)
-const WHITE = hex("#FFFFFF")
-const BLACK = hex("#000000")
-const TYPE_BG: Record<string, string> = { uc: "#1E88E5", req: "#1E88E5", rsk: "#E53935", dec: "#8E24AA", txt: "#00897B", qa: "#5E35B1", tsk: "#6D4C41", gol: "#3949AB", svg: "#00838F" }
-const STATUS_BG: Record<string, string> = { draft: "#FFB300", accepted: "#43A047", open: "#FFB300", done: "#43A047" }
-const WARN = hex("#C62828")
-const SELECTED_ROW = hex("#263238")
-const SELECTED_CELL = hex("#FFEB3B")
+const DARK = hex("#1F2933")
+const BLACK = DARK
+const TYPE_BG: Record<string, string> = { uc: "#A7C7E7", req: "#A7C7E7", rsk: "#F2B8B5", dec: "#D7BDE2", txt: "#A8D8C8", qa: "#C9B8E8", tsk: "#D9C7B8", gol: "#B8C2E8", svg: "#A8D5D8" }
+const STATUS_BG: Record<string, string> = { draft: "#F6E3A8", accepted: "#BFE3C4", open: "#F6E3A8", done: "#BFE3C4" }
+const WARN = hex("#E39A9A")
+const OK = hex("#9CCFA4")
+const SELECTED_ROW = hex("#2E3A40")
+const SELECTED_CELL = hex("#F3E6B3")
 
 type Chunk = { __isChunk: true; text: string; fg?: RGBA; bg?: RGBA; attributes?: number }
 const chunk = (text: string, opts: Partial<Omit<Chunk, "__isChunk" | "text">> = {}): Chunk => ({ __isChunk: true, text, ...opts })
@@ -92,7 +98,11 @@ export default Plugin.define({
     // Lines: header, trail or search, footer, message; the table has an
     // outer border (2 lines) and a header of 2 lines; each doc has 2 lines.
     // One screen line for each table row (no frame, no inner lines; 2026-12-26: with border={true} the table kept an empty line between the rows, and the page did not fit). Lines: header, search or trail, footer, message, 2 for OpenCode, and the 2 lines of the table header; each doc has 2 lines.
-    const pageSize = () => Math.max(2, Math.floor((height() - 6 - 2) / 2))
+    // Session with the client, 2026-12-27 (QA eee0d81d, 4.0010): an empty
+    // line between the docs, so that they are easier to tell apart; each doc
+    // now takes 3 lines (at 113 × 19: 3 docs per page instead of 5).
+    const LINES_PER_DOC = 3
+    const pageSize = () => Math.max(2, Math.floor((height() - 6 - 2) / LINES_PER_DOC))
     const page = () => pageOf(selected(), pageSize())
     const pages = () => pageCount(rows().length, pageSize())
     const titleWidth = () => Math.max(20, width() - 70)
@@ -116,7 +126,7 @@ export default Plugin.define({
         const langs = r.languages.map((l) => l.toUpperCase()).join(" ")
         const warn = warningText(r)
         out.push([
-          cell(` ${shown(r.type.toUpperCase(), 8)} `, typeBg ? { fg: WHITE, bg: hex(typeBg) } : { bg }),
+          cell(` ${shown(r.type.toUpperCase(), 8)} `, typeBg ? { fg: DARK, bg: hex(typeBg) } : { bg }),
           cell(shown(r.title, titleWidth()), sel("title", { bg, attributes: TextAttributes.BOLD })),
           cell("", { bg }),
           cell("", { bg }),
@@ -131,6 +141,7 @@ export default Plugin.define({
           cell(warn, warn ? { fg: WARN, bg, attributes: TextAttributes.BOLD } : { bg }),
           cell(short(shown(r.id, 40)), sel("uuid", { bg })),
         ])
+        if (i < slice.length - 1) out.push([cell(""), cell(""), cell(""), cell(""), cell(""), cell("")])
       })
       return out
     }
@@ -147,8 +158,8 @@ export default Plugin.define({
     const searchText = () => {
       const q = shown(query(), 40)
       if (focus() === "typing") return `Search: ${q}█   (type, then Enter or Esc)`
-      if (focus() === "search") return `▶ Search: ${q || "(empty)"}   (Enter to type)`
-      return `Search: ${q || "(empty)"}`
+      if (focus() === "search") return `▶ Search: ${q || "(empty)"}   (Enter to type, Backspace to clear, ↓ back to the table)`
+      return `Search: ${q || "(empty)"}   (↑ on the first row to search)`
     }
 
     const tableFooter = () =>
@@ -209,7 +220,7 @@ export default Plugin.define({
       const lines = refLines()
       const offset = refOffset()
       const last = Math.min(lines.length, offset + listHeight())
-      return `↑ ↓ move (lines ${offset + 1} to ${last} of ${lines.length}) | Enter open the doc | Esc back`
+      return `↑ ↓ move (lines ${offset + 1} to ${last} of ${lines.length}) | Enter open the doc | Esc back | Home table`
     }
 
     // ----- doc view (mockup 4) -----
@@ -300,7 +311,7 @@ export default Plugin.define({
     // line is too long.
     const hereParts = () => {
       const entries = trailEntries(trail(), byId())
-      const tail = `   (step ${entries.length} of ${entries.length}, Esc back)`
+      const tail = `   (step ${entries.length} of ${entries.length}, Esc back, Home table)`
       const current = `[${entries[entries.length - 1]}]`
       let before = entries.slice(0, -1)
       const all = before.length
@@ -327,7 +338,7 @@ export default Plugin.define({
           </box>
           <text>{rule("═")}</text>
           <box flexDirection="row">
-            <text fg={WHITE} bg={typeBg() ? hex(typeBg()!) : undefined}>{` ${shown(type().toUpperCase(), 8)} `}</text>
+            <text fg={typeBg() ? DARK : undefined} bg={typeBg() ? hex(typeBg()!) : undefined}>{` ${shown(type().toUpperCase(), 8)} `}</text>
             <text attributes={TextAttributes.BOLD}>{`  ${shown(r()?.title ?? d()?.title ?? "", width() - 20)}`}</text>
           </box>
           <text>{`${shown(f().status ?? r()?.status ?? "", 12)} | updated ${shown((f().updated ?? r()?.updated ?? "").slice(0, 10), 10)} | version ${shown(f().version ?? r()?.version ?? "", 10)} | ${shown((d()?.language ?? r()?.lang ?? "").toUpperCase(), 4)} | UUID ${shown(r()?.id ?? "", 40)}`}</text>
@@ -339,7 +350,16 @@ export default Plugin.define({
     const special = () => {
       const r = result()
       if (r === undefined) return undefined
-      if (r.setupError) return [shown(r.setupError, width() - 4), "SpecVwr cannot show the docs. Check the docs folder, then open the view again."]
+      // Session with the client, 2026-12-27 (QA eee0d81d, 5.0010): the
+      // message says what to do.
+      if (r.setupError)
+        return [
+          shown(r.setupError, width() - 4),
+          "SpecVwr cannot show the docs. What to do:",
+          "1. Check in the Explorer that the folder above exists and holds the specmgr docs.",
+          "2. If the folder is wrong: set SPECMGR_DOCS_DIR in the .env file of your project to the docs folder.",
+          "3. Close this view with Esc and type /specvwr again.",
+        ]
       if (r.rows.length === 0) return ["The docs folder has no docs.", `Docs folder: ${shown(r.docsDir ?? "", width() - 20)}`]
       return undefined
     }
@@ -372,17 +392,17 @@ export default Plugin.define({
           ) : (
             <box flexDirection="column">
               <Top />
-              <text>{`Choose with ← →:  ${barWindow(docItems().map((i) => i.label), docItem(), width() - 4 - 18).text}`}</text>
+              <text>{`Keys ← → choose:  ${barWindow(docItems().map((i) => i.label), docItem(), width() - 4 - 18).text}`}</text>
               <text>{rule("─")}</text>
               {docLines()
                 .slice(scroll(), scroll() + bodyHeight())
                 .map((line) => (
                   <text attributes={line.heading ? TextAttributes.BOLD : undefined}>{line.heading ? `▌ ${line.text}` : line.text}</text>
                 ))}
-              <text>{`↑ ↓ PgUp PgDn scroll (line ${scroll() + 1} of ${docLines().length}) | ← → choose | Enter ${docItems()[docItem()]?.copy ? "copy the UUID" : "open the reference"} | Esc back`}</text>
+              <text>{`↑ ↓ PgUp PgDn scroll (line ${scroll() + 1} of ${docLines().length}) | ← → choose | Enter ${docItems()[docItem()]?.copy ? "copy the UUID" : "open the reference"} | Esc back | Home table`}</text>
             </box>
           )}
-          <text fg={message().startsWith("✔") ? hex("#43A047") : undefined}>{message()}</text>
+          <text fg={message().startsWith("✔") ? OK : undefined}>{message()}</text>
         </box>
       ),
     })
@@ -609,6 +629,14 @@ export default Plugin.define({
         else if (item?.target !== undefined) void openDoc(item.target)
       }
     }
+    // Home goes straight back to the table (session with the client,
+    // 2026-12-27, QA eee0d81d, 0.0010 and 4.0040).
+    const toTable = () => {
+      setMessage("")
+      setTrail([{ kind: "table" }])
+      setScroll(0)
+      setDocItem(0)
+    }
     const escape = () => {
       if (step().kind === "table" && focus() === "search") {
         setFocus("rows")
@@ -657,6 +685,10 @@ export default Plugin.define({
         { id: "specvwr.prev", title: "SpecVwr: previous page", bind: "pageup", enabled: keysActive, run: () => pageMove(-1) },
         { id: "specvwr.enter", title: "SpecVwr: open", bind: "return", enabled: keysActive, run: enter },
         { id: "specvwr.back", title: "SpecVwr: back", bind: "escape", enabled: keysActive, run: escape },
+        { id: "specvwr.table", title: "SpecVwr: back to the table", bind: "home", enabled: () => keysActive() && step().kind !== "table", run: toTable },
+        // Backspace on the search line clears the search (session with the
+        // client, 2026-12-27, QA eee0d81d, 0.0010).
+        { id: "specvwr.clear", title: "SpecVwr: clear the search", bind: "backspace", enabled: () => onPage() && focus() === "search", run: () => { setQuery(""); setSelected(0) } },
         { id: "specvwr.mcpBack", title: "SpecVwr PoC: back", bind: "escape", enabled: onMcp, run: () => context.ui.router.navigate({ type: "home" }) },
         ...typingKeys,
       ],
