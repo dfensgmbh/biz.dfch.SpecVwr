@@ -4,7 +4,7 @@ created: '2026-12-20T18:07:31.646+01:00'
 id: feat-75-weekly-report-2026-w52
 status: planning
 type: feat
-updated: '2026-12-27T09:38:27.315+01:00'
+updated: '2026-12-27T20:15:12.579+01:00'
 version: 1.0.0
 ---
 
@@ -63,6 +63,11 @@ The weekly report 2026-W52 (2026-12-21 to 2026-12-27, phase P1) for the product 
 ### Current Status
 
 **As of 2026-12-22**: the report TXT 82ee9da6-f4e8-438a-9525-e9cdb09e3add has the entries of 2026-12-21 (morning, midday and afternoon: the client accepts the to-be process, issue #76; the QA for the session, PR #79; the tester persona, PR #82; the placeholder UUID, PR #80; OpenCode 2.6.6, PR #84; the path check, PR #85; spike B, issue #83; task 47, PR #87; the final burndown value of W51). Not in the report yet: everything from 2026-12-22 on.
+
+**As of 2026-12-27, 19:14Z**: The report has all entries of 2026-12-27 and the burndown W52 = 27 with its chart. The value was taken at 19:09Z, before 23:59 (decided by Irene); `dev` is unchanged since 2026-12-25, and if a pull request is merged before midnight, the value is corrected on Mon 2026-12-28. The AI checked the hours, the cited commits and the gates. Open for Irene on Mon 2026-12-28:
+- tick the checklist herself
+- remove the draft note in the header comment
+- then Task 100.130: PR #89 ready for the review of the product owner, and the link in issue #75
 
 **As of 2026-12-27, 08:05Z**: the report has the entries and decisions of 2026-12-27, the summary and the overall status ("at risk", decided by Irene), the milestones and the open tasks of P1, the provisional burndown value (27 on `dev` at 7e36b7a), the effort (28 h given by Irene, corrected from 42 h; 126 h since the start; 137 h left), the risks, the requests and the plan for 2026-W53. The session with the client moves to Sun 2026-12-27 (decided by Irene), so it belongs to this report: its entry follows after the session. Open: Irene checks the report and the checklist; after Sun 2026-12-27 23:59, `just burndown 2026-W52`, the burndown markers and the chart in the report (the markers come with the value, because `burndown-check` fails on a week without a value); then Task 100.130 and Task 100.140.
 
