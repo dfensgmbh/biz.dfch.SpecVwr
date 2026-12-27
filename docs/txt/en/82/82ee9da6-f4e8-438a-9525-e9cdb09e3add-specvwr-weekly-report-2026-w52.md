@@ -4,7 +4,7 @@ created: '2026-12-21T13:23:24.739+01:00'
 id: 82ee9da6-f4e8-438a-9525-e9cdb09e3add
 status: draft
 type: txt
-updated: '2026-12-26T23:15:50.542+01:00'
+updated: '2026-12-27T08:51:58.137+01:00'
 version: 1.0.0
 ---
 
@@ -16,7 +16,9 @@ Report for the week from 2026-12-21 to 2026-12-27, phase P1 (research and concep
 
 ## Summary
 
-Overall status: TODO. TODO: two to four sentences with the most important results, each with a source.
+Overall status: slightly behind; the end of P1 on 2027-01-01 is still reachable.
+
+The answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f8b10f70) decided the variants: "A1 light", B1 and C1 (DEC d2b567df-ca4d-499b-b1c5-b9420659df25, DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f, DEC 1a22ba00-985c-4094-a65f-aa224ba28876). Tasks 14, 16, 17 and 19 are done in content and wait for his review (PR #44, #56, #46, #115); until their merge they are late by the schedule of issue #5. Spike B (task 46, PR #88) shows that the reader reads 3,345 files in 0.3 to 3.5 s, far below the 20 s of REQ 316a93c5-4a82-4ebf-8937-36d731c36924, and the clickable prototype of task 18 is ready for the client on 2026-12-28 (draft PR #132). The burndown on `dev` is 27, provisional (29 in W51; the ideal line is 25.5); with the tick of tasks 12 and 13 (PR #93) it falls to 25.
 
 ## Done This Week
 
@@ -58,7 +60,7 @@ Overall status: TODO. TODO: two to four sentences with the most important result
 - 2026-12-26: Tasks 12 and 13 are ticked (done on 2026-12-25 and 2026-12-17), and the Gantt chart shows the progress of 2026-12-26: task 47 done, tasks 14, 16, 17, 18 and 19 late by the schedule of issue #5 (issue #92, PR #93, ready for review). The checklist of issue #5 is updated.
 - 2026-12-26: Task 18, second part: the clickable prototype of the table, the references and the doc view on the code of the proof of concept, with 21 new unit tests (65 pass); tried twice by the project lead in OpenCode 2.6.6 on Windows; after the first try, the orientation in the doc view ("You are here", a title bar), the list of references and the wrap of long lines are changed. SpecVwr reads the docs again each time its view is opened (read at 21:08:08, then 21:45:41 UTC, without a restart). Issue #131, draft PR #132 until the review with the client on 2026-12-28.
 - 2026-12-26: A status review of the repository; a feature with the open points (issue #128) was closed again, because it would repeat the project plan, which is the only task list.
-- TODO: the results of 2026-12-27.
+- 2026-12-27: New work units, each with a GitHub issue and a feature: task 21, the work breakdown, with a draft for the session with the product owner on 2026-12-30 (issue #133, feature feat-133-task-21-work-breakdown); task 20, platform and deployment (issue #134); task 22, the presentation (issue #135); and on one branch the gates and the test set: the CI jobs for the burndown (issue #23), the gate check-reference-docs per file (issue #49), the expectations in `CASES.md` (issue #108) and the comment at the hook of PR #96 (issue #136).
 
 ## Decisions This Week
 
@@ -75,39 +77,56 @@ Overall status: TODO. TODO: two to four sentences with the most important result
 - 2026-12-26, the project lead: the choices of 6.0030 that the product owner left to her: a new REQ for the logs; T20 and T22 in REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65; the priorities of the two new REQs; RSK 5699d19b with probability 3 and impact 4, residual 2 and 4, owner the project lead (PR #46).
 - 2026-12-26, the project lead: the scope of the prototype (no filter panel), the body as cleaned plain text, only the arrows, Enter and Esc; the layout for the orientation after the first try (PR #132).
 - 2026-12-26, the project lead: `dev` is merged into a branch, not rebased, so that a push needs no force (PR #93).
-- TODO: the decisions of 2026-12-27.
+- 2026-12-27, the project lead: issues #23, #49, #108 and #136 share one branch and one pull request, each with its own feature, because they change the same gates, the generator of the test set and the CI (AGENTS.md, "Work units"; issue #119).
+- 2026-12-27, the project lead: the work breakdown (task 21) starts as a draft of the project lead, and the estimates are made with the product owner on 2026-12-30 (issue #133).
 
 ## Milestones
 
 | Milestone | Date | Status |
 |---|---|---|
-| Concept and proof of concept (end of P1), with the checkpoint (task 42) | 2027-01-01 | TODO |
-| Three iterations (P2) | 2027-01-04 to 2027-02-12 | planned |
+| Concept and proof of concept (end of P1), with the checkpoint (task 42) | 2027-01-01 | slightly behind: tasks 12, 13, 14, 16, 17 and 19 are done in content and wait for the review of the product owner (PR #93, #44, #56, #46, #115); tasks 18, 20, 21, 22, 40 and 42 are planned for 2026-12-28 to 2026-12-31 (issue #5) |
+| Three iterations (P2) | 2027-01-04 to 2027-02-12 | planned; iteration goals from task 21 (issue #133) |
 | Release 1.0.0 accepted (P3) | 2027-02-20 | planned (fixed) |
 
-Open tasks of P1 in the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): TODO.
+Open tasks of P1 in the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) on `dev` (7e36b7a): 12, 13, 14, 16, 17, 18, 19, 20, 21, 22, 40 and 42. Tasks 45, 46 and 47 were done this week or last week and are ticked.
+
+Burndown of the project plan: open tasks of P0 to P3 on `dev`. Provisional on Sun 2026-12-27, 08:00Z: W52 = 27 (`dev` at 7e36b7a; W51 = 29). TODO: the final value after Sun 2026-12-27 23:59 with `just burndown 2026-W52`, and the chart.
 
 ## Effort
 
 | | Hours this week | Hours since the start | Budget until the release |
 |---|---|---|---|
-| Project lead | TODO | TODO | about 263 h (project charter, Cost) |
+| Project lead | 42 h | 140 h (98 h until 2026-W51 plus 42 h) | about 263 h (project charter, Cost); 123 h left |
 | All roles | | | about 329 h (project charter, Cost) |
+
+The week had fewer hours than W51 (48 h): 24 December was a half day and 25 December was free (issue #5).
 
 ## Risks and Issues
 
-- TODO.
+- RSK 77136291-c264-4a44-9e09-e00e7d3a711f (no scope buffer before the fixed deadline): unchanged (probability 2, impact 4). The load times of spike B are far below the limit (TXT 7b899d46-8d99-465b-bbd2-f060d635b532), and A3 moved to Vnext (QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0010). But 123 h of the project lead are left for P1 to P3, and the effort of P2 and P3 is only known after task 21 (issue #133); the checkpoint on 2026-12-31 (task 42) compares them.
+- RSK 4d714447-4ab2-484f-9d81-995a01ad2046 (only one reviewer): unchanged (probability 3, impact 3, accepted). The sessions of 2026-12-21 did not take place; the product owner answered the questions in writing on 2026-12-25 and merged 16 pull requests that day. Five pull requests, ready since 2026-12-26, wait for his review (PR #44, #46, #56, #93, #115); four tasks of P1 stay late until then.
+- New, proposed in PR #46 (not merged yet): RSK 5699d19b-1c4e-48e9-96eb-1a4e1b3201b5 (T11), probability 3 and impact 4, residual 2 and 4, owner the project lead.
+- Tasks 14, 16, 17, 18 and 19 are late by the schedule of issue #5 (Gantt chart, PR #93).
 
 ## Requests to the Product Owner
 
 - Done on 2026-12-25: the answers to QA 04c20099-b200-46ad-a919-2e82f8b10f70 (PR #79); the reviews of PR #18, #80, #82, #84, #85, #87, #88, #91, #96, #97, #99, #101, #103, #106, #107 and #112; the three questions in the pull requests (PR #96 approved, PR #103 approved with the six paths, the BOM in PR #118).
 - Reviews, ready since 2026-12-26: PR #44 (task 14), PR #56 (task 16; please note the type of a variant, section "For the product owner"), PR #46 (task 17), PR #115 (task 19, with issue #130) and PR #93 (tasks 12 and 13). Tasks 14, 16, 17 and 19 are late until their merge.
 - Drafts until the session with the client on 2026-12-28: PR #129 (the guide) and PR #132 (the clickable prototype).
-- TODO: check the list at the end of the week.
+- Still open from 2026-W51: agree to the new risk "OpenCode updates change the plugin API" (report 2026-W51, TXT f33003f1-3db4-4511-9ff6-5620922810a1).
+- Sessions in 2026-W53 (issue #5): Tue 2026-12-29, platform, integration and deployment (task 20, issue #134); Wed 2026-12-30, the estimates of the work breakdown (task 21, issue #133); Thu 2026-12-31, the presentation (task 22, issue #135) and the checkpoint (task 42, PR #77).
+- Review, when the work is done: the pull request for issues #23, #49, #108 and #136 (gates and test set, code owner).
 
 ## Plan for Next Week (2026-12-28 to 2027-01-03)
 
-- TODO.
+Tasks of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3), after the schedule of issue #5:
+
+- Mon 2026-12-28: session with the client: review of the prototype (task 18, draft PR #132) and the time jump (task 40), with the guide QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31 (draft PR #129).
+- Tue 2026-12-29: finish the realisation concept after the review (task 19, PR #115); session with the product owner on platform, integration and deployment (task 20, issue #134).
+- Wed 2026-12-30: session with the product owner on the work breakdown and the estimates (task 21, issue #133); prepare the presentation (task 22, issue #135).
+- Thu 2026-12-31 (half day): presentation of the variants and the concept (task 22); checkpoint with the product owner (task 42, PR #77); weekly report W53.
+- Fri 2027-01-01: free.
+- When time allows: the gates and the test set (issues #23, #49, #108, #136); after each merge of the product owner, the tick of the task in the project plan.
 
 ## Checklist Before Publishing
 
@@ -121,6 +140,10 @@ Open tasks of P1 in the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-27 08:05:00.000Z - Entries of 2026-12-27, summary, effort, risks, plan
+
+Added the work units of 2026-12-27 (issues #133 to #136, #23, #49, #108) and two decisions of the project lead; the summary and the overall status; the milestones, the open tasks of P1 and the provisional burndown value (27); the effort (42 h, 140 h since the start); the risks; the requests; the plan for 2026-W53. Open: the final burndown value and the chart after Sun 2026-12-27 23:59, and the checklist.
 
 ### 2026-12-26 22:15:39.000Z - Entries of 2026-12-26
 
