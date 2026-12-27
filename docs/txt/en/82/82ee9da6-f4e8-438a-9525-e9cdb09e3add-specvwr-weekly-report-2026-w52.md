@@ -4,13 +4,13 @@ created: '2026-12-21T13:23:24.739+01:00'
 id: 82ee9da6-f4e8-438a-9525-e9cdb09e3add
 status: draft
 type: txt
-updated: '2026-12-27T20:12:33.639+01:00'
+updated: '2026-12-27T20:17:45.477+01:00'
 version: 1.0.0
 ---
 
 # SpecVwr Weekly Report 2026-W52
 
-<!-- Weekly progress report for the product owner (QA 850d1d09-40af-480b-b716-33295a157159, 0.0100). Each report has a GitHub issue that links to it and is assigned to the product owner. GitHub issue #75 links to this report. Made from the template TXT 1711a38c-507d-471f-94be-2d97d58aa70d. DRAFT: TODO marks what is still open. -->
+<!-- Weekly progress report for the product owner (QA 850d1d09-40af-480b-b716-33295a157159, 0.0100). Each report has a GitHub issue that links to it and is assigned to the product owner. GitHub issue #75 links to this report. Made from the template TXT 1711a38c-507d-471f-94be-2d97d58aa70d. -->
 
 Report for the week from 2026-12-21 to 2026-12-27, phase P1 (research and concept, until 2027-01-01; project charter TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Time). Author: Irene Hofstetter (project lead, business analyst and requirements engineer, developer). Receiver: the product owner (the specmgr maintainer).
 
@@ -160,16 +160,20 @@ Tasks of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3), after the 
 
 ## Checklist Before Publishing
 
-- [ ] Status: the overall status agrees with the milestones and the risks.
-- [ ] Hours: the hours of this week and since the start are entered and added up correctly.
-- [ ] Milestones: the dates and the status agree with the project plan; no open task is reported as done.
-- [ ] Open questions: the open questions in the interview guides and in the pull requests are compared with the report.
-- [ ] Sources: every statement has a source.
-- [ ] References: a commit is cited by its pull request or by the squash commit on `dev`, not by a commit of a branch (decided by the product owner on 2026-12-20).
+- [x] Status: the overall status agrees with the milestones and the risks. Checked by the project lead on 2026-12-27.
+- [x] Hours: the hours of this week and since the start are entered and added up correctly. Checked by the project lead on 2026-12-27.
+- [x] Milestones: the dates and the status agree with the project plan; no open task is reported as done. Checked by the project lead on 2026-12-27.
+- [x] Open questions: the open questions in the interview guides and in the pull requests are compared with the report. Checked by the project lead on 2026-12-27.
+- [x] Sources: every statement has a source. Checked by the project lead on 2026-12-27.
+- [x] References: a commit is cited by its pull request or by the squash commit on `dev`, not by a commit of a branch (decided by the product owner on 2026-12-20). Checked by the project lead on 2026-12-27.
 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-27 19:17:33.000Z - Checked and published
+
+The project lead checked the report and ticked the checklist; the draft note is removed. PR #89 is ready for the review of the product owner.
 
 ### 2026-12-27 19:03:42.000Z - Afternoon and evening of 2026-12-27
 

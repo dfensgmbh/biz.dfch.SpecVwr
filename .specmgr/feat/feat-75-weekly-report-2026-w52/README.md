@@ -4,7 +4,7 @@ created: '2026-12-20T18:07:31.646+01:00'
 id: feat-75-weekly-report-2026-w52
 status: planning
 type: feat
-updated: '2026-12-27T20:15:12.579+01:00'
+updated: '2026-12-27T20:18:19.864+01:00'
 version: 1.0.0
 ---
 
@@ -26,9 +26,9 @@ The weekly report 2026-W52 (2026-12-21 to 2026-12-27, phase P1) for the product 
 
 ### Acceptance Criteria
 
-- [ ] ACC-001: The report 2026-W52 is complete, its checklist is ticked, and it is committed on this branch.
-- [ ] ACC-002: Issue #75 links to the report and is assigned to the product owner; the pull request of this feature is open with the product owner as reviewer.
-- [ ] ACC-003: The issue and the feature for 2026-W53 exist.
+- [x] ACC-001: The report 2026-W52 is complete, its checklist is ticked, and it is committed on this branch. Done on 2026-12-27.
+- [x] ACC-002: Issue #75 links to the report and is assigned to the product owner; the pull request of this feature is open with the product owner as reviewer. Done on 2026-12-27.
+- [x] ACC-003: The issue and the feature for 2026-W53 exist. Done on 2026-12-27: issue #138, feat-138-weekly-report-2026-w53.
 - [ ] ACC-004: The product owner approves the pull request of this feature.
 
 ### Scope
@@ -53,16 +53,18 @@ The weekly report 2026-W52 (2026-12-21 to 2026-12-27, phase P1) for the product 
 #### Phase 100: Report
 
 - [x] Task 100.100: Create the report TXT from the template TXT 1711a38c-507d-471f-94be-2d97d58aa70d. Done on 2026-12-21: TXT 82ee9da6-f4e8-438a-9525-e9cdb09e3add.
-- [ ] Task 100.110: Add an entry each day, with the pull requests and issues of the work units.
-- [ ] Task 100.120: At the end of the week: the effort, the burndown value after Sun 2026-12-27 23:59, the risks, the requests, the plan for 2026-W53, the summary and the checklist.
-- [ ] Task 100.130: Run the gates, commit, open the pull request with the product owner as reviewer, and link the report in issue #75.
-- [ ] Task 100.140: Open the issue and the feature for the weekly report 2026-W53.
+- [x] Task 100.110: Add an entry each day, with the pull requests and issues of the work units. Done on 2026-12-27.
+- [x] Task 100.120: At the end of the week: the effort, the burndown value after Sun 2026-12-27 23:59, the risks, the requests, the plan for 2026-W53, the summary and the checklist. Done on 2026-12-27; the burndown value was taken at 19:09Z, before 23:59 (decided by Irene; `dev` unchanged since 2026-12-25).
+- [x] Task 100.130: Run the gates, commit, open the pull request with the product owner as reviewer, and link the report in issue #75. Done on 2026-12-27.
+- [x] Task 100.140: Open the issue and the feature for the weekly report 2026-W53. Done on 2026-12-27: issue #138, feat-138-weekly-report-2026-w53, draft PR #139.
 
 ## Progress
 
 ### Current Status
 
 **As of 2026-12-22**: the report TXT 82ee9da6-f4e8-438a-9525-e9cdb09e3add has the entries of 2026-12-21 (morning, midday and afternoon: the client accepts the to-be process, issue #76; the QA for the session, PR #79; the tester persona, PR #82; the placeholder UUID, PR #80; OpenCode 2.6.6, PR #84; the path check, PR #85; spike B, issue #83; task 47, PR #87; the final burndown value of W51). Not in the report yet: everything from 2026-12-22 on.
+
+**As of 2026-12-27, 19:17Z**: Irene checked the report and the checklist is ticked; PR #89 is ready for the review of the product owner, and issue #75 links to the report. Next: his review (ACC-004).
 
 **As of 2026-12-27, 19:14Z**: The report has all entries of 2026-12-27 and the burndown W52 = 27 with its chart. The value was taken at 19:09Z, before 23:59 (decided by Irene); `dev` is unchanged since 2026-12-25, and if a pull request is merged before midnight, the value is corrected on Mon 2026-12-28. The AI checked the hours, the cited commits and the gates. Open for Irene on Mon 2026-12-28:
 - tick the checklist herself
