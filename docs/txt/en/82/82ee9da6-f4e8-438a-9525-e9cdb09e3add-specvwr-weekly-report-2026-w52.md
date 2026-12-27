@@ -4,7 +4,7 @@ created: '2026-12-21T13:23:24.739+01:00'
 id: 82ee9da6-f4e8-438a-9525-e9cdb09e3add
 status: draft
 type: txt
-updated: '2026-12-27T09:55:43.347+01:00'
+updated: '2026-12-27T10:40:23.859+01:00'
 version: 1.0.0
 ---
 
@@ -61,6 +61,7 @@ The answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f
 - 2026-12-26: Task 18, second part: the clickable prototype of the table, the references and the doc view on the code of the proof of concept, with 21 new unit tests (65 pass); tried twice by the project lead in OpenCode 2.6.6 on Windows; after the first try, the orientation in the doc view ("You are here", a title bar), the list of references and the wrap of long lines are changed. SpecVwr reads the docs again each time its view is opened (read at 21:08:08, then 21:45:41 UTC, without a restart). Issue #131, draft PR #132 until the review with the client on 2026-12-28.
 - 2026-12-26: A status review of the repository; a feature with the open points (issue #128) was closed again, because it would repeat the project plan, which is the only task list.
 - 2026-12-27: New work units, each with a GitHub issue and a feature: task 21, the work breakdown, with a draft for the session with the product owner on 2026-12-30 (issue #133, feature feat-133-task-21-work-breakdown); task 20, platform and deployment (issue #134); task 22, the presentation (issue #135); and on one branch the gates and the test set: the CI jobs for the burndown (issue #23), the gate check-reference-docs per file (issue #49), the expectations in `CASES.md` (issue #108) and the comment at the hook of PR #96 (issue #136).
+- 2026-12-27: Session with the client, 10:04 to 10:30, moved from 2026-12-28 (tasks 18 and 40): she used the clickable prototype in the time jump ("June 2027"); she looked for the latest changes first and followed the references out and in (UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934, steps 3, 5 and 6). Her main points: a calmer, pastel colour palette (the hard colours would put her off), space between the docs, the trail with the type and the title instead of the UUID, a key back to the table, labels for ← and →, more text on what to do when the folder is not found, sort by the columns, search on every screen, and an optional graphical view of where she is. Answers in QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31 (PR #129); the changes are Phase 127 of feat-131 (PR #132); the search on every screen and the graphical view go to the product owner, because the graph touches DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b. The part of the maintainer in task 40 is still open.
 
 ## Decisions This Week
 
@@ -140,6 +141,10 @@ Tasks of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3), after the 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-27 09:40:07.000Z - Session with the client
+
+Added the session with the client of 2026-12-27 (QA eee0d81d, PR #129; Phase 127 of feat-131, PR #132).
 
 ### 2026-12-27 08:55:32.000Z - Session with the client moved to today
 
