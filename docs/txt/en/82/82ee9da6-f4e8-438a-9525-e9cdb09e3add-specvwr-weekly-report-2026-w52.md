@@ -4,7 +4,7 @@ created: '2026-12-21T13:23:24.739+01:00'
 id: 82ee9da6-f4e8-438a-9525-e9cdb09e3add
 status: draft
 type: txt
-updated: '2026-12-27T09:38:26.647+01:00'
+updated: '2026-12-27T09:55:43.347+01:00'
 version: 1.0.0
 ---
 
@@ -18,7 +18,7 @@ Report for the week from 2026-12-21 to 2026-12-27, phase P1 (research and concep
 
 Overall status: at risk. The end of P1 on 2027-01-01 is still reachable, but four tasks of P1 wait for the review of the product owner, and the work of P2 and P3 must fit into the hours that are left (draft of task 21, TXT 5b758a4f-6470-4e12-af12-00922f9f73de, PR #137).
 
-The answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f8b10f70) decided the variants: "A1 light", B1 and C1 (DEC d2b567df-ca4d-499b-b1c5-b9420659df25, DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f, DEC 1a22ba00-985c-4094-a65f-aa224ba28876). Tasks 14, 16, 17 and 19 are done in content and wait for his review (PR #44, #56, #46, #115); until their merge they are late by the schedule of issue #5. Spike B (task 46, PR #88) shows that the reader reads 3,345 files in 0.3 to 3.5 s, far below the 20 s of REQ 316a93c5-4a82-4ebf-8937-36d731c36924, and the clickable prototype of task 18 is ready for the client on 2026-12-28 (draft PR #132). The burndown on `dev` is 27, provisional (29 in W51; the ideal line is 25.5); with the tick of tasks 12 and 13 (PR #93) it falls to 25.
+The answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f8b10f70) decided the variants: "A1 light", B1 and C1 (DEC d2b567df-ca4d-499b-b1c5-b9420659df25, DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f, DEC 1a22ba00-985c-4094-a65f-aa224ba28876). Tasks 14, 16, 17 and 19 are done in content and wait for his review (PR #44, #56, #46, #115); until their merge they are late by the schedule of issue #5. Spike B (task 46, PR #88) shows that the reader reads 3,345 files in 0.3 to 3.5 s, far below the 20 s of REQ 316a93c5-4a82-4ebf-8937-36d731c36924, and the clickable prototype of task 18 is ready for the session with the client, moved to Sun 2026-12-27 (draft PR #132). The burndown on `dev` is 27, provisional (29 in W51; the ideal line is 25.5); with the tick of tasks 12 and 13 (PR #93) it falls to 25.
 
 ## Done This Week
 
@@ -84,7 +84,7 @@ The answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f
 
 | Milestone | Date | Status |
 |---|---|---|
-| Concept and proof of concept (end of P1), with the checkpoint (task 42) | 2027-01-01 | at risk: tasks 12, 13, 14, 16, 17 and 19 are done in content and wait for the review of the product owner (PR #93, #44, #56, #46, #115); tasks 18, 20, 21, 22, 40 and 42 are planned for 2026-12-28 to 2026-12-31 (issue #5) |
+| Concept and proof of concept (end of P1), with the checkpoint (task 42) | 2027-01-01 | at risk: tasks 12, 13, 14, 16, 17 and 19 are done in content and wait for the review of the product owner (PR #93, #44, #56, #46, #115); the session with the client for tasks 18 and 40 is on 2026-12-27 (moved from 2026-12-28); tasks 20, 21, 22 and 42 are planned for 2026-12-29 to 2026-12-31 (issue #5) |
 | Three iterations (P2) | 2027-01-04 to 2027-02-12 | planned; iteration goals from task 21 (issue #133) |
 | Release 1.0.0 accepted (P3) | 2027-02-20 | planned (fixed) |
 
@@ -112,7 +112,7 @@ The week had 28 h, fewer than W51 (48 h): 24 December was a half day and 25 Dece
 
 - Done on 2026-12-25: the answers to QA 04c20099-b200-46ad-a919-2e82f8b10f70 (PR #79); the reviews of PR #18, #80, #82, #84, #85, #87, #88, #91, #96, #97, #99, #101, #103, #106, #107 and #112; the three questions in the pull requests (PR #96 approved, PR #103 approved with the six paths, the BOM in PR #118).
 - Reviews, ready since 2026-12-26: PR #44 (task 14), PR #56 (task 16; please note the type of a variant, section "For the product owner"), PR #46 (task 17), PR #115 (task 19, with issue #130) and PR #93 (tasks 12 and 13). Tasks 14, 16, 17 and 19 are late until their merge.
-- Drafts until the session with the client on 2026-12-28: PR #129 (the guide) and PR #132 (the clickable prototype).
+- Drafts until the session with the client on 2026-12-27 (moved from 2026-12-28): PR #129 (the guide) and PR #132 (the clickable prototype).
 - Still open from 2026-W51: agree to the new risk "OpenCode updates change the plugin API" (report 2026-W51, TXT f33003f1-3db4-4511-9ff6-5620922810a1).
 - Sessions in 2026-W53 (issue #5): Tue 2026-12-29, platform, integration and deployment (task 20, issue #134); Wed 2026-12-30, the estimates of the work breakdown (task 21, issue #133); Thu 2026-12-31, the presentation (task 22, issue #135) and the checkpoint (task 42, PR #77).
 - Review, when the work is done: the pull request for issues #23, #49, #108 and #136 (gates and test set, code owner).
@@ -121,7 +121,7 @@ The week had 28 h, fewer than W51 (48 h): 24 December was a half day and 25 Dece
 
 Tasks of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3), after the schedule of issue #5:
 
-- Mon 2026-12-28: session with the client: review of the prototype (task 18, draft PR #132) and the time jump (task 40), with the guide QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31 (draft PR #129).
+- Mon 2026-12-28: the changes after the session with the client, which moved to Sun 2026-12-27 (decided by the project lead): her answers in QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31 (PR #129) and her changes to the prototype (task 18, PR #132); the part of the maintainer in the time jump (task 40) is still open.
 - Tue 2026-12-29: finish the realisation concept after the review (task 19, PR #115); session with the product owner on platform, integration and deployment (task 20, issue #134).
 - Wed 2026-12-30: session with the product owner on the work breakdown and the estimates (task 21, issue #133); prepare the presentation (task 22, issue #135).
 - Thu 2026-12-31 (half day): presentation of the variants and the concept (task 22); checkpoint with the product owner (task 42, PR #77); weekly report W53.
@@ -140,6 +140,10 @@ Tasks of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3), after the 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-27 08:55:32.000Z - Session with the client moved to today
+
+The session with the client moves from Mon 2026-12-28 to Sun 2026-12-27 (decided by the project lead): the summary, the milestone, the requests and the plan for 2026-W53 are changed; its entry under "Done This Week" follows after the session. The entries of 2026-12-25 and 2026-12-26 keep the date that was planned then.
 
 ### 2026-12-27 08:05:00.000Z - Entries of 2026-12-27, summary, effort, risks, plan
 
