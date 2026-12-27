@@ -4,7 +4,7 @@ created: '2026-12-27T09:42:56.659+01:00'
 id: 37bba807-6ad3-42d5-b953-85e0774109a8
 status: draft
 type: txt
-updated: '2026-12-27T09:43:17.297+01:00'
+updated: '2026-12-27T10:53:35.794+01:00'
 version: 1.0.0
 ---
 
@@ -21,7 +21,7 @@ Status: draft of 2026-12-27. The project lead checks the plan and the material a
 | Goal | The maintainer and the client know which variants were compared, what was decided and why, and how SpecVwr is built; their questions and their feedback are recorded before P2 starts. | Task 22 of the project plan |
 | Audience | The maintainer (also the product owner) and the client (key user, business analyst). The client needs the effect on her work; the maintainer needs the reasons and the risks. | Project charter TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Roles |
 | Date | Thu 2026-12-31 (half day), before the checkpoint (task 42) on the same day. | GitHub issue #5 |
-| Duration | About 45 minutes: 30 minutes of slides, 15 minutes of questions and feedback. | Proposal of the project lead |
+| Duration | About 60 minutes: 30 minutes of slides, 15 minutes of questions and feedback, and 15 minutes for the time jump with the maintainer (task 40). | Proposal of the project lead |
 | Means | The slides of this outline on the screen, the SVG views of the architecture model, and a short live view of the clickable prototype (feat-131, PR #132) when there is time. | This document |
 | Result | The questions and the feedback in the section Feedback of this document; changes that the feedback asks for get their own work units. | Plan of feat-135 |
 
@@ -109,6 +109,17 @@ Speaker notes: take the numbers from TXT 5b758a4f after the session of 2026-12-3
 
 Speaker notes: write each question and each piece of feedback into the section Feedback during the session; read them back at the end.
 
+### Part 2: Time Jump With the Maintainer (Task 40)
+
+About 15 minutes, after the questions. Task 40 of the project plan names the client and the maintainer; the client did the time jump on 2026-12-27 (QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31, 0.0010 and 0.0020), the part of the maintainer is still open.
+
+- The maintainer uses the clickable prototype himself (feat-131, PR #132, with the changes of Phase 127).
+- Question 1: "Imagine it is June 2027. A business analyst has created five new artifacts with specmgr. You open SpecVwr. Tell me step by step what you do until you know whether the new artifacts fit the existing ones."
+- Question 2: "Still in June 2027: what would make you stop using SpecVwr?"
+- To observe, as with the client: does he look at the latest changes first, does he use the references in both directions (UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934, steps 3, 5 and 6), where does he hesitate, and what does he look for that the prototype does not show.
+
+Speaker notes: the answers go into the section Feedback of this document, marked "task 40"; after the session, task 40 can be ticked when both parts are recorded.
+
 ## Questions to Expect
 
 | Question | Short answer | Source |
@@ -126,6 +137,10 @@ To be filled in during the presentation: one line for each question or piece of 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-27 09:53:22.000Z - Time jump with the maintainer
+
+Added Part 2, the time jump with the maintainer (task 40), because the client did her part on 2026-12-27 and the part of the maintainer is still open; the duration is about 60 minutes.
 
 ### 2026-12-27 08:43:01.000Z - Draft
 

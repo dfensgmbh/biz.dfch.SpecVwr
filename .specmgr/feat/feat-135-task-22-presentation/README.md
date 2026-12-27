@@ -4,7 +4,7 @@ created: '2026-12-27T08:49:49.063+01:00'
 id: feat-135-task-22-presentation
 status: planning
 type: feat
-updated: '2026-12-27T09:43:17.690+01:00'
+updated: '2026-12-27T10:53:35.908+01:00'
 version: 1.0.0
 ---
 
@@ -71,6 +71,8 @@ Task 22 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): present 
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-27, 09:53Z**: TXT 37bba807 has a Part 2: the time jump with the maintainer (task 40, about 15 minutes), because the client did her part on 2026-12-27 (QA eee0d81d); the presentation takes about 60 minutes. Next: Task 100.110.
 
 **As of 2026-12-27, 08:43Z**: Task 100.100 done: the plan and the material are in TXT 37bba807-6ad3-42d5-b953-85e0774109a8 (ten slides with speaker notes, slide 8 for HK g4.3, the questions to expect, a section for the feedback). Next: Irene checks the plan and the material and confirms the date (Thu 2026-12-31, issue #5) with the maintainer and the client (Task 100.110). The figures of slide 9 come from TXT 5b758a4f after the session of 2026-12-30.
 
