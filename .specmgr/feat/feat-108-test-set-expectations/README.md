@@ -1,0 +1,74 @@
+---
+classification: null
+created: '2026-12-27T08:49:49.551+01:00'
+id: feat-108-test-set-expectations
+status: planning
+type: feat
+updated: '2026-12-27T08:49:49.551+01:00'
+version: 1.0.0
+---
+
+# Feature: Test Set: Expectations in CASES.md After the Decisions of 2026-12-20
+
+## Plan
+
+### Overview
+
+The expectations in the test set of feat-8 (`tests/fixtures/reference-docs/CASES.md`, written by the generator in `.specmgr/feat/feat-8-reference-doc-generator/bin/`) are older than two decisions of the product owner of 2026-12-20; spike B found it (TXT 7b899d46-8d99-465b-bbd2-f060d635b532, findings 2 and 3; PR #88). GitHub issue #108. Shares the branch `feat-23-burndown-ci-jobs` and its pull request with feat-23, feat-49 and feat-136 (decided by Irene on 2026-12-27).
+
+### Requirements
+
+- REQ-001: SpecVwr does not check the schema of a doc (REQ e5afbfa8-8c8b-4a58-a047-e17275703744): the cases `bad-status`, `type-mismatch` and `de-invalid` expect no warning for the schema.
+- REQ-002: The cases `inj-html` and `inj-svg` have the expectation that REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65 (injection) gives, not only REQ e5afbfa8.
+- REQ-003: Only a UUID is a specmgr id (product owner, 2026-12-20): the case `unsupported-refs` expects no marker for `FEAT feat-99-lorem-ipsum`.
+
+### Acceptance Criteria
+
+- [ ] ACC-001: The generator has the new expectations; `just reference-docs` changes only the rows of `CASES.md` of these cases.
+- [ ] ACC-002: `just check-reference-docs` passes.
+- [ ] ACC-003: The code owner reviews and merges the pull request, which closes #108.
+
+### Scope
+
+#### Included
+
+- The generator of feat-8 and the generated test set.
+
+#### Explicitly Out Of Scope
+
+- The reader of the proof of concept.
+
+### Dependencies
+
+#### Depends On
+
+- feat-49 (same generator), on the same branch.
+
+#### Blocks
+
+- Task 28 of the project plan (automated tests with the test set).
+
+### Design Notes
+
+- Check each expectation against the REQ that it cites, and name the REQ in the row.
+
+### Task List
+
+#### Phase 100: Changes
+
+- [ ] Task 100.100: Change the expectations in the generator.
+- [ ] Task 100.110: Generate the test set again and run `just check-reference-docs`.
+
+## Progress
+
+### Current Status
+
+**As of 2026-12-27**: Work unit created on the branch `feat-23-burndown-ci-jobs`. Next: Task 100.100, after feat-49.
+
+### Updates
+
+<!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 07:50:00.000Z - Created
+
+Work unit created for GitHub issue #108 (decided by Irene on 2026-12-27).
