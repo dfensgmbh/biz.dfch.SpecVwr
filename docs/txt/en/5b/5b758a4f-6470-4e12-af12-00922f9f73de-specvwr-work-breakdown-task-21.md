@@ -1,0 +1,135 @@
+---
+classification: null
+created: '2026-12-27T08:53:05.500+01:00'
+id: 5b758a4f-6470-4e12-af12-00922f9f73de
+status: draft
+type: txt
+updated: '2026-12-27T08:53:17.967+01:00'
+version: 1.0.0
+---
+
+# SpecVwr Work Breakdown (Task 21)
+
+<!-- Task 21 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK a4.1 to a4.5, g1.6), not task 21 of TSK 99136108. Feature feat-133-task-21-work-breakdown, GitHub issue #133. Draft of the project lead of 2026-12-27; the estimates are made in a team with the product owner on Wed 2026-12-30 (GitHub issue #5). The checkpoint (task 42) on Thu 2026-12-31 uses the result. -->
+
+Status: draft of 2026-12-27. **All hours in this document are proposals of the project lead, to be estimated with the product owner on 2026-12-30.** Nothing in it is decided yet.
+
+## Purpose
+
+This document breaks the open work of P2 (realisation) and P3 (delivery and acceptance) of the project plan into work packages with a type, an estimate, dependencies and an iteration; it sets the milestones and the goal of each iteration, and proposes how the priority of the requirements sets the order of the work. It compares the sum of the estimates with the budget of the project charter (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Cost), so that the checkpoint (task 42) can decide with the full effort (RSK 77136291-c264-4a44-9e09-e00e7d3a711f).
+
+## Sources
+
+- Project plan: TSK f7468942-1f7e-4f56-ae74-a143c498b8e3, tasks 24 to 38, 43 and 44.
+- Project charter: TXT d7a57676-d5e3-48f2-88ba-c8673ad181af (Time, Cost, Quality).
+- Requirements: the REQ artifacts in `docs/req/` with their priority; the use cases UC 88392659-e2a7-4aff-9071-ebc40d7dbafb, UC 54fc7288-f870-4b0d-93dc-a4c200f35429, UC a788d4f7-6040-496b-a85d-9b9b0df076b6, UC a16bd780-5710-4082-b4c7-68b71c4075d0 and UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934.
+- Decisions of P1: DEC d2b567df-ca4d-499b-b1c5-b9420659df25 (A1 light), DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f (B1, index in own data structures), DEC 1a22ba00-985c-4094-a65f-aa224ba28876 (C1, cleaning of each cell); the data model TXT 30490230-e764-49f3-acf1-45e597223d25; the threat model TXT 1d93c08a-effd-4bda-9277-385b80143147; the realisation concept TXT f66c44fd-04ff-424d-8a9d-dd6726404988. DEC 8237ddad, DEC 1a22ba00, TXT 30490230, TXT 1d93c08a and TXT f66c44fd resolve after PR #44, #56, #46 and #115 are merged.
+- The work from the CISO meeting of 2026-12-08: logging with OpenTelemetry to a file and over the network, protection against Markdown injection, SECURITY.md and CONTRIBUTING.md, fixes for two versions (task 21 of the project plan).
+- Existing code: the reader "A1 light" of spike B (TXT 7b899d46-8d99-465b-bbd2-f060d635b532) and the clickable prototype of task 18 (feat-131, PR #132). The estimates assume that this code is the start of the server part and the TUI part, not thrown away.
+
+## Order of the Work
+
+The product owner answered that a MUST requirement is a MUST regardless of its priority, that the priority does not decide whether a requirement is in the first version, and that the project plan decides how the priority is used, for example for the order of the work in the iterations (QA 850d1d09-40af-480b-b716-33295a157159, 0.0063; DEC 31b07d53-07e5-4054-bfcb-d7aaa1fb39c9). When the deadline is at risk, the product owner decides at that time what is dropped or whether the deadline moves (DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9).
+
+Proposal of the project lead for the rule, **open for the product owner on 2026-12-30**:
+
+1. A work package starts only when the work packages it depends on are done; the layers are built from the bottom up (file system, docs index, server part, RPC, TUI part; TXT f66c44fd-04ff-424d-8a9d-dd6726404988, Layer Model).
+2. Among the work packages that can start, the one with the requirement of the lowest priority number goes first (0 is the highest priority).
+3. The gates, the test concept and the security measures of priority 10 go into iteration 1, because the gates are active from the start of P2 (task 24) and the security measures are cheaper when they are built in from the start.
+4. The requirements with the tag `vnext` (REQ 21b5b56d-04bb-4a39-b468-e4cb5933cd02, REQ 7a88b78e-a8f4-401a-bde3-1b4413540f61, REQ c8844346-90d4-4dd7-a1bb-ee6b0c509b73, REQ d86aa7cc-c7b5-451c-9745-06e0d4acf46d) and A3 (QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0010) are not planned.
+
+## Iterations and Milestones
+
+| Milestone | Date | Source |
+|---|---|---|
+| M1 Checkpoint at the end of P1 (task 42) | Thu 2026-12-31 | project plan, issue #5 |
+| M2 Gates active, start of P2 | Mon 2027-01-04 | task 24 |
+| M3 Review of iteration 1 | Fri 2027-01-15 | charter, Time |
+| M4 Review of iteration 2 | Fri 2027-01-29 | charter, Time |
+| M5 Review of iteration 3, release candidate | Fri 2027-02-12 | charter, Time |
+| M6 Release 1.0.0 accepted (fixed, priority 1) | Sat 2027-02-20 | charter, Time |
+
+Iteration goals (proposal):
+
+- **I1 (2027-01-04 to 2027-01-15): walking skeleton.** The server part reads the docs folder with A1 light, builds the index B1 and sends all rows through the RPC; the TUI part shows them in the table with paging and the number of docs; all gates of task 24 run in the CI; the test concept is written.
+- **I2 (2027-01-18 to 2027-01-29): all functions of the table and the references, secured.** Search, filter and sort; the references in both directions and the navigation; the doc view and the languages; the warnings; the cleaning of each value against Markdown injection; the logs with OpenTelemetry; the data security and roles concept with SECURITY.md and CONTRIBUTING.md.
+- **I3 (2027-02-01 to 2027-02-12): release candidate.** The clipboard and the rest of the keyboard; the performance tests with some thousand docs; the tests on Windows and Linux; the package and its versioning; the architecture model and the concept up to date.
+- **P3 (2027-02-15 to 2027-02-20): delivery and acceptance.** Security review, acceptance criteria and procedure, release 1.0.0, training and user guide, advice on classified docs and logs, acceptance test and its protocol.
+
+## Work Packages
+
+Type: code (with its unit tests for 99 % line coverage, REQ 5d94e14a-5632-4d7b-ad14-eb27b06bf24c), test, doc, ci, review or meeting. Hours: effort of the project lead; proposal, to be estimated with the product owner.
+
+| WP | Task | Content | Type | Hours | Depends on | Iteration |
+|---|---|---|---|---|---|---|
+| WP-24.1 | 24 | CI pipeline: build, type check, unit tests with the 99 % coverage gate, the gates of biz.dfch.SpecMgrDemo except Java, the diagram check (REQ 0eeae506-a7e9-4f41-8bf7-141aaa21c024); prepared at the end of P1 | ci | 6 | task 20 | I1 |
+| WP-25.1 | 25 | Test concept: environment, test types, test cases from the five UCs of the first version with expected results | doc | 5 | — | I1 |
+| WP-26.1 | 26 | Reader A1 light from spike B: docs folder (REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f), safe frontmatter (REQ 4147c66b-6f56-4753-b909-2b8d5dfe4ff7), title, types (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3), typed and untyped references with the line-break rule (REQ 87389da8-30de-42ef-929c-1fac77c9dea4), read-only (REQ c2f70569-d631-49ed-8d81-060b5e4334f4) | code | 8 | WP-24.1 | I1 |
+| WP-26.2 | 26 | Docs index B1 in memory: variants, references in both directions, findings, built each time the view opens (TXT 30490230-e764-49f3-acf1-45e597223d25) | code | 6 | WP-26.1 | I1 |
+| WP-26.3 | 26 | RPC methods and the path check (GitHub issue #48); the server part sends all rows (QA 04c20099, 1.0040) | code | 4 | WP-26.2 | I1 |
+| WP-27.1 | 27 | TUI table from the prototype: command (REQ fba74ea5-eef9-402d-a90c-8f6be85a1e90), rows and columns (REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd), paging (REQ f37bc57a-0585-42ef-aab2-69d1e418fb58), number of docs (REQ 303c5812-5deb-487f-8a98-6f8bbbab7694), 113 × 19 (REQ a01a22dc-2a00-4301-b8ce-287302ffc76a), keyboard only (REQ 9cd9aa50-cce0-443a-9399-2fbb57b739f7, REQ 8533534e-649e-4d14-864d-81fd9dd403db), empty folder (REQ f01dad12-61b1-4ffd-a50f-c6f511188409) | code | 6 | WP-26.3 | I1 |
+| WP-29.1 | 29 | Iteration review I1 with burndown and corrective actions | meeting | 2 | I1 | I1 |
+| WP-27.2 | 27 | Search, filter and sort (REQ 80be3836-6781-4659-b3c1-d66bb3f51cad, REQ 472493f8-07c9-43b9-8dba-c187a2362bf1, REQ 15c537b0-6922-4690-9eb8-0af7ce4b037c, REQ 10e41b79-c642-4adf-8fec-9f2060315680) | code | 6 | WP-27.1 | I2 |
+| WP-27.3 | 27 | References and navigation: follow (REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994), incoming (REQ d3310bd9-8c77-48d1-9073-6b05127dfb62), trail (REQ dc61158b-38ce-4236-8be3-4a4e5613fe38), back to the table (REQ 068f7348-209a-469c-a024-8f6a97aa33df, REQ 0890636c-5b70-4ffa-ac48-ebeb312744a4), neutral marker (REQ 8cc825b6-57c1-4282-9f0b-fc2d6f46982f) | code | 6 | WP-27.1 | I2 |
+| WP-27.4 | 27 | Doc view and languages (REQ 58c1fdb8-871a-4bd7-99d3-13e95d29474a, REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0, REQ 884270b0-5c16-4827-acd5-2e72f3835012) | code | 3 | WP-27.1 | I2 |
+| WP-26.4 | 26 | Warnings and errors: invalid doc and format version (REQ e5afbfa8-8c8b-4a58-a047-e17275703744, REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd), missing doc (REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937), unknown type (REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9), filter and number (REQ 840cc1d4-081c-48ed-92a7-0e1a77a441a8) | code | 4 | WP-26.2 | I2 |
+| WP-26.5 | 26 | Protection against Markdown injection: cleaning of each value and cell (REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65, DEC 1a22ba00-985c-4094-a65f-aa224ba28876), with the cases of the test set | code | 4 | WP-27.1 | I2 |
+| WP-26.6 | 26 | Logs with OpenTelemetry to a file and over the network (REQ aac19c4e-4b6b-4d52-adfd-07a739ccd5e0, REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b, REQ 83ba66d1-a64a-4537-96b7-93f862930d1b, REQ 343d6750-6cfe-4491-bab9-51ffb6fa033d, REQ 3d8e233b-3b28-4210-be16-974a0ca703e8) | code | 6 | WP-26.3 | I2 |
+| WP-43.1 | 43 | Data security and roles concept; SECURITY.md and CONTRIBUTING.md from biz.dfch.SpecMgrDemo, fixes for two versions (REQ 73056625-a01a-4e1d-ba9e-a2287bfd9480, REQ a5b71ec1-7e00-44fb-9eda-b43ddbd2c2c5); backup with restore test | doc | 5 | task 20 | I2 |
+| WP-29.2 | 29 | Iteration review I2 | meeting | 2 | I2 | I2 |
+| WP-27.5 | 27 | Copy of the UUID and its confirmation (REQ 0e5b76b5-a109-4b53-8339-e25586372c77, REQ 7a9e0259-9eb4-4ede-87fe-64396fa6a393) | code | 3 | WP-27.4 | I3 |
+| WP-28.1 | 28 | Performance tests with a generated and anonymised corpus of some thousand docs (REQ 316a93c5-4a82-4ebf-8937-36d731c36924, REQ a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e) and the record of the results | test | 4 | I2 | I3 |
+| WP-28.2 | 28 | Tests from the test concept on Windows and Linux (REQ 055b79d7-6787-4607-a178-c9b59f8c527d) | test | 4 | WP-25.1, I2 | I3 |
+| WP-31.1 | 31 | Package and versioning: OpenCode plugin package on npm with provenance (REQ 4234b4d7-8b63-487e-ade3-4afab3e52b82, REQ 3c42b28e-8e91-4235-bf4b-e5597e95108f, REQ c123cdb2-e89f-410a-9bc6-5a58ea25c319) | ci | 4 | WP-24.1, task 20 | I3 |
+| WP-30.1 | 30 | Changes to the realisation concept with their reasons; architecture model with the seven viewpoints up to date (REQ 37f868d0-a671-4a02-8316-0a46c52b3007) | doc | 2 | — | I3 |
+| WP-44.1 | 44 | Format version 2.0.0 for QA and UC, only if the specmgr pin goes above 0.40.0 | doc | 2 | — | I3 (if needed) |
+| WP-29.3 | 29 | Iteration review I3 | meeting | 2 | I3 | I3 |
+| WP-32.1 | 32 | Security review against the concept and fixes | review | 4 | WP-43.1, I3 | P3 |
+| WP-33.1 | 33 | Acceptance criteria and procedure with the maintainer; release 1.0.0 and documentation | doc | 4 | WP-31.1 | P3 |
+| WP-34.1 | 34 | Training for the client with a user guide | doc | 4 | WP-33.1 | P3 |
+| WP-38.1 | 38 | Advice on classified docs in OpenCode and on the logs, with the training | meeting | 1 | WP-34.1 | P3 |
+| WP-35.1 | 35 | Acceptance test, protocol, archive of the results | test | 3 | WP-33.1 | P3 |
+| WP-37.1 | 37 | Support log set up for the requests from the acceptance on | doc | 1 | WP-35.1 | P3 |
+| WP-PM.1 | — | Weekly reports and burndown, 2027-W01 to 2027-W07 (about 1.5 h a week) | doc | 10 | — | all |
+| WP-PM.2 | — | Changes after the reviews of the pull requests | code | 8 | — | all |
+
+Task 36 (dependency monitoring) is in P4 and not in this breakdown.
+
+## Sum and Budget
+
+| | Hours |
+|---|---|
+| I1 | 37 |
+| I2 | 36 |
+| I3 (with WP-44.1) | 21 |
+| P3 | 17 |
+| Project management in all iterations | 18 |
+| **Sum of the proposals for P2 and P3** | **129** |
+
+Budget of the project lead (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Cost): about 263 h until the release. Used until the end of 2026-W52: 140 h (98 h until 2026-W51, weekly report TXT f33003f1-3db4-4511-9ff6-5620922810a1, plus 42 h in 2026-W52). Left: about **123 h**.
+
+The rest of P1 (2026-12-28 to 2027-01-01) is planned full time with about **28 h** (three full days and the half day of 2026-12-31; 2027-01-01 is free): the session with the client on 2026-12-28 and its changes (tasks 18 and 40), task 21 with the product owner on 2026-12-30, the checkpoint on 2026-12-31 (task 42), tasks 20 and 22, the preparation of the gates (task 24) and the weekly report.
+
+So about **95 h** are left for P2 and P3 (123 h − 28 h), against **129 h** of proposals: **a gap of about 34 h** (about 36 %). The charter planned about 115 h for 2027-01-01 to 2027-02-20 (two days a week); P0 and P1 used more hours than planned. At two days a week, each iteration has about 32 h and P3 about 16 h, so I1 and I2 are each a few hours over.
+
+The checkpoint (task 42, RSK 77136291-c264-4a44-9e09-e00e7d3a711f) has these options for the product owner, for example: more days of the project lead in 2027, a lower quality target (99 % line coverage, seven viewpoints), or less scope with a decision per requirement (DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9). The draft does not choose one.
+
+## Effort of the Other Roles
+
+Not estimated in this draft. The charter has about 48 h for the maintainer until the release, with the reviews of each pull request, the three iteration reviews, the security approval (task 32) and the acceptance (tasks 33 and 35). Open for 2026-12-30.
+
+## Open Questions for 2026-12-30
+
+1. The rule for the order of the work (section Order of the Work): accepted, changed or replaced?
+2. The estimate of each work package.
+3. The hours of the product owner, the client and the CISO in P2 and P3.
+4. How the gap of about 34 h is handled; the checkpoint on 2026-12-31 decides.
+5. From when the burndown of the weekly reports shows the remaining estimated hours instead of the open tasks (weekly report 2026-W51, TXT f33003f1-3db4-4511-9ff6-5620922810a1).
+
+## Updates
+
+<!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-27 07:53:05.000Z - Draft
+
+Draft of the work breakdown, the milestones, the iteration goals, the proposed rule for the order of the work and the comparison with the budget. All hours are proposals for the session with the product owner on 2026-12-30.

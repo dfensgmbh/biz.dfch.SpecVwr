@@ -1,0 +1,88 @@
+---
+classification: null
+created: '2026-12-27T08:49:48.700+01:00'
+id: feat-133-task-21-work-breakdown
+status: planning
+type: feat
+updated: '2026-12-27T09:06:49.890+01:00'
+version: 1.0.0
+---
+
+# Feature: Task 21 - Work Breakdown with Estimates, Dependencies, Milestones and Iteration Goals
+
+## Plan
+
+### Overview
+
+Task 21 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): the work breakdown of P2 and P3 with estimates, types, dependencies, milestones and iteration goals, and the rule how the priority of the requirements sets the order of the work (QA 850d1d09-40af-480b-b716-33295a157159, 0.0063). The estimate includes the work from the CISO meeting of 2026-12-08. The project lead prepares a draft; she makes the estimate in a team with the product owner (team member, HK g1.6) in the session on Wed 2026-12-30 (GitHub issue #5). The checkpoint on Thu 2026-12-31 (task 42, GitHub issue #76) needs the result. GitHub issue #133.
+
+### Requirements
+
+- REQ-001: A specmgr TXT document holds the work breakdown: work packages for the open tasks of P2 and P3 of the project plan, each with a type, an estimate in hours, its dependencies and its iteration.
+- REQ-002: The work breakdown has the milestones and a goal for each of the three iterations of P2 (2027-01-04 to 2027-02-12) and for P3 (2027-02-15 to 2027-02-20).
+- REQ-003: The work breakdown states how the priority of the requirements sets the order of the work, with its source (QA 850d1d09, 0.0063; DEC 31b07d53-07e5-4054-bfcb-d7aaa1fb39c9).
+- REQ-004: The estimate includes the work from the CISO meeting of 2026-12-08 (logging with OpenTelemetry to a file and over the network, protection against Markdown injection, SECURITY.md and CONTRIBUTING.md, fixes for two versions) and compares the sum with the budget of the project charter (TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Cost).
+
+### Acceptance Criteria
+
+- [ ] ACC-001: The draft TXT has REQ-001 to REQ-004; Irene checked it.
+- [ ] ACC-002: The estimates are made in the session with the product owner on 2026-12-30 and recorded in the TXT.
+- [ ] ACC-003: The gates pass; the product owner reviews and merges the pull request, which closes #133; task 21 of the project plan is ticked after the merge.
+
+### Scope
+
+#### Included
+
+- The work breakdown TXT, its draft estimates and the result of the session of 2026-12-30.
+
+#### Explicitly Out Of Scope
+
+- The checkpoint itself (task 42, feat-76).
+- The burndown in hours: it follows from this breakdown in the weekly report after the merge.
+
+### Dependencies
+
+#### Depends On
+
+- The decisions of tasks 14, 16, 17 and 19 (PR #44, #56, #46, #115), which set the work packages of the server part, the TUI part and the security work.
+
+#### Blocks
+
+- Task 42 (checkpoint, feat-76).
+
+### Design Notes
+
+- The draft gives a proposal for each estimate; the numbers are the proposal of the project lead until the session of 2026-12-30.
+
+### Task List
+
+#### Phase 100: Draft
+
+- [x] Task 100.100: Write the draft of the work breakdown as a specmgr TXT. Done on 2026-12-27: TXT 5b758a4f-6470-4e12-af12-00922f9f73de.
+- [ ] Task 100.110: Irene checks the draft.
+
+#### Phase 200: Estimate with the product owner
+
+- [ ] Task 200.100: Make the estimates with the product owner on 2026-12-30 and record them.
+
+#### Phase 300: Pull request
+
+- [ ] Task 300.100: Run the gates, commit, push, and make the pull request ready for the review of the product owner (closes #133, #134 and #135: this branch also holds feat-134, task 20, and feat-135, task 22; decided by Irene on 2026-12-27).
+
+## Progress
+
+### Current Status
+
+**As of 2026-12-27**: draft TXT 5b758a4f-6470-4e12-af12-00922f9f73de written: 30 work packages, 129 h of proposals for P2 and P3 against about 95 h left for the project lead (123 h left of the budget minus about 28 h for the rest of P1), a gap of about 34 h; a proposed rule for the order of the work and five open questions for 2026-12-30. Next: Irene checks it (Task 100.110).
+
+### Updates
+
+<!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 07:54:00.000Z - Draft written
+
+Draft TXT 5b758a4f-6470-4e12-af12-00922f9f73de: work packages for tasks 24 to 38, 43 and 44 with type, proposed hours, dependencies and iteration; milestones M1 to M6; a goal for I1, I2, I3 and P3; a proposed rule for the order of the work (QA 850d1d09, 0.0063, leaves it to task 21); the comparison with the budget. All hours are proposals for the session with the product owner on 2026-12-30. No Gantt chart in this draft.
+
+#### 2026-12-27 07:50:00.000Z - Created
+
+Work unit created: GitHub issue #133 and this feature. Decided by Irene on 2026-12-27: prepare a draft before the session with the product owner on 2026-12-30.
