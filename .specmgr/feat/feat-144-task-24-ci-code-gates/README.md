@@ -4,7 +4,7 @@ created: '2026-12-27T14:18:22.022+01:00'
 id: feat-144-task-24-ci-code-gates
 status: planning
 type: feat
-updated: '2026-12-27T18:10:15.102+01:00'
+updated: '2026-12-27T19:30:02.100+01:00'
 version: 1.0.0
 ---
 
@@ -60,7 +60,7 @@ Task 24 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK h3.1, 
 - [x] Task 100.110: Run the gates locally and in the CI. Done locally on 2026-12-27: `typecheck` passes (and fails on a deliberate type error); `test-poc` 44 pass with 98.50 % line coverage of the PoC files on `dev` (with 99 the gate fails, as it should); `check-workflows`, `workflow-scan`, `check-pins`, `check-sudo`, `test-gates`, `reuse-lint` and `validate` pass. The CI follows on the PR.
 - [ ] Task 100.120: A CI job that runs the unit tests also in Bun 1.4.4, the Bun of OpenCode 2.6.6 (test concept TXT 1267bd9e-7d27-45cb-8732-dc52a1e3650b, decided by the project lead on 2026-12-27); after the session on task 20 on 2026-12-29 (npm or Bun).
 - [ ] Task 100.130: A CI job for the end-to-end tests with `@microsoft/tui-test` 0.1.2 and `opencode --standalone` on Windows and Linux (test concept, point 3): OpenCode installed with `scripts/install-opencode.sh` and isolated with `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_STATE_HOME` and `XDG_CACHE_HOME` in temporary folders and `OPENCODE_DISABLE_AUTOUPDATE=1` (found in the smoke test of feat-145).
-- [ ] Task 100.140: Tests for `index.ts`, `rpc.ts` and `tui.tsx`, or a justified exclusion, before the 99 % gate is switched on (Node counts only the files that a test loads); the prototype files of PR #132 (`rows.ts`, `view.ts`) come into the coverage after its merge.
+- [ ] Task 100.140: Tests for `index.ts`, `rpc.ts` and `tui.tsx`, or a justified exclusion, before the 99 % gate is switched on (Node counts only the files that a test loads); the prototype files of PR #132 (`rows.ts`, `view.ts`) come into the coverage after its merge. State of 2026-12-27 (d521855): `index.ts` and `rpc.ts` 100 % with 6 tests through the plugin and the test set; `tui.tsx` excluded in the recipe, because it only draws inside OpenCode and is tested end-to-end with tui-test (test concept, point 3); total 98.83 %. Open: 6 lines (`docsdir.ts` 79-80, covered on Linux only; `paths.ts` 47-48, a realpath error such as a symlink loop, Linux only; `reader.ts` 195 and 219, two edge branches), and tests for the `doc` RPC method after the merge of PR #132.
 - [ ] Task 100.150: The lint rule set (for example after biz.dfch.SpecMgrDemo), then a lint job.
 
 #### Phase 200: Pull request
@@ -83,6 +83,10 @@ Also open is whether `npm` stays the package manager, which depends on the answe
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 18:29:44.000Z - Tests for index.ts and rpc.ts
+
+A subagent wrote 6 tests for `index.ts` and `rpc.ts` (both 100 %) and excluded `tui.tsx` from the coverage with a reason; the total is 98.83 %, so 99 % is not reached yet (Task 100.140). Committed with Irene's approval (d521855).
 
 #### 2026-12-27 17:08:06.000Z - Type check and unit tests prepared
 
