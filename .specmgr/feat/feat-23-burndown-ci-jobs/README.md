@@ -4,7 +4,7 @@ created: '2026-12-27T08:49:49.225+01:00'
 id: feat-23-burndown-ci-jobs
 status: planning
 type: feat
-updated: '2026-12-27T08:49:49.225+01:00'
+updated: '2026-12-27T11:26:08.045+01:00'
 version: 1.0.0
 ---
 
@@ -25,7 +25,7 @@ The recipes `burndown-check` and `test-burndown` of the `justfile` (feat-14, PR 
 ### Acceptance Criteria
 
 - [ ] ACC-001: Both jobs run and pass on the pull request.
-- [ ] ACC-002: `just check-workflows`, `just workflow-scan` and `just check-pins` pass.
+- [x] ACC-002: `just check-workflows`, `just workflow-scan` and `just check-pins` pass. Done on 2026-12-27, locally.
 - [ ] ACC-003: The code owner reviews and merges the pull request, which closes #23.
 
 ### Scope
@@ -56,8 +56,8 @@ The recipes `burndown-check` and `test-burndown` of the `justfile` (feat-14, PR 
 
 #### Phase 100: Jobs
 
-- [ ] Task 100.100: Add the two jobs to `ci.yml`.
-- [ ] Task 100.110: Run the workflow gates locally.
+- [x] Task 100.100: Add the two jobs to `ci.yml`. Done on 2026-12-27: the jobs `burndown-check` and `test-burndown`, each with the pinned checkout, the setup action, `timeout-minutes: 5` and the workflow permission `contents: read`.
+- [x] Task 100.110: Run the workflow gates locally. Done on 2026-12-27: `just check-workflows`, `just workflow-scan`, `just check-pins`, `just burndown-check` and `just test-burndown` pass.
 
 #### Phase 200: Pull request
 
@@ -67,11 +67,17 @@ The recipes `burndown-check` and `test-burndown` of the `justfile` (feat-14, PR 
 
 ### Current Status
 
+**As of 2026-12-27, 10:25Z**: Phase 100 done; the two jobs are in `ci.yml`, not committed yet. Next: Task 200.100 (the commit, Irene asks; the pull request for the four units), then ACC-001 (the jobs on the pull request) and the review of the code owner.
+
 **As of 2026-12-27**: Work unit created; branch `feat-23-burndown-ci-jobs` shared with feat-49, feat-108 and feat-136. Next: Task 100.100.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 10:25:24.000Z - Two CI jobs
+
+The jobs `burndown-check` and `test-burndown` are in `.github/workflows/ci.yml`; the workflow gates pass locally.
 
 #### 2026-12-27 07:50:00.000Z - Created
 
