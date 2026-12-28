@@ -4,7 +4,7 @@ created: '2026-12-18T17:09:43.116+01:00'
 id: 30490230-e764-49f3-acf1-45e597223d25
 status: draft
 type: txt
-updated: '2026-12-28T19:40:35.054+01:00'
+updated: '2026-12-28T22:07:02.866+01:00'
 version: 1.0.0
 ---
 
@@ -118,7 +118,7 @@ Duplicate ids and docs outside the folder layout (QA 1e1a7781, 1.0040 and 1.0050
 
 | Entity | Key | Content | Source |
 |---|---|---|---|
-| Doc | `uuid` | The logical doc: its type and whether SpecVwr supports the type. The type is the type of the EN variant, or of the first variant when there is no EN variant (decided by the project lead in the review of 2026-12-18, after the rule of DEC 47ea1248-18ba-4dc2-8bea-3ff50ca2addd that EN is the fallback). A variant with another type gets no finding: a different type is not one of the problems that SpecVwr finds while it reads a doc (REQ e5afbfa8-8c8b-4a58-a047-e17275703744, product owner, 2026-12-20, review of PR #72, later than his answer to open question 4); the schema is checked by specmgr (decided by the project lead on 2026-12-26). A Doc of an unsupported type (ADR, FEAT, SYSRS) is kept without rows, only so that a reference to it gets the neutral marker. | REQ 12682c70, REQ 8cc825b6, REQ 76b86c66 |
+| Doc | `uuid` | The logical doc: its type and whether SpecVwr supports the type. The type is the type of the EN variant, or of the first variant when there is no EN variant (decided by the project lead in the review of 2026-12-18, after the rule of DEC 47ea1248-18ba-4dc2-8bea-3ff50ca2addd that EN is the fallback). A variant whose type differs from the type of the EN variant of the same doc gets a finding "invalid doc" on the type cell (product owner, 2026-12-20, open question 4; confirmed on 2026-12-28, D1 of the review of PR #56: the list of problems of REQ e5afbfa8-8c8b-4a58-a047-e17275703744 covers the checks of one file and does not revoke it; the REQ change is GitHub issue #156). Without an EN variant there is no such finding. The schema is checked by specmgr. A Doc of an unsupported type (ADR, FEAT, SYSRS) is kept without rows, only so that a reference to it gets the neutral marker. | REQ 12682c70, REQ 8cc825b6, REQ 76b86c66 |
 | Variant | `path` (`uuid` + `language` is not unique: duplicate ids, 1.0040) | One file of a doc in one language: the path, the frontmatter fields, the H1 title and the body (read from the file; the body is kept for the doc view, so that the doc view and the table show the same state, decided by the project lead in the review of 2026-12-18; the search does not look in it). Whether a variant is valid is not stored: it is invalid when it has a finding "invalid doc" (decided by the project lead in the review of 2026-12-18). | TXT 57546c95 (key), REQ 7dceb03d, REQ e5afbfa8, REQ 80be3836 |
 | Reference | `sourcePath` + `targetUuid` + `place` + `line` + `column` (the same UUID twice on one line gives two references) | One UUID in a variant, by the rules above, with the place (`## Related Artifacts` or free text). The target is a UUID, not a foreign key: it may be missing. | TXT d11e959d, REQ 87389da8, REQ 19241fc9 |
 | Finding | `path` + `kind` + `cell` + `detail` (the detail tells two findings of the same kind in one cell apart, for example the UUID of each missing referenced doc) | A warning of a row: invalid doc, missing referenced doc, missing selected language, unknown type, duplicate id, outside the folder layout. The cell is mandatory, because each warning marks the cell with the problem (REQ e5afbfa8, REQ 19241fc9): the field that is wrong, the reference cell, the language cell or the type cell (decided by the project lead in the review of 2026-12-18). | REQ e5afbfa8, REQ 19241fc9, REQ 7dceb03d, REQ 76b86c66, DEC f2633a37-873f-4ed7-b7d6-eb3d68986061 |
@@ -170,7 +170,7 @@ Answered by the product owner on 2026-12-20 in the review of PR #56. The choice 
 1. Do the numbers ← and → in the table count each referring doc once, or each reference (a doc can name the same UUID several times)? Proposal: each doc once. Answer: each doc once; the detail view can list every place of a reference.
 2. Do the references of a doc count for all its language variants together, or only for the variant in the selected language? Proposal: the variant that the row shows. Answer: the variant that the row shows, because a reference that is only in another language variant is not in the text that the user sees (REQ 87389da8).
 3. Which date shows "the date of the last change" in line 2 of the table (REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd): the `updated` field or the date of the file? Proposal (decided by the project lead in the review of 2026-12-18): the `updated` field that specmgr wrote, because git changes the date of a file at each checkout. (What "changed" means for the filter of new and changed docs is a question for Vnext, see the section Vnext.) Answer: the `updated` field.
-4. Does the product owner accept the decisions of the project lead in the review of 2026-12-18: a doc of an unsupported type with a UUID is read without a row, only for the neutral marker of REQ 8cc825b6; the type of a doc is the type of its EN variant, else of its first variant, and a variant with another type gets a finding "invalid doc"? Answer: yes, both. Changed on 2026-12-26: a variant with another type gets no finding, because the later list of problems of REQ e5afbfa8-8c8b-4a58-a047-e17275703744 (product owner, 2026-12-20, review of PR #72) does not have it (see Entities, Doc).
+4. Does the product owner accept the decisions of the project lead in the review of 2026-12-18: a doc of an unsupported type with a UUID is read without a row, only for the neutral marker of REQ 8cc825b6; the type of a doc is the type of its EN variant, else of its first variant, and a variant with another type gets a finding "invalid doc"? Answer: yes, both. Confirmed by the product owner on 2026-12-28 (D1 of the review of PR #56): the finding "invalid doc" for a variant with another type than the EN variant stays; the list of problems of REQ e5afbfa8-8c8b-4a58-a047-e17275703744 covers the checks of one file and does not revoke it (see Entities, Doc; the change of 2026-12-26 is taken back).
 5. Does a doc outside the folder layout get the language `en` (the default language), with a finding "outside the folder layout"? Proposed by the product owner on 2026-12-20 for 1.0050. Answer: yes; when the doc is moved into the layout, its language comes from the folder.
 
 ## Vnext
@@ -180,6 +180,10 @@ Not in the first version (product owner, 2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-28 21:06:46.000Z - A variant with another type is an invalid doc
+
+Decided by the product owner on 2026-12-28 (D1 of the review of PR #56): a variant whose type differs from the type of the EN variant of the same doc gets the finding "invalid doc" on the type cell, as he accepted on 2026-12-20 (open question 4). The list of problems of REQ e5afbfa8-8c8b-4a58-a047-e17275703744 covers the checks of one file and does not revoke it. The change of 2026-12-26 (no finding) is taken back in Entities (Doc) and in open question 4. The REQ change and the test case are GitHub issue #156.
 
 ### 2026-12-28 18:40:20.000Z - A UUID inside a word
 
