@@ -4,7 +4,7 @@ created: '2026-12-22T17:02:14.914+01:00'
 id: feat-92-tick-tasks-12-and-13
 status: progress
 type: feat
-updated: '2026-12-26T21:27:27.015+01:00'
+updated: '2026-12-28T21:30:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -28,7 +28,7 @@ Tasks 12 and 13 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) a
 - [x] ACC-001: Tasks 12 and 13 are ticked in the project plan. Done on 2026-12-26.
 - [x] ACC-002: feat-37 and feat-38 have the status `done`. Done on 2026-12-26.
 - [ ] ACC-003: Irene has checked the chart against the project plan; `scripts/render-diagrams.sh --check` passes.
-- [ ] ACC-004: The gates pass (`just validate`, `just reuse-lint`, `just commit-check`); the pull request closes #92.
+- [x] ACC-004: The gates pass (`just validate`, `just reuse-lint`, `just commit-check`); the pull request closes #92. Done on 2026-12-28 (also `just diagrams` and `just check-reference-docs`).
 
 ### Scope
 
@@ -72,7 +72,7 @@ Tasks 12 and 13 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) a
 
 #### Phase 300: Pull request
 
-- [ ] Task 300.100: Run the gates, commit, push and open the pull request (closes #92).
+- [x] Task 300.100: Run the gates, commit, push and open the pull request (closes #92). Done: PR #93, ready for the review of the product owner since 2026-12-26.
 
 ## Progress
 
@@ -85,6 +85,10 @@ Tasks 12 and 13 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3) a
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-28 20:30:00.000Z - Pull request open, gates pass
+
+Task 300.100 and ACC-004 ticked: PR #93 is open and closes #92, and the gates pass on the branch. Open: ACC-003 (Irene checks the chart).
 
 #### 2026-12-26 19:48:42.000Z - Tasks 12 and 13 ticked, chart updated
 
