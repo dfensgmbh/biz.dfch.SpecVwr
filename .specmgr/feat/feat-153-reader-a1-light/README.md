@@ -4,7 +4,7 @@ created: '2026-12-28T14:08:09.492+01:00'
 id: feat-153-reader-a1-light
 status: planning
 type: feat
-updated: '2026-12-28T14:57:35.655+01:00'
+updated: '2026-12-28T20:10:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -42,7 +42,7 @@ Work package WP-26.1 of the work breakdown (TXT 5b758a4f, PR #137; 6 h, iteratio
 #### Explicitly Out Of Scope
 
 - The docs index B1 (WP-26.2), the RPC methods and the path check (WP-26.3), the warnings and errors (WP-26.4), the protection against Markdown injection (WP-26.5) and the logs (WP-26.6).
-- The id of a doc whose frontmatter cannot be read, the count of the incoming references per variant, and the display of an unquoted date: the data model decides them (task 16; spike B, findings 13, 14 and 8).
+- The id of a doc whose frontmatter cannot be read and the count of the incoming references per variant: the data model decides them (task 16; spike B, findings 13 and 14).
 
 ### Dependencies
 
@@ -67,6 +67,7 @@ Work package WP-26.1 of the work breakdown (TXT 5b758a4f, PR #137; 6 h, iteratio
 - [x] Task 110.110: Read each file on its own and with a limited number at the same time (REQ-006). Done on 2026-12-28: `plugin/src/server/files.ts` lists the docs and reads at most 64 files at the same time (`READ_LIMIT`, measured on 2026-12-28 with the large test set of feat-8, 3,350 docs, warm, Node 24.19.0, median of 7 runs, in ms for the limits 1 / 4 / 16 / 64 / 256: Windows 988 / 492 / 398 / 401 / 415, WSL 2 Linux file system 1148 / 762 / 705 / 649 / 631, WSL 2 `/mnt/c` 15086 / 1710 / 1449 / 1475 / 1473; 64 chosen by Irene on 2026-12-28); a file that cannot be read is a row with the warning `not-readable`; 5 more tests, 43 in all, 100 % line coverage on Windows and in WSL 2.
 - [x] Task 110.120: Find the docs folder like specmgr (REQ-001). Done on 2026-12-28: `plugin/src/server/docs-folder.ts`, after Irene's decisions on spike B: a set but empty SPECMGR_DOCS_DIR gives `docs` without reading the .env file, as in specmgr (finding 11, case 1); the .env file is read in the plain form, and an escape in double quotes, `${...}` or a value over several lines gives a setup warning (finding 10); the .env file is searched only upward from the location of OpenCode, as REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f says (finding 11, case 2); 12 tests, 55 in all.
 - [x] Task 110.130: An SVG without specmgr metadata is an invalid doc (REQ-004). Done on 2026-12-28: a row with the warning `no-svg-metadata` and the title from `<title>`.
+- [x] Task 110.140: Show an unquoted date as the date only, as specmgr shows it (REQ-002; spike B, finding 8; data model TXT 30490230-e764-49f3-acf1-45e597223d25, decided by the project lead on 2026-12-26, PR #56). Done on 2026-12-28 (3515530): `created: 2026-12-07` gives `2026-12-07`; an unquoted time stays a time in UTC; 55 tests, 100 % line coverage.
 
 #### Phase 200: Close
 
@@ -97,3 +98,4 @@ Created for GitHub issue #153, after Irene decided to start the product code of 
 ### Related PRs / Commits
 
 - GitHub issue #153
+- PR #150 (with feat-144-task-24-ci-code-gates)
