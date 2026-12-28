@@ -4,7 +4,7 @@ created: '2026-12-27T08:49:49.402+01:00'
 id: feat-49-check-reference-docs-per-file
 status: review
 type: feat
-updated: '2026-12-27T17:33:34.276+01:00'
+updated: '2026-12-28T10:00:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -57,7 +57,7 @@ Follow-up of the review of PR #21 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 7.00
 #### Phase 100: Changes
 
 - [x] Task 100.100: Compare per file in the gate, with a test. Done on 2026-12-27: `scripts/gates/check-reference-docs.py` (`expected_lint`, `compare_lint`, option `--compare-lint`); the column "Lint" of `CASES.md` has one value for the case or one value for each file, separated by `<br>`; the fixtures `scripts/gates/fixtures/refdocs-*` and four tests in `scripts/gates/test-gates.sh`.
-- [x] Task 100.110: Read the pinned version in the generator. Done on 2026-12-27: `pinned_specmgr_version()` reads `.mcp.json`; the texts of `CASES.md` (the description, the cases `bom` and `ref-linebreak`) use it.
+- [x] Task 100.110: Read the pinned version in the generator. Done on 2026-12-27: `specmgr_version()` reads `.mcp.json`; the texts of `CASES.md` (the description and the case `bom`) use it. The case `ref-linebreak` keeps the fixed text "checked by hand: specmgr 0.40.0" (finding 8 of the review of PR #140, feat-108).
 - [x] Task 100.120: Add `timeout-minutes` and correct the status of feat-8. Done on 2026-12-27: `timeout-minutes: 10` on the job `check-reference-docs` (it takes about 25 s); feat-8 is `done`.
 
 #### Phase 200: Gates
@@ -67,6 +67,8 @@ Follow-up of the review of PR #21 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 7.00
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-27, 16:33Z**: Phases 100 and 200 done and committed (ee9df64, 9dc70c5), with the fixes of findings 1, 2, 7 and 10 of the review of PR #140; `just test-gates` has 44 tests, all pass. Next: the review of the code owner (ACC-003).
 
 **As of 2026-12-27, 10:25Z**: Phases 100 and 200 done; not committed yet. Next: the commit with the other units of the branch (Irene asks), then the review of the code owner (ACC-003).
 

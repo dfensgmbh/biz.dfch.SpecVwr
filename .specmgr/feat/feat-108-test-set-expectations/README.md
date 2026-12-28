@@ -4,7 +4,7 @@ created: '2026-12-27T08:49:49.551+01:00'
 id: feat-108-test-set-expectations
 status: review
 type: feat
-updated: '2026-12-27T17:33:34.372+01:00'
+updated: '2026-12-28T10:00:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -62,6 +62,8 @@ The expectations in the test set of feat-8 (`tests/fixtures/reference-docs/CASES
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-27, 16:33Z**: Phase 100 done and committed (72c704a, 086205b), with the fixes of findings 5, 8 and 9 of the review of PR #140; `just check-reference-docs` passes. Open for the product owner: which type SpecVwr shows for `type-mismatch` (test concept, PR #147). Next: the review of the code owner (ACC-003).
 
 **As of 2026-12-27, 10:25Z**: Phase 100 done; not committed yet. Open question for the review: which type SpecVwr shows for `type-mismatch` (the frontmatter or the folder); the row does not say it. Next: the commit with the other units of the branch (Irene asks), then the review of the code owner (ACC-003).
 

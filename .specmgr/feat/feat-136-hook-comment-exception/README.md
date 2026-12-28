@@ -4,7 +4,7 @@ created: '2026-12-27T08:49:49.671+01:00'
 id: feat-136-hook-comment-exception
 status: review
 type: feat
-updated: '2026-12-27T17:33:19.795+01:00'
+updated: '2026-12-28T10:00:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -58,6 +58,8 @@ In his review of PR #96, the product owner found that the comment at the hook `c
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-27, 16:33Z**: Task 100.100 and ACC-001 done and committed (6ccf65a). Next: the review of the code owner (ACC-002).
 
 **As of 2026-12-27, 10:25Z**: Task 100.100 and ACC-001 done in `.pre-commit-config.yaml`; not committed yet. Next: the commit with the other units of the branch (Irene asks), then the review of the code owner (ACC-002).
 
