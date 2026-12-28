@@ -4,7 +4,7 @@ created: '2026-12-27T09:42:50.803+01:00'
 id: b097e48c-517f-407e-acda-cd40b83a20b4
 status: draft
 type: txt
-updated: '2026-12-27T11:40:42.441+01:00'
+updated: '2026-12-28T13:41:45.523+01:00'
 version: 1.0.0
 ---
 
@@ -89,7 +89,7 @@ This document defines the platform of SpecVwr, the practices for integration and
 The project lead prepared a view on each open point for the review; the product owner decides.
 
 1. Versions: Semantic Versioning; 1.0.0 is the first public version on npm; before it, nothing is published, or only a pre-release such as `1.0.0-rc.1` for the acceptance test. A "version" for the security fixes of REQ a5b71ec1 is a MINOR version, for example 1.1 and 1.0.
-2. Release branch: a release goes from `dev` to `main` through a pull request that is merged with a merge commit, not a squash, so that `main` keeps the history of `dev` (an exception to the squash rule of `AGENTS.md`, for the product owner to decide; `commit-check` skips merge commits). Each release gets a tag `vX.Y.Z` on `main`; no separate release branches.
+2. Release branch: a release goes from `dev` to `main` through a pull request that is merged with "Squash and merge" like every pull request (`AGENTS.md`). Each release gets a tag `vX.Y.Z` on `main`; no separate release branches.
 3. Release job: the CI publishes the package when the tag is pushed, with npm trusted publishing (OIDC, no stored npm token) and npm provenance; the job runs in a protected GitHub environment `release` that the product owner approves, which is his security approval (QA f1070db2, 6.0120). Nobody publishes from a personal computer. The product owner's repository biz.dfch.SpecMgr works the same way (`publish.yml`: a tag `v*`, `id-token: write`, protected environments).
 4. Release notes: a `CHANGELOG.md` in the format of "Keep a Changelog" with Semantic Versioning, as in biz.dfch.SpecMgr; each work unit adds its line under `[Unreleased]` in plain sentences; at the release the section gets the version and the date, the release job copies it into the GitHub release, and the project lead sends it to the users by mail (project charter TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Communication).
 5. Traceability: npm version → provenance (commit and CI run) → tag `vX.Y.Z` on `main` → the squash commits since the last tag → their pull requests, issues and feature plans; the release job attaches the SBOM (REQ 0eeae506) to the GitHub release; each CHANGELOG entry names its pull request.
