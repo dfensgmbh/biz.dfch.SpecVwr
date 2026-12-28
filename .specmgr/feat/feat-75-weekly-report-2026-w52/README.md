@@ -112,4 +112,4 @@ Created for GitHub issue #75 after the report 2026-W51 was committed and PR #18 
 ### Related PRs / Commits
 
 - GitHub issue #75
-- PR #89 (draft until the end of the week)
+- PR #89 (ready for the review of the product owner since 2026-12-27)

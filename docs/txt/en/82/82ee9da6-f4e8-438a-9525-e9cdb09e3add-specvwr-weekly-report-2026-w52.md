@@ -4,7 +4,7 @@ created: '2026-12-21T13:23:24.739+01:00'
 id: 82ee9da6-f4e8-438a-9525-e9cdb09e3add
 status: draft
 type: txt
-updated: '2026-12-27T20:17:45.477+01:00'
+updated: '2026-12-28T14:00:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -18,7 +18,7 @@ Report for the week from 2026-12-21 to 2026-12-27, phase P1 (research and concep
 
 Overall status: at risk. The end of P1 on 2027-01-01 is still reachable, but four tasks of P1 wait for the review of the product owner, and the work of P2 and P3 must fit into the hours that are left (draft of task 21, TXT 5b758a4f-6470-4e12-af12-00922f9f73de, PR #137).
 
-The answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f8b10f70) decided the variants: "A1 light", B1 and C1 (DEC d2b567df-ca4d-499b-b1c5-b9420659df25, DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f, DEC 1a22ba00-985c-4094-a65f-aa224ba28876). Tasks 14, 16, 17 and 19 are done in content and wait for his review (PR #44, #56, #46, #115); until their merge they are late by the schedule of issue #5. Spike B (task 46, PR #88) shows that the reader reads 3,345 files in 0.3 to 3.5 s, far below the 20 s of REQ 316a93c5-4a82-4ebf-8937-36d731c36924, and the clickable prototype of task 18 is ready for the session with the client, moved to Sun 2026-12-27 (draft PR #132). The burndown on `dev` is 27 (29 in W51; the ideal line is 25.5); with the tick of tasks 12 and 13 (PR #93) it falls to 25.
+The answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f8b10f70) decided the variants: "A1 light", B1 and C1 (DEC d2b567df-ca4d-499b-b1c5-b9420659df25, DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f, DEC 1a22ba00-985c-4094-a65f-aa224ba28876). Tasks 14, 16, 17 and 19 are done in content and wait for his review (PR #44, #56, #46, #115); until their merge they are late by the schedule of issue #5. Spike B (task 46, PR #88) shows that the reader reads 3,345 files in 0.3 to 3.5 s, far below the 20 s of REQ 316a93c5-4a82-4ebf-8937-36d731c36924, and the client tried the clickable prototype of task 18 in the session of Sun 2026-12-27, moved from 2026-12-28 (QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31, PR #129; PR #132). The burndown on `dev` is 27 (29 in W51; the ideal line is 25.5); with the tick of tasks 12 and 13 (PR #93) it falls to 25.
 
 ## Done This Week
 
@@ -52,6 +52,7 @@ The answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f
 - 2026-12-25: The product owner answered all questions of QA 04c20099-b200-46ad-a919-2e82f8b10f70 (0.0010 to 7.0020) in writing (PR #79). His follow-ups: the REQs after the answers (issue #120, PR #122), a line break inside a typed reference (issue #125, PR #126), a BOM before the frontmatter (issue #117, PR #118) and OpenCode 2.6.6 where 2.5.1 was the current version (issue #114, PR #116).
 - 2026-12-25: The project lead checked the merges of the day and reported three findings to the product owner (issue #119): commit `c7578d5` reached `dev` without a pull request and with the scope `feat-0`; the new rule for work units in `AGENTS.md` did not agree with the other rules; PR #116 and #118 were merged without an approval. The product owner answered with PR #121 (feature feat-119-agents-work-unit-rules) and set the merged features to `done` (issue #123, PR #124; PR #127).
 - 2026-12-25: The guide for the session with the client on 2026-12-28 (tasks 18 and 40): QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31 (issue #113, draft PR #129).
+- 2026-12-25: A status review of the repository; a feature with the open points (issue #128) was closed again, because it would repeat the project plan, which is the only task list.
 - 2026-12-26: The answers of the product owner to QA 04c20099-b200-46ad-a919-2e82f8b10f70 are taken over in four work units, each ready for his review:
   - Task 14 (PR #44): the scoring sheet of TXT b048e07f-429c-4cbb-81f0-70080b62c52c; DEC d2b567df-ca4d-499b-b1c5-b9420659df25 ("A1 light") accepted; DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f (B1) and DEC 1a22ba00-985c-4094-a65f-aa224ba28876 (C1, C2 the fallback) new.
   - Task 16 (PR #56): TXT 30490230-e764-49f3-acf1-45e597223d25 with B1, typed references, the format version as a finding, and the server part that sends all rows to the TUI part.
@@ -59,7 +60,6 @@ The answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f
   - Task 19 (PR #115): the model without A3, with B1 and C1; all eleven views exported again (VP01 changed); TXT f66c44fd-04ff-424d-8a9d-dd6726404988 updated. On the same branch, the system context TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d after A1 light (issue #130).
 - 2026-12-26: Tasks 12 and 13 are ticked (done on 2026-12-25 and 2026-12-17), and the Gantt chart shows the progress of 2026-12-26: task 47 done, tasks 14, 16, 17, 18 and 19 late by the schedule of issue #5 (issue #92, PR #93, ready for review). The checklist of issue #5 is updated.
 - 2026-12-26: Task 18, second part: the clickable prototype of the table, the references and the doc view on the code of the proof of concept, with 21 new unit tests (65 pass); tried twice by the project lead in OpenCode 2.6.6 on Windows; after the first try, the orientation in the doc view ("You are here", a title bar), the list of references and the wrap of long lines are changed. SpecVwr reads the docs again each time its view is opened (read at 21:08:08, then 21:45:41 UTC, without a restart). Issue #131, draft PR #132 until the review with the client on 2026-12-28.
-- 2026-12-26: A status review of the repository; a feature with the open points (issue #128) was closed again, because it would repeat the project plan, which is the only task list.
 - 2026-12-27: New work units, each with a GitHub issue and a feature: task 21, the work breakdown, with a draft for the session with the product owner on 2026-12-30 (issue #133, feature feat-133-task-21-work-breakdown); task 20, platform and deployment (issue #134); task 22, the presentation (issue #135); and on one branch the gates and the test set: the CI jobs for the burndown (issue #23), the gate check-reference-docs per file (issue #49), the expectations in `CASES.md` (issue #108) and the comment at the hook of PR #96 (issue #136).
 - 2026-12-27: Session with the client, 10:04 to 10:30, moved from 2026-12-28 (tasks 18 and 40): she used the clickable prototype in the time jump ("June 2027"); she looked for the latest changes first and followed the references out and in (UC 72ed8ae2-4177-4c99-b3b6-0f1479ef1934, steps 3, 5 and 6). Her main points: a calmer, pastel colour palette (the hard colours would put her off), space between the docs, the trail with the type and the title instead of the UUID, a key back to the table, labels for ← and →, more text on what to do when the folder is not found, sort by the columns, search on every screen, and an optional graphical view of where she is. Answers in QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31 (PR #129); the changes are Phase 127 of feat-131 (PR #132); the search on every screen and the graphical view go to the product owner, because the graph touches DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b. The part of the maintainer in task 40 is still open.
 - 2026-12-27: Task 21: the project lead checked the draft of the work breakdown point by point: the rest of P1 13 h; 106 h for P2 and P3 with a reserve of about 6 h; five rules for the order of the work; about 25 h for the other roles; the burndown in hours from 2027-W01, with the script prepared (issue #142) (TXT 5b758a4f-6470-4e12-af12-00922f9f73de; PR #137).
@@ -97,7 +97,7 @@ The answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f
 
 | Milestone | Date | Status |
 |---|---|---|
-| Concept and proof of concept (end of P1), with the checkpoint (task 42) | 2027-01-01 | at risk: tasks 12, 13, 14, 16, 17 and 19 are done in content and wait for the review of the product owner (PR #93, #44, #56, #46, #115); the session with the client for tasks 18 and 40 is on 2026-12-27 (moved from 2026-12-28); tasks 20, 21, 22 and 42 are planned for 2026-12-29 to 2026-12-31 (issue #5) |
+| Concept and proof of concept (end of P1), with the checkpoint (task 42) | 2027-01-01 | at risk: tasks 12, 13, 14, 16, 17 and 19 are done in content and wait for the review of the product owner (PR #93, #44, #56, #46, #115); the session with the client for tasks 18 and 40 was held on 2026-12-27 (moved from 2026-12-28), the part of the maintainer in task 40 is open; tasks 20, 21, 22 and 42 are planned for 2026-12-29 to 2026-12-31 (issue #5) |
 | Three iterations (P2) | 2027-01-04 to 2027-02-12 | planned; iteration goals from task 21 (issue #133) |
 | Release 1.0.0 accepted (P3) | 2027-02-20 | planned (fixed) |
 
@@ -140,9 +140,8 @@ The week had 28 h, fewer than W51 (48 h): 24 December was a half day and 25 Dece
 
 - Done on 2026-12-25: the answers to QA 04c20099-b200-46ad-a919-2e82f8b10f70 (PR #79); the reviews of PR #18, #80, #82, #84, #85, #87, #88, #91, #96, #97, #99, #101, #103, #106, #107 and #112; the three questions in the pull requests (PR #96 approved, PR #103 approved with the six paths, the BOM in PR #118).
 - Reviews, ready since 2026-12-26: PR #44 (task 14), PR #56 (task 16; please note the type of a variant, section "For the product owner"), PR #46 (task 17), PR #115 (task 19, with issue #130) and PR #93 (tasks 12 and 13). Tasks 14, 16, 17 and 19 are late until their merge.
-- Drafts until the session with the client on 2026-12-27 (moved from 2026-12-28): PR #129 (the guide) and PR #132 (the clickable prototype).
+- Reviews, ready since 2026-12-27 (after the session with the client): PR #129 (the guide and the answers of the client, QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31) and PR #132 (the clickable prototype).
 - Decide two wishes of the client from the session of 2026-12-27 (QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31, 0.0010 and 4.0040; Task 127.170 of feat-131): (1) search on every screen, also inside a doc; REQ 80be3836-6781-4659-b3c1-d66bb3f51cad covers the columns of the table only. (2) An optional graphical view next to the table that shows where she is, which she shows and hides; it touches DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b (table instead of a diagram). For each: first version, Vnext, or not at all.
-- Review PR #129 (the answers of the client, QA eee0d81d), ready since 2026-12-27.
 - Still open from 2026-W51: agree to the new risk "OpenCode updates change the plugin API" (report 2026-W51, TXT f33003f1-3db4-4511-9ff6-5620922810a1).
 - Sessions in 2026-W53 (issue #5): Tue 2026-12-29, platform, integration and deployment (task 20, issue #134); Wed 2026-12-30, the estimates of the work breakdown (task 21, issue #133); Thu 2026-12-31, the presentation (task 22, issue #135) and the checkpoint (task 42, PR #77).
 - Review, when the work is done: the pull request for issues #23, #49, #108 and #136 (gates and test set, code owner).
@@ -170,6 +169,10 @@ Tasks of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3), after the 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-28 13:00:00.000Z - Review corrections
+
+The summary, the milestone and the requests no longer describe the session with the client of 2026-12-27 as ahead and PR #129 and PR #132 as drafts (both are ready for review since 2026-12-27). The status review with issue #128 is on 2026-12-25 (the issue was opened and closed that day), not 2026-12-26.
 
 ### 2026-12-27 19:17:33.000Z - Checked and published
 
