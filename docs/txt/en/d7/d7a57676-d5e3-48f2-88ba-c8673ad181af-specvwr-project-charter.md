@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-26T21:16:22.508+01:00'
+updated: '2026-12-28T22:44:33.904+01:00'
 version: 1.0.0
 ---
 
@@ -73,7 +73,7 @@ project plan).
 title SpecVwr Project Plan
 printscale weekly
 Project starts 2026-11-22
-today is 2026-12-26 and is colored in Orange
+today is 2026-12-28 and is colored in Orange
 
 -- P0 Initiation and elicitation --
 [P0 Initiation and elicitation] as [P0] starts 2026-11-22 and ends 2026-12-18
@@ -190,6 +190,10 @@ today is 2026-12-26 and is colored in Orange
 [T45] is 100% completed
 [T12] is 100% completed
 [T13] is 100% completed
+[T14] is 100% completed
+[T17] is 100% completed
+[T18] is 100% completed
+[T19] is 100% completed
 [T5] is colored in Gold
 [T7] is colored in Gold
 [T8] is colored in Gold
@@ -197,13 +201,13 @@ today is 2026-12-26 and is colored in Orange
 [T23] is colored in Gold
 [T12] is colored in Gold
 [T13] is colored in Gold
+[T14] is colored in Gold
+[T17] is colored in Gold
+[T18] is colored in Gold
+[T19] is colored in Gold
 ' Late: open after the first day for which the project plan planned it
 ' (the schedule of GitHub issue #5).
-[T14] is colored in Tomato
 [T16] is colored in Tomato
-[T17] is colored in Tomato
-[T18] is colored in Tomato
-[T19] is colored in Tomato
 @endgantt
 ```
 
@@ -356,6 +360,10 @@ Escalation: when the deadline is at risk, the project lead informs the product o
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-28 21:43:44.000Z - Gantt chart: progress on 2026-12-28
+
+Today line 2026-12-28. Tasks 14, 17, 18 and 19 are done late (gold) on 2026-12-28, with the merges of PR #44, PR #46, PR #132 (with PR #112 and PR #129) and PR #115 by the product owner; they were planned for 2026-12-21 to 2026-12-23 (GitHub issue #5). Task 16 stays late (red) until PR #56 is merged. Feature feat-76-task-42-checkpoint-p1, GitHub issue #76.
 
 ### 2026-12-26 19:48:42.000Z - Gantt chart: progress on 2026-12-26
 

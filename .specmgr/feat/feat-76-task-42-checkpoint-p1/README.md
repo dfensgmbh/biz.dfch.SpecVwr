@@ -4,7 +4,7 @@ created: '2026-12-21T13:20:05.455+01:00'
 id: feat-76-task-42-checkpoint-p1
 status: progress
 type: feat
-updated: '2026-12-28T13:49:54.348+01:00'
+updated: '2026-12-28T22:48:07.856+01:00'
 version: 1.0.0
 ---
 
@@ -66,6 +66,8 @@ Task 42 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): the chec
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-28, 21:47Z**: `dev` is merged into the branch (dd0f27e). After the merges of the product owner of 2026-12-28, tasks 14, 17, 18 and 19 are ticked in the project plan, with an entry in its Recent Updates, and the Gantt chart of the project charter shows them as done late (gold; decided by Irene on 2026-12-28, on this branch because the checkpoint looks at the state of P1). Still open in P1: tasks 16 (PR #56), 20, 21, 22 (PR #137), 40 (the part of the maintainer) and 42. Next: Irene checks sections 2 to 6 of TXT b2892b74; the numbers after the estimate of 2026-12-30.
 
 **As of 2026-12-28, 12:49Z**: Task 110.100 is drafted: TXT b2892b74-234d-4c04-8bff-d9b0abb7f834 has the checkpoint material. It uses the numbers of the draft of task 21 (TXT 5b758a4f, PR #137), before the estimate of 2026-12-30: 13 h for the rest of P1, 124 h left, 106 h planned for P2 and P3, a reserve of about 6 h. For each quality target it gives the effort, the risk and the options: the coverage is in the 46 h of the code work packages, the viewpoints have 2 h (WP-30.1), the gates have 4 h (WP-24.1). It also has the state of P1 and six decisions for the product owner. The proposal of the project lead is marked for Irene to confirm. Open: Irene checks the draft; the numbers are updated after the session of 2026-12-30. The branch is 25 commits behind `dev`, and `dev` does not merge cleanly (conflict in the project plan).
 
