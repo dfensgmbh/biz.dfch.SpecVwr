@@ -35,7 +35,7 @@ test("setup no-env: docs, no error", async () => {
 })
 
 test("setup env-missing-docs-dir: an error with ✖ that names the folder", async () => {
-  await assert.rejects(findDocsDir(join(SETUP, "env-missing-docs-dir"), NO_ENV), (e: unknown) => e instanceof SetupError && e.message.startsWith("✖") && e.message.includes("does-not-exist"))
+  await assert.rejects(findDocsDir(join(SETUP, "env-missing-docs-dir"), NO_ENV), (e: unknown) => e instanceof SetupError && e.message.startsWith("✖") && e.message.includes("does-not-exist") && e.kind === "not-found")
 })
 
 test("setup no-docs-dir: an error with ✖ that names the folder", async () => {
@@ -68,7 +68,7 @@ test("a .env file that cannot be read is an error with ✖ (Linux only)", async 
     await mkdir(join(work, "docs"))
     await writeFile(join(work, ".env"), "SPECMGR_DOCS_DIR=docs\n")
     await chmod(join(work, ".env"), 0o000)
-    await assert.rejects(findDocsDir(work, NO_ENV), (e: unknown) => e instanceof SetupError && e.message.includes("cannot be read"))
+    await assert.rejects(findDocsDir(work, NO_ENV), (e: unknown) => e instanceof SetupError && e.message.includes("cannot be read") && e.kind === "env-unreadable")
   } finally {
     await rm(work, { recursive: true, force: true })
   }

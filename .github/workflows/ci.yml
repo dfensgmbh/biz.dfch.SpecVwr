@@ -35,6 +35,7 @@ jobs:
   validate:
     name: validate (specmgr docs)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -45,6 +46,7 @@ jobs:
   commit-check:
     name: commit-check (Conventional Commits)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -74,6 +76,7 @@ jobs:
   diagrams:
     name: diagrams (PlantUML SVGs)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -84,6 +87,7 @@ jobs:
   check-pins:
     name: check-pins (actions pinned)
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -94,6 +98,7 @@ jobs:
   check-sudo:
     name: check-sudo (no sudo)
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -104,6 +109,7 @@ jobs:
   check-workflows:
     name: check-workflows (actionlint)
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -114,6 +120,7 @@ jobs:
   workflow-scan:
     name: workflow-scan (zizmor)
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -124,6 +131,7 @@ jobs:
   secret-scan:
     name: secret-scan (gitleaks)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -135,6 +143,7 @@ jobs:
   reuse-lint:
     name: reuse-lint (REUSE Specification)
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -142,9 +151,12 @@ jobs:
       - uses: ./.github/actions/setup
       - run: just reuse-lint
 
+  # The generator and specmgr lint of the test set take about 25 s; the
+  # timeout stops a hanging lint (feat-49, QA 1e1a7781, 7.0010 (5)).
   check-reference-docs:
     name: check-reference-docs (test set)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -155,6 +167,7 @@ jobs:
   test-gates:
     name: test-gates (own gates)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -163,6 +176,31 @@ jobs:
         with:
           pre-commit: "true"
       - run: just test-gates
+
+  # The burndown charts in the weekly reports agree with
+  # docs/data/burndown.csv (feat-14, PR #18; feat-23).
+  burndown-check:
+    name: burndown-check (charts of the reports)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: just burndown-check
+
+  # The unit tests of scripts/burndown.py (feat-14, PR #18; feat-23).
+  test-burndown:
+    name: test-burndown (unit tests of the burndown)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: just test-burndown
 
   # The code gates of P2 for poc/specvwr-poc (task 24, feat-144). Node is
   # pinned exactly; the tools come from package-lock.json through
