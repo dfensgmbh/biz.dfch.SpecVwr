@@ -4,7 +4,7 @@ created: '2026-12-27T14:22:21.712+01:00'
 id: 1267bd9e-7d27-45cb-8732-dc52a1e3650b
 status: draft
 type: txt
-updated: '2026-12-27T16:44:50.361+01:00'
+updated: '2026-12-28T15:00:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -101,7 +101,7 @@ Each test case names its use case step, its REQs, the precondition or input, the
 | TC-REF-02 | 3 to 6 | REQ dc61158b-38ce-4236-8be3-4a4e5613fe38 | three docs opened along references | the trail shows them with type and title; Esc goes back one step at a time | U, E |
 | TC-REF-03 | 1a | REQ d3310bd9-8c77-48d1-9073-6b05127dfb62 | case `hub` (40 incoming references) | the docs that refer to the doc are listed and can be opened | U, E |
 | TC-REF-04 | 2a | REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937 | cases `missing-ref`, `example-uuid` | a ⚠ warning with the reference that is not found | U |
-| TC-REF-05 | 2b | REQ 8cc825b6-57c1-4282-9f0b-fc2d6f46982f | case `unsupported-refs` | a neutral marker such as "FEAT - not shown" for the ADR and the SYSRS, no warning, the doc does not open; `FEAT feat-99-lorem-ipsum` is no reference (only a UUID is a specmgr id) | U |
+| TC-REF-05 | 2b | REQ 8cc825b6-57c1-4282-9f0b-fc2d6f46982f | case `unsupported-refs` | a neutral marker such as "ADR - not shown" for the ADR and the SYSRS (the wording of REQ 8cc825b6 follows feat-148, GitHub issue #148), no warning, the doc does not open; `FEAT feat-99-lorem-ipsum` is no reference (only a UUID is a specmgr id) | U |
 | TC-REF-06 | 5a | REQ 068f7348-209a-469c-a024-8f6a97aa33df | several docs open; the key Home | the table is shown | E |
 
 ### UC a16bd780: Read a Doc
@@ -181,6 +181,10 @@ Each of the 53 REQs of the first version is in at least one test case above, or 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-28 14:00:00.000Z - Example of the neutral marker in TC-REF-05
+
+TC-REF-05 gave "FEAT - not shown" as the example of the marker for the ADR and the SYSRS reference; a FEAT id is no reference (REQ 87389da8-30de-42ef-929c-1fac77c9dea4), so the example is now "ADR - not shown". Found in the review for the product owner.
 
 ### 2026-12-27 15:44:41.000Z - Checked by the project lead
 
