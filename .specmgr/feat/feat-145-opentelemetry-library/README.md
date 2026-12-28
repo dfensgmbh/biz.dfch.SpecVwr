@@ -4,7 +4,7 @@ created: '2026-12-27T14:18:22.167+01:00'
 id: feat-145-opentelemetry-library
 status: planning
 type: feat
-updated: '2026-12-27T17:51:58.455+01:00'
+updated: '2026-12-28T13:46:49.473+01:00'
 version: 1.0.0
 ---
 
@@ -59,11 +59,13 @@ Work package WP-26.0 of the work breakdown (TXT 5b758a4f-6470-4e12-af12-00922f9f
 
 #### Phase 200: Pull request
 
-- [ ] Task 200.100: Commit, push and open the pull request (closes #145).
+- [x] Task 200.100: Commit, push and open the pull request (closes #145). Done on 2026-12-27: draft PR #149.
 
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-28**: Task 200.100 is done (draft PR #149, 2026-12-27). Next: the answer of the product owner on OTLP/HTTP only, then the pull request ready for review (ACC-002).
 
 **As of 2026-12-27, 16:51Z**: Irene decided after the research and a smoke test: the OpenTelemetry library and format, option 1, the line 3.x pinned, OTLP/HTTP with JSON only, and the rules for WP-26.6. The decision is DEC 33c0b2c6-04b4-4182-9302-ea72307c29a6. It agrees with all other decisions, and the tension with DEC 8237ddad (no dependency) is named. Open for the product owner: OTLP/HTTP only (weekly report 2026-W53); the DEC stays `draft` until then. Next: Task 200.100 (draft PR, closes #145).
 
