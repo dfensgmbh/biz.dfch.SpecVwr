@@ -4,7 +4,7 @@ created: '2026-12-27T08:53:05.500+01:00'
 id: 5b758a4f-6470-4e12-af12-00922f9f73de
 status: draft
 type: txt
-updated: '2026-12-27T19:27:44.707+01:00'
+updated: '2026-12-28T15:00:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -111,7 +111,7 @@ Tight estimates; the iteration reviews check them first:
 
 - WP-26.5 (4 h): the protection against Markdown injection is the main threat (REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65); the cases of the test set exist, but each cell must be cleaned and tested.
 - WP-26.6 (5 h): OpenTelemetry to a file and over the network had no spike; WP-26.0 (1 h, time box in I1, from the reserve; decided by the project lead on 2026-12-27) chooses the library first, so that the 5 h in I2 rest on a known library.
-- WP-24.1 (4 h) and WP-25.1 (3 h): only if issues #23 and #49 and task 20 are done before P2. State of 2026-12-27: #23 and #49 are done (PR #140, review of the code owner open); the view of the project lead on the open points of task 20 is written (TXT b097e48c-517f-407e-acda-cd40b83a20b4), the session with the product owner is on 2026-12-29.
+- WP-24.1 (4 h) and WP-25.1 (3 h): only if issues #23 and #49 and task 20 are done before P2. State of 2026-12-27: #23 and #49 are implemented in PR #140, which is not merged yet (review of the code owner open); the view of the project lead on the open points of task 20 is written (TXT b097e48c-517f-407e-acda-cd40b83a20b4), the session with the product owner is on 2026-12-29.
 - WP-PM.2 (8 h): the reviews of P1 often had several rounds.
 - I1 is planned with 32 h of about 32 h and I2 with 31 h; the reserve is mainly in I3.
 

@@ -4,7 +4,7 @@ created: '2026-12-27T08:49:48.700+01:00'
 id: feat-133-task-21-work-breakdown
 status: planning
 type: feat
-updated: '2026-12-27T11:52:34.343+01:00'
+updated: '2026-12-28T15:00:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -67,7 +67,7 @@ Task 21 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): the work
 
 #### Phase 300: Pull request
 
-- [ ] Task 300.100: Run the gates, commit, push, and make the pull request ready for the review of the product owner (closes #133, #134 and #135: this branch also holds feat-134, task 20, and feat-135, task 22; decided by Irene on 2026-12-27).
+- [ ] Task 300.100: Run the gates, commit, push, and make the pull request ready for the review of the product owner (closes #133, #134, #135, #141 and #142: this branch also holds feat-134, task 20, feat-135, task 22, feat-141, REQ 4234b4d7, and feat-142, the burndown in hours; decided by Irene on 2026-12-27).
 
 ## Progress
 
