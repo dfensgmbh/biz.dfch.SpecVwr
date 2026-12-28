@@ -4,7 +4,7 @@ created: '2026-12-15T21:05:33.068+01:00'
 id: bbf7604b-956e-4164-b4ab-d2d3d3931d77
 status: draft
 type: txt
-updated: '2026-12-25T13:44:58.436+01:00'
+updated: '2026-12-28T14:23:34.905+01:00'
 version: 1.0.0
 ---
 
@@ -87,7 +87,7 @@ At the work desk, the project lead connected the two external monitors, the exte
 | PlantUML image | `plantuml/plantuml:1.2026.10` (pinned image of `scripts/render-diagrams.sh`) |
 | OpenCode | 1.19.4 in `~/.opencode/bin`; on the PATH only in an interactive shell (`~/.bashrc`). OpenCode 2 as `opencode2` since 2026-12-16 (2.5.1, PR #32), 2.6.6 since 2026-12-21 (PR #84) |
 | Git | 2.53.0 |
-| Node.js / npm | 22.22.1 / 9.2.0 |
+| Node.js / npm | 24.19.0 / 11.17.0, the pinned version of the project (official Linux arm64 build from nodejs.org, checked with `SHASUMS256.txt`, in `~/.local/node-v24.19.0-linux-arm64`, first on the PATH through `~/.profile`, since 2026-12-28); Node 22.22.1 / 9.2.0 of Ubuntu stays installed but has no TypeScript support |
 | Python / uv | 3.14.4 / 0.13.5 |
 | just, Java | not installed |
 
@@ -101,6 +101,10 @@ At the work desk, the project lead connected the two external monitors, the exte
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-28 13:23:17.000Z - Node 24.19.0 in WSL 2
+
+The unit tests of the TypeScript code could not run in WSL 2: Node 22.22.1 of Ubuntu is older than the pinned version 24.19.0 and is built without TypeScript support (`ERR_NO_TYPESCRIPT`), so it cannot strip the types of the `*.test.ts` files. The project lead decided to install the official Node 24.19.0 in the home folder, without `sudo`: the Linux arm64 build from nodejs.org, checked with `SHASUMS256.txt`, first on the PATH through `~/.profile`. Since then the type check, the unit tests and the lint of `plugin/` and of the proof of concept pass in WSL 2 (feature feat-153-reader-a1-light, PR #150).
 
 ### 2026-12-25 12:50:00.000Z - OpenCode 2.6.6
 

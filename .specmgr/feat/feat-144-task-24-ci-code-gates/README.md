@@ -4,7 +4,7 @@ created: '2026-12-27T14:18:22.022+01:00'
 id: feat-144-task-24-ci-code-gates
 status: planning
 type: feat
-updated: '2026-12-28T14:03:52.546+01:00'
+updated: '2026-12-28T14:23:53.453+01:00'
 version: 1.0.0
 ---
 
@@ -24,7 +24,7 @@ Task 24 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK h3.1, 
 
 ### Acceptance Criteria
 
-- [ ] ACC-001: The new recipes run locally on Windows and in WSL 2.
+- [ ] ACC-001: The new recipes run locally on Windows and in WSL 2. State of 2026-12-28: `typecheck`, `test-poc` and `lint-poc` pass on Windows and in WSL 2 (51 tests, none skipped); the unit tests run in WSL 2 only since Node 24.19.0 is installed there (TXT bbf7604b-956e-4164-b4ab-d2d3d3931d77). Open: the Bun and tui-test jobs.
 - [ ] ACC-002: The new CI jobs run and pass (or report) on the pull request; `just check-workflows`, `just workflow-scan` and `just check-pins` pass.
 - [ ] ACC-003: The code owner reviews and merges the pull request, which closes #144.
 
@@ -70,6 +70,8 @@ Task 24 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK h3.1, 
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-28, 13:23Z**: feat-153-reader-a1-light (WP-26.1, issue #153) is on this branch too, decided by Irene (AGENTS.md, "Work units"); PR #150 closes #144 and #153. WSL 2 has Node 24.19.0 now, so the unit tests run there too (ACC-001, state in the line).
 
 **As of 2026-12-28, 13:03Z**: Task 100.150 is done: the lint job `lint-poc` (oxlint 1.99.0), checked by Irene; it passes on Windows and in WSL 2. The changes to `ci.yml`, the `justfile` and `REUSE.toml` need the review of the code owner. The other open points of 2026-12-27 stay open.
 
