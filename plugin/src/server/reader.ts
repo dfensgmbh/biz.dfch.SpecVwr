@@ -49,6 +49,7 @@ export interface Finding {
     | "no-title"
     | "outside-layout"
     | "no-svg-metadata"
+    | "not-readable"
   readonly cell: Cell
   readonly message: string
 }
@@ -108,19 +109,38 @@ function decodeEntities(text: string): string {
     .replace(/&amp;/g, "&")
 }
 
-// Read one file. relPath is the path below the docs folder with "/" as
-// separator, for example "req/en/12/12682c70-...-title.md".
-export function readDoc(relPath: string, bytes: Uint8Array): ReadDoc {
+// The place of a file in the folder layout {type}/{language}/{id[:2]}/.
+function layout(relPath: string): { parts: string[]; name: string; nameUuid: string | undefined; inLayout: boolean; language: string } {
   const parts = relPath.split("/")
   const name = parts[parts.length - 1]
   const nameUuid = fileUuid(name)
+  const inLayout = nameUuid !== undefined && parts.length === 4 && parts[2] === nameUuid.slice(0, 2)
+  return { parts, name, nameUuid, inLayout, language: inLayout ? parts[1] : "en" }
+}
+
+function layoutFinding(relPath: string): Finding {
+  return { kind: "outside-layout", cell: "file", message: `⚠ not in the folder layout {type}/{language}/{id[:2]}/: ${relPath}` }
+}
+
+// A file that cannot be read (no read permission, a lock of another
+// program) is a row with a warning, as the other problems of REQ
+// e5afbfa8-8c8b-4a58-a047-e17275703744 (spike B, finding 12).
+export function unreadableDoc(relPath: string, reason: string): ReadDoc {
+  const { inLayout, language } = layout(relPath)
+  const findings: Finding[] = inLayout ? [] : [layoutFinding(relPath)]
+  findings.push({ kind: "not-readable", cell: "file", message: `⚠ the file cannot be read: ${reason}` })
+  return { path: relPath, fields: {}, title: "", language, show: "row", findings, references: [] }
+}
+
+// Read one file. relPath is the path below the docs folder with "/" as
+// separator, for example "req/en/12/12682c70-...-title.md".
+export function readDoc(relPath: string, bytes: Uint8Array): ReadDoc {
+  const { parts, name, nameUuid, inLayout, language } = layout(relPath)
   const findings: Finding[] = []
   const none: ReadDoc = { path: relPath, fields: {}, title: "", language: "", show: "none", findings, references: [] }
   if (nameUuid === undefined) return none
 
-  const inLayout = parts.length === 4 && parts[2] === nameUuid.slice(0, 2)
-  const language = inLayout ? parts[1] : "en"
-  if (!inLayout) findings.push({ kind: "outside-layout", cell: "file", message: `⚠ not in the folder layout {type}/{language}/{id[:2]}/: ${relPath}` })
+  if (!inLayout) findings.push(layoutFinding(relPath))
 
   let text: string
   try {

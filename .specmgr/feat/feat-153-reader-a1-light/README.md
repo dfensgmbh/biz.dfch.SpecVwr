@@ -4,7 +4,7 @@ created: '2026-12-28T14:08:09.492+01:00'
 id: feat-153-reader-a1-light
 status: planning
 type: feat
-updated: '2026-12-28T14:23:52.829+01:00'
+updated: '2026-12-28T14:51:27.266+01:00'
 version: 1.0.0
 ---
 
@@ -64,7 +64,7 @@ Work package WP-26.1 of the work breakdown (TXT 5b758a4f, PR #137; 6 h, iteratio
 #### Phase 110: Reader
 
 - [x] Task 110.100: Take over the reader of spike B with its tests (REQ-002 to REQ-005, REQ-007). Done on 2026-12-28: `plugin/src/server/reader.ts`, `references.ts` (with the line-break rule of REQ-005) and `types.ts`; 38 unit tests, 100 % line coverage.
-- [ ] Task 110.110: Read each file on its own and with a limited number at the same time (REQ-006).
+- [x] Task 110.110: Read each file on its own and with a limited number at the same time (REQ-006). Done on 2026-12-28: `plugin/src/server/files.ts` lists the docs and reads at most 64 files at the same time (`READ_LIMIT`, measured on 2026-12-28 with the large test set of feat-8, 3,350 docs, warm, Node 24.19.0, median of 7 runs, in ms for the limits 1 / 4 / 16 / 64 / 256: Windows 988 / 492 / 398 / 401 / 415, WSL 2 Linux file system 1148 / 762 / 705 / 649 / 631, WSL 2 `/mnt/c` 15086 / 1710 / 1449 / 1475 / 1473; 64 chosen by Irene on 2026-12-28); a file that cannot be read is a row with the warning `not-readable`; 5 more tests, 43 in all, 100 % line coverage on Windows and in WSL 2.
 - [ ] Task 110.120: Find the docs folder like specmgr (REQ-001).
 - [x] Task 110.130: An SVG without specmgr metadata is an invalid doc (REQ-004). Done on 2026-12-28: a row with the warning `no-svg-metadata` and the title from `<title>`.
 
@@ -75,6 +75,8 @@ Work package WP-26.1 of the work breakdown (TXT 5b758a4f, PR #137; 6 h, iteratio
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-28, 13:47Z**: Task 110.110 is done (`files.ts`, 43 tests, 100 % line coverage on Windows and in WSL 2); the limit of 64 files at the same time is measured and chosen by Irene (Task 110.110). Next: Task 110.120 (the docs folder like specmgr, spike B findings 10 and 11).
 
 **As of 2026-12-28, 13:23Z**: Irene decided to put this work unit on the branch of feat-144 (`feat-144-task-24-ci-code-gates`, PR #150), because it needs the gates of task 24 and both change the `justfile` and `ci.yml` (AGENTS.md, "Work units"); the code is in commit 026443f. WSL 2 now has the pinned Node 24.19.0 (TXT bbf7604b-956e-4164-b4ab-d2d3d3931d77): the type check, the 38 unit tests (100 % line coverage) and the lint pass there too. Next: Task 110.110 and Task 110.120.
 
