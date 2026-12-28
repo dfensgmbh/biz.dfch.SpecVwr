@@ -4,7 +4,7 @@ created: '2026-12-27T17:35:34.515+01:00'
 id: 33c0b2c6-04b4-4182-9302-ea72307c29a6
 status: draft
 type: dec
-updated: '2026-12-27T17:51:25.667+01:00'
+updated: '2026-12-28T15:00:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -17,7 +17,7 @@ SpecVwr MUST write its logs with OpenTelemetry, to a local file and over the net
 ## Decision Drivers
 
 - Full fit to "with OpenTelemetry" (REQ aac19c4e-4b6b-4d52-adfd-07a739ccd5e0): the OpenTelemetry library and the OpenTelemetry data format (decided by the project lead on 2026-12-27).
-- File and network output, each switched on its own, the file on by default (REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b); the log folder from an environment variable (REQ 83ba66d1-a64a-4537-96b7-93f862930d1b); no doc content in the logs, and every value cleaned (REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65).
+- File and network output, each switched on its own, the file on by default (REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b); the log folder from an environment variable (REQ 83ba66d1-a64a-4537-96b7-93f862930d1b); no doc content in the logs, and every value cleaned (REQ 3d8e233b-3b28-4210-be16-974a0ca703e8, which cleans like REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65).
 - TLS 1.2 or higher with a certificate check for the network (threat T15) and a small supply chain (threat T11, RSK 5699d19b-1c4e-48e9-96eb-1a4e1b3201b5) (threat model TXT 1d93c08a-effd-4bda-9277-385b80143147).
 - Licences compatible with AGPL-3.0-only (REQ 3c42b28e-8e91-4235-bf4b-e5597e95108f).
 - It must run in the Bun of OpenCode on Windows and Linux.
@@ -79,6 +79,7 @@ Work package WP-26.0 of the work breakdown (TXT 5b758a4f-6470-4e12-af12-00922f9f
 - REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b: Log to a Local File and Over the Network Independently
 - REQ 83ba66d1-a64a-4537-96b7-93f862930d1b: Set the Log Folder With an Environment Variable
 - REQ 343d6750-6cfe-4491-bab9-51ffb6fa033d: Keep the Log Files Out of the Repository
+- REQ 3d8e233b-3b28-4210-be16-974a0ca703e8: Keep Doc Content Out of the Logs
 - REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4: Keep All Data on the Local Computer
 - REQ 3c42b28e-8e91-4235-bf4b-e5597e95108f: Publish Under AGPL-3.0-only
 
@@ -107,6 +108,10 @@ The research (2026-12-27) read the versions from the npm registry; the smoke tes
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-28 14:00:00.000Z - Reference for the logs without doc content
+
+The driver "no doc content in the logs, and every value cleaned" cites REQ 3d8e233b-3b28-4210-be16-974a0ca703e8, the REQ with this statement (on the branch of PR #46), and no longer only REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65; the REQ is added to the related requirements. Found in the review for the product owner.
 
 ### 2026-12-27 16:34:37.000Z - Created
 
