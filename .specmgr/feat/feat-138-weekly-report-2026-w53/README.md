@@ -4,7 +4,7 @@ created: '2026-12-27T09:18:13.028+01:00'
 id: feat-138-weekly-report-2026-w53
 status: planning
 type: feat
-updated: '2026-12-27T09:18:19.380+01:00'
+updated: '2026-12-28T21:27:15.812+01:00'
 version: 1.0.0
 ---
 
@@ -68,6 +68,8 @@ The weekly report 2026-W53 (2026-12-28 to 2027-01-03; the end of phase P1 on 202
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-28, 20:27Z**: The report has the entries, decisions and risks of 2026-12-28 and the 3 hours of the project lead on that day. Next: an entry each day (Task 100.110).
 
 **As of 2026-12-27**: Work unit created (GitHub issue #138, branch from `dev`); the report is TXT 03ae633e-ebfa-4d7e-aced-25f9216ff9a3, with the two decisions of 2026-12-27. Next: an entry each day (Task 100.110), from Mon 2026-12-28.
 
