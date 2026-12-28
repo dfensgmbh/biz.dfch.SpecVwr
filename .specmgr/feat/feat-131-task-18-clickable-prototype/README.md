@@ -29,7 +29,7 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 
 ### Acceptance Criteria
 
-- [x] ACC-001: The logic (rows, search, references, trail) has unit tests with `node --test`; they pass. Done on 2026-12-26: 65 pass, 1 skipped (Linux only). On 2026-12-27, after the fixes of the review: 73 pass, 1 skipped (Linux only).
+- [x] ACC-001: The logic (rows, search, references, trail) has unit tests with `node --test`; they pass. Done on 2026-12-26: 65 pass, 1 skipped (Linux only). On 2026-12-27, after the fixes of the review: 73 pass, 1 skipped (Linux only); after Task 128.180: 76 pass, 1 skipped (Linux only).
 - [x] ACC-002: Irene tried the prototype in OpenCode 2.6.6 (`poc/try`) on Windows: the table, the search, the references, the doc view, the way back and the copy of the UUID work, and the read time changes each time the view is opened.
 - [x] ACC-003: The gates pass (`just validate`, `just reuse-lint`, `just commit-check`). Done on 2026-12-27: all 11 CI checks of PR #132 pass.
 
@@ -46,7 +46,7 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 - F5 "read again" of mockups 1 and 5: the refresh is in Vnext (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020).
 - A formatted Markdown view (task 27) and the choice of the language (EN, with the first variant as fallback, DEC 47ea1248-18ba-4dc2-8bea-3ff50ca2addd).
 - The code of SpecVwr itself (tasks 26 and 27, P2).
-- The changes after the review with the client (a later step of task 18).
+- The wishes of the client outside the prototype (Task 127.170): they go to the product owner.
 
 ### Dependencies
 
