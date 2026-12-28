@@ -4,7 +4,7 @@ created: '2026-12-18T17:08:13.727+01:00'
 id: feat-55-task-16-data-model
 status: progress
 type: feat
-updated: '2026-12-28T21:10:00.000+01:00'
+updated: '2026-12-28T22:40:09.863+01:00'
 version: 1.0.0
 ---
 
@@ -84,6 +84,8 @@ Define the data model of the docs index of SpecVwr: the artifacts, the reference
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-28, 21:39Z**: D1 of the review of the product owner (comment on PR #56, 2026-12-28) is done in 05b0363: TXT 30490230 says again, in Entities (Doc) and in open question 4, that a variant whose type differs from the type of the EN variant is an invalid doc; the change of 2026-12-26 is taken back. The REQ change and the test case are GitHub issue #156 (feature feat-156-variant-type-differs-from-en, PR #150, 9d03ac1); the index gives the finding (feat-154, 0535877). Also in b5fec5e: a UUID followed by a `-` is still a reference (QA 1e1a7781, 1.0070). The gates pass. Next: the merge by the product owner; after it, task 16 is ticked in the project plan.
 
 **As of 2026-12-26**: B1 is chosen (the product owner, 2026-12-25, QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0030 and 1.0010; DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f, PR #44). TXT 30490230 is updated after his answers and the decisions of the project lead of 2026-12-26 (see Updates). The branch is rebased on `dev` (7e36b7a). The gates pass (ACC-005), and PR #56 is ready for the review of the product owner; task 16 of the project plan is ticked after the merge. DEC 8237ddad resolves after PR #44 is merged.
 
