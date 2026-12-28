@@ -181,3 +181,10 @@ test("a variant with another type than the EN variant is an invalid doc (D1 of 2
   const de = rows(index2, "de").find((r) => r.uuid === A)
   assert.deepEqual(kinds(de), ["type-differs-from-en"])
 })
+
+test("edge case de-other-type: the DE variant with the type DEC is an invalid doc, the EN row is not (issue #156)", () => {
+  const uuid = "804c0896-ddb1-5f0a-a80f-344aa15cdd6d"
+  assert.equal(index.docs.get(uuid)?.type, "req")
+  assert.deepEqual(kinds(de.find((r) => r.uuid === uuid)), ["type-differs-from-en"])
+  assert.deepEqual(kinds(en.find((r) => r.uuid === uuid)), [])
+})

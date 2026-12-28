@@ -4,7 +4,7 @@ created: '2026-11-30T20:09:56.288+01:00'
 id: e5afbfa8-8c8b-4a58-a047-e17275703744
 status: draft
 type: req
-updated: '2026-12-25T14:40:49.749+01:00'
+updated: '2026-12-28T22:18:38.804+01:00'
 version: 1.0.0
 ---
 
@@ -29,6 +29,11 @@ problems while it reads the doc (product owner, 2026-12-20, review of PR
 - the type is not one of the supported types (REQ
   12682c70-07ab-4469-ad29-2d5c115e2ed3);
 - the `id` differs from the UUID in the file name;
+- the type differs from the type of the EN variant of the same doc (a
+  check of the language variants of one doc, not of one file; product
+  owner, 2026-12-20, open question 4 of the data model TXT
+  30490230-e764-49f3-acf1-45e597223d25, confirmed on 2026-12-28, GitHub
+  issue #156);
 - the format version (`version`) is not a supported one for the type
   of the doc (REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd);
 - the doc has no H1 title outside a fenced code block;
@@ -71,6 +76,8 @@ QA 850d1d09-40af-480b-b716-33295a157159, 5.0010 and 5.0030 (maintainer), 5.0011 
 - DEC f2633a37-873f-4ed7-b7d6-eb3d68986061: Show a Warning for Invalid Artifacts and Missing Data
 
 ## Notes
+
+2026-12-28: the type of a language variant against the type of the EN variant is new in the list. The product owner had accepted this finding on 2026-12-20 (open question 4 of the data model TXT 30490230-e764-49f3-acf1-45e597223d25); the list of 2026-12-20 covers the checks of one file and does not revoke it (D1 of his review of PR #56, 2026-12-28). It is a different check from the case `type-mismatch` of the test set, which compares the type in the frontmatter with the folder. GitHub issue #156.
 
 2026-12-25: after the answers of the product owner to QA 04c20099-b200-46ad-a919-2e82f8b10f70, the background call of `specmgr lint` (A3) is in Vnext (0.0010), and the format version is checked against the supported version of the type of the doc (1.0030; REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd). GitHub issue #120.
 

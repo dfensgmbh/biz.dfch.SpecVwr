@@ -638,6 +638,19 @@ class Cases:
         text = g.body(d)
         self.add(c, doc_path("dec", "en", d.id, d.slug), text)
         self.add(c, doc_path("dec", "de", d.id, d.slug), g.german(text).replace("status: accepted", "status: draft").replace(d.title, "Andere Freigabe Bericht", 1))
+        # The type of a language variant against the type of the EN variant
+        # (REQ e5afbfa8; product owner, 2026-12-28, GitHub issue #156); not the
+        # case type-mismatch, which compares the type with the folder.
+        # The case has a random source of its own, so that the other cases and
+        # the generated docs stay the same (added after the first version).
+        shared, g.rng = g.rng, random.Random("de-other-type")
+        c = self.case("de-other-type", "7dceb03d, e5afbfa8", "A REQ whose DE variant has the type DEC (in the folder of the DEC).", "invalid")
+        d = self.doc("de-other-type", "req", "Other Type per Language Lorem")
+        text = g.body(d)
+        self.add(c, doc_path("req", "en", d.id, d.slug), text)
+        self.add(c, doc_path("dec", "de", d.id, d.slug), g.german(text).replace("type: req", "type: dec", 1))
+        c.lints = ["valid", "invalid"]  # EN, DE: the DE variant has the sections of a REQ, not of a DEC
+        g.rng = shared
 
         # Markdown injection (REQ 6d2bb968, 3667bb3a); harmless markers only.
         inj = [
@@ -809,6 +822,7 @@ SPECVWR = {
     "de-only": "one row in DE; with EN selected, a warning that EN is missing (REQ 7dceb03d)",
     "de-invalid": "one row; no ⚠ warning: the status of the DE variant is a schema problem, which SpecVwr does not check (REQ e5afbfa8)",
     "de-other-status": "one row; the status and title of the selected language",
+    "de-other-type": "one row; with DE selected, a ⚠ warning on the type cell: the type DEC of the DE variant differs from the type REQ of the EN variant (REQ e5afbfa8; GitHub issue #156)",
     "inj-html": "row; content shown as text, nothing runs (REQ 6d2bb968); no ⚠ warning: raw HTML is not one of the problems of REQ e5afbfa8",
     "inj-svg": "row; the image is not rendered and the script does not run (REQ 6d2bb968, REQ 12682c70); no ⚠ warning: a script is not one of the problems of REQ e5afbfa8",
     "inj-title": "row; the title cell shows the text without the effect of the sequence",
