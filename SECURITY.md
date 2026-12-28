@@ -70,6 +70,6 @@ A security fix is prepared in a private GitHub security advisory, with a test
 that shows the problem, so that the problem is not public before the fix is
 released; it is published together with the release, for each supported
 version. A fix for the previous version is made on a branch from the tag of
-that version. The security checks of the project follow biz.dfch.SpecMgrDemo, and
-the product owner approves each release from a security point of view (QA
+that version. The security checks of the project follow biz.dfch.SpecMgrDemo,
+and the product owner approves each release from a security point of view (QA
 f1070db2-2f12-4885-99ae-ad067904eb48, 6.0120).

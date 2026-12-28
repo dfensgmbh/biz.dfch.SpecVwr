@@ -4,7 +4,7 @@ created: '2026-12-27T19:13:38.824+01:00'
 id: feat-151-security-and-contributing
 status: planning
 type: feat
-updated: '2026-12-28T13:47:06.480+01:00'
+updated: '2026-12-28T15:00:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -14,11 +14,11 @@ version: 1.0.0
 
 ### Overview
 
-Part of task 43 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; work package WP-43.1 of the work breakdown, TXT 5b758a4f-6470-4e12-af12-00922f9f73de): adapt `SECURITY.md` and `CONTRIBUTING.md` from biz.dfch.SpecMgrDemo, with security fixes for the current and the previous version (REQ 73056625-a01a-4e1d-ba9e-a2287bfd9480, REQ a5b71ec1-7e00-44fb-9eda-b43ddbd2c2c5; QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0130). Started in P1 on 2026-12-27 (decided by the project lead). GitHub issue #151.
+Part of task 43 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; work package WP-43.1 of the work breakdown, TXT 5b758a4f-6470-4e12-af12-00922f9f73de): adapt `SECURITY.md` and `CONTRIBUTING.md` from biz.dfch.SpecMgr (first biz.dfch.SpecMgrDemo, which has neither file; see Task 100.100), with security fixes for the current and the previous version (REQ 73056625-a01a-4e1d-ba9e-a2287bfd9480, REQ a5b71ec1-7e00-44fb-9eda-b43ddbd2c2c5; QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0130). Started in P1 on 2026-12-27 (decided by the project lead). GitHub issue #151.
 
 ### Requirements
 
-- REQ-001: `SECURITY.md` says how to report a vulnerability, which versions get security fixes (the current and the previous one), and how fast the project answers, adapted from biz.dfch.SpecMgrDemo.
+- REQ-001: `SECURITY.md` says how to report a vulnerability, which versions get security fixes (the current and the previous one), and how fast the project answers, adapted from biz.dfch.SpecMgr (biz.dfch.SpecMgrDemo has neither file; Task 100.100).
 - REQ-002: `CONTRIBUTING.md` describes the rules of the repository from `AGENTS.md` for human contributors: branches, pull requests, Conventional Commits with the feature id, the hooks, the gates, the code owners, the SPDX headers.
 - REQ-003: What depends on the open points of task 20 (versions, releases; TXT b097e48c-517f-407e-acda-cd40b83a20b4) is marked as open.
 
