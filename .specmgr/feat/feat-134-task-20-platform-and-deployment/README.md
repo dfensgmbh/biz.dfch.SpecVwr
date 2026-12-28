@@ -4,7 +4,7 @@ created: '2026-12-27T08:49:48.910+01:00'
 id: feat-134-task-20-platform-and-deployment
 status: planning
 type: feat
-updated: '2026-12-28T15:00:00.000+01:00'
+updated: '2026-12-28T23:01:00.743+01:00'
 version: 1.0.0
 ---
 
@@ -71,6 +71,8 @@ Task 20 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): define t
 
 ### Current Status
 
+**As of 2026-12-28, 22:00Z**: Open point 9 added to TXT b097e48c, with the view of the project lead: whether the gate `check-reference-docs` and the reader tests close the point of the product owner on a conformance test with `specmgr lint` as the reference (QA 1e1a7781, 0.0110 and 3.0010); a new task of the project plan only if he wants the test. Next: the review with the product owner on Tue 2026-12-29 (Task 200.100).
+
 **As of 2026-12-28, 12:41Z**: Open point 2 of TXT b097e48c changed (35d7e03): the release pull request from `dev` to `main` is merged with "Squash and merge" like every pull request (`AGENTS.md`), not with a merge commit. Next: the review with the product owner on Tue 2026-12-29 (Task 200.100).
 
 **As of 2026-12-27, 10:40Z**: Task 100.110 done: TXT b097e48c has the view of the project lead on the eight open points (SemVer; merge commit from `dev` to `main` and a tag; the CI publishes with trusted publishing and provenance, approved through a protected environment; CHANGELOG as in biz.dfch.SpecMgr; the traceability chain; REQ 4234b4d7 changes in an own work unit; no unpublish, deprecate instead; the backup script with a restore test, the storage open). Next: the review with the product owner on Tue 2026-12-29 (Task 200.100).
@@ -82,6 +84,10 @@ Task 20 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): define t
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-28 22:00:44.000Z - Open point 9: conformance test
+
+Open point 9 of TXT b097e48c-517f-407e-acda-cd40b83a20b4 with the view of the project lead (decided by Irene on 2026-12-28): the conformance test of QA 1e1a7781, 0.0110 is asked in the review of 2026-12-29 instead of a new task now. Sources: TXT 6eeeb7ec, TXT 7b899d46, `tests/fixtures/reference-docs/CASES.md`, the gate `check-reference-docs` and the reader tests.
 
 #### 2026-12-27 08:43:03.000Z - Draft written
 

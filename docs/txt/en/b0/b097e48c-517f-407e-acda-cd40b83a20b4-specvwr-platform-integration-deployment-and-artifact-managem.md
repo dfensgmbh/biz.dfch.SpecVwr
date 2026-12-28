@@ -4,7 +4,7 @@ created: '2026-12-27T09:42:50.803+01:00'
 id: b097e48c-517f-407e-acda-cd40b83a20b4
 status: draft
 type: txt
-updated: '2026-12-28T13:41:45.523+01:00'
+updated: '2026-12-28T23:00:49.783+01:00'
 version: 1.0.0
 ---
 
@@ -83,6 +83,7 @@ This document defines the platform of SpecVwr, the practices for integration and
 6. REQ 4234b4d7 still names the local plugin folder for environments without internet access, but QA f1070db2, 6.0100 says public npm only for version 1: should the description of REQ 4234b4d7 change?
 7. Retention: how long are old versions kept on npm, and is a version ever unpublished or only deprecated?
 8. Backup of the repository, the issues and the release artifacts (task 43): which tool and where.
+9. Conformance test: in the review of PR #40 the product owner asked for a conformance test with `specmgr lint` as the reference (QA 1e1a7781, 0.0110 and 3.0010; TXT 6eeeb7ec). Since "A1 light" (PR #72, REQ e5afbfa8), do the gate `check-reference-docs` and the reader tests close this point, or is a task needed?
 
 ### View of the Project Lead (2026-12-27)
 
@@ -96,16 +97,21 @@ The project lead prepared a view on each open point for the review; the product 
 6. REQ 4234b4d7: change its description and its note (statement unchanged): version 1 supports the public npm registry only (QA f1070db2, 6.0100); a local folder or an internal registry for environments without internet access would be a new REQ for Vnext. Own work unit.
 7. Retention: all published versions stay on npm; none is unpublished, except within the first 72 hours if a version holds a secret or harmful code by mistake (then a fixed version follows at once). A version with a known security problem or out of support is deprecated with a message that names the version to use; `SECURITY.md` lists the supported versions.
 8. Backup: a script, each week and before each release: `git clone --mirror` of the repository, the issues, pull requests and comments as JSON through the GitHub API, and the npm tarball and the GitHub release of each version, in one dated archive. Restore test before release 1.0.0: restore the mirror into a new empty repository, check that `just validate` and `just test-gates` pass and that the JSON holds all issues, and record the result. The storage of d-fens where the archive is kept is for the product owner to decide.
+9. Conformance test (added on 2026-12-28): the two gates close the point. A1 light differs from `specmgr lint` by design: 9 of the 50 cases of the test set get a different valid/invalid result, and `ref-linebreak` gets different references (QA 04c20099, 1.0020). So the same result as lint is not the goal. `check-reference-docs` compares `specmgr lint` with the column "Lint" of CASES.md for each file, and the reader tests compare SpecVwr with the column "SpecVwr". The fields and the references are not compared with specmgr, because specmgr 0.40.0 has no output for them; they are compared only if dfch/biz.dfch.SpecMgr#310 gives a JSON export (Vnext). If the product owner wants the test, it becomes a new task of the project plan.
 
 ## For the Review With the Product Owner (Tue 2026-12-29)
 
-- Goal: the product owner checks the rules above as team member (task 20) and answers the open points 1 to 8.
+- Goal: the product owner checks the rules above as team member (task 20) and answers the open points 1 to 9.
 - Material: this document, TXT f66c44fd (VP05 to VP07), `ci.yml` and the `justfile`.
 - Result: his answers and changes are written into this document with the date; new or changed REQs get their own work unit.
 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-28 22:00:44.000Z - Open point 9: conformance test
+
+Added open point 9 and the view of the project lead on it: whether the gate `check-reference-docs` and the reader tests close the point of the product owner on a conformance test (QA 1e1a7781, 0.0110; decided by Irene on 2026-12-28), for the review on 2026-12-29.
 
 ### 2026-12-27 10:40:27.000Z - View of the project lead
 
