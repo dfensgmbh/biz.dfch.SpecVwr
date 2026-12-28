@@ -4,7 +4,7 @@ created: '2026-12-28T14:08:09.492+01:00'
 id: feat-153-reader-a1-light
 status: planning
 type: feat
-updated: '2026-12-28T14:17:40.590+01:00'
+updated: '2026-12-28T14:23:52.829+01:00'
 version: 1.0.0
 ---
 
@@ -75,6 +75,8 @@ Work package WP-26.1 of the work breakdown (TXT 5b758a4f, PR #137; 6 h, iteratio
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-28, 13:23Z**: Irene decided to put this work unit on the branch of feat-144 (`feat-144-task-24-ci-code-gates`, PR #150), because it needs the gates of task 24 and both change the `justfile` and `ci.yml` (AGENTS.md, "Work units"); the code is in commit 026443f. WSL 2 now has the pinned Node 24.19.0 (TXT bbf7604b-956e-4164-b4ab-d2d3d3931d77): the type check, the 38 unit tests (100 % line coverage) and the lint pass there too. Next: Task 110.110 and Task 110.120.
 
 **As of 2026-12-28, 13:17Z**: Tasks 100.100, 110.100 and 110.130 are done. The type check, the 38 unit tests (100 % line coverage) and the lint pass on Windows (Node 24.19.0). In WSL 2 the type check and the lint pass; the unit tests cannot run there, because WSL 2 has Node 22.22.1 from Ubuntu, which has no TypeScript support (`ERR_NO_TYPESCRIPT`); the CI runs them on Linux with Node 24.19.0. Next: Task 110.110 (read each file on its own, with a limit) and Task 110.120 (docs folder like specmgr).
 
