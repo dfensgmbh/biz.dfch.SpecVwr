@@ -4,7 +4,7 @@ created: '2026-12-27T19:13:38.824+01:00'
 id: feat-151-security-and-contributing
 status: planning
 type: feat
-updated: '2026-12-28T13:36:56.655+01:00'
+updated: '2026-12-28T13:47:06.480+01:00'
 version: 1.0.0
 ---
 
@@ -60,13 +60,13 @@ Part of task 43 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; w
 
 #### Phase 200: Pull request
 
-- [ ] Task 200.100: Commit, push and open the pull request (closes #151).
+- [x] Task 200.100: Commit, push and open the pull request (closes #151). Done on 2026-12-27: draft PR #152.
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-28**: Irene decided that both files stay as close to biz.dfch.SpecMgr as the REQs of SpecVwr allow. The notes on the version scheme and on the open release process in `SECURITY.md` and the note on the release with a merge commit in `CONTRIBUTING.md` are removed; they were not in biz.dfch.SpecMgr, and the merge commit was against the squash rule of `AGENTS.md`. After the session of task 20 (2026-12-29), only what the product owner decides is added. The open points for the product owner below stay.
+**As of 2026-12-28**: Irene decided that both files stay as close to biz.dfch.SpecMgr as the REQs of SpecVwr allow. The notes on the version scheme and on the open release process in `SECURITY.md` and the note on the release with a merge commit in `CONTRIBUTING.md` are removed; they were not in biz.dfch.SpecMgr, and the merge commit was against the squash rule of `AGENTS.md`. After the session of task 20 (2026-12-29), only what the product owner decides is added. The open points for the product owner below stay. Task 200.100 is done (draft PR #152, 2026-12-27). Next: the answers of the product owner, then the pull request ready for review (ACC-002).
 
 **As of 2026-12-27, 19:01Z**: Both files are drafted and checked by Irene, and REQ 73056625 names biz.dfch.SpecMgr as the model. Open for the product owner:
 - the version scheme (task 20, 2026-12-29)
