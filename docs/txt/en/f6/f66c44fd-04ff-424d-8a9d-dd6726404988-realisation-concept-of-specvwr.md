@@ -4,7 +4,7 @@ created: '2026-12-25T11:12:39.007+01:00'
 id: f66c44fd-04ff-424d-8a9d-dd6726404988
 status: draft
 type: txt
-updated: '2026-12-26T19:50:33.106+01:00'
+updated: '2026-12-28T12:00:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -184,14 +184,13 @@ Answered by the product owner on 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f8b1
 - 0.0040: C1 with the cleaning of each cell; C2 is the fallback (DEC 1a22ba00-985c-4094-a65f-aa224ba28876).
 - 1.0020: a line break between the type and the UUID counts as a space within one paragraph or list item; the reference extractor follows it (REQ 87389da8-30de-42ef-929c-1fac77c9dea4).
 - 1.0030: an unsupported format version is a warning of the doc (findings), not an error of the setup (REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd).
-- 1.0040: the server part sends all rows; the TUI part searches, filters, sorts and pages them (as decided by the project lead).
+- 1.0040: option A, as proposed: the server part sends all rows; the TUI part searches, filters, sorts and pages them. The search of the first version does not look in the body of a doc (REQ 80be3836-6781-4659-b3c1-d66bb3f51cad).
 - 6.0010 to 6.0040: the threat model with its REQs and RSK 5699d19b-1c4e-48e9-96eb-1a4e1b3201b5 (PR #46).
 - 7.0010 and 7.0020: the layer model as a PlantUML diagram, and the mapping of the seven viewpoints to the eleven C4 views, as proposed.
 
 Other open points:
 
 - PRs #44, #46 and #56 are not merged.
-- TXT 096aa39b-899c-4bbc-905a-3f3ed160b56d (system context) still lists interface I5, the specmgr CLI call (A3), which is in Vnext; its own work unit changes it.
 - Questions for the server part (task 26) from spike B: the `.env` format and the differences to specmgr when the docs folder is found (findings 10 and 11), the id of a doc whose frontmatter cannot be read (finding 13).
 - A gate that checks the exported views against the model comes with task 24 of the project plan (AGENTS.md).
 - The Architecture Model 30983f27 of SpecMgr, whose mapping this concept follows, is a draft (QA 04c20099, 7.0020).

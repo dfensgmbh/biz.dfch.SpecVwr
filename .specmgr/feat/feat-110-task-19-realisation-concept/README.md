@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-25T09:52:28.612+01:00'
 id: feat-110-task-19-realisation-concept
-status: planning
+status: review
 type: feat
-updated: '2026-12-26T19:53:25.527+01:00'
+updated: '2026-12-28T12:00:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -53,7 +53,8 @@ Task 19 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g4.4, 
 #### Depends On
 
 - Spike A (TXT 7abbcc52-a11b-41d8-9a4f-296feaf528dc, on `dev`), the proof of concept (TXT 57546c95-4db4-4221-abaf-336607ce7b5e), the comparison of the variants (TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1), REQ e5afbfa8-8c8b-4a58-a047-e17275703744, REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f.
-- Not on `dev` yet, read only: spike B (TXT 7b899d46-8d99-465b-bbd2-f060d635b532, PR #88), data model (TXT 30490230, PR #56), threat model (TXT 1d93c08a-effd-4bda-9277-385b80143147, PR #46), weighted scoring (TXT b048e07f-429c-4cbb-81f0-70080b62c52c, PR #44), QA 04c20099 (PR #79, answers open).
+- Merged on 2026-12-25: spike B (TXT 7b899d46-8d99-465b-bbd2-f060d635b532, PR #88) and QA 04c20099 (PR #79, with the answers of the product owner).
+- Not on `dev` yet, read only: data model (TXT 30490230, PR #56), threat model (TXT 1d93c08a-effd-4bda-9277-385b80143147, PR #46), weighted scoring with DEC 8237ddad and DEC 1a22ba00 (TXT b048e07f-429c-4cbb-81f0-70080b62c52c, PR #44).
 
 #### Blocks
 
@@ -90,13 +91,13 @@ Task 19 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g4.4, 
 
 #### Phase 130: Gates and pull request
 
-- [ ] Task 130.100: Run `just validate`, `just reuse-lint`, `just diagrams` and `just commit-check`; commit and push after Irene's OK; open the pull request after Irene's OK.
+- [x] Task 130.100: Run `just validate`, `just reuse-lint`, `just diagrams` and `just commit-check`; commit and push after Irene's OK; open the pull request after Irene's OK. Done on 2026-12-26: PR #115 is ready for the review of the product owner (3f317e7, 7e4ab93).
 
 ## Progress
 
 ### Current Status
 
-**As of 2026-12-26**: The answers of the product owner of 2026-12-25 are taken over (Task 120.120); the gates pass. The branch is rebased on `dev` (7e36b7a); the worktree `biz.dfch.SpecVwr-task19` is removed (decided by Irene on 2026-12-26), the work is in the main folder. Next: Task 130.100 (commit, push, PR #115 ready for the review of the product owner). Open: TXT 096aa39b (system context) still lists interface I5 (A3); its own work unit changes it.
+**As of 2026-12-26**: The answers of the product owner of 2026-12-25 are taken over (Task 120.120); the gates pass. The branch is rebased on `dev` (7e36b7a); the worktree `biz.dfch.SpecVwr-task19` is removed (decided by Irene on 2026-12-26), the work is in the main folder. Next: Task 130.100 (commit, push, PR #115 ready for the review of the product owner). Open: TXT 096aa39b (system context) still lists interface I5 (A3); its own work unit changes it (done in feat-130 on this branch, 7e4ab93).
 
 **As of 2026-12-25**: The open points are decided (Phase 100); the model has the views of VP02 to VP07, stored as ten svg documents (Phase 110); the realisation concept is TXT f66c44fd-04ff-424d-8a9d-dd6726404988 (Task 120.100). Irene reviewed them (Task 120.110, OK). The concept cites the new questions 1.0040, 7.0010 and 7.0020 of QA 04c20099; a session in the worktree `biz.dfch.SpecVwr-feat78` adds them on feat-78. Committed (c86f202, be3d50b) and pushed; draft PR #115. The questions are in QA 04c20099 (feat-78, PR #79). Next: the answers of the product owner in the session; then the concept and the model follow the answers, and PR #115 becomes ready for review.
 
@@ -195,9 +196,11 @@ Issue #110 was opened with the OK of the project lead; the feature id is feat-11
 ### Related PRs / Commits
 
 - GitHub issue #110.
-- c86f202: realisation concept TXT f66c44fd, the model with the views VP02 to VP07, the ten svg documents and the layer model (committed on 2026-12-25 with the OK of Irene; `just commit-check`, `just validate`, `just diagrams` and `just reuse-lint` pass).
-- be3d50b: five facts of the realisation concept corrected as in QA 04c20099 (committed and pushed on 2026-12-25 with the OK of Irene).
-- PR #115 (draft, opened on 2026-12-25 with the OK of Irene; draft until the answers of the product owner to QA 04c20099).
+- c86f202 (bbaaac8 after the rebase on `dev`): realisation concept TXT f66c44fd, the model with the views VP02 to VP07, the ten svg documents and the layer model (committed on 2026-12-25 with the OK of Irene; `just commit-check`, `just validate`, `just diagrams` and `just reuse-lint` pass).
+- be3d50b (1210b2a after the rebase): five facts of the realisation concept corrected as in QA 04c20099 (committed and pushed on 2026-12-25 with the OK of Irene).
+- PR #115 (opened as a draft on 2026-12-25 with the OK of Irene; ready for review since 2026-12-26).
+- 3f317e7: A1 light, B1 and C1 in the model and the concept (Task 120.120).
+- 7e4ab93: feat-130 (TXT 096aa39b) on this branch.
 
 ### More Information
 
