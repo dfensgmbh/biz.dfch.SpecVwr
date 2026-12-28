@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "oxc"],
+  "categories": {
+    "correctness": "error"
+  },
+  "overrides": [
+    {
+      "files": ["src/tui.tsx", "src/view.ts"],
+      "rules": {
+        "no-control-regex": "off",
+        "no-useless-escape": "off"
+      }
+    }
+  ]
+}

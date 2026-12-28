@@ -4,7 +4,7 @@ created: '2026-12-27T14:18:22.022+01:00'
 id: feat-144-task-24-ci-code-gates
 status: planning
 type: feat
-updated: '2026-12-27T19:30:02.100+01:00'
+updated: '2026-12-28T14:03:52.546+01:00'
 version: 1.0.0
 ---
 
@@ -61,7 +61,7 @@ Task 24 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK h3.1, 
 - [ ] Task 100.120: A CI job that runs the unit tests also in Bun 1.4.4, the Bun of OpenCode 2.6.6 (test concept TXT 1267bd9e-7d27-45cb-8732-dc52a1e3650b, decided by the project lead on 2026-12-27); after the session on task 20 on 2026-12-29 (npm or Bun).
 - [ ] Task 100.130: A CI job for the end-to-end tests with `@microsoft/tui-test` 0.1.2 and `opencode --standalone` on Windows and Linux (test concept, point 3): OpenCode installed with `scripts/install-opencode.sh` and isolated with `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_STATE_HOME` and `XDG_CACHE_HOME` in temporary folders and `OPENCODE_DISABLE_AUTOUPDATE=1` (found in the smoke test of feat-145).
 - [ ] Task 100.140: Tests for `index.ts`, `rpc.ts` and `tui.tsx`, or a justified exclusion, before the 99 % gate is switched on (Node counts only the files that a test loads); the prototype files of PR #132 (`rows.ts`, `view.ts`) come into the coverage after its merge. State of 2026-12-27 (d521855): `index.ts` and `rpc.ts` 100 % with 6 tests through the plugin and the test set; `tui.tsx` excluded in the recipe, because it only draws inside OpenCode and is tested end-to-end with tui-test (test concept, point 3); total 98.83 %. Open: 6 lines (`docsdir.ts` 79-80, covered on Linux only; `paths.ts` 47-48, a realpath error such as a symlink loop, Linux only; `reader.ts` 195 and 219, two edge branches), and tests for the `doc` RPC method after the merge of PR #132.
-- [ ] Task 100.150: The lint rule set (for example after biz.dfch.SpecMgrDemo), then a lint job.
+- [x] Task 100.150: The lint rule set (for example after biz.dfch.SpecMgrDemo), then a lint job. Done on 2026-12-28, checked by Irene (oxlint 1.99.0, the rule set after SpecMgrDemo without `unicorn` and `suspicious`, the name `lint-poc`): the recipe and job `lint-poc` with oxlint 1.99.0 (exact devDependency in the lockfile, no install script) and `poc/specvwr-poc/.oxlintrc.json`. SpecMgrDemo has no lint gate for TypeScript (its `lint` gate is Spectral for the OpenAPI file, its TypeScript gate is `tsc --noEmit --strict`); its one TypeScript lint config is the oxlint config of the spike `react-pipeline-viz` (feat-2), so the rule set takes its plugins `typescript` and `oxc` without `react` and the default category `correctness`, as errors; `--deny-warnings` follows its lint gate (`--fail-severity warn`: a warning stops the gate too). An override for `tui.tsx` (and `view.ts` after PR #132) turns off `no-control-regex` and `no-useless-escape`, because `clean()` matches control characters on purpose; the code stays unchanged, because PR #132 moves these lines to `view.ts`. The gate passes on the branch (10 files, 0 findings) on Windows and in WSL 2, and fails on a file with findings.
 
 #### Phase 200: Pull request
 
@@ -71,7 +71,10 @@ Task 24 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK h3.1, 
 
 ### Current Status
 
+**As of 2026-12-28, 13:03Z**: Task 100.150 is done: the lint job `lint-poc` (oxlint 1.99.0), checked by Irene; it passes on Windows and in WSL 2. The changes to `ci.yml`, the `justfile` and `REUSE.toml` need the review of the code owner. The other open points of 2026-12-27 stay open.
+
 **As of 2026-12-27, 17:08Z**: The jobs for the type check and the unit tests with coverage are ready (Tasks 100.100 and 100.110). They cover the PoC files on `dev`; the prototype of PR #132 is not merged yet. Open:
+
 - the Bun job (100.120) and the end-to-end job with tui-test (100.130), after the session on task 20 on 2026-12-29
 - the coverage of `index.ts`, `rpc.ts` and `tui.tsx` (100.140)
 - the lint (100.150)
@@ -84,6 +87,10 @@ Also open is whether `npm` stays the package manager, which depends on the answe
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
 
+#### 2026-12-28 12:50:11.000Z - Lint job prepared
+
+The recipe and the CI job `lint-poc` are added, with oxlint 1.99.0 and the rule set in `poc/specvwr-poc/.oxlintrc.json`, after the oxlint config of the spike in biz.dfch.SpecMgrDemo (Task 100.150). `lint-poc`, `typecheck`, `test-poc`, `validate`, `reuse-lint`, `check-pins`, `check-sudo`, `check-workflows` and `workflow-scan` pass locally. Not committed; Irene checks the rule set and the version.
+
 #### 2026-12-27 18:29:44.000Z - Tests for index.ts and rpc.ts
 
 A subagent wrote 6 tests for `index.ts` and `rpc.ts` (both 100 %) and excluded `tui.tsx` from the coverage with a reason; the total is 98.83 %, so 99 % is not reached yet (Task 100.140). Committed with Irene's approval (d521855).
@@ -91,6 +98,7 @@ A subagent wrote 6 tests for `index.ts` and `rpc.ts` (both 100 %) and excluded `
 #### 2026-12-27 17:08:06.000Z - Type check and unit tests prepared
 
 A subagent prepared the recipes and the CI jobs for the type check and the unit tests with coverage in its own worktree. The tests of the day added open tasks:
+
 - Bun 1.4.4 in the CI
 - `@microsoft/tui-test` for the end-to-end tests, with OpenCode isolated in the CI
 - the coverage of the files that no test loads

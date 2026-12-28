@@ -146,6 +146,22 @@ typecheck: poc-install
 test-poc: poc-install
     cd poc/specvwr-poc && node --test --experimental-test-coverage --test-coverage-include='src/**' --test-coverage-exclude='src/**/*.test.ts' --test-coverage-exclude='src/tui.tsx' --test-coverage-lines={{ coverage_lines }} src/*.test.ts
 
+# oxlint (exact devDependency, package-lock.json) with the rules of
+# poc/specvwr-poc/.oxlintrc.json, which follow the one TypeScript lint
+# config of biz.dfch.SpecMgrDemo (the oxlint config of its react-pipeline-viz
+# spike, without the react plugin): the plugins typescript and oxc and the
+# category correctness, here as errors. --deny-warnings: a warning stops
+# the gate too, as in the lint gate of SpecMgrDemo (Spectral with
+# --fail-severity warn). JSON cannot hold a comment, so the reasons are here:
+# the override for tui.tsx (view.ts after PR #132) turns off
+# no-control-regex and no-useless-escape, because clean() must match
+# control characters on purpose (question 5 of TXT 6eeeb7ec); the code
+# stays unchanged until PR #132 is merged (feat-144, task 100.150).
+
+# Gate: the TypeScript code of poc/specvwr-poc has no lint findings.
+lint-poc: poc-install
+    cd poc/specvwr-poc && npx --no-install oxlint --config .oxlintrc.json --deny-warnings src
+
 # Runs the own gates (check-pins, check-sudo, commit-check) on the good
 # and bad examples in scripts/gates/fixtures/.
 

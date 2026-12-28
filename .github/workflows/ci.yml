@@ -6,9 +6,9 @@
 # 850d1d09-40af-480b-b716-33295a157159, 7.0010). Run the same recipes
 # locally with `just <recipe>`.
 #
-# The gates for the code: the type check and the unit tests with the
-# line coverage are here (task 24 of the project plan, feat-144); lint,
-# mutation, architecture, SBOM, licences, vulnerabilities and
+# The gates for the code: the type check, the unit tests with the line
+# coverage and the lint are here (task 24 of the project plan,
+# feat-144); mutation, architecture, SBOM, licences, vulnerabilities and
 # traceability follow in P2.
 name: CI
 
@@ -194,3 +194,17 @@ jobs:
           node-version: "24.19.0"
       - uses: ./.github/actions/setup
       - run: just test-poc
+
+  lint-poc:
+    name: lint-poc (oxlint)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.19.0"
+      - uses: ./.github/actions/setup
+      - run: just lint-poc
