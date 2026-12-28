@@ -4,7 +4,7 @@ created: '2026-12-20T18:07:31.646+01:00'
 id: feat-75-weekly-report-2026-w52
 status: planning
 type: feat
-updated: '2026-12-27T20:18:19.864+01:00'
+updated: '2026-12-28T12:47:31.612+01:00'
 version: 1.0.0
 ---
 
@@ -61,6 +61,8 @@ The weekly report 2026-W52 (2026-12-21 to 2026-12-27, phase P1) for the product 
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-28**: `dev` is unchanged since 2026-12-25 (7e36b7a), so W52 = 27 is final; no correction is necessary. Next: the review of the product owner (ACC-004).
 
 **As of 2026-12-22**: the report TXT 82ee9da6-f4e8-438a-9525-e9cdb09e3add has the entries of 2026-12-21 (morning, midday and afternoon: the client accepts the to-be process, issue #76; the QA for the session, PR #79; the tester persona, PR #82; the placeholder UUID, PR #80; OpenCode 2.6.6, PR #84; the path check, PR #85; spike B, issue #83; task 47, PR #87; the final burndown value of W51). Not in the report yet: everything from 2026-12-22 on.
 
