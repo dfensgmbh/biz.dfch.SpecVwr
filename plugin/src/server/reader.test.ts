@@ -166,5 +166,18 @@ test("a frontmatter without type, a hidden type, and a BOM before the frontmatte
   assert.deepEqual(kinds(ok("# T\n", "id: 12682c70-07ab-4469-ad29-2d5c115e2ed3\n")), ["no-type"])
   assert.equal(ok("# T\n", "id: 12682c70-07ab-4469-ad29-2d5c115e2ed3\ntype: FEAT\n").show, "hidden")
   const bom = readDoc("req/en/12/12682c70-07ab-4469-ad29-2d5c115e2ed3-t.md", enc("\uFEFF---\nid: 12682c70-07ab-4469-ad29-2d5c115e2ed3\ntype: req\n---\n# T\n"))
-  assert.deepEqual(kinds(bom), [])
+  // The doc is read as if the BOM were not there, with a warning (REQ
+  // e5afbfa8, GitHub issue #117).
+  assert.deepEqual(kinds(bom), ["bom"])
+  assert.equal(bom.fields.id, "12682c70-07ab-4469-ad29-2d5c115e2ed3")
+  assert.equal(bom.title, "T")
+  // A BOM later in the file is not a BOM at the start.
+  assert.deepEqual(kinds(ok("# T\n\nA \uFEFF in the text.\n")), [])
+})
+
+test("edge case bom: read without the BOM, with a warning that specmgr lint does not accept the file", async () => {
+  const d = await read("req/en/71/710d8169-ab4e-550b-9046-600be100f558-byte-order-mark-lorem-ipsum.md")
+  assert.deepEqual(kinds(d), ["bom"])
+  assert.equal(d.fields.id, "710d8169-ab4e-550b-9046-600be100f558")
+  assert.match(d.findings[0].message, /^⚠ .*specmgr lint/)
 })

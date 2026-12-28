@@ -50,6 +50,7 @@ export interface Finding {
     | "outside-layout"
     | "no-svg-metadata"
     | "not-readable"
+    | "bom"
   readonly cell: Cell
   readonly message: string
 }
@@ -160,6 +161,13 @@ export function readDoc(relPath: string, bytes: Uint8Array): ReadDoc {
     findings.push({ kind: "not-utf8", cell: "file", message: "⚠ the file is not UTF-8" })
     return { ...none, language, show: "row", findings }
   }
+  // A UTF-8 byte order mark: the doc is read as if it were not there (the
+  // TextDecoder drops it), and a warning says that specmgr lint does not
+  // accept the file (REQ e5afbfa8-8c8b-4a58-a047-e17275703744; product
+  // owner, 2026-12-25, GitHub issue #117; edge case bom). The bytes are
+  // checked, because the decoded text no longer has the BOM.
+  if (bytes.length >= 3 && bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf)
+    findings.push({ kind: "bom", cell: "file", message: "⚠ the file starts with a byte order mark (BOM); specmgr lint does not accept it" })
 
   const isSvg = name.endsWith(".svg")
   let yamlText: string | undefined

@@ -4,7 +4,7 @@ created: '2026-12-28T14:08:09.492+01:00'
 id: feat-153-reader-a1-light
 status: planning
 type: feat
-updated: '2026-12-28T20:10:00.000+01:00'
+updated: '2026-12-28T22:33:52.911+01:00'
 version: 1.0.0
 ---
 
@@ -68,6 +68,8 @@ Work package WP-26.1 of the work breakdown (TXT 5b758a4f, PR #137; 6 h, iteratio
 - [x] Task 110.120: Find the docs folder like specmgr (REQ-001). Done on 2026-12-28: `plugin/src/server/docs-folder.ts`, after Irene's decisions on spike B: a set but empty SPECMGR_DOCS_DIR gives `docs` without reading the .env file, as in specmgr (finding 11, case 1); the .env file is read in the plain form, and an escape in double quotes, `${...}` or a value over several lines gives a setup warning (finding 10); the .env file is searched only upward from the location of OpenCode, as REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f says (finding 11, case 2); 12 tests, 55 in all.
 - [x] Task 110.130: An SVG without specmgr metadata is an invalid doc (REQ-004). Done on 2026-12-28: a row with the warning `no-svg-metadata` and the title from `<title>`.
 - [x] Task 110.140: Show an unquoted date as the date only, as specmgr shows it (REQ-002; spike B, finding 8; data model TXT 30490230-e764-49f3-acf1-45e597223d25, decided by the project lead on 2026-12-26, PR #56). Done on 2026-12-28 (3515530): `created: 2026-12-07` gives `2026-12-07`; an unquoted time stays a time in UTC; 55 tests, 100 % line coverage.
+
+- [x] Task 110.150: A file that starts with a UTF-8 byte order mark is read without it and gets the warning `bom`, which says that specmgr lint does not accept the file (REQ e5afbfa8-8c8b-4a58-a047-e17275703744; product owner, 2026-12-25, GitHub issue #117; edge case `bom`). Done on 2026-12-28: the bytes are checked, because the TextDecoder drops the BOM; the test that expected no warning is corrected, and a test with the case `bom` is added (78 tests in the package).
 
 #### Phase 200: Close
 
