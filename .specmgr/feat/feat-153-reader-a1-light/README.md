@@ -1,0 +1,93 @@
+---
+classification: null
+created: '2026-12-28T14:08:09.492+01:00'
+id: feat-153-reader-a1-light
+status: planning
+type: feat
+updated: '2026-12-28T14:17:40.590+01:00'
+version: 1.0.0
+---
+
+# Feature: WP-26.1 Reader A1 Light as Product Code
+
+## Plan
+
+### Overview
+
+Work package WP-26.1 of the work breakdown (TXT 5b758a4f, PR #137; 6 h, iteration I1): the reader "A1 light" of spike B (TXT 7b899d46-8d99-465b-bbd2-f060d635b532, PR #88) becomes the product code of the server part (task 26 of the project plan, TSK f7468942-1f7e-4f56-ae74-a143c498b8e3). The proof of concept is not the code of SpecVwr (spike B, Recommendation); this work unit takes over its rules and fixes the findings of spike B that belong to the reader. Started in P1 on 2026-12-28 (decided by the project lead); the work started early counts against the 106 h of P2 and P3. GitHub issue #153.
+
+### Requirements
+
+- REQ-001: The reader finds the docs folder like specmgr 0.40.0 (REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f), with the differences of spike B, findings 10 and 11, fixed or named.
+- REQ-002: The reader reads the frontmatter with a safe YAML parser and the static fields id, type, status, created, updated and version (REQ 4147c66b-6f56-4753-b909-2b8d5dfe4ff7).
+- REQ-003: The reader takes the title from the first H1 outside a fenced code block, and from the `<title>` of an SVG doc.
+- REQ-004: The reader knows the static list of types (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3); an SVG without specmgr metadata is an invalid doc with a warning (spike B, finding 4).
+- REQ-005: The reader finds the typed and untyped references; a line break inside a typed reference counts as a space within one block (REQ 87389da8-30de-42ef-929c-1fac77c9dea4; spike B, finding 9).
+- REQ-006: The reader reads each file on its own, with a limited number of files at the same time, so that one file that cannot be read does not stop the others (spike B, findings 12 and 15).
+- REQ-007: The reader never writes to the docs folder (REQ c2f70569-d631-49ed-8d81-060b5e4334f4).
+
+### Acceptance Criteria
+
+- [ ] ACC-001: REQ-001 to REQ-007 have unit tests; the line coverage of the reader is at least 99 % (REQ 5d94e14a-5632-4d7b-ad14-eb27b06bf24c).
+- [ ] ACC-002: The type check, the unit tests and the lint of task 24 pass on Windows and in WSL 2.
+- [ ] ACC-003: The reader reads the test set of feat-8 without an error.
+- [ ] ACC-004: The product owner reviews and merges the pull request, which closes #153.
+
+### Scope
+
+#### Included
+
+- The reader of the server part: docs folder, frontmatter, title, types, references, the read of the files.
+
+#### Explicitly Out Of Scope
+
+- The docs index B1 (WP-26.2), the RPC methods and the path check (WP-26.3), the warnings and errors (WP-26.4), the protection against Markdown injection (WP-26.5) and the logs (WP-26.6).
+- The id of a doc whose frontmatter cannot be read, the count of the incoming references per variant, and the display of an unquoted date: the data model decides them (task 16; spike B, findings 13, 14 and 8).
+
+### Dependencies
+
+#### Depends On
+
+- WP-24.1, the gates of task 24 (feat-144-task-24-ci-code-gates, draft PR #150).
+- The layer model and the module organisation of the realisation concept (task 19, TXT f66c44fd, PR #115, not reviewed yet).
+
+#### Blocks
+
+- WP-26.2, the docs index B1.
+
+### Task List
+
+#### Phase 100: Set-Up
+
+- [x] Task 100.100: Irene decides where the product code goes (realisation concept, module organisation: one npm package with the TUI part and the server part). Done on 2026-12-28: a new folder `plugin/` with `src/server/` (and `src/tui/` later), apart from the proof of concept; the branch builds on feat-144 (draft PR #150), because both change the `justfile` and `ci.yml`; with the recipes and CI jobs `typecheck-plugin`, `test-plugin` (99 % line coverage from the start) and `lint-plugin`.
+
+#### Phase 110: Reader
+
+- [x] Task 110.100: Take over the reader of spike B with its tests (REQ-002 to REQ-005, REQ-007). Done on 2026-12-28: `plugin/src/server/reader.ts`, `references.ts` (with the line-break rule of REQ-005) and `types.ts`; 38 unit tests, 100 % line coverage.
+- [ ] Task 110.110: Read each file on its own and with a limited number at the same time (REQ-006).
+- [ ] Task 110.120: Find the docs folder like specmgr (REQ-001).
+- [x] Task 110.130: An SVG without specmgr metadata is an invalid doc (REQ-004). Done on 2026-12-28: a row with the warning `no-svg-metadata` and the title from `<title>`.
+
+#### Phase 200: Close
+
+- [ ] Task 200.100: Run the gates on Windows and in WSL 2, commit, push and open the pull request (closes #153).
+
+## Progress
+
+### Current Status
+
+**As of 2026-12-28, 13:17Z**: Tasks 100.100, 110.100 and 110.130 are done. The type check, the 38 unit tests (100 % line coverage) and the lint pass on Windows (Node 24.19.0). In WSL 2 the type check and the lint pass; the unit tests cannot run there, because WSL 2 has Node 22.22.1 from Ubuntu, which has no TypeScript support (`ERR_NO_TYPESCRIPT`); the CI runs them on Linux with Node 24.19.0. Next: Task 110.110 (read each file on its own, with a limit) and Task 110.120 (docs folder like specmgr).
+
+**As of 2026-12-28**: Work unit created (GitHub issue #153, branch from `dev`). Next: Task 100.100.
+
+### Updates
+
+<!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-28 13:08:09.492Z - Created
+
+Created for GitHub issue #153, after Irene decided to start the product code of iteration I1 in P1.
+
+### Related PRs / Commits
+
+- GitHub issue #153

@@ -208,3 +208,45 @@ jobs:
           node-version: "24.19.0"
       - uses: ./.github/actions/setup
       - run: just lint-poc
+
+  typecheck-plugin:
+    name: typecheck-plugin (TypeScript, plugin)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.19.0"
+      - uses: ./.github/actions/setup
+      - run: just typecheck-plugin
+
+  test-plugin:
+    name: test-plugin (unit tests and 99 % line coverage, plugin)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.19.0"
+      - uses: ./.github/actions/setup
+      - run: just test-plugin
+
+  lint-plugin:
+    name: lint-plugin (oxlint, plugin)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.19.0"
+      - uses: ./.github/actions/setup
+      - run: just lint-plugin

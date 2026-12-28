@@ -162,6 +162,29 @@ test-poc: poc-install
 lint-poc: poc-install
     cd poc/specvwr-poc && npx --no-install oxlint --config .oxlintrc.json --deny-warnings src
 
+# The same code gates for the product code in plugin/ (task 26 of the
+# project plan, feat-153): one npm package with the TUI part and the
+# server part (realisation concept TXT f66c44fd, module organisation).
+# The product code has the 99 % line coverage from its first line (REQ
+# 5d94e14a-5632-4d7b-ad14-eb27b06bf24c); the rules of the lint are those
+# of lint-poc, without an override.
+
+# Install the pinned tools of plugin/ (not a gate).
+plugin-install:
+    cd plugin && npm ci --ignore-scripts --no-audit --no-fund
+
+# Gate: the TypeScript code of plugin/ has no type errors.
+typecheck-plugin: plugin-install
+    cd plugin && npx --no-install tsc -p tsconfig.json
+
+# Gate: the unit tests of plugin/ pass, with at least 99 % line coverage.
+test-plugin: plugin-install
+    cd plugin && node --test --experimental-test-coverage --test-coverage-include='src/**' --test-coverage-exclude='src/**/*.test.ts' --test-coverage-lines=99 'src/**/*.test.ts'
+
+# Gate: the TypeScript code of plugin/ has no lint findings.
+lint-plugin: plugin-install
+    cd plugin && npx --no-install oxlint --config .oxlintrc.json --deny-warnings src
+
 # Runs the own gates (check-pins, check-sudo, commit-check) on the good
 # and bad examples in scripts/gates/fixtures/.
 
