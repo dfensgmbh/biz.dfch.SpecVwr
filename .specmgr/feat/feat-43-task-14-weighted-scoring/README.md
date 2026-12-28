@@ -4,7 +4,7 @@ created: '2026-12-16T18:35:44.266+01:00'
 id: feat-43-task-14-weighted-scoring
 status: progress
 type: feat
-updated: '2026-12-26T11:56:48.073+01:00'
+updated: '2026-12-28T21:04:22.000+01:00'
 version: 1.0.0
 ---
 
@@ -75,11 +75,11 @@ The work is done in the main folder on the branch of this feature, without a wor
 
 ### Current Status
 
-**As of 2026-12-17**: Phase 100 done (TXT b048e07f-429c-4cbb-81f0-70080b62c52c, reviewed by Irene). The maintainer reviewed the proposal on 2026-12-17 and changed it himself (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0120): A2 excluded with specmgr 0.40.0 and assessed again after the spike dfch/biz.dfch.SpecMgr#310; a reason for C4; weights K1 22 %, K2 34 %, K3 17 %, K4 22 %, K5 5 % (the freed points of K5 spread in proportion, decided by the maintainer on 2026-12-17); the criteria per group, a sensitivity check and a tie rule. Phase 200 (the scoring with the maintainer on Mon 21.12.) is next.
-
-**As of 2026-12-26**: Phases 200 and 300 done from the written answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0010 to 0.0040): the scoring sheet in TXT b048e07f-429c-4cbb-81f0-70080b62c52c, DEC d2b567df-ca4d-499b-b1c5-b9420659df25 (A1 light) updated, DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f (B1) and DEC 1a22ba00-985c-4094-a65f-aa224ba28876 (C1) new. The branch is rebased on `dev` (7e36b7a). Next: ACC-004 (the gates), the commit and the push, then PR #44 ready for the review of the product owner. Task 14 of the project plan is ticked after the merge (decided by the project lead on 2026-12-22, feat-92); TXT 30490230 (feat-55, PR #56) and the architecture model (feat-110, PR #115) cite the new DECs in their own work units.
+**As of 2026-12-26**: Phases 200 and 300 done from the written answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0010 to 0.0040): the scoring sheet in TXT b048e07f-429c-4cbb-81f0-70080b62c52c, DEC d2b567df-ca4d-499b-b1c5-b9420659df25 (A1 light) updated, DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f (B1) and DEC 1a22ba00-985c-4094-a65f-aa224ba28876 (C1) new. The branch is rebased on `dev` (7e36b7a). The gates pass (ACC-004), and PR #44 is ready for the review of the product owner. Task 14 of the project plan is ticked after the merge (decided by the project lead on 2026-12-22, feat-92); TXT 30490230 (feat-55, PR #56) and the architecture model (feat-110, PR #115) cite the new DECs in their own work units.
 
 **As of 2026-12-20**: the maintainer reviewed PR #44 again and changed TXT b048e07f himself: weights as fractions (sums 1.00 to 5.00, the tie threshold 0.2 on this range), K5 at 0 in the sensitivity run is intended, `bun:sqlite` confirmed for K4, M5 with each next and previous page, the pinned specmgr of A3 in production. Groups B and C are scored on Mon 2026-12-21; group A after spikes A and B (for example Wed 2026-12-23). The pull request stays a draft until the scoring and the DECs are done.
+
+**As of 2026-12-17**: Phase 100 done (TXT b048e07f-429c-4cbb-81f0-70080b62c52c, reviewed by Irene). The maintainer reviewed the proposal on 2026-12-17 and changed it himself (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0120): A2 excluded with specmgr 0.40.0 and assessed again after the spike dfch/biz.dfch.SpecMgr#310; a reason for C4; weights K1 22 %, K2 34 %, K3 17 %, K4 22 %, K5 5 % (the freed points of K5 spread in proportion, decided by the maintainer on 2026-12-17); the criteria per group, a sensitivity check and a tie rule. Phase 200 (the scoring with the maintainer on Mon 21.12.) is next.
 
 ### Updates
 
