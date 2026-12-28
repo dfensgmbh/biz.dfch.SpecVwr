@@ -22,14 +22,6 @@ version of SpecVwr (REQ a5b71ec1-7e00-44fb-9eda-b43ddbd2c2c5).
 | The previous version | yes |
 | Older versions | no |
 
-Open until the product owner decides on task 20 (2026-12-29): the version
-scheme. The proposal is Semantic Versioning, with 1.0.0 as the first public
-version, and a "version" for the security fixes is a MINOR version, for
-example 1.1 and 1.0. A version that is out of support or has a known security
-problem is deprecated on npm with a message that names the version to use; no
-version is unpublished. When the scheme is decided, this section lists the
-version numbers.
-
 ## Reporting a Vulnerability
 
 Do not open a public issue for a security problem.
@@ -78,7 +70,6 @@ A security fix is prepared in a private GitHub security advisory, with a test
 that shows the problem, so that the problem is not public before the fix is
 released; it is published together with the release, for each supported
 version. A fix for the previous version is made on a branch from the tag of
-that version. How exactly is decided with the release process (task 20 and
-task 31 of the project plan; open for the product owner). The security checks of the project follow biz.dfch.SpecMgrDemo, and
+that version. The security checks of the project follow biz.dfch.SpecMgrDemo, and
 the product owner approves each release from a security point of view (QA
 f1070db2-2f12-4885-99ae-ad067904eb48, 6.0120).

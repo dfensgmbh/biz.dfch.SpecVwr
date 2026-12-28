@@ -64,11 +64,6 @@ be reviewed in one pass.
   by the product owner on 2026-12-25, GitHub issue #119).
 - A pull request is merged with "Squash and merge"; the title of the squash
   commit follows Conventional Commits with the feature id as scope.
-- Open: a release goes from `dev` to `main` through a pull request; the view
-  of the project lead is a merge commit instead of a squash, so that `main`
-  keeps the history of `dev`, and a tag `vX.Y.Z` on `main` (task 20 of the
-  project plan; to be decided by the product owner in the session on
-  2026-12-29).
 - A change to the CI configuration, the `justfile`, the gate scripts, the
   decisions (`docs/dec/`), `AGENTS.md`, `CLAUDE.md`, the configuration that
   the gates read, the generator of the test set or the test set needs the
