@@ -4,7 +4,7 @@ created: '2026-12-27T14:18:21.642+01:00'
 id: feat-143-task-25-test-concept
 status: planning
 type: feat
-updated: '2026-12-27T16:45:04.632+01:00'
+updated: '2026-12-28T13:46:29.654+01:00'
 version: 1.0.0
 ---
 
@@ -60,11 +60,13 @@ Task 25 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g6.1 t
 
 #### Phase 200: Pull request
 
-- [ ] Task 200.100: Run the gates, commit, push and open the pull request (closes #143).
+- [x] Task 200.100: Run the gates, commit, push and open the pull request (closes #143). Done on 2026-12-27: draft PR #147.
 
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-28**: Task 200.100 is done (draft PR #147, 2026-12-27). Next: the pull request ready for review, then the review of the product owner (ACC-002).
 
 **As of 2026-12-27, 15:44Z**: Irene checked the test concept, which now has 56 test cases:
 - `@microsoft/tui-test` for the end-to-end tests (tried with OpenCode)
