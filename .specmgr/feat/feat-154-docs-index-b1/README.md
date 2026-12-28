@@ -4,7 +4,7 @@ created: '2026-12-28T20:53:35.900+01:00'
 id: feat-154-docs-index-b1
 status: planning
 type: feat
-updated: '2026-12-28T21:01:47.244+01:00'
+updated: '2026-12-28T22:09:24.293+01:00'
 version: 1.0.0
 ---
 
@@ -59,6 +59,8 @@ Work package WP-26.2 of the work breakdown (TXT 5b758a4f, PR #137; 5 h, iteratio
 
 - [x] Task 100.100: The index builder (REQ-001 to REQ-003, REQ-005, REQ-006). Done on 2026-12-28: `plugin/src/server/index-builder.ts`; a typed reference to an ADR, a FEAT or a SYSRS is not a missing reference, also when the doc is not in the folder (REQ 8cc825b6-57c1-4282-9f0b-fc2d6f46982f, edge case unsupported-refs); the reader keeps the body for the doc view.
 - [x] Task 100.110: The rows of a language (REQ-004, REQ-007). Done on 2026-12-28: `plugin/src/server/rows.ts`; decided by Irene on 2026-12-28: the incoming references count only docs with rows (a hidden ADR, FEAT or SYSRS cannot be opened), and the two rows of a duplicate id each show the type of their own file.
+
+- [x] Task 100.120: A variant whose type differs from the type of the EN variant is an invalid doc, with the finding `type-differs-from-en` on the type cell (decided by the product owner on 2026-12-28, D1 of the review of PR #56; data model TXT 30490230; GitHub issue #156). Done on 2026-12-28: one more test, 76 in the package; the test with the new case of the test set follows with #156.
 
 #### Phase 200: Close
 

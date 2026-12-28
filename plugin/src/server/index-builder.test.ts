@@ -159,3 +159,25 @@ test("a missing REQ is a warning, a missing ADR, FEAT or SYSRS gets the neutral 
     [["missing-reference", B]],
   )
 })
+
+test("a variant with another type than the EN variant is an invalid doc (D1 of 2026-12-28, issue #156)", () => {
+  const index2 = buildIndex([
+    doc(`req/en/aa/${A}-a.md`, `id: ${A}\ntype: req\n`),
+    doc(`req/de/aa/${A}-a.md`, `id: ${A}\ntype: dec\n`),
+    doc(`req/fr/aa/${A}-a.md`, `id: ${A}\ntype: REQ\n`),
+    doc(`req/it/aa/${A}-a.md`, `id: ${A}\n`),
+    doc(`dec/de/bb/${B}-b.md`, `id: ${B}\ntype: dec\n`),
+    doc(`req/fr/bb/${B}-b.md`, `id: ${B}\ntype: req\n`),
+  ])
+  const f = (path: string) => (index2.findings.get(path) ?? []).map((x) => [x.kind, x.cell, x.detail])
+  assert.deepEqual(f(`req/de/aa/${A}-a.md`), [["type-differs-from-en", "type", "req"]])
+  assert.deepEqual(f(`req/en/aa/${A}-a.md`), [])
+  // The same type in another case is the same type.
+  assert.deepEqual(f(`req/fr/aa/${A}-a.md`), [])
+  // A variant without a type has the finding no-type only.
+  assert.deepEqual(f(`req/it/aa/${A}-a.md`), [["no-type", "type", ""]])
+  // Without an EN variant there is no such finding.
+  assert.deepEqual(f(`req/fr/bb/${B}-b.md`), [])
+  const de = rows(index2, "de").find((r) => r.uuid === A)
+  assert.deepEqual(kinds(de), ["type-differs-from-en"])
+})

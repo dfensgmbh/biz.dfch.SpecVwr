@@ -33,7 +33,7 @@ export interface Doc {
 }
 
 export interface IndexFinding {
-  readonly kind: Finding["kind"] | "missing-reference" | "duplicate-id" | "missing-language"
+  readonly kind: Finding["kind"] | "missing-reference" | "duplicate-id" | "missing-language" | "type-differs-from-en"
   readonly cell: Cell
   // Tells two findings of the same kind in one cell apart, for example the
   // UUID of each missing referenced doc (TXT 30490230, Finding).
@@ -98,6 +98,15 @@ export function buildIndex(read: readonly ReadDoc[]): DocsIndex {
     const own = v.findings.map(fromReader)
     if ((byId.get(key(v.uuid, v.language)) ?? []).length > 1)
       own.push({ kind: "duplicate-id", cell: "id", detail: v.uuid, message: `⚠ another file has the same id and language: ${v.uuid}` })
+    // A variant whose type differs from the type of the EN variant of the
+    // same doc is an invalid doc (data model TXT 30490230, Doc; product
+    // owner, 2026-12-20, open question 4, confirmed on 2026-12-28, D1 of
+    // the review of PR #56; GitHub issue #156). Without an EN variant there
+    // is no such finding; a variant without a type has the finding no-type.
+    const doc = docs.get(v.uuid) as Doc
+    const ownType = v.fields.type?.toLowerCase()
+    if (v.language !== DEFAULT_LANGUAGE && ownType !== undefined && doc.variants.some((x) => x.language === DEFAULT_LANGUAGE) && ownType !== doc.type)
+      own.push({ kind: "type-differs-from-en", cell: "type", detail: doc.type, message: `⚠ invalid doc: the type ${v.fields.type} differs from the type ${doc.type} of the EN variant` })
     outgoing.set(v.path, [...v.references])
     for (const r of v.references) incoming.set(r.target, [...(incoming.get(r.target) ?? []), { sourcePath: v.path, reference: r }])
     // A typed reference to an ADR, a FEAT or a SYSRS gets the neutral
