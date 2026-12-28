@@ -4,13 +4,13 @@ created: '2026-12-16T20:03:14.950+01:00'
 id: 1d93c08a-effd-4bda-9277-385b80143147
 status: draft
 type: txt
-updated: '2026-12-26T19:34:37.574+01:00'
+updated: '2026-12-28T21:20:00.000+01:00'
 version: 1.0.0
 ---
 
 # Threat Model of SpecVwr
 
-<!-- Task 17 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g3.1 to g3.5, c3.2 to c3.4), feature feat-45-task-17-threat-model, GitHub issue #45. Draft for the review of the project lead and the session with the product owner on Mon 2026-12-21. -->
+<!-- Task 17 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g3.1 to g3.5, c3.2 to c3.4), feature feat-45-task-17-threat-model, GitHub issue #45. Reviewed by the project lead on 2026-12-16; answered by the product owner in writing on 2026-12-25 (there was no session on 2026-12-21). -->
 
 Status: draft of 2026-12-16, reviewed by the project lead on 2026-12-16 without changes, changed by the product owner on 2026-12-20; there was no session on 2026-12-21: the product owner answered in writing on 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f8b10f70, 6.0010 to 6.0040). This TXT lists the threats to SpecVwr, the measures against them and the risk that stays. Phase 300 of feat-45 (2026-12-26): the measures are in the REQ artifacts and T11 is RSK 5699d19b-1c4e-48e9-96eb-1a4e1b3201b5 (see "Changes of the REQ Artifacts").
 
@@ -64,7 +64,7 @@ Remaining risk: low, medium or high; a proposal for the review of the project le
 | T06 | E1 | D | Very large docs, very many docs or content that makes the parsing slow (for example long lines for the search of UUIDs) block SpecVwr. | STRIDE; TXT d11e959d-9b19-4147-974f-eb2d8966d910 (largest doc 61,430 bytes) | Limits for the length of a shown value (the proof of concept cuts titles to 120 characters); linear search of UUIDs; tests with the large set of feat-8 | 8.6, 8.29 | low |
 | T07 | E2 | I | The docs path points outside the project (for example to the home folder); SpecVwr reads and shows other files. | 6.0080 | SpecVwr reads only docs of the supported types in the specmgr layout (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3) and shows an error when the setup is not usable (REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd); it reads only what the user can read anyway (6.0070) | 8.3 | low |
 | T08 | E1, E2 | T | SpecVwr changes or deletes a doc by mistake. | STRIDE; REQ c2f70569-d631-49ed-8d81-060b5e4334f4 | Open files read-only; no write code for the docs folder; code review | 8.28 | low |
-| T10 | E4 | I | Another local process calls the RPC `specvwr` of the OpenCode server and reads the docs. | STRIDE; TXT 57546c95-4db4-4221-abaf-336607ce7b5e (a private server needs `OPENCODE_PASSWORD`); question 3 (each server of OpenCode 2.5.1 has a password and listens on 127.0.0.1 by default) | The RPC only reads and gives no more than the user can read (6.0070); it depends on the access protection of the OpenCode server; SpecVwr shows a warning at the start when the server listens on an address that is not local or has no password, and the user guide describes the access protection (product owner, 2026-12-17) | 8.5, 8.20 | low (open point Q3) |
+| T10 | E4 | I | Another local process calls the RPC `specvwr` of the OpenCode server and reads the docs. | STRIDE; TXT 57546c95-4db4-4221-abaf-336607ce7b5e (a private server needs `OPENCODE_PASSWORD`); question 3 (each server of OpenCode 2.5.1 has a password and listens on 127.0.0.1 by default) | The RPC only reads and gives no more than the user can read (6.0070); it depends on the access protection of the OpenCode server; SpecVwr shows a warning at the start when the server listens on an address that is not local or has no password, and the user guide describes the access protection (product owner, 2026-12-17) | 8.5, 8.20 | low |
 | T11 | E7 | T, E | A changed or harmful version of the SpecVwr package or of a dependency is installed; this includes the install scripts of npm packages at install time. Without A3 (Vnext), no specmgr is installed in production, so T11 covers only the npm packages, not the Python packages of specmgr (product owner, 2026-12-25, QA 04c20099-b200-46ad-a919-2e82f8b10f70, 6.0020). RSK 5699d19b-1c4e-48e9-96eb-1a4e1b3201b5 (6.0040). | 6.0080; 6.0100; product owner, 2026-12-17 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 6.0080) | Pinned versions of all dependencies; CI gates (REQ 0eeae506-a7e9-4f41-8bf7-141aaa21c024); dependency scan; protected publishing rights on npm (task 43): an npm scope of the organisation, at least two owners, two-factor authentication, publishing only from CI with trusted publishing and provenance (product owner, 2026-12-17); security policy and fixes for the current and the previous version (REQ 73056625-a01a-4e1d-ba9e-a2287bfd9480, REQ a5b71ec1-7e00-44fb-9eda-b43ddbd2c2c5); install without the install scripts of npm, or only with a reviewed and pinned script (as `scripts/install-opencode.sh` does for OpenCode, feat-31) | 5.19, 5.20, 5.21, 8.4, 8.8, 8.25, 8.32 | medium |
 | T12 | E6 | I | Doc content goes to the clipboard, also through the terminal over SSH. | 6.0080; 6.0090 | SpecVwr copies only the UUID (REQ 0e5b76b5-a109-4b53-8339-e25586372c77), which is not sensitive (6.0090); OSC 52 from doc content is removed (T01) | 5.14 | low |
 | T13 | E8 | I | The logs contain doc titles or content; a log file in the current folder is committed to a repository. | 6.0060 | `.gitignore` entry for the log files (REQ 343d6750-6cfe-4491-bab9-51ffb6fa033d); log ids, counts and errors, not doc content (REQ 3d8e233b-3b28-4210-be16-974a0ca703e8) | 8.11, 8.15, 8.12 | low |
@@ -125,6 +125,10 @@ Further points from the review of the product owner, to discuss in the session o
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-28 20:20:00.000Z - Open point Q3 removed from T10
+
+The remaining risk of T10 still said "open point Q3", but question 3 was answered on 2026-12-18 (see "Open Questions for the Product Owner"). The header comment no longer calls this TXT a draft for the session of 2026-12-21.
 
 ### 2026-12-26 18:34:08.000Z - Phase 300 after the answers of the product owner
 
