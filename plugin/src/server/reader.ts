@@ -33,7 +33,7 @@ const FILE_UUID = new RegExp(`^(${UUID_SOURCE})(?:-|\\.)`)
 const BOUNDARY = /^-{3,}\s*$/
 
 export type Field = (typeof FIELDS)[number]
-export type Cell = Field | "title" | "file"
+export type Cell = Field | "title" | "file" | "references" | "language"
 export type { Reference }
 
 export interface Finding {
@@ -64,6 +64,9 @@ export interface ReadDoc {
   readonly show: "row" | "hidden" | "none"
   readonly findings: readonly Finding[]
   readonly references: readonly Reference[]
+  // The text after the frontmatter, kept for the doc view (data model TXT
+  // 30490230, Variant); "" for an SVG and a file that is not read.
+  readonly body: string
 }
 
 // The UUID at the start of the file name, or undefined (not a doc).
@@ -137,7 +140,7 @@ export function unreadableDoc(relPath: string, reason: string): ReadDoc {
   const { inLayout, language } = layout(relPath)
   const findings: Finding[] = inLayout ? [] : [layoutFinding(relPath)]
   findings.push({ kind: "not-readable", cell: "file", message: `⚠ the file cannot be read: ${reason}` })
-  return { path: relPath, fields: {}, title: "", language, show: "row", findings, references: [] }
+  return { path: relPath, fields: {}, title: "", language, show: "row", findings, references: [], body: "" }
 }
 
 // Read one file. relPath is the path below the docs folder with "/" as
@@ -145,7 +148,7 @@ export function unreadableDoc(relPath: string, reason: string): ReadDoc {
 export function readDoc(relPath: string, bytes: Uint8Array): ReadDoc {
   const { parts, name, nameUuid, inLayout, language } = layout(relPath)
   const findings: Finding[] = []
-  const none: ReadDoc = { path: relPath, fields: {}, title: "", language: "", show: "none", findings, references: [] }
+  const none: ReadDoc = { path: relPath, fields: {}, title: "", language: "", show: "none", findings, references: [], body: "" }
   if (nameUuid === undefined) return none
 
   if (!inLayout) findings.push(layoutFinding(relPath))
@@ -229,5 +232,5 @@ export function readDoc(relPath: string, bytes: Uint8Array): ReadDoc {
   if (title === "") findings.push({ kind: "no-title", cell: "title", message: isSvg ? "⚠ the SVG has no <title>" : "⚠ the doc has no H1 title outside a fenced code block" })
 
   const refs = isSvg ? [] : references(body, fields.id ?? nameUuid, bodyLine)
-  return { path: relPath, fields, title, language, show, findings, references: refs }
+  return { path: relPath, fields, title, language, show, findings, references: refs, body: isSvg ? "" : body }
 }
