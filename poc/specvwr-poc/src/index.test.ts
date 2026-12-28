@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url"
 import { after, before, test } from "node:test"
 import plugin from "./index.ts"
 import { SpecVwr } from "./rpc.ts"
-import { SetupError, VARIABLE } from "./docsdir.ts"
+import { VARIABLE } from "./docsdir.ts"
 import { FolderNotFound, PathOutsideDocsDir } from "./paths.ts"
 
 const DOCS = fileURLToPath(new URL("../../../tests/fixtures/reference-docs/docs/", import.meta.url))
@@ -97,11 +97,13 @@ test("rows: the docs folder from the .env file, the rows of the test set, the co
 test("rows: the incoming and outgoing references are counted, and a missing target gives a warning", async () => {
   const { rows } = await setUp(project)
   const r = await rows({})
-  assert.ok(r.rows.some((x) => (x.in as number) > 0), "some doc is referred to")
-  assert.ok(r.rows.some((x) => (x.out as number) > 0), "some doc refers to another")
-  assert.ok(r.rows.some((x) => (x.warnings as string[]).some((w) => /missing referenced doc/.test(w))), "a reference to a missing doc gives a warning")
+  // Since the prototype (PR #132), `in` and `out` are the lists of the
+  // referring and referred docs, not their numbers.
+  assert.ok(r.rows.some((x) => (x.in as unknown[]).length > 0), "some doc is referred to")
+  assert.ok(r.rows.some((x) => (x.out as unknown[]).length > 0), "some doc refers to another")
+  assert.ok(r.rows.some((x) => (x.warnings as string[]).some((w) => /^⚠ missing doc in →/.test(w))), "a reference to a missing doc gives a warning (its text since PR #132)")
   // A doc without an id (case no-id) has no incoming references.
-  assert.ok(r.rows.filter((x) => x.id === "").every((x) => x.in === 0))
+  assert.ok(r.rows.filter((x) => x.id === "").every((x) => (x.in as unknown[]).length === 0))
 })
 
 test("rows: a folder inside the docs folder is read; the path check rejects a folder outside (GitHub issue #48)", async () => {
@@ -115,6 +117,11 @@ test("rows: a folder inside the docs folder is read; the path check rejects a fo
 })
 
 test("rows: a docs folder that does not exist is a setup error", async () => {
+  // Since the prototype (PR #132), a setup error is an answer with the
+  // message, so that the TUI part can show it, and no longer an exception.
   const { rows } = await setUp(missing)
-  await assert.rejects(rows({}), SetupError)
+  const r = (await rows({})) as Record<string, unknown> & { rows: unknown[] }
+  assert.match(r.setupError as string, /^✖/)
+  assert.equal(typeof r.setupKind, "string")
+  assert.deepEqual(r.rows, [])
 })
