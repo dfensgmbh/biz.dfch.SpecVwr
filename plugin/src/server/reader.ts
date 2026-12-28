@@ -73,7 +73,15 @@ export function fileUuid(name: string): string | undefined {
 
 function scalar(value: unknown): string | undefined {
   if (value === undefined || value === null) return undefined
-  if (value instanceof Date) return value.toISOString()
+  // A date without quotes (YAML 1.1, for example `created: 2026-12-07`)
+  // is shown as specmgr shows it, as the date only (data model TXT
+  // 30490230, decided by the project lead on 2026-12-26; spike B, finding
+  // 8). YAML gives such a date as midnight UTC; a time without quotes stays
+  // a time in UTC (midnight UTC exactly also shows as the date only).
+  if (value instanceof Date) {
+    const iso = value.toISOString()
+    return iso.endsWith("T00:00:00.000Z") ? iso.slice(0, 10) : iso
+  }
   if (typeof value === "object") return JSON.stringify(value)
   return String(value)
 }

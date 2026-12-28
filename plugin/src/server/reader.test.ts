@@ -93,7 +93,10 @@ test("an SVG with a metadata block without frontmatter", () => {
 test("YAML 1.1 as specmgr: unquoted date, version stays a string, a custom tag runs nothing", () => {
   const d = ok("# T\n", "id: 12682c70-07ab-4469-ad29-2d5c115e2ed3\ntype: req\nversion: 1.0.0\ncreated: 2026-12-07\nstatus: !!js/function 'function () { return 1 }'\n")
   assert.equal(d.fields.version, "1.0.0")
-  assert.equal(d.fields.created, "2026-12-07T00:00:00.000Z")
+  assert.equal(d.fields.created, "2026-12-07")
+  const t = ok("# T\n", "id: 12682c70-07ab-4469-ad29-2d5c115e2ed3\ntype: req\nupdated: 2026-12-07T10:30:00Z\ncreated: '2026-12-07T10:30:00.000+01:00'\n")
+  assert.equal(t.fields.updated, "2026-12-07T10:30:00.000Z")
+  assert.equal(t.fields.created, "2026-12-07T10:30:00.000+01:00")
   assert.equal(typeof d.fields.status, "string")
 })
 
