@@ -4,7 +4,7 @@ created: '2026-12-18T17:09:43.116+01:00'
 id: 30490230-e764-49f3-acf1-45e597223d25
 status: draft
 type: txt
-updated: '2026-12-26T19:01:10.868+01:00'
+updated: '2026-12-28T19:40:35.054+01:00'
 version: 1.0.0
 ---
 
@@ -106,7 +106,7 @@ What is a reference (REQ 87389da8-30de-42ef-929c-1fac77c9dea4; QA 1e1a7781-19c0-
 
 - An entry in the lists of `## Related Artifacts`, or a UUID in lower case in the free text, also in a link such as `.../<uuid>-slug.md` and in a fenced code block (1.0070, 1.0080).
 - A typed reference is `<TYPE> <uuid>` (for example `REQ 87389da8-30de-42ef-929c-1fac77c9dea4`); every other UUID in lower case is an untyped reference; the entries of `## Related Artifacts` are typed references (rule 3 of "A1 light", product owner, 2026-12-20, review of PR #72; DEC d2b567df-ca4d-499b-b1c5-b9420659df25). Between the type and the UUID, a line break counts as a space inside one paragraph or one list item (also its indented continuation line), not across a blank line, a heading, a table row, the next list item or a code fence (product owner, 2026-12-25, QA 04c20099-b200-46ad-a919-2e82f8b10f70, 1.0020; REQ 87389da8). The numbers in the table count typed and untyped references together.
-- Not a reference: a UUID in upper case, a UUID inside a word (a letter, digit or `-` directly before or after it), and a UUID of the doc itself (1.0060, 1.0070).
+- Not a reference: a UUID in upper case, a UUID inside a word (a letter or digit directly before or after it; a `-` after it does not count, so that a link such as `.../<uuid>-slug.md` is a reference, QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0070), and a UUID of the doc itself (1.0060).
 - Only a UUID is a specmgr id: a FEAT id (`feat-<NNN>-<slug>`) in the free text is not a reference in the first version. A FEAT has no UUID, so SpecVwr does not read FEAT documents; the neutral marker of REQ 8cc825b6 applies to the unsupported types with a UUID (for example ADR, SYSRS).
 
 Duplicate ids and docs outside the folder layout (QA 1e1a7781, 1.0040 and 1.0050):
@@ -180,6 +180,10 @@ Not in the first version (product owner, 2026-12-18, QA 9b4d0dec-48d9-4a7d-b383-
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-28 18:40:20.000Z - A UUID inside a word
+
+The rule "inside a word" named a `-` directly before or after the UUID, so a link such as `.../<uuid>-slug.md` would not be a reference. That contradicts the answer of the product owner, which says that the rule must still count such links (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0070). The rule now names a letter or digit; the reader of the server part (feat-153) and the test set of feat-8 follow it (decided by the project lead on 2026-12-28).
 
 ### 2026-12-26 18:01:01.000Z - Server part and TUI part; format version
 
