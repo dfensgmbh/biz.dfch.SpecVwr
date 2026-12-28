@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-17T13:53:54.795+01:00'
 id: feat-51-task-12-diagram-of-the-variants
-status: planning
+status: done
 type: feat
-updated: '2026-12-17T13:57:30.259+01:00'
+updated: '2026-12-23T21:20:13.113+01:00'
 version: 1.0.0
 ---
 
@@ -61,11 +61,17 @@ A WBS diagram (`@startwbs`) with one branch for each question (A, B, C). Colours
 
 ### Current Status
 
+**As of 2026-12-23**: Done. PR #52 was merged on 2026-12-17; issue #51 is closed.
+
 **As of 2026-12-17**: The diagram is written and rendered; PR #52 waits for the review of the product owner.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-23 20:19:00.000Z - Done
+
+Status set to `done` in the close-out of the feature plans (feat-100-close-out-feature-plans, issue #100): PR #52 was merged on 2026-12-17, and issue #51 is closed.
 
 #### 2026-12-17 12:30:00.000Z - Created
 

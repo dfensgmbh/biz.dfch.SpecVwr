@@ -21,32 +21,36 @@
 
 set -euo pipefail
 
-STRUCTURIZR_IMAGE=structurizr/structurizr:2026.10.26-noble
-PLANTUML_IMAGE=plantuml/plantuml:1.2026.10
+# Pinned by tag and digest, as in scripts/render-diagrams.sh.
+STRUCTURIZR_IMAGE=structurizr/structurizr:2026.10.26-noble@sha256:1081d615e7a539aee8b8360e36a58f42ff6412dd8f0e1b053134cb2c76ab2303
+PLANTUML_IMAGE=plantuml/plantuml:1.2026.10@sha256:2cf2f097652701319e29b9e6a809e68d4ddb06fbeeb696705c097da8fa6d0507
 [ $# -eq 2 ] || { echo "usage: $0 <view-key> <output.svg>" >&2; exit 2; }
 VIEW_KEY=$1
 out=$2
 
-here=$(cd "$(dirname "$0")/../architecture" && pwd)
+root=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
-if command -v docker >/dev/null 2>&1; then
-  docker=(docker)
-  mount=$here
-  workmount=$work
-else
-  docker=(wsl.exe -- docker)
-  export MSYS_NO_PATHCONV=1
-  mount=$(wsl.exe wslpath -a "$(cygpath -m "$here")" | tr -d '\r')
-  workmount=$(wsl.exe wslpath -a "$(cygpath -m "$work")" | tr -d '\r')
-fi
+# Finds Docker (also Docker Engine in WSL 2) and checks that the daemon
+# runs; there is no fallback without Docker (AGENTS.md).
+. "$root/scripts/lib/docker.sh"
+[ "${#docker[@]}" -gt 0 ] || {
+  echo "$0: no running Docker found (on Windows: Docker Engine in WSL 2)" >&2
+  exit 2
+}
+mount=$(host_path "$root/architecture")
+workmount=$(host_path "$work")
 
 "${docker[@]}" run --rm --network none -v "$mount:/w:ro" \
   "$STRUCTURIZR_IMAGE" validate -w /w/workspace.dsl
 "${docker[@]}" run --rm --network none -v "$mount:/w:ro" -v "$workmount:/o" \
   "$STRUCTURIZR_IMAGE" export -w /w/workspace.dsl -f plantuml/structurizr -o /o \
   >/dev/null
-"${docker[@]}" run --rm -i --network none "$PLANTUML_IMAGE" -tsvg -pipe \
+# The PlantUML file is read from standard input; SANDBOX blocks includes
+# of files and URLs, -failfast2 stops at the first error.
+"${docker[@]}" run --rm -i --network none \
+  -e PLANTUML_SECURITY_PROFILE=SANDBOX \
+  "$PLANTUML_IMAGE" -tsvg -failfast2 -pipe \
   < "$work/structurizr-$VIEW_KEY.puml" > "$out"
 echo "written: $out"

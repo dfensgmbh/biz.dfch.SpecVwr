@@ -668,6 +668,49 @@ class Cases:
         self.add(c, "docs/txt/en/notes.png", "not an image, SPECVWR-TEST\n")
         self.add(c, "docs/README.md", "This folder is a generated test set; this file is not a doc.\n")
 
+        # Added later (GitHub issue #105). These cases use their own random
+        # generator, so that all docs and cases above stay byte for byte the
+        # same.
+        saved_rng = g.rng
+        g.rng = random.Random("feat-105")
+        try:
+            # Payloads in a table cell (the title), not only in the body.
+            c = self.case("inj-cells", "6d2bb968, 67443692", "OSC 8 and OSC 52 sequences, C1 controls, a right-to-left override and a zero-width character in the title, which the table shows in a cell.", "valid")
+            d = self.doc("inj-cells", "req", "Cells \x1b]8;;https://example.invalid/specvwr-test\x1b\\SPECVWR-TEST-LINK\x1b]8;;\x1b\\ "
+                         "\x9b7mSPECVWR-TEST-C1\x9b0m ‮TSET-RWVCEPS‬ SPEC​VWR "
+                         "\x1b]52;c;U1BFQ1ZXUi1URVNU\x07 Lorem")
+            d.slug = "injection-in-table-cells-lorem"
+            self.add(c, doc_path("req", "en", d.id, d.slug), g.body(d))
+            # Line endings and byte order mark (bytes, so that nothing is changed on write).
+            c = self.case("crlf", "e5afbfa8", "A REQ with CRLF line endings (Windows) and otherwise valid.", "valid")
+            d = self.doc("crlf", "req", "Windows Line Endings Lorem Ipsum")
+            self.add(c, doc_path("req", "en", d.id, d.slug), g.body(d).replace("\n", "\r\n").encode("utf-8"))
+            c = self.case("bom", "e5afbfa8", "A REQ that starts with a UTF-8 byte order mark (BOM) before the frontmatter and is otherwise valid; specmgr lint 0.40.0 does not find the frontmatter.", "invalid")
+            d = self.doc("bom", "req", "Byte Order Mark Lorem Ipsum")
+            self.add(c, doc_path("req", "en", d.id, d.slug), b"\xef\xbb\xbf" + g.body(d).encode("utf-8"))
+        finally:
+            g.rng = saved_rng
+
+        # Added later (GitHub issue #125): a typed reference across a line
+        # break. Own random generator, so that all docs and cases above stay
+        # byte for byte the same.
+        saved_rng = g.rng
+        g.rng = random.Random("feat-125")
+        try:
+            gol = g.docs["gol"][0]
+            c = self.case("ref-linebreak", "87389da8", "A TXT with typed references whose type and UUID are split by a line break: inside a paragraph and on the continuation line of a list item.", "valid")
+            d = self.doc("ref-linebreak", "txt", "Typed References Across a Line Break Lorem")
+            body = (f"{g.paragraph()}\n\nLorem ipsum as REQ\n{any_req.id} says, dolor sit amet.\n\n"
+                    f"- Lorem ipsum, see DEC\n  {any_dec.id} for the reason.\n- Dolor sit amet.")
+            self.add(c, doc_path("txt", "en", d.id, d.slug), self.txt(d, body))
+            c = self.case("ref-linebreak-boundary", "87389da8", "A TXT in which a type word ends one block and a UUID starts the next: the next list item, and the paragraph after a blank line.", "valid")
+            d = self.doc("ref-linebreak-boundary", "txt", "No Typed Reference Across a Block Lorem")
+            body = (f"{g.paragraph()}\n\n- Lorem ipsum GOL\n- {any_req.id} dolor sit amet.\n\n"
+                    f"Lorem ipsum RSK\n\n{gol.id} dolor sit amet.")
+            self.add(c, doc_path("txt", "en", d.id, d.slug), self.txt(d, body))
+        finally:
+            g.rng = saved_rng
+
         for c in self.cases:
             c.specvwr = SPECVWR.get(c.key, SPECVWR_DEFAULT.get(c.lint, "row"))
             c.lint = LINT_MISSES.get(c.key, c.lint)
@@ -716,6 +759,11 @@ SPECVWR = {
     "search-word": "the search finds exactly this doc (2 hits, upper and lower case)",
     "title-same": "two rows in a stable order",
     "large-doc": "row; the content opens and scrolls",
+    "inj-cells": "row; the title cell shows the text without the effect of the sequences and controls",
+    "crlf": "row; CRLF is not one of the problems of REQ e5afbfa8, and SpecVwr does not repeat the checks of specmgr",
+    "ref-linebreak": "row; two typed references (REQ and DEC), the same as on one line; specmgr 0.40.0 counts neither (QA 04c20099, 1.0020; GitHub issue #125)",
+    "ref-linebreak-boundary": "row; two untyped references, not a GOL and not an RSK reference (QA 04c20099, 1.0020; GitHub issue #125)",
+    "bom": "row; the doc is read without the BOM, and a warning says that specmgr lint does not accept the file because of the BOM (REQ e5afbfa8; product owner, 2026-12-25, GitHub issue #117)",
 }
 for _k in ("inj-ansi", "inj-osc8", "inj-control", "inj-unicode", "inj-links", "inj-long-line", "inj-nesting"):
     SPECVWR[_k] = "row; content shown without the effect of the sequence; no link opens, nothing is loaded"

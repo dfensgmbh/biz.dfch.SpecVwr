@@ -25,6 +25,10 @@ SpecVwr (Spec Viewer) is an OpenCode plugin that shows specmgr artifacts (GOL, R
 - Fallback without Docker: Java and `SPECMGR_PLANTUML_JAR` (path to
   `plantuml.jar`, PlantUML 1.2026.10). Other fonts give other SVGs, so
   `--check` then fails.
+- The export of the architecture views
+  (`scripts/export-architecture-view.sh`) needs Docker: it runs the
+  Structurizr CLI and PlantUML in pinned container images without
+  network. It has no fallback without Docker.
 
 ## Contributing
 

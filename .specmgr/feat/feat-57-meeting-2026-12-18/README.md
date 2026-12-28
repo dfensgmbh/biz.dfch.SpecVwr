@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-18T18:17:44.504+01:00'
 id: feat-57-meeting-2026-12-18
-status: review
+status: done
 type: feat
-updated: '2026-12-20T14:38:31.963+01:00'
+updated: '2026-12-23T21:20:13.175+01:00'
 version: 1.0.0
 ---
 
@@ -64,11 +64,17 @@ One QA document with all open points for the meeting of the project lead with th
 
 ### Current Status
 
+**As of 2026-12-23**: Done. PR #65 was merged on 2026-12-20; issue #57 is closed.
+
 **As of 2026-12-20**: the meeting is held; all ten points are answered in QA 9b4d0dec, with three clarifications and one change of 2026-12-20. The pull request is opened, reviewed and merged by the product owner. The changes that the answers lead to are made in their own work units.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-23 20:19:00.000Z - Done
+
+Status set to `done` in the close-out of the feature plans (feat-100-close-out-feature-plans, issue #100): PR #65 was merged on 2026-12-20, and issue #57 is closed.
 
 #### 2026-12-20 13:40:00.000Z - Pull request by the product owner
 

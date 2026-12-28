@@ -6,6 +6,11 @@
 // `/specvwr [docsDir]` (cleaned) or `/specvwr-raw [docsDir]` (raw, test only) loads all docs through the RPC "specvwr" and shows
 // them in an OpenTUI TextTable, one page fits the terminal (PageDown, PageUp). The
 // injection cases of feat-8 come first. The header shows the times.
+// The docsDir of the command must be the docs folder (SPECMGR_DOCS_DIR,
+// REQ e445fab2) or a folder inside it; else the server part rejects it
+// (GitHub issue #48) and the header shows "RPC failed".
+// Spike B (feat-83): the columns Refs (incoming and outgoing references)
+// and Warning (the first finding of the reader "A1 light").
 // Spike A (feat-58): the slash command `/specvwr-mcp` calls the SpecMgr MCP
 // server through the client of OpenCode (see mcpTest below).
 
@@ -25,6 +30,21 @@ interface Row {
   readonly status: string
   readonly title: string
   readonly file: string
+  readonly in: number
+  readonly out: number
+  readonly warnings: readonly string[]
+}
+
+interface RowsResult {
+  readonly docsDir: string
+  readonly source: string
+  readonly files: number
+  readonly hidden: number
+  readonly withWarnings: number
+  readonly ms: number
+  readonly readMs: number
+  readonly indexMs: number
+  readonly rows: Row[]
 }
 
 const MAX_TITLE = 120
@@ -62,11 +82,13 @@ export default Plugin.define({
       const start = performance.now()
       const slice = rows().slice(page() * pageSize(), page() * pageSize() + pageSize())
       const table = [
-        ["Type", "Lang", "Status", "Title", "Id"].map(cell),
+        ["Type", "Lang", "Status", "Title", "Refs", "Warning", "Id"].map(cell),
         ...slice.map((r) => {
           const title = raw() ? { text: r.title, changed: false } : clean(r.title)
           const c = (v: string) => (raw() ? v : clean(v).text)
-          return [cell(c(r.type)), cell(c(r.lang)), cell(c(r.status)), cell(`${title.changed ? "! " : ""}${title.text}`), cell(c(r.id).slice(0, 8))]
+          // Spike B: the first warning, cleaned and cut; "+n" when there are more.
+          const warning = r.warnings.length === 0 ? "" : `${c(r.warnings[0]).slice(0, 48)}${r.warnings.length > 1 ? ` +${r.warnings.length - 1}` : ""}`
+          return [cell(c(r.type)), cell(c(r.lang)), cell(c(r.status)), cell(`${title.changed ? "! " : ""}${title.text}`), cell(`←${r.in} →${r.out}`), cell(warning), cell(c(r.id).slice(0, 8))]
         }),
       ]
       buildMs = Math.round((performance.now() - start) * 10) / 10
@@ -96,14 +118,24 @@ export default Plugin.define({
         try {
           const result = (await context.client
             .rpc(SpecVwr)
-            .rows(docsDir ? { docsDir } : {}, { location })) as unknown as { ms: number; rows: Row[] }
+            .rows(docsDir ? { docsDir } : {}, { location })) as unknown as RowsResult
           const sorted = [...result.rows].sort((a, b) => Number(isCase(b)) - Number(isCase(a)) || a.title.localeCompare(b.title))
           setRows(sorted)
           setPage(0)
-          setInfo(`server ${result.ms} ms, total ${Math.round(performance.now() - start)} ms`)
+          setInfo(
+            `${result.docsDir} (${result.source}), ${result.files} files, ${result.hidden} hidden, ${result.withWarnings} with ⚠; server ${result.ms} ms (read ${result.readMs}, index ${result.indexMs}), total ${Math.round(performance.now() - start)} ms`,
+          )
           return
         } catch (error) {
-          setInfo(`RPC failed: ${error instanceof Error ? error.message : JSON.stringify(error)}`)
+          // A failed call clears the table, so that no old rows stay on the
+          // screen (GitHub issue #48, test of 2026-12-21). Only the error
+          // rpc.unavailable (the server part is still loading) is retried; a
+          // rejected path is not.
+          const text = error instanceof Error ? error.message : JSON.stringify(error)
+          setRows([])
+          setPage(0)
+          setInfo(`RPC failed: ${text}`)
+          if (!/unavailable/i.test(`${text} ${JSON.stringify(error)}`)) return
           await new Promise((r) => setTimeout(r, 1000))
         }
       }

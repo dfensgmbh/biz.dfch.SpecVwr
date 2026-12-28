@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-16T12:19:55.480+01:00'
 id: feat-30-task-7-personas
-status: planning
+status: done
 type: feat
-updated: '2026-12-17T12:56:19.107+01:00'
+updated: '2026-12-23T21:20:13.039+01:00'
 version: 1.0.0
 ---
 
@@ -75,11 +75,17 @@ Sources: the stakeholder interview guide (QA 850d1d09-40af-480b-b716-33295a15715
 
 ### Current Status
 
+**As of 2026-12-23**: Done. PR #36 was merged on 2026-12-17; issue #30 is closed.
+
 **As of 2026-12-17**: The three personas are written and task 7 is ticked in the project plan. The product owner confirmed the personas in the review of PR #36 (ACC-002): the architect persona is now general, the tester persona is provisional and is checked with a tester before task 25, and A5 is recorded as confirmed by the client. Next: the merge of PR #36.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-23 20:19:00.000Z - Done
+
+Status set to `done` in the close-out of the feature plans (feat-100-close-out-feature-plans, issue #100): PR #36 was merged on 2026-12-17, and issue #30 is closed.
 
 #### 2026-12-16 12:15:00.000Z - Committed, PR #36
 

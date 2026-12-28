@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-18T20:26:34.582+01:00'
 id: feat-61-reqs-vnext-and-opencode-version
-status: review
+status: done
 type: feat
-updated: '2026-12-20T15:14:44.236+01:00'
+updated: '2026-12-23T21:20:13.337+01:00'
 version: 1.0.0
 ---
 
@@ -73,11 +73,17 @@ Change the REQs after the answers of the product owner in the meeting of 2026-12
 
 ### Current Status
 
+**As of 2026-12-23**: Done. PR #62 was merged on 2026-12-20; issue #61 is closed.
+
 **As of 2026-12-20**: the product owner reviewed the pull request and made the changes of his review himself; it is approved and merged.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-23 20:19:00.000Z - Done
+
+Status set to `done` in the close-out of the feature plans (feat-100-close-out-feature-plans, issue #100): PR #62 was merged on 2026-12-20, and issue #61 is closed.
 
 #### 2026-12-20 14:20:00.000Z - Review of the product owner
 
