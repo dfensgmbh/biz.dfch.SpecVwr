@@ -162,6 +162,6 @@ test("YAML: a frontmatter that is a list or empty, and values that are objects",
 test("a frontmatter without type, a hidden type, and a BOM before the frontmatter", () => {
   assert.deepEqual(kinds(ok("# T\n", "id: 12682c70-07ab-4469-ad29-2d5c115e2ed3\n")), ["no-type"])
   assert.equal(ok("# T\n", "id: 12682c70-07ab-4469-ad29-2d5c115e2ed3\ntype: FEAT\n").show, "hidden")
-  const bom = readDoc("req/en/12/12682c70-07ab-4469-ad29-2d5c115e2ed3-t.md", enc("﻿---\nid: 12682c70-07ab-4469-ad29-2d5c115e2ed3\ntype: req\n---\n# T\n"))
+  const bom = readDoc("req/en/12/12682c70-07ab-4469-ad29-2d5c115e2ed3-t.md", enc("\uFEFF---\nid: 12682c70-07ab-4469-ad29-2d5c115e2ed3\ntype: req\n---\n# T\n"))
   assert.deepEqual(kinds(bom), [])
 })

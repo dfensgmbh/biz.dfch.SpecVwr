@@ -4,7 +4,7 @@ created: '2026-12-28T14:08:09.492+01:00'
 id: feat-153-reader-a1-light
 status: planning
 type: feat
-updated: '2026-12-28T14:51:27.266+01:00'
+updated: '2026-12-28T14:57:35.655+01:00'
 version: 1.0.0
 ---
 
@@ -28,9 +28,9 @@ Work package WP-26.1 of the work breakdown (TXT 5b758a4f, PR #137; 6 h, iteratio
 
 ### Acceptance Criteria
 
-- [ ] ACC-001: REQ-001 to REQ-007 have unit tests; the line coverage of the reader is at least 99 % (REQ 5d94e14a-5632-4d7b-ad14-eb27b06bf24c).
-- [ ] ACC-002: The type check, the unit tests and the lint of task 24 pass on Windows and in WSL 2.
-- [ ] ACC-003: The reader reads the test set of feat-8 without an error.
+- [x] ACC-001: REQ-001 to REQ-007 have unit tests; the line coverage of the reader is at least 99 % (REQ 5d94e14a-5632-4d7b-ad14-eb27b06bf24c). Done on 2026-12-28: 55 tests, 100 % line coverage.
+- [x] ACC-002: The type check, the unit tests and the lint of task 24 pass on Windows and in WSL 2. Done on 2026-12-28, with Node 24.19.0 on both.
+- [x] ACC-003: The reader reads the test set of feat-8 without an error. Done on 2026-12-28 (test of `files.ts`; the large test set of 3,350 docs in the measurement of Task 110.110).
 - [ ] ACC-004: The product owner reviews and merges the pull request, which closes #153.
 
 ### Scope
@@ -65,7 +65,7 @@ Work package WP-26.1 of the work breakdown (TXT 5b758a4f, PR #137; 6 h, iteratio
 
 - [x] Task 110.100: Take over the reader of spike B with its tests (REQ-002 to REQ-005, REQ-007). Done on 2026-12-28: `plugin/src/server/reader.ts`, `references.ts` (with the line-break rule of REQ-005) and `types.ts`; 38 unit tests, 100 % line coverage.
 - [x] Task 110.110: Read each file on its own and with a limited number at the same time (REQ-006). Done on 2026-12-28: `plugin/src/server/files.ts` lists the docs and reads at most 64 files at the same time (`READ_LIMIT`, measured on 2026-12-28 with the large test set of feat-8, 3,350 docs, warm, Node 24.19.0, median of 7 runs, in ms for the limits 1 / 4 / 16 / 64 / 256: Windows 988 / 492 / 398 / 401 / 415, WSL 2 Linux file system 1148 / 762 / 705 / 649 / 631, WSL 2 `/mnt/c` 15086 / 1710 / 1449 / 1475 / 1473; 64 chosen by Irene on 2026-12-28); a file that cannot be read is a row with the warning `not-readable`; 5 more tests, 43 in all, 100 % line coverage on Windows and in WSL 2.
-- [ ] Task 110.120: Find the docs folder like specmgr (REQ-001).
+- [x] Task 110.120: Find the docs folder like specmgr (REQ-001). Done on 2026-12-28: `plugin/src/server/docs-folder.ts`, after Irene's decisions on spike B: a set but empty SPECMGR_DOCS_DIR gives `docs` without reading the .env file, as in specmgr (finding 11, case 1); the .env file is read in the plain form, and an escape in double quotes, `${...}` or a value over several lines gives a setup warning (finding 10); the .env file is searched only upward from the location of OpenCode, as REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f says (finding 11, case 2); 12 tests, 55 in all.
 - [x] Task 110.130: An SVG without specmgr metadata is an invalid doc (REQ-004). Done on 2026-12-28: a row with the warning `no-svg-metadata` and the title from `<title>`.
 
 #### Phase 200: Close
@@ -75,6 +75,8 @@ Work package WP-26.1 of the work breakdown (TXT 5b758a4f, PR #137; 6 h, iteratio
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-28, 13:57Z**: Phase 110 is done: the reader, the reference extractor, the read of the files and the docs folder resolver in `plugin/src/server/`, 55 tests, 100 % line coverage on Windows and in WSL 2; ACC-001 to ACC-003 are met. Next: Task 200.100 (PR #150 is open as a draft with feat-144), then the review of the product owner (ACC-004); after it, WP-26.2 (the docs index B1).
 
 **As of 2026-12-28, 13:47Z**: Task 110.110 is done (`files.ts`, 43 tests, 100 % line coverage on Windows and in WSL 2); the limit of 64 files at the same time is measured and chosen by Irene (Task 110.110). Next: Task 110.120 (the docs folder like specmgr, spike B findings 10 and 11).
 
