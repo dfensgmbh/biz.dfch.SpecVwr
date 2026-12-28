@@ -1,0 +1,3 @@
+docs/req/en/aa/a-invalid.md
+docs/req/de/cc/c.md
+docs/adr/en/dd/d.md

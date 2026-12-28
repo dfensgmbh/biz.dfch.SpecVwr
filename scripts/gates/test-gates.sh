@@ -8,6 +8,9 @@
 #
 #   check-pins    pins-good.yml, pins-bad-*.yml
 #   check-sudo    sudo-good.*, sudo-bad*
+#   check-reference-docs  refdocs-cases.md, refdocs-cases-bad-*.md,
+#                 refdocs-files.txt, refdocs-failed-good.txt,
+#                 refdocs-failed-bad-*.txt
 #   commit-check  commit-messages.txt (subjects) and commit-trailers.txt
 #                 (body lines) for the commit-msg hooks, and
 #                 check-commit-messages.sh on a temporary repository
@@ -15,7 +18,7 @@
 #                 commit that it skips
 #
 # Usage: scripts/gates/test-gates.sh
-# Needs git and pre-commit (4.7.0) on the PATH.
+# Needs git, pre-commit (4.7.0) and uv on the PATH.
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
@@ -92,6 +95,35 @@ g commit -q --allow-empty -m "fix(feat-1): a change on a topic branch"
 g switch -q -
 g merge -q --no-ff --no-edit -m "Merge pull request #1 from user/topic" topic
 expect pass "check-commit-messages.sh: merge commit skipped" check_range HEAD~1..HEAD
+
+# expect_code CODE NAME COMMAND...: the command exits with exactly CODE.
+expect_code() {
+  local want=$1 name=$2 got=0
+  shift 2
+  tests=$((tests + 1))
+  "$@" > "$tmp/out" 2>&1 || got=$?
+  if [ "$got" -eq "$want" ]; then
+    echo "ok:     $name (exit code $want)"
+  else
+    echo "FAILED: $name (expected exit code $want, got $got)"
+    sed 's/^/        /' "$tmp/out"
+    failed=$((failed + 1))
+  fi
+}
+
+# check-reference-docs: the lint result is compared per file, also in a
+# case with an EN and a DE file (feat-49); no generator, no specmgr. A
+# difference exits with 1; a broken CASES.md is a setup error and exits
+# with 2, so that no case is skipped without notice (review of PR #140,
+# findings 1 and 2).
+refdocs() { uv run --quiet --script scripts/gates/check-reference-docs.py --compare-lint "$1" "$fx/refdocs-files.txt" "$2"; }
+expect_code 0 "check-reference-docs: refdocs-failed-good.txt" refdocs "$fx/refdocs-cases.md" "$fx/refdocs-failed-good.txt"
+for f in "$fx"/refdocs-failed-bad-*.txt; do
+  expect_code 1 "check-reference-docs: $(basename "$f")" refdocs "$fx/refdocs-cases.md" "$f"
+done
+for f in "$fx"/refdocs-cases-bad-*.md; do
+  expect_code 2 "check-reference-docs: $(basename "$f")" refdocs "$f" "$fx/refdocs-failed-good.txt"
+done
 
 echo "tests: $tests, failed: $failed"
 [ "$failed" -eq 0 ]

@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-11T11:56:36.333+01:00'
 id: feat-8-reference-doc-generator
-status: planning
+status: done
 type: feat
-updated: '2026-12-17T13:00:25.233+01:00'
+updated: '2026-12-27T11:24:19.257+01:00'
 version: 1.0.0
 ---
 
@@ -87,11 +87,17 @@ A script that generates a synthetic reference set of specmgr docs for the speed 
 
 ### Current Status
 
+**As of 2026-12-27**: Done; PR #21 is merged. The follow-up items (2), (4) and (5) of the review of PR #21 (GitHub issue #49) are done in feat-49: the gate compares per file, the generator writes the pinned specmgr version, the CI job has a timeout, and this status is `done`.
+
 **As of 2026-12-15**: The generator makes valid docs of all 13 supported types, German variants and 45 edge cases. The edge-case set and 7 setup cases are in `tests/fixtures/`, with a coverage table of all 54 REQs. PR #21 (base: `dev`) is in review with the product owner; it replaces PR #17, which GitHub closed without a merge when the branch of PR #16 was deleted. `dev` is merged into the branch (8441169), with REUSE headers and annotations. The gate `just check-reference-docs` checks ACC-004 and ACC-006, locally and as a CI job. The five questions marked "open" in `CASES.md` are answered by the product owner (2026-12-17, QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0040 to 1.0080).
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-27 10:24:02.000Z - Status done (feat-49)
+
+All tasks and acceptance criteria were done and PR #21 is merged; the status stayed `planning` (item 5 of the review of PR #21, QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 7.0010, follow-up GitHub issue #49). feat-49 sets it to `done` (through `progress` and `review`, as specmgr allows) and makes the generator write the pinned specmgr version and one lint value for each file of a case.
 
 #### 2026-12-17 12:01:00.000Z - Review of the product owner
 
