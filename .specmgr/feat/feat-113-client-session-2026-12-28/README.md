@@ -37,13 +37,13 @@ The session with the client on Sun 2026-12-27 (moved from Mon 2026-12-28 by the 
 
 - The changes of the mockups and of the requirements that follow from the answers (their own work units).
 - The part of task 40 with the maintainer.
-- The clickable prototype (task 18, after the merge of PR #88 and PR #85).
+- The clickable prototype (task 18, feat-131, PR #132); the session shows it, but it is its own work unit.
 
 ### Dependencies
 
 #### Depends On
 
-- PR #112 (the UI mockups): the QA cites them by the pull request, because TXT 9d185645 is not on `dev` yet.
+- PR #112 (the UI mockups, merged on 2026-12-25): the QA cites them by the pull request, because TXT 9d185645 was not on `dev` when the guide was written.
 
 #### Blocks
 
