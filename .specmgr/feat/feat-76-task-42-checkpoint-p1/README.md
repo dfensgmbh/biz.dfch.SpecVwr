@@ -4,7 +4,7 @@ created: '2026-12-21T13:20:05.455+01:00'
 id: feat-76-task-42-checkpoint-p1
 status: progress
 type: feat
-updated: '2026-12-21T13:22:46.526+01:00'
+updated: '2026-12-28T13:49:54.348+01:00'
 version: 1.0.0
 ---
 
@@ -59,7 +59,7 @@ Task 42 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): the chec
 
 #### Phase 110: Checkpoint
 
-- [ ] Task 110.100: Prepare the checkpoint with the effort estimate of task 21 and the quality targets.
+- [ ] Task 110.100: Prepare the checkpoint with the effort estimate of task 21 and the quality targets. Draft in TXT b2892b74-234d-4c04-8bff-d9b0abb7f834 (2026-12-28), for Irene to check; the numbers are from the draft of task 21, before the estimate of 2026-12-30.
 - [ ] Task 110.110: Hold the checkpoint with the product owner on 2026-12-31 and record his decision.
 - [ ] Task 110.120: Tick task 42 in the project plan, run the gates and set the pull request ready for review.
 
@@ -67,11 +67,17 @@ Task 42 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): the chec
 
 ### Current Status
 
+**As of 2026-12-28, 12:49Z**: Task 110.100 is drafted: TXT b2892b74-234d-4c04-8bff-d9b0abb7f834 has the checkpoint material. It uses the numbers of the draft of task 21 (TXT 5b758a4f, PR #137), before the estimate of 2026-12-30: 13 h for the rest of P1, 124 h left, 106 h planned for P2 and P3, a reserve of about 6 h. For each quality target it gives the effort, the risk and the options: the coverage is in the 46 h of the code work packages, the viewpoints have 2 h (WP-30.1), the gates have 4 h (WP-24.1). It also has the state of P1 and six decisions for the product owner. The proposal of the project lead is marked for Irene to confirm. Open: Irene checks the draft; the numbers are updated after the session of 2026-12-30. The branch is 25 commits behind `dev`, and `dev` does not merge cleanly (conflict in the project plan).
+
 **As of 2026-12-21**: phase 100 is done: the client saw the to-be process of the first version and the difference on 2026-12-21 and is happy with it as it is. Next: the checkpoint with the product owner on 2026-12-31, after task 21.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-28 12:49:16.221Z - Draft of the checkpoint material
+
+TXT b2892b74-234d-4c04-8bff-d9b0abb7f834 is created for Task 110.100. It has the budget and the estimate of the draft of task 21. For 99 % line coverage, the seven viewpoints and all gates from iteration 1, it gives the effort in the estimate, the risk if the target stays, and the options keep, reduce or move to Vnext with the effect on hours and dates. It also has the open tasks of P1, the pending reviews, six decisions for the product owner, and a proposal of the project lead for Irene to confirm. Findings: TXT 5b758a4f does not split the hours of the unit tests from the code. WP-24.1 has 4 h for several gates of REQ 0eeae506 that do not exist yet (lint, SBOM, end-to-end, mutation, architecture, traceability, vulnerabilities, supported types), and the check of the exported views (AGENTS.md) is not named. Task 110.100 stays open until Irene checks.
 
 #### 2026-12-21 12:20:00.000Z - Created; the client accepts the to-be process
 
