@@ -4,7 +4,7 @@ created: '2026-12-18T17:08:13.727+01:00'
 id: feat-55-task-16-data-model
 status: progress
 type: feat
-updated: '2026-12-26T19:01:11.078+01:00'
+updated: '2026-12-28T21:10:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -19,7 +19,7 @@ Define the data model of the docs index of SpecVwr: the artifacts, the reference
 ### Requirements
 
 - REQ-001: A TXT describes the data model: the entities (artifact, language variant, reference, finding for invalid docs and missing references), their attributes, keys and relations, as a PlantUML class or entity diagram with its SVG.
-- REQ-002: The key of a doc is its id together with its language, because the language variants have the same id; the proof of concept with a table keyed by the id lost docs (B2 kept 2,987 of 3,285; TXT 57546c95-4db4-4221-abaf-336607ce7b5e).
+- REQ-002: The key of a doc is its id together with its language, because the language variants have the same id; the proof of concept with a table keyed by the id lost docs (B2 kept 2,987 of 3,285; TXT 57546c95-4db4-4221-abaf-336607ce7b5e). Changed by the product owner on 2026-12-20 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 1.0040): the key of a variant is its path, because two files can have the same id and language (TXT 30490230-e764-49f3-acf1-45e597223d25, Entities).
 - REQ-003: The model holds references in both directions: outgoing and incoming references (REQ d3310bd9-8c77-48d1-9073-6b05127dfb62), complete and correct references (REQ 87389da8-30de-42ef-929c-1fac77c9dea4, feat-33, PR #54), also the UUIDs in the free text (537 of 656 references; TXT d11e959d-9b19-4147-974f-eb2d8966d910) and references to docs that do not exist.
 - REQ-004: The model holds the invalid docs and the missing data, so that SpecVwr can show the warnings (DEC f2633a37-873f-4ed7-b7d6-eb3d68986061).
 - REQ-005: The model is described for both variants of the index, B1 (own data structures in memory) and B2 (SQLite in memory), so that the scoring (task 14 of the project plan) on 2026-12-21 can decide between them. For B2: a normalised schema with referential integrity and the import of the docs at each start; no schema migration is necessary, because the index is built again at each start (task 16 of the project plan).
@@ -31,7 +31,7 @@ Define the data model of the docs index of SpecVwr: the artifacts, the reference
 - [ ] ACC-002: Each entity and attribute names its source (REQ, DEC, QA or TXT).
 - [x] ACC-003: The project lead reviewed the draft before the session of 2026-12-21. Done on 2026-12-18; the product owner changed it on 2026-12-20.
 - [x] ACC-004: The product owner reviewed the data model in the session of 2026-12-21, and the selected variant (B1 or B2) is recorded. Done on 2026-12-26: there was no session; the product owner reviewed the model on 2026-12-20 (review of PR #56) and chose B1 in writing on 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0030 and 1.0010; DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f); recorded in TXT 30490230.
-- [ ] ACC-005: `just validate`, `just reuse-lint`, `just diagrams` and `just commit-check` pass.
+- [x] ACC-005: `just validate`, `just reuse-lint`, `just diagrams` and `just commit-check` pass. Done on 2026-12-28 (also `just check-reference-docs`).
 
 ### Scope
 
@@ -54,7 +54,7 @@ Define the data model of the docs index of SpecVwr: the artifacts, the reference
 - Task 13 of the project plan (proof of concept, TXT 57546c95-4db4-4221-abaf-336607ce7b5e), done.
 - feat-33 (REQ 87389da8 and REQ d86aa7cc, PR #54), merged on 2026-12-20.
 - feat-57 (QA 9b4d0dec, PR #65) and feat-61 (the Vnext REQs, PR #62), merged on 2026-12-20.
-- feat-43 (TXT b048e07f, PR #44, draft): the scoring of B1 and B2 on 2026-12-21.
+- feat-43 (TXT b048e07f, DEC 8237ddad, PR #44): the scoring of B1 and B2 on 2026-12-21.
 
 #### Blocks
 
@@ -85,15 +85,19 @@ Define the data model of the docs index of SpecVwr: the artifacts, the reference
 
 ### Current Status
 
-**As of 2026-12-26**: B1 is chosen (the product owner, 2026-12-25, QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0030 and 1.0010; DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f, PR #44). TXT 30490230 is updated after his answers and the decisions of the project lead of 2026-12-26 (see Updates). The branch is rebased on `dev` (7e36b7a). Next: ACC-005 (the gates), the commit and the push, then PR #56 ready for the review of the product owner; task 16 of the project plan is ticked after the merge. DEC 8237ddad resolves after PR #44 is merged.
-
-**As of 2026-12-18**: the draft is in TXT 30490230-e764-49f3-acf1-45e597223d25, reviewed by the project lead; the draft pull request is open. Next: the session with the product owner on 2026-12-21 (Phase 200). REQ 87389da8 (feat-33, PR #54) and TXT b048e07f (feat-43, PR #44) are cited and resolve after those pull requests are merged.
+**As of 2026-12-26**: B1 is chosen (the product owner, 2026-12-25, QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0030 and 1.0010; DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f, PR #44). TXT 30490230 is updated after his answers and the decisions of the project lead of 2026-12-26 (see Updates). The branch is rebased on `dev` (7e36b7a). The gates pass (ACC-005), and PR #56 is ready for the review of the product owner; task 16 of the project plan is ticked after the merge. DEC 8237ddad resolves after PR #44 is merged.
 
 **As of 2026-12-20**: the product owner reviewed PR #56 and changed TXT 30490230 himself after his answers 1.0040 to 1.0080 (duplicate ids, docs outside the folder layout, the rules of a reference, UUID only): the key of a Variant is its path, a Reference has a column, a Finding has a detail, B2 has an import plan, and open question 4 is answered. The product owner also answered the open questions (each referring doc once; the references of the variant that the row shows; the `updated` field; the decisions of the project lead of 2026-12-18; the language `en` outside the folder layout). Only B1 or B2 stays for the session of 2026-12-21 (ACC-004). PR #54 is merged; TXT b048e07f resolves after PR #44.
+
+**As of 2026-12-18**: the draft is in TXT 30490230-e764-49f3-acf1-45e597223d25, reviewed by the project lead; the draft pull request is open. Next: the session with the product owner on 2026-12-21 (Phase 200). REQ 87389da8 (feat-33, PR #54) and TXT b048e07f (feat-43, PR #44) are cited and resolve after those pull requests are merged.
 
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-28 20:10:00.000Z - Feature plan agrees with the TXT
+
+The review of the open pull requests found parts of this plan that were out of date: REQ-002 names the key of a variant after the change of the product owner of 2026-12-20 (its path); ACC-005 is ticked, because the gates pass; the current status is newest first; PR #44 and PR #56 are no longer drafts. The rule of commit b5fec5e (a `-` after a UUID does not make it a UUID inside a word) is in TXT 30490230, update of 2026-12-28.
 
 #### 2026-12-26 18:01:01.000Z - 1.0030 and 1.0040 in the data model
 
@@ -118,4 +122,4 @@ Created for GitHub issue #55, requested by Irene on 2026-12-18.
 ### Related PRs / Commits
 
 - GitHub issue #55
-- PR #56 (draft): 553c285
+- PR #56
