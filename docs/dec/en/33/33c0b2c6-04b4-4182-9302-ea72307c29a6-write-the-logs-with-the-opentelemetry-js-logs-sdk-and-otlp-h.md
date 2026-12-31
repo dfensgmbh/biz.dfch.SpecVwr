@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-27T17:35:34.515+01:00'
 id: 33c0b2c6-04b4-4182-9302-ea72307c29a6
-status: draft
+status: accepted
 type: dec
-updated: '2026-12-28T15:00:00.000+01:00'
+updated: '2026-12-31T14:57:41.000+01:00'
 version: 1.0.0
 ---
 
@@ -35,13 +35,13 @@ Option 1: the official OpenTelemetry JS logs SDK, line 3.x, pinned exactly: `@op
 - The processors of 3.x take an options object (`new BatchLogRecordProcessor({ exporter })`); the style of 2.x fails without a message. A unit test checks that a record arrives in the file and at a local receiver.
 - The plugin never waits for a flush when it loads; it flushes in the background and on shutdown, with a short exporter timeout, and every flush and shutdown is wrapped in try/catch, so that a log server that is down never breaks SpecVwr (the smoke test took about 2.7 s with the receiver down).
 - The packages are installed with a lockfile and `--ignore-scripts`, and a raise of a version is its own work unit.
-- A log server that accepts only gRPC needs an OpenTelemetry Collector in between.
+- A log server that accepts only gRPC or protobuf needs an OpenTelemetry Collector in between.
 - The line 2.x stays a documented fallback; the smoke test did not need it.
 - DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f chose the docs index without a dependency (criterion K4); this decision adds 10 packages for the logs, because REQ aac19c4e-4b6b-4d52-adfd-07a739ccd5e0 asks for OpenTelemetry; the supply chain stays small (one maintainer group, one licence, `--ignore-scripts`). Checked against all decisions on 2026-12-27: it agrees with DEC 265b9a03-c075-4e66-8eef-1e55c44aaf17 (the logs are the only data written and the only data sent, over the network only when the user switches it on), DEC 1c383064-b767-4329-b02b-6ce2159da815 and DEC 55a9631b-a606-4bcb-9c98-964b47fb3053.
 
 ### Confirmation
 
-The smoke test of 2026-12-27 in OpenCode 2.6.6 (feat-145). Open for the product owner: OTLP/HTTP only, no gRPC (weekly report 2026-W53, TXT 03ae633e-ebfa-4d7e-aced-25f9216ff9a3, Requests). The decision stays `draft` until his answer.
+The smoke test of 2026-12-27 in OpenCode 2.6.6 (feat-145). The product owner accepted OTLP/HTTP only, no gRPC, on 2026-12-28 (D3, comment on PR #149; question in the weekly report 2026-W53, TXT 03ae633e-ebfa-4d7e-aced-25f9216ff9a3, Requests). A log back end that accepts only gRPC or protobuf gets an OpenTelemetry Collector in between.
 
 ## Roles and Responsibilities
 
@@ -108,6 +108,10 @@ The research (2026-12-27) read the versions from the npm registry; the smoke tes
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-31 13:57:41.000Z - D3 of the product owner
+
+The product owner accepted OTLP/HTTP only, no gRPC, on 2026-12-28 (D3, comment on PR #149). A log back end that accepts only gRPC or protobuf gets an OpenTelemetry Collector in between. The status is `accepted`.
 
 ### 2026-12-28 14:00:00.000Z - Reference for the logs without doc content
 

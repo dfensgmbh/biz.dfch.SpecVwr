@@ -4,7 +4,7 @@ created: '2026-12-27T14:18:22.167+01:00'
 id: feat-145-opentelemetry-library
 status: planning
 type: feat
-updated: '2026-12-28T13:46:49.473+01:00'
+updated: '2026-12-31T14:57:41.000+01:00'
 version: 1.0.0
 ---
 
@@ -55,7 +55,7 @@ Work package WP-26.0 of the work breakdown (TXT 5b758a4f-6470-4e12-af12-00922f9f
 #### Phase 100: Comparison
 
 - [x] Task 100.100: Compare the libraries. Done on 2026-12-27: three options (the OpenTelemetry JS logs SDK, pino, an own writer), and a smoke test of option 1 in OpenCode 2.6.6 with Bun 1.4.4.
-- [x] Task 100.110: Irene chooses one; write the DEC. Done on 2026-12-27: DEC 33c0b2c6-04b4-4182-9302-ea72307c29a6 (draft until the product owner answers on OTLP/HTTP only), checked against all decisions.
+- [x] Task 100.110: Irene chooses one; write the DEC. Done on 2026-12-27: DEC 33c0b2c6-04b4-4182-9302-ea72307c29a6 (accepted on 2026-12-28: the product owner accepted OTLP/HTTP only, D3), checked against all decisions.
 
 #### Phase 200: Pull request
 
@@ -64,6 +64,8 @@ Work package WP-26.0 of the work breakdown (TXT 5b758a4f-6470-4e12-af12-00922f9f
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-31, 13:57Z**: The product owner answered on 2026-12-28 (D3, comment on PR #149): OTLP/HTTP only, no gRPC, is accepted. A log back end that accepts only gRPC or protobuf gets an OpenTelemetry Collector in between. DEC 33c0b2c6-04b4-4182-9302-ea72307c29a6 is `accepted`. Next: the pull request ready for review (ACC-002).
 
 **As of 2026-12-28**: Task 200.100 is done (draft PR #149, 2026-12-27). Next: the answer of the product owner on OTLP/HTTP only, then the pull request ready for review (ACC-002).
 
@@ -74,6 +76,10 @@ Work package WP-26.0 of the work breakdown (TXT 5b758a4f-6470-4e12-af12-00922f9f
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-31 13:57:41.000Z - D3 of the product owner
+
+The product owner accepted OTLP/HTTP only, no gRPC, on 2026-12-28 (D3, comment on PR #149). The DEC now says that a log back end that accepts only gRPC or protobuf gets an OpenTelemetry Collector in between, and its status is `accepted`.
 
 #### 2026-12-27 16:51:43.000Z - Compared, tried and decided
 
