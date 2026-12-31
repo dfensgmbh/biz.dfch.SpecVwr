@@ -4,7 +4,7 @@ created: '2026-11-30T20:11:13.954+01:00'
 id: 096aa39b-899c-4bbc-905a-3f3ed160b56d
 status: draft
 type: txt
-updated: '2026-12-25T13:45:06.310+01:00'
+updated: '2026-12-26T20:12:58.733+01:00'
 version: 1.0.0
 ---
 
@@ -12,7 +12,7 @@ version: 1.0.0
 
 <!-- Context and boundary of the first version of SpecVwr (competency a1.3; task 5 of the project plan TSK f7468942-1f7e-4f56-ae74-a143c498b8e3). P0 version, made from the interview answers and the maintainer meeting of 2026-12-06; updated after the proof of concept (feature feat-41-task-5-system-context, GitHub issue #41) and then reviewed with the maintainer (task 21 of TSK 99136108-dccf-45ba-a974-ded247d4a2c9). The diagram is the C4 system context view of the architecture model (architecture/workspace.dsl), exported locally (never on a public server) with scripts/export-architecture-view.sh. -->
 
-This document shows the system context of the first version of SpecVwr: the users, the neighbour systems, the interfaces between them, and what is inside and outside the system boundary. It is made from the interviews (QA 850d1d09-40af-480b-b716-33295a157159), the maintainer meeting of 2026-12-06, the decisions in docs/dec/, and the results of the proof of concept (TXT 57546c95-4db4-4221-abaf-336607ce7b5e) and of the assessment of the variants (TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1). How SpecVwr reads the docs is recommended, not decided: DEC d2b567df-ca4d-499b-b1c5-b9420659df25 is still a draft. This version was reviewed with the maintainer on 2026-12-18; the answers are in QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6.
+This document shows the system context of the first version of SpecVwr: the users, the neighbour systems, the interfaces between them, and what is inside and outside the system boundary. It is made from the interviews (QA 850d1d09-40af-480b-b716-33295a157159), the maintainer meeting of 2026-12-06, the decisions in docs/dec/, and the results of the proof of concept (TXT 57546c95-4db4-4221-abaf-336607ce7b5e) and of the assessment of the variants (TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1). SpecVwr reads the docs directly in the form "A1 light" (DEC d2b567df-ca4d-499b-b1c5-b9420659df25; product owner, 2026-12-20, review of PR #72; confirmed on 2026-12-25, QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0010). This version was reviewed with the maintainer on 2026-12-18; the answers are in QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6.
 
 ## Context Diagram
 
@@ -30,9 +30,9 @@ Until 2026-12-17 this TXT also had the same context as a PlantUML diagram. The p
 |---|---|---|---|---|
 | I1 | User | SpecVwr (TUI part) | keyboard input only; table, doc view, warnings, errors and markers in the terminal | QA 0.0020, 1.0020, 1.0030, 4.0030; REQ 9cd9aa50-cce0-443a-9399-2fbb57b739f7 |
 | I2 | OpenCode 2 | SpecVwr | plugin API (`Plugin.define`, `ctx.options`) for the server part and the TUI part, TUI API; the TUI part calls the server part through the RPC `specvwr`, which is registered per location (folder), so the TUI part passes its location; OpenCode loads the server part lazily, so the first call after a start can fail with `rpc.unavailable` and the TUI part retries; the event `filesystem.changed` and the note when the docs on disk changed are in Vnext, not in the first version (REQ d86aa7cc-c7b5-451c-9745-06e0d4acf46d; QA 9b4d0dec, 1.0020). SpecVwr supports the OpenCode version that is current at the release (QA 9b4d0dec, 3.0010). Tested with OpenCode 2.5.1 (proof of concept, task 13) and 2.6.6 (spike B, TXT 7b899d46-8d99-465b-bbd2-f060d635b532) on Windows and in WSL 2 | QA 7.0010, 3.0060; QA 9b4d0dec, 1.0020, 3.0010; REQ c61eb452-905b-4133-87f2-ce2aca714e52; TXT 57546c95-4db4-4221-abaf-336607ce7b5e |
-| I3 | SpecVwr (server part) | docs folder | A1 (recommended): read the Markdown docs and the frontmatter of the SVG docs of the supported types, including the language folders; structured references and UUIDs in the free text. The proof of concept read and parsed 3,285 docs in about 190 ms on Windows and 25 ms in WSL 2 | QA 1.0010, 3.0010, 3.0040; REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3, REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994; TXT 57546c95-4db4-4221-abaf-336607ce7b5e, TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1 |
+| I3 | SpecVwr (server part) | docs folder | A1 light (DEC d2b567df-ca4d-499b-b1c5-b9420659df25): read the Markdown docs and the frontmatter of the SVG docs of the supported types, including the language folders; structured references and UUIDs in the free text. The proof of concept read and parsed 3,285 docs in about 190 ms on Windows and 25 ms in WSL 2 | QA 1.0010, 3.0010, 3.0040; REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3, REQ 9e0ff2f5-ea1d-4217-8649-b111ee3ca994; TXT 57546c95-4db4-4221-abaf-336607ce7b5e, TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1 |
 | I4 | SpecVwr (server part) | .env | read SPECMGR_DOCS_DIR from the environment, else from the first .env file upward from the location directory of OpenCode, else docs, as SpecMgr does when OpenCode starts it (REQ e445fab2, note of 2026-12-20, with its known limits); no plugin option; an error when the setup is not usable. SpecVwr does not take the docs folder from the SpecMgr MCP server (spike A, TXT 7abbcc52-a11b-41d8-9a4f-296feaf528dc; product owner, 2026-12-20) | QA 3.0010; QA 9b4d0dec, 1.0010, 7.0010; REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f, REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd |
-| I5 | SpecVwr (server part) | specmgr CLI | A3 (optional): one `specmgr lint` call for one doc, in the background; SpecVwr shows the doc at once and adds the result as a warning when it arrives (one call takes about 5.4 s on Windows, 12.5 s for the first call, and 1.3 s in WSL 2). SpecVwr sets `PYTHONUTF8=1`, calls specmgr in the parent folder of the docs folder, and needs specmgr with the extra `[mcp]`. In production, a pinned specmgr must be installed beforehand, because `uvx` cannot download behind the network isolation (TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1). A2 (read all docs through the CLI) is not suitable with specmgr 0.40.0 (GitHub issue #37). SpecVwr must not start a second SpecMgr instance (no MCP server as a child process) | QA 3.0060; DEC d2b567df-ca4d-499b-b1c5-b9420659df25; TXT 57546c95-4db4-4221-abaf-336607ce7b5e, TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1 |
+| I5 | SpecVwr (server part) | specmgr CLI | Not in the first version: A3 is in Vnext (QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0010), so VP01 has no specmgr CLI (PR #115). Kept for Vnext: one `specmgr lint` call for one doc, in the background; SpecVwr shows the doc at once and adds the result as a warning when it arrives (one call takes about 5.4 s on Windows, 12.5 s for the first call, and 1.3 s in WSL 2). SpecVwr sets `PYTHONUTF8=1`, calls specmgr in the parent folder of the docs folder, and needs specmgr with the extra `[mcp]`. In production, a pinned specmgr must be installed beforehand, because `uvx` cannot download behind the network isolation (TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1). A2 (read all docs through the CLI) is not suitable with specmgr 0.40.0 (GitHub issue #37). SpecVwr must not start a second SpecMgr instance (no MCP server as a child process) | QA 3.0060; DEC d2b567df-ca4d-499b-b1c5-b9420659df25; TXT 57546c95-4db4-4221-abaf-336607ce7b5e, TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1 |
 | I6 | SpecVwr (TUI part) | clipboard | the UUID of a doc | QA 1.0050; REQ 0e5b76b5-a109-4b53-8339-e25586372c77 |
 | I7 | npm registry | OpenCode | installation of the public SpecVwr package with a pinned version; version 1 is installed from the public npm registry only | QA 7.0020; QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0100; REQ 4234b4d7-8b63-487e-ade3-4afab3e52b82 |
 | I8 | SpecVwr (server part) | log files | the logs (OpenTelemetry) in the folder from the environment variable `SPECVWR_LOG_DIR` (QA 9b4d0dec, 6.0010), else in the current working directory; on by default (QA a3dbc7a1-c850-44d6-b436-4a16ce7494e7, 6.0020); one `.gitignore` entry keeps them out of a repository | QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0060; REQ aac19c4e-4b6b-4d52-adfd-07a739ccd5e0, REQ 83ba66d1-a64a-4537-96b7-93f862930d1b, REQ 343d6750-6cfe-4491-bab9-51ffb6fa033d |
@@ -52,7 +52,7 @@ Inside the boundary (SpecVwr is responsible):
 
 Outside the boundary (other systems are responsible):
 
-- create, change and validate docs: SpecMgr MCP server (DEC 55a9631b-a606-4bcb-9c98-964b47fb3053, REQ c2f70569-d631-49ed-8d81-060b5e4334f4); SpecVwr may only ask the specmgr CLI for the validation result of one doc (I5, optional);
+- create, change and validate docs: SpecMgr MCP server (DEC 55a9631b-a606-4bcb-9c98-964b47fb3053, REQ c2f70569-d631-49ed-8d81-060b5e4334f4); in the first version SpecVwr does not call specmgr; asking the specmgr CLI for the validation result of one doc (I5, A3) is in Vnext;
 - the chat and the AI model: OpenCode and the AI model provider. SpecVwr sends no data to them; it is an OpenCode plugin, not an MCP server, and has no tools for the AI model (REQ 3667bb3a-a933-4212-8e65-c47856ee4fd4, QA 6.0030);
 - the doc format: specmgr maintainer (QA 3.0020);
 - the log server and who may read the logs;
@@ -61,14 +61,22 @@ Outside the boundary (other systems are responsible):
 
 ## Open Points
 
-- How SpecVwr reads the docs (DEC d2b567df-ca4d-499b-b1c5-b9420659df25, draft): A1 is recommended, A3 is optional (TXT 6eeeb7ec-f5a4-4f1a-af0e-aa1ed0a55cf1); the weighted scoring with the maintainer on 2026-12-21 (task 14 of the project plan) decides the docs index (B1 or B2). A2 depends on the answer of the maintainer about a JSON command (GitHub issue #37).
-- Where SpecVwr takes the docs folder from: the proof of concept took it from a plugin option (`docsDir`); REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f says the `.env` file. If the plugin can talk to the SpecMgr MCP server, it takes the folder from there; spike A checks this on 2026-12-19 (QA 9b4d0dec, 1.0010; task 45 of the project plan, GitHub issue #58).
+None in the first version.
+
+Answered on 2026-12-20 and 2026-12-25 (product owner):
+
+- How SpecVwr reads the docs: "A1 light" (DEC d2b567df-ca4d-499b-b1c5-b9420659df25; review of PR #72); A3 is in Vnext, and A2 stays excluded (QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0010); the docs index uses B1 (DEC 8237ddad-d24e-4bb6-a785-ed5d7bce736f; 0.0030). Whether specmgr gets a JSON command is still GitHub issue #37; it does not change the first version.
+- Where SpecVwr takes the docs folder from: `SPECMGR_DOCS_DIR` from the environment, else from the first `.env` file upward, else `docs`, with no plugin option; SpecVwr does not take it from the SpecMgr MCP server (spike A, TXT 7abbcc52-a11b-41d8-9a4f-296feaf528dc; REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f; see I4).
 
 Answered in the review of 2026-12-18 (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6): the server part reads everything and writes the logs (7.0010; I4, I8, I9); the event `filesystem.changed` and the note when the docs on disk changed are in Vnext (1.0020); SpecVwr supports the OpenCode version that is current at the release (3.0010; REQ c61eb452-905b-4133-87f2-ce2aca714e52); the log folder comes from `SPECVWR_LOG_DIR` (6.0010; REQ 83ba66d1-a64a-4537-96b7-93f862930d1b), the log file is on and the logging over the network is off by default (REQ 47ab37a7-dc8b-4fb9-9955-221695c08f2b).
 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-26 19:12:41.000Z - A1 light decided, I5 in Vnext
+
+After the answers of the product owner of 2026-12-25 (QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0010, 0.0030) and PR #115, which removes the specmgr CLI from VP01 (feature feat-130-system-context-after-a1-light, GitHub issue #130): the intro and I3 say "A1 light" (DEC d2b567df); I5 (A3) is not in the first version, also in the system boundary; the two open points are answered.
 
 ### 2026-12-25 12:55:00.000Z - OpenCode 2.6.6
 

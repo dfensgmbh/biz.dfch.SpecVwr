@@ -1,0 +1,7 @@
+docs/req/en/aa/a-invalid.md
+docs/req/en/bb/b.md
+docs/req/de/bb/b.md
+docs/req/en/cc/c.md
+docs/req/de/cc/c.md
+docs/adr/en/dd/d.md
+docs/gol/en/ee/e-generated.md
