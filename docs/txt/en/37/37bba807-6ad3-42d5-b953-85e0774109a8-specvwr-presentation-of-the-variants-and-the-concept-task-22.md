@@ -4,7 +4,7 @@ created: '2026-12-27T09:42:56.659+01:00'
 id: 37bba807-6ad3-42d5-b953-85e0774109a8
 status: draft
 type: txt
-updated: '2026-12-27T12:18:09.609+01:00'
+updated: '2026-12-31T14:47:37.769+01:00'
 version: 1.0.0
 ---
 
@@ -108,12 +108,12 @@ Speaker notes: HK g4.3 (decided by the project lead on 2026-12-27). Ask the main
 ### Slide 9: The Plan for P2 and P3
 
 - Three iterations of two weeks (2027-01-04 to 2027-02-12), then delivery and acceptance (2027-02-15 to 2027-02-20) (project charter TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Time).
-- The work breakdown with the work packages, the milestones and the iteration goals is task 21 (TXT 5b758a4f-6470-4e12-af12-00922f9f73de); its estimates are made with the product owner on 2026-12-30.
+- The work breakdown with the work packages, the milestones and the iteration goals is task 21 (TXT 5b758a4f-6470-4e12-af12-00922f9f73de); its estimates are made with the product owner on 2026-12-31.
 - Iteration goals: I1 (2027-01-04 to 2027-01-15) a walking skeleton: the reader, the index, the RPC, the table with paging, all gates in the CI, the test concept; I2 (2027-01-18 to 2027-01-29) all functions of the table and the references, secured: search, filter and sort, the references in both directions, the doc view, the warnings, the cleaning against Markdown injection, the logs; I3 (2027-02-01 to 2027-02-12) the release candidate: the copy of the UUID, the performance tests, the tests on Windows and Linux, the package, the security concept; P3 (2027-02-15 to 2027-02-20) delivery and acceptance.
-- Effort of the project lead: 106 h planned for P2 and P3 at two days a week, with a reserve of about 6 h; scope and quality targets stay (99 % line coverage, seven viewpoints, all gates from I1).
+- Effort of the project lead: 102 h planned for P2 and P3 at two days a week, with a reserve of about 10 h; scope and quality targets stay (99 % line coverage, seven viewpoints, all gates from I1).
 - Order of the work: the dependencies and the layers first, then the highest priority; the gates and the security measures in I1; the feedback of the client in the iteration of its work package.
 
-Speaker notes: the numbers are the state of 2026-12-27 (checked by the project lead); on the morning of 2026-12-31, check them against TXT 5b758a4f after the session of 2026-12-30.
+Speaker notes: the numbers are the state of 2026-12-31, after D6 of the product owner (TXT 5b758a4f); if the session of 2026-12-31 changes the estimate, say the new numbers.
 
 ### Slide 10: Questions and Feedback
 
@@ -144,7 +144,7 @@ Speaker notes: the answers go into the section Feedback of this document, marked
 | Will the search work on every screen, also inside a doc? | Not decided yet: the search covers the columns of the table; the product owner decides whether more comes in the first version or in Vnext. | REQ 80be3836-6781-4659-b3c1-d66bb3f51cad; QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31, 0.0010 |
 | Will there be a graph of where I am? | Not decided yet: the first version shows a table instead of a diagram; the product owner decides. | DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b; QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31, 4.0040 |
 | Can I press F5 to read the docs again? | Not in the first version (Vnext); the docs are read again each time the view is opened. | QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020 |
-| Is the plan realistic with so few hours? | 106 h are planned within the budget, with a reserve of about 6 h; each iteration review checks it, and the product owner hears at once when the reserve is used up. | TXT 5b758a4f-6470-4e12-af12-00922f9f73de |
+| Is the plan realistic with so few hours? | 102 h are planned within the budget, with a reserve of about 10 h; each iteration review checks it, and the product owner hears at once when the reserve is used up. | TXT 5b758a4f-6470-4e12-af12-00922f9f73de |
 | How do I install it? | From the public npm registry, with a pinned version in `opencode.json(c)`; after an upgrade, restart the OpenCode service. | REQ 4234b4d7-8b63-487e-ade3-4afab3e52b82; TXT b097e48c-517f-407e-acda-cd40b83a20b4 |
 
 ## Feedback
