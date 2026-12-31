@@ -4,7 +4,7 @@ created: '2026-12-27T14:22:21.712+01:00'
 id: 1267bd9e-7d27-45cb-8732-dc52a1e3650b
 status: draft
 type: txt
-updated: '2026-12-28T15:00:00.000+01:00'
+updated: '2026-12-31T15:00:11.805+01:00'
 version: 1.0.0
 ---
 
@@ -45,7 +45,7 @@ This document says how SpecVwr is tested: the test environment, the test types w
 |---|---|---|---|---|
 | Unit test | The logic of the server part and the TUI part without OpenTUI: the reader, the index, the references, the search, the filter, the sort, the trail, the cleaning of values | `node --test` in the prototype today; the tool of P2 follows from task 24 (feat-144) | from P2: 99 % line coverage in the CI | REQ 5d94e14a-5632-4d7b-ad14-eb27b06bf24c; feat-131 |
 | Integration test | The RPC between the TUI part and the server part with the test set: the rows, a doc, the path check | the unit-test tool, with the server part started in the test | CI | TXT f66c44fd-04ff-424d-8a9d-dd6726404988, layer model (resolves after PR #115 is merged); GitHub issue #48 |
-| End-to-end test | Each use case with the keyboard only, in OpenCode, on Windows and Linux | `@microsoft/tui-test` (pinned 0.1.2, MIT) with `opencode --standalone` at 113 × 19; tried on Windows on 2026-12-27 with OpenCode 2.6.6 and the prototype (it reads the screen and the cell colours and sends the keys); the CI setup is a short time box in task 24 (feat-144): install OpenCode, an empty global config, no update, the Linux run; until the CI job runs, a manual test with a protocol (decided by the project lead on 2026-12-27) | from P2, as decided in task 24 | REQ 9cd9aa50-cce0-443a-9399-2fbb57b739f7; QA 850d1d09-40af-480b-b716-33295a157159, 7.0010 |
+| End-to-end test | Each use case with the keyboard only, in OpenCode, on Windows and Linux | `@microsoft/tui-test` (pinned exactly to 0.1.2, MIT, installed with `--ignore-scripts`; accepted by the product owner on 2026-12-28, comment on PR #147) with `opencode --standalone` at 113 × 19; tried on Windows on 2026-12-27 with OpenCode 2.6.6 and the prototype (it reads the screen and the cell colours and sends the keys); the CI setup is a short time box in task 24 (feat-144): install OpenCode, an empty global config, no update, the Linux run; until the CI job runs, a manual test with a protocol (decided by the project lead on 2026-12-27) | from P2, as decided in task 24 | REQ 9cd9aa50-cce0-443a-9399-2fbb57b739f7; QA 850d1d09-40af-480b-b716-33295a157159, 7.0010 |
 | Performance test | The first page, the next and previous page, the result of a search, filter or sort, with the corpus | a measurement in OpenCode, as in spike B | the results are recorded (task 28) | REQ 316a93c5-4a82-4ebf-8937-36d731c36924; REQ a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e; REQ 10e41b79-c642-4adf-8fec-9f2060315680; TXT 7b899d46-8d99-465b-bbd2-f060d635b532 |
 | Security test | Markdown injection, escape sequences and controls in every value, the path check, no data out | the injection cases of the test set in the unit and end-to-end tests; the security checks of biz.dfch.SpecMgrDemo | CI; the security review of task 32 | REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65; TXT 1d93c08a-effd-4bda-9277-385b80143147; QA f1070db2-2f12-4885-99ae-ad067904eb48, 6.0120 |
 | Gate checks | The rules for the repository: licences, pins, workflows, secrets, diagrams, commit messages | the recipes of the `justfile` | CI on each pull request | REQ 0eeae506-a7e9-4f41-8bf7-141aaa21c024; `AGENTS.md` |
@@ -63,7 +63,7 @@ Each test case names its use case step, its REQs, the precondition or input, the
 |---|---|---|---|---|---|
 | TC-BRW-01 | 1 to 2 | REQ fba74ea5-eef9-402d-a90c-8f6be85a1e90 | OpenCode with SpecVwr; the user types the command | SpecVwr opens its view | E |
 | TC-BRW-02 | 3 | REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f | `.env` with `SPECMGR_DOCS_DIR`; and without it | SpecVwr reads the folder of `SPECMGR_DOCS_DIR`, or `docs` when it is not set | U, I |
-| TC-BRW-03 | 4 | REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3 | the test set (cases `sysrs`, `adr-folder`, `not-a-doc`) | ADR, FEAT and SYSRS docs are not shown; the other types are | U |
+| TC-BRW-03 | 4 | REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3 | the test set (cases `sysrs`, `adr-folder`, `not-a-doc`, `type-mismatch`) | ADR, FEAT and SYSRS docs are not shown; the other types are; a doc whose frontmatter type differs from its folder has the type of the folder, without its own warning (D2, comment on PR #140) | U |
 | TC-BRW-04 | 5 | REQ 67443692-c8cf-4827-93e2-c9ada1ecabdd, REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0, REQ 303c5812-5deb-487f-8a98-6f8bbbab7694 | the test set | one row per doc in English, two lines per doc and an empty line between the docs (Phase 127 of feat-131), a language cell; the number of docs | U, E |
 | TC-BRW-05 | 5 to 7 | REQ f37bc57a-0585-42ef-aab2-69d1e418fb58 | more docs than one page | "page n of m"; the next page with the next docs | U, E |
 | TC-BRW-06 | 6a | REQ f37bc57a-0585-42ef-aab2-69d1e418fb58 | page 2 | the previous page with its page number | E |
@@ -72,7 +72,7 @@ Each test case names its use case step, its REQs, the precondition or input, the
 | TC-BRW-09 | 3a | REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd | a `.env` file that cannot be read | an error marked ✖ that names the `.env` file | U, E |
 | TC-BRW-10 | 4b | REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd | `SPECMGR_DOCS_DIR` points to a missing folder | an error marked ✖ with the folder and where it comes from, and the steps what to do | U, E |
 | TC-BRW-11 | 4a | REQ e5afbfa8-8c8b-4a58-a047-e17275703744 | the invalid cases of the test set (`no-frontmatter`, `open-frontmatter`, `no-id`, `id-mismatch`, `bad-yaml`, `no-title`, `empty-file`, `not-utf8`, `layout`, `duplicate-id`, `bom`) | each row with a ⚠ warning that says the problem; the other docs are shown | U |
-| TC-BRW-12 | 4c | REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9 | case `unknown-type` | one row marked "unsupported type"; the raw text is shown safely | U, S |
+| TC-BRW-12 | 4c | REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9 | case `unknown-type` | one row marked "unsupported type"; the doc view shows only the frontmatter and the raw text, cleaned (decided by the product owner on 2026-12-28, comment on PR #147) | U, S |
 | TC-BRW-13 | 4d | REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd, REQ e5afbfa8-8c8b-4a58-a047-e17275703744 | a doc with a format version that SpecVwr does not support | a ⚠ warning on the row of the doc, and the use case continues (UC changed on 2026-12-27, GitHub issue #146) | U |
 | TC-BRW-14 | 4e | REQ f01dad12-61b1-4ffd-a50f-c6f511188409 | an empty docs folder | an empty table with a note | U, E |
 | TC-BRW-15 | 5a | REQ 7dceb03d-f390-46a9-afa5-a1fcf76236c0 | case `de-only`, English selected | the row in German with a warning that English is missing | U |
@@ -101,7 +101,7 @@ Each test case names its use case step, its REQs, the precondition or input, the
 | TC-REF-02 | 3 to 6 | REQ dc61158b-38ce-4236-8be3-4a4e5613fe38 | three docs opened along references | the trail shows them with type and title; Esc goes back one step at a time | U, E |
 | TC-REF-03 | 1a | REQ d3310bd9-8c77-48d1-9073-6b05127dfb62 | case `hub` (40 incoming references) | the docs that refer to the doc are listed and can be opened | U, E |
 | TC-REF-04 | 2a | REQ 19241fc9-6d27-4295-a56f-56e9d1ca0937 | cases `missing-ref`, `example-uuid` | a ⚠ warning with the reference that is not found | U |
-| TC-REF-05 | 2b | REQ 8cc825b6-57c1-4282-9f0b-fc2d6f46982f | case `unsupported-refs` | a neutral marker such as "ADR - not shown" for the ADR and the SYSRS (the wording of REQ 8cc825b6 follows feat-148, GitHub issue #148), no warning, the doc does not open; `FEAT feat-99-lorem-ipsum` is no reference (only a UUID is a specmgr id) | U |
+| TC-REF-05 | 2b | REQ 8cc825b6-57c1-4282-9f0b-fc2d6f46982f | case `unsupported-refs` | a neutral marker such as "ADR - not shown" for the ADR and the SYSRS (REQ 8cc825b6 is narrowed to ADR and SYSRS, decided by the product owner on 2026-12-28, comment on PR #147, GitHub issue #148), no warning, the doc does not open; `FEAT feat-99-lorem-ipsum` is no reference (only a UUID is a specmgr id) | U |
 | TC-REF-06 | 5a | REQ 068f7348-209a-469c-a024-8f6a97aa33df | several docs open; the key Home | the table is shown | E |
 
 ### UC a16bd780: Read a Doc
@@ -167,9 +167,9 @@ Each of the 53 REQs of the first version is in at least one test case above, or 
 ## Open for the Product Owner
 
 1. Done on 2026-12-27, no question: UC 88392659, extension 4d, said that a format version that SpecVwr does not support is an error of the setup; the product owner had already decided that it is a warning of the doc (QA 04c20099-b200-46ad-a919-2e82f8b10f70, 1.0030), so the UC and its diagram follow his decision (GitHub issue #146, decided by the project lead).
-2. UC 88392659, extension 4c, says that a doc of an unknown type shows its frontmatter and raw Markdown; REQ e5afbfa8 lists an unknown type as an invalid doc with a warning. TC-BRW-12 tests the row marked "unsupported type"; is the raw Markdown in the table or only in the doc view? View of the project lead (2026-12-27): the table shows one row with the warning; the doc view shows the frontmatter and the raw text, cleaned (REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65).
-3. The tool for the end-to-end tests in the terminal: the project lead chose `@microsoft/tui-test` on 2026-12-27 after a try on Windows (see "Test Types"); its risks: a 0.x API (pinned exactly) and a native library (`koffi`, a supply-chain point, threat T11). Does the product owner accept it?
-4. The case `type-mismatch`: which type SpecVwr shows, the one of the frontmatter or the one of the folder, is not in the REQs (feat-108, PR #140). View of the project lead (2026-12-27): the type of the folder, without a warning, as specmgr 0.40.0 does (it takes the type from the folder; the docs folder follows SpecMgr, REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f); after his answer, the rule goes into REQ e5afbfa8 or REQ 12682c70 and into the row of `CASES.md`.
+2. Decided by the product owner on 2026-12-28 (comment on PR #147): one row marked "unsupported type" in the table; the doc view shows the frontmatter and the cleaned raw text only; REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9 is changed. The question was: UC 88392659, extension 4c, says that a doc of an unknown type shows its frontmatter and raw Markdown; REQ e5afbfa8 lists an unknown type as an invalid doc with a warning. TC-BRW-12 tests the row marked "unsupported type"; is the raw Markdown in the table or only in the doc view? View of the project lead (2026-12-27): the table shows one row with the warning; the doc view shows the frontmatter and the raw text, cleaned (REQ 6d2bb968-598d-4418-b06c-7c617b8bbc65).
+3. Decided by the product owner on 2026-12-28 (comment on PR #147): `@microsoft/tui-test` is accepted, pinned exactly and installed with `--ignore-scripts`; the native `koffi` goes under threat T11 (RSK 5699d19b-1c4e-48e9-96eb-1a4e1b3201b5). The question was: the tool for the end-to-end tests in the terminal: the project lead chose `@microsoft/tui-test` on 2026-12-27 after a try on Windows (see "Test Types"); its risks: a 0.x API (pinned exactly) and a native library (`koffi`, a supply-chain point, threat T11). Does the product owner accept it?
+4. Decided by the product owner on 2026-12-28 (D2, comment on PR #140): the type of the folder, without its own warning, as specmgr 0.40.0 does; the rule is in REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3. The question was: the case `type-mismatch`: which type SpecVwr shows, the one of the frontmatter or the one of the folder, is not in the REQs (feat-108, PR #140). View of the project lead (2026-12-27): the type of the folder, without a warning, as specmgr 0.40.0 does (it takes the type from the folder; the docs folder follows SpecMgr, REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f); after his answer, the rule goes into REQ e5afbfa8 or REQ 12682c70 and into the row of `CASES.md`.
 
 ## For the Check by the Project Lead
 
@@ -181,6 +181,15 @@ Each of the 53 REQs of the first version is in at least one test case above, or 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-31 14:00:11.887Z - Decisions of the product owner of 2026-12-28
+
+The test concept follows the decisions of the product owner of 2026-12-28 (comment on PR #147; D2, comment on PR #140):
+- TC-BRW-03 has the case `type-mismatch`: the type of the folder, without its own warning (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3).
+- TC-BRW-12: one row marked "unsupported type"; the doc view shows only the frontmatter and the cleaned raw text (REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9).
+- TC-REF-05: REQ 8cc825b6-57c1-4282-9f0b-fc2d6f46982f is narrowed to ADR and SYSRS (GitHub issue #148).
+- The end-to-end tool `@microsoft/tui-test` is accepted, pinned exactly and installed with `--ignore-scripts`.
+- The open questions 2, 3 and 4 are decided.
 
 ### 2026-12-28 14:00:00.000Z - Example of the neutral marker in TC-REF-05
 

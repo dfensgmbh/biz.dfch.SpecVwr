@@ -4,7 +4,7 @@ created: '2026-12-27T14:18:21.642+01:00'
 id: feat-143-task-25-test-concept
 status: planning
 type: feat
-updated: '2026-12-28T13:46:29.654+01:00'
+updated: '2026-12-31T15:00:11.805+01:00'
 version: 1.0.0
 ---
 
@@ -66,6 +66,8 @@ Task 25 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g6.1 t
 
 ### Current Status
 
+**As of 2026-12-31, 14:00Z**: The decisions of the product owner of 2026-12-28 (comment on PR #147; D2, comment on PR #140) are in REQ 8cc825b6, REQ 76b86c66 and REQ 12682c70 and in the test concept (TC-BRW-03, TC-BRW-12, TC-REF-05, the end-to-end tool, the open questions 2 to 4). Next: commit and push, the pull request ready for review (ACC-002).
+
 **As of 2026-12-28**: Task 200.100 is done (draft PR #147, 2026-12-27). Next: the pull request ready for review, then the review of the product owner (ACC-002).
 
 **As of 2026-12-27, 15:44Z**: Irene checked the test concept, which now has 56 test cases:
@@ -83,6 +85,16 @@ On this branch also feat-146: UC 88392659, extension 4d, follows the decision of
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-31 14:00:11.887Z - Decisions of the product owner of 2026-12-28
+
+The product owner decided on 2026-12-28 (comment on PR #147; D2, comment on PR #140):
+- REQ 8cc825b6-57c1-4282-9f0b-fc2d6f46982f is narrowed to ADR and SYSRS (feat-148, GitHub issue #148).
+- REQ 76b86c66-157a-49ef-be04-1c20d3cdb1d9: one row marked "unsupported type"; the doc view shows only the frontmatter and the cleaned raw text.
+- REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3: a type in the frontmatter that differs from the folder gives the type of the folder, without its own warning.
+- `@microsoft/tui-test` is accepted, pinned exactly and installed with `--ignore-scripts`.
+
+The test concept TXT 1267bd9e-7d27-45cb-8732-dc52a1e3650b follows them.
 
 #### 2026-12-27 13:23:40.000Z - Draft of the test concept
 
