@@ -4,7 +4,7 @@ created: '2026-12-28T13:49:16.221+01:00'
 id: b2892b74-234d-4c04-8bff-d9b0abb7f834
 status: draft
 type: txt
-updated: '2026-12-28T13:49:25.515+01:00'
+updated: '2026-12-31T15:26:52.434+01:00'
 version: 1.0.0
 ---
 
@@ -136,16 +136,20 @@ RSK 4d714447-4ab2-484f-9d81-995a01ad2046 (only one reviewer) applies: tasks 14, 
 
 ## Proposal of the Project Lead
 
-**For Irene (the project lead) to confirm before the session; not a decision.**
+**Confirmed by the project lead on 2026-12-31, as her view for the session (QA 021010d2-5538-4011-89ff-bbdbb09540a4, 7.0020 to 7.0040); not a decision of the product owner.**
 
 - Keep the three quality targets, as the project lead decided on 2026-12-27 (TXT 5b758a4f).
 - Coverage: ask the product owner to confirm the exclusion of `tui.tsx` and to count the coverage of the Windows and Linux runs together.
-- Gates: estimate each missing gate of REQ 0eeae506-a7e9-4f41-8bf7-141aaa21c024 on 2026-12-30. If they do not fit into WP-24.1 and the reserve, propose to introduce the end-to-end and mutation gates with their tests in I2 and I3.
+- Gates: estimate each missing gate of REQ 0eeae506-a7e9-4f41-8bf7-141aaa21c024 in the session of 2026-12-31. If they do not fit into WP-24.1 and the reserve, propose to introduce the end-to-end and mutation gates with their tests in I2 and I3.
 - Viewpoints: keep WP-30.1 as planned, and add the check of the exported views against the model (AGENTS.md) to WP-24.1 or to WP-30.1.
 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-31 14:26:46.000Z - Proposal confirmed by the project lead
+
+The project lead confirmed the proposal on 2026-12-31 as her view for the session with the product owner (QA 021010d2-5538-4011-89ff-bbdbb09540a4, 7.0020 to 7.0040). The gates are estimated in the session of 2026-12-31, not on 2026-12-30.
 
 ### 2026-12-28 12:49:16.221Z - Draft
 
