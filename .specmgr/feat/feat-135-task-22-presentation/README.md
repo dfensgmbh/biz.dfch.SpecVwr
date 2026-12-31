@@ -4,7 +4,7 @@ created: '2026-12-27T08:49:49.063+01:00'
 id: feat-135-task-22-presentation
 status: planning
 type: feat
-updated: '2026-12-27T12:18:09.908+01:00'
+updated: '2026-12-31T20:03:27.254+01:00'
 version: 1.0.0
 ---
 
@@ -24,7 +24,7 @@ Task 22 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): present 
 
 ### Acceptance Criteria
 
-- [ ] ACC-001: The plan of the presentation is written; Irene checked it.
+- [x] ACC-001: The plan of the presentation is written; Irene checked it. Done on 2026-12-27 (Task 100.110).
 - [ ] ACC-002: The presentation is held; the feedback is recorded.
 - [ ] ACC-003: The gates pass; the product owner merges the pull request, which closes #135; task 22 of the project plan is ticked after the merge.
 
@@ -71,6 +71,8 @@ Task 22 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): present 
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-31, 19:00Z**: The PR states and the numbers of task 21 are checked: TXT 37bba807 says 102 h with a reserve of about 10 h after D6 of the product owner (TXT 5b758a4f). Next: the presentation today (Task 200.100).
 
 **As of 2026-12-27, 11:17Z**: Task 100.110 done: Irene checked the presentation (TXT 37bba807), and the date of Thu 2026-12-31 is confirmed by the maintainer and the client. Added: slide 5a (the changes after the session with the client), slide 9 with the plan as of 2026-12-27, a sentence for the client on slides 4 and 5, five more questions to expect. Next: on the morning of 2026-12-31, check the PR states and the numbers of task 21; then the presentation (Task 200.100).
 

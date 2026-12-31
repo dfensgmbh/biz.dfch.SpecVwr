@@ -4,7 +4,7 @@ created: '2026-12-31T11:03:33.040+01:00'
 id: feat-158-qa-session-2026-12-31
 status: planning
 type: feat
-updated: '2026-12-31T11:03:43.122+01:00'
+updated: '2026-12-31T20:03:28.205+01:00'
 version: 1.0.0
 ---
 
@@ -24,8 +24,8 @@ One QA document with the open points for the session of the project lead with th
 
 ### Acceptance Criteria
 
-- [ ] ACC-001: QA 021010d2-5538-4011-89ff-bbdbb09540a4 holds the unanswered points of tasks 20, 21, 24 and 42.
-- [ ] ACC-002: The project lead checked the questions and the views of the QA.
+- [x] ACC-001: QA 021010d2-5538-4011-89ff-bbdbb09540a4 holds the unanswered points of tasks 20, 21, 24 and 42. Done on 2026-12-31, with question 0.0035 on the done marker.
+- [x] ACC-002: The project lead checked the questions and the views of the QA. Done on 2026-12-31.
 - [ ] ACC-003: The answers of the session are recorded in the QA.
 - [ ] ACC-004: `just validate`, `just reuse-lint` and `just commit-check` pass; the product owner approves the pull request.
 
@@ -55,13 +55,15 @@ One QA document with the open points for the session of the project lead with th
 #### Phase 100: QA
 
 - [x] Task 100.100: Write the QA from TXT b097e48c, TXT 5b758a4f, TXT b2892b74 and the comments of the product owner of 2026-12-28. Done on 2026-12-29.
-- [ ] Task 100.110: The project lead checks the questions and the views, and the date of the session is changed to 2026-12-31.
+- [x] Task 100.110: The project lead checks the questions and the views, and the date of the session is changed to 2026-12-31. Done on 2026-12-31: her views on 0.0060, 3.0010, 3.0020 and 7.0020 to 7.0040; 0.0035 and the second part of 0.0040 stay open.
 - [ ] Task 100.120: Record the answers of the session.
 - [ ] Task 100.130: Run the gates.
 
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-31, 19:00Z**: Task 100.110 done: the QA has 18 questions and the views of the project lead; 0.0035 and the second part of 0.0040 stay open for the product owner. Committed and pushed (PR #137). Next: the session today (Task 100.120).
 
 **As of 2026-12-31, 10:03Z**: QA 021010d2-5538-4011-89ff-bbdbb09540a4 has 17 questions (draft of 2026-12-29). The session takes place today, Thu 2026-12-31. Next: Irene checks the QA (Task 100.110), especially the points marked "View of the project lead: open".
 

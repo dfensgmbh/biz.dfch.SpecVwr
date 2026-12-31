@@ -4,7 +4,7 @@ created: '2026-12-27T08:49:48.910+01:00'
 id: feat-134-task-20-platform-and-deployment
 status: planning
 type: feat
-updated: '2026-12-29T23:31:54.116+01:00'
+updated: '2026-12-31T20:03:26.705+01:00'
 version: 1.0.0
 ---
 
@@ -24,7 +24,7 @@ Task 20 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): define t
 
 ### Acceptance Criteria
 
-- [ ] ACC-001: The TXT has REQ-001 and REQ-002, with the source of each rule; Irene checked it.
+- [x] ACC-001: The TXT has REQ-001 and REQ-002, with the source of each rule; Irene checked it. Done on 2026-12-27 (Task 100.110).
 - [ ] ACC-002: The review with the product owner is held and recorded.
 - [ ] ACC-003: The gates pass; the product owner merges the pull request, which closes #134; task 20 of the project plan is ticked after the merge.
 
@@ -70,6 +70,8 @@ Task 20 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): define t
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-31, 19:00Z**: The review is in the session with the product owner today, Thu 2026-12-31 (QA 021010d2-5538-4011-89ff-bbdbb09540a4, 0.0010 and the questions on open points 3, 4, 5, 7, 8 and 9 and the second part of point 1). The rules of TXT b097e48c are changed after D4 and D7: a merge commit for the release from `dev` to `main`, and Semantic Versioning. Next: the review (Task 200.100); the exception for the release in `AGENTS.md` after it (review of the code owner).
 
 **As of 2026-12-29, 22:31Z**: The review of Tue 2026-12-29 did not take place; a new date is open. TXT b097e48c has the written answers of the product owner of 2026-12-28 on open points 1 (SemVer, D4), 2 (release with a merge commit, D7; branches from the version tag for fixes of the previous version, D4) and 6 (npm only, #141). Still open: points 3, 4, 5, 7, 8, 9 and the second part of point 1. The text of the rules (for example "squash commits on `dev` and `main`" in Artifact Management) is not yet changed after D7. Next: a new date for the review (Task 200.100).
 

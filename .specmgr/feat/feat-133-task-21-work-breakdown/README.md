@@ -4,7 +4,7 @@ created: '2026-12-27T08:49:48.700+01:00'
 id: feat-133-task-21-work-breakdown
 status: planning
 type: feat
-updated: '2026-12-29T23:42:25.781+01:00'
+updated: '2026-12-31T20:03:36.995+01:00'
 version: 1.0.0
 ---
 
@@ -25,8 +25,8 @@ Task 21 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): the work
 
 ### Acceptance Criteria
 
-- [ ] ACC-001: The draft TXT has REQ-001 to REQ-004; Irene checked it.
-- [ ] ACC-002: The estimates are made in the session with the product owner on 2026-12-30 and recorded in the TXT.
+- [x] ACC-001: The draft TXT has REQ-001 to REQ-004; Irene checked it. Done on 2026-12-27 (Task 100.110).
+- [ ] ACC-002: The estimates are made in the session with the product owner on 2026-12-31 (moved from 2026-12-30) and recorded in the TXT.
 - [ ] ACC-003: The gates pass; the product owner reviews and merges the pull request, which closes #133; task 21 of the project plan is ticked after the merge.
 
 ### Scope
@@ -63,15 +63,17 @@ Task 21 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): the work
 
 #### Phase 200: Estimate with the product owner
 
-- [ ] Task 200.100: Make the estimates with the product owner on 2026-12-30 and record them.
+- [ ] Task 200.100: Make the estimates with the product owner on 2026-12-31 (moved from 2026-12-30) and record them.
 
 #### Phase 300: Pull request
 
-- [ ] Task 300.100: Run the gates, commit, push, and make the pull request ready for the review of the product owner (closes #133, #134, #135, #141 and #142: this branch also holds feat-134, task 20, feat-135, task 22, feat-141, REQ 4234b4d7, and feat-142, the burndown in hours; decided by Irene on 2026-12-27).
+- [ ] Task 300.100: Run the gates, commit, push, and make the pull request ready for the review of the product owner (closes #133, #134, #135, #141, #142 and #158: this branch also holds feat-134, task 20, feat-135, task 22, feat-141, REQ 4234b4d7, and feat-142, the burndown in hours; decided by Irene on 2026-12-27).
 
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-31, 19:00Z**: The session with the product owner is today, Thu 2026-12-31, with QA 021010d2-5538-4011-89ff-bbdbb09540a4 (feat-158, issue #158, on this branch). Done before it: D6 in TXT 5b758a4f (WP-26.0 struck through; WP-25.1, WP-24.1 and WP-43.1 lowered by 1 h each; rule 3 in the text of the product owner; 102 h with a reserve of about 10 h); the decisions on #141 and #142 in their plans; D4 and D7 in TXT b097e48c; the numbers of the presentation TXT 37bba807. Next: the session (Task 200.100), then its answers in the documents.
 
 **As of 2026-12-29, 22:45Z**: The review of task 20 of Tue 2026-12-29 did not take place. QA 021010d2-5538-4011-89ff-bbdbb09540a4 ("Meeting With the Product Owner 2026-12-30", draft, not committed) holds all points that are still unanswered after the written decisions D1 to D10 of the product owner of 2026-12-28: the rest of task 20, task 21 (rules 1, 2, 4 and 5, the estimates, the other roles, the budget), the Node version and the package manager for the CI (feat-144) and the checkpoint decisions (task 42). Open before the session: Irene checks the QA, especially the points marked "View of the project lead: open"; D6 is done in TXT 5b758a4f (strike WP-26.0, lower the estimates by the hours of 2026-W52, rule 3); Irene decides whether the QA gets its own issue and feature on this branch (recommended) or is material of Task 200.100. The decisions on #141 and #142 (yes) are not yet recorded in their plans. Next: the session with the product owner on Wed 2026-12-30 (Task 200.100).
 
