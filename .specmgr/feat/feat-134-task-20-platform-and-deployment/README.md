@@ -4,7 +4,7 @@ created: '2026-12-27T08:49:48.910+01:00'
 id: feat-134-task-20-platform-and-deployment
 status: planning
 type: feat
-updated: '2026-12-28T23:01:00.743+01:00'
+updated: '2026-12-29T23:31:54.116+01:00'
 version: 1.0.0
 ---
 
@@ -71,6 +71,8 @@ Task 20 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): define t
 
 ### Current Status
 
+**As of 2026-12-29, 22:31Z**: The review of Tue 2026-12-29 did not take place; a new date is open. TXT b097e48c has the written answers of the product owner of 2026-12-28 on open points 1 (SemVer, D4), 2 (release with a merge commit, D7; branches from the version tag for fixes of the previous version, D4) and 6 (npm only, #141). Still open: points 3, 4, 5, 7, 8, 9 and the second part of point 1. The text of the rules (for example "squash commits on `dev` and `main`" in Artifact Management) is not yet changed after D7. Next: a new date for the review (Task 200.100).
+
 **As of 2026-12-28, 22:00Z**: Open point 9 added to TXT b097e48c, with the view of the project lead: whether the gate `check-reference-docs` and the reader tests close the point of the product owner on a conformance test with `specmgr lint` as the reference (QA 1e1a7781, 0.0110 and 3.0010); a new task of the project plan only if he wants the test. Next: the review with the product owner on Tue 2026-12-29 (Task 200.100).
 
 **As of 2026-12-28, 12:41Z**: Open point 2 of TXT b097e48c changed (35d7e03): the release pull request from `dev` to `main` is merged with "Squash and merge" like every pull request (`AGENTS.md`), not with a merge commit. Next: the review with the product owner on Tue 2026-12-29 (Task 200.100).
@@ -84,6 +86,10 @@ Task 20 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3): define t
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-29 22:31:30.000Z - Review not held; written answers recorded
+
+The review of 2026-12-29 did not take place (Irene, 2026-12-29). The written answers of the product owner of 2026-12-28 on open points 1, 2 and 6 are in TXT b097e48c-517f-407e-acda-cd40b83a20b4.
 
 #### 2026-12-28 22:00:44.000Z - Open point 9: conformance test
 

@@ -4,7 +4,7 @@ created: '2026-12-27T09:42:50.803+01:00'
 id: b097e48c-517f-407e-acda-cd40b83a20b4
 status: draft
 type: txt
-updated: '2026-12-28T23:00:49.783+01:00'
+updated: '2026-12-31T14:45:48.868+01:00'
 version: 1.0.0
 ---
 
@@ -43,7 +43,7 @@ This document defines the platform of SpecVwr, the practices for integration and
 
 - Branches: `dev` is the integration branch, `main` the other protected branch; all work is on a topic branch from `dev` with the name of the feature id (`AGENTS.md`, "Git workflow").
 - Pull requests: changes reach `dev` and `main` only through a pull request; a person other than the developer approves it (exception: the product owner as developer; issue #119). A pull request and the CI checks are required on `dev` and `main` (QA 04c20099, 0.0050).
-- Merge: "Squash and merge"; the squash commit has a Conventional Commits title with the feature id as scope (`AGENTS.md`).
+- Merge: "Squash and merge"; the squash commit has a Conventional Commits title with the feature id as scope (`AGENTS.md`). A release goes from `dev` to `main` with a merge commit (D7).
 - Commit messages: Conventional Commits with the feature id as scope, no AI attribution; the commit-msg hooks of `.pre-commit-config.yaml` (pre-commit 4.7.0) and the CI job `commit-check` check them (`AGENTS.md`; PR #96).
 - Code owners: the CI configuration, the `justfile`, the gate scripts, the decisions, the rules for agents, the configuration that the gates read, the generator of the test set and the test set need the review of the code owner (`.github/CODEOWNERS`; PR #103).
 - CI: each job of `.github/workflows/ci.yml` runs one recipe of the `justfile`; each action is pinned to a full commit SHA (REQ 0eeae506-a7e9-4f41-8bf7-141aaa21c024). The runs of pushes to `dev` and `main` are not cancelled (PR #97).
@@ -63,8 +63,8 @@ This document defines the platform of SpecVwr, the practices for integration and
 
 | Artifact | Where | Versioned by | Source |
 |---|---|---|---|
-| Source code, docs, decisions | the public GitHub repository | git; squash commits on `dev` and `main` | `AGENTS.md` |
-| Plugin package | npmjs.com | the package version (rule open, see below) | REQ 4234b4d7; QA f1070db2, 6.0100 |
+| Source code, docs, decisions | the public GitHub repository | git; squash commits on `dev`, a merge commit for each release on `main` (D7) | `AGENTS.md` |
+| Plugin package | npmjs.com | Semantic Versioning (D4) | REQ 4234b4d7; QA f1070db2, 6.0100 |
 | Specmgr docs (REQ, UC, DEC, TXT, …) | `docs/` | the field `updated`, the git history; the format version of each type | REQ 31d2ae86-09f0-48bb-ab80-76c08a279afd |
 | Diagrams | PlantUML blocks in the docs, SVG in `docs/img/`; architecture views as specmgr svg docs in `docs/svg/` | rendered locally in pinned containers; `render-diagrams.sh --check` | `AGENTS.md`, "Project conventions" |
 | Licence data | `REUSE.toml`, SPDX headers | `just reuse-lint` | REQ c123cdb2 |
@@ -99,15 +99,31 @@ The project lead prepared a view on each open point for the review; the product 
 8. Backup: a script, each week and before each release: `git clone --mirror` of the repository, the issues, pull requests and comments as JSON through the GitHub API, and the npm tarball and the GitHub release of each version, in one dated archive. Restore test before release 1.0.0: restore the mirror into a new empty repository, check that `just validate` and `just test-gates` pass and that the JSON holds all issues, and record the result. The storage of d-fens where the archive is kept is for the product owner to decide.
 9. Conformance test (added on 2026-12-28): the two gates close the point. A1 light differs from `specmgr lint` by design: 9 of the 50 cases of the test set get a different valid/invalid result, and `ref-linebreak` gets different references (QA 04c20099, 1.0020). So the same result as lint is not the goal. `check-reference-docs` compares `specmgr lint` with the column "Lint" of CASES.md for each file, and the reader tests compare SpecVwr with the column "SpecVwr". The fields and the references are not compared with specmgr, because specmgr 0.40.0 has no output for them; they are compared only if dfch/biz.dfch.SpecMgr#310 gives a JSON export (Vnext). If the product owner wants the test, it becomes a new task of the project plan.
 
-## For the Review With the Product Owner (Tue 2026-12-29)
+### Answers of the Product Owner in Writing (2026-12-28)
 
-- Goal: the product owner checks the rules above as team member (task 20) and answers the open points 1 to 9.
+The product owner answered three open points in comments on the pull requests of 2026-12-28, before the review. The rules above are changed after D4 and D7 (2026-12-31).
+
+1. Versions: Semantic Versioning (D4, comment on PR #152; "it is recorded in the session of task 20"). Open: whether release 1.0.0 is the first published version.
+2. Release branch: a release goes from `dev` to `main` with a merge commit, not with "Squash and merge", as a documented exception (`commit-check` skips merge commits); the release notes keep the squash commits since the last tag (D7, comment on PR #137). This replaces the view of the project lead on point 2. Also accepted: branches from the version tag for the fixes of the previous version (D4, comment on PR #152), so the "no separate release branches" of point 2 does not apply to these fixes.
+6. REQ 4234b4d7: version 1 from the public npm registry only, yes; a local folder or an internal registry becomes a Vnext REQ (comment on PR #137, GitHub issue #141).
+
+Still open for the review: points 3, 4, 5, 7, 8 and 9, and the second part of point 1.
+
+## For the Review With the Product Owner (date open)
+
+The review planned for Tue 2026-12-29 did not take place; a new date is open.
+
+- Goal: the product owner checks the rules above as team member (task 20) and answers the open points that are still open.
 - Material: this document, TXT f66c44fd (VP05 to VP07), `ci.yml` and the `justfile`.
 - Result: his answers and changes are written into this document with the date; new or changed REQs get their own work unit.
 
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-29 22:31:30.000Z - Written answers of the product owner; review not held
+
+Added the answers of the product owner of 2026-12-28 on the open points 1, 2 and 6 (D4, D7, GitHub issue #141). The review of Tue 2026-12-29 did not take place (Irene, 2026-12-29); a new date is open.
 
 ### 2026-12-28 22:00:44.000Z - Open point 9: conformance test
 
