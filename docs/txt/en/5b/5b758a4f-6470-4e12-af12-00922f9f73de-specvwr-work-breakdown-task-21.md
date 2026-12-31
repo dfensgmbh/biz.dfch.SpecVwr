@@ -4,7 +4,7 @@ created: '2026-12-27T08:53:05.500+01:00'
 id: 5b758a4f-6470-4e12-af12-00922f9f73de
 status: draft
 type: txt
-updated: '2026-12-28T15:00:00.000+01:00'
+updated: '2026-12-31T11:45:36.187+01:00'
 version: 1.0.0
 ---
 
@@ -35,11 +35,11 @@ Proposal of the project lead for the rule, **open for the product owner on 2026-
 
 1. A work package starts only when the work packages it depends on are done; the layers are built from the bottom up (file system, docs index, server part, RPC, TUI part; TXT f66c44fd-04ff-424d-8a9d-dd6726404988, Layer Model).
 2. Among the work packages that can start, the one whose requirement has the highest priority goes first. In specmgr a lower number is a higher priority (0 to 99; the REQs of SpecVwr use 5 to 40; DEC 31b07d53, More Information); for a use case, its priority in words applies (for example Top before High).
-3. The gates, the test concept and the security measures of priority 10 go into iteration 1, because the gates are active from the start of P2 (task 24) and the security measures are cheaper when they are built in from the start.
+3. The gates and the test concept go into iteration 1, because the gates are active from the start of P2 (task 24). The security code of priority 10 goes into the first iteration where its layer exists, so WP-26.5 stays in I2 (decided by the product owner on 2026-12-28, D6, comment on PR #137).
 4. The requirements with the tag `vnext` (REQ 21b5b56d-04bb-4a39-b468-e4cb5933cd02, REQ 7a88b78e-a8f4-401a-bde3-1b4413540f61, REQ c8844346-90d4-4dd7-a1bb-ee6b0c509b73, REQ d86aa7cc-c7b5-451c-9745-06e0d4acf46d) and A3 (QA 04c20099-b200-46ad-a919-2e82f8b10f70, 0.0010) are not planned.
 5. The feedback of the client goes into the iteration of its work package, not into a new one: the sort by a column (REQ 15c537b0-6922-4690-9eb8-0af7ce4b037c) and the search (REQ 80be3836-6781-4659-b3c1-d66bb3f51cad) stay in I2 (WP-27.2). The two wishes of the client outside the REQs (search on every screen, an optional graphical view; QA eee0d81d-fa21-4537-aa1a-1d00eaab8f31, 0.0010 and 4.0040) are planned only after the product owner decides them.
 
-Rules 1 to 5 are the view of the project lead of 2026-12-27; the product owner accepts or changes them on 2026-12-30.
+Rules 1, 2, 4 and 5 are the view of the project lead of 2026-12-27; the product owner accepts or changes them in the session of 2026-12-31. Rule 3 is the text of the product owner (D6).
 
 ## Iterations and Milestones
 
@@ -65,9 +65,9 @@ Type: code (with its unit tests for 99 % line coverage, REQ 5d94e14a-5632-4d7b-a
 
 | WP | Task | Content | Type | Hours | Depends on | Iteration |
 |---|---|---|---|---|---|---|
-| WP-26.0 | 26 | Time box: choose the OpenTelemetry library for the logs to a file and over the network (for WP-26.6), with a short note of the choice and its reason | doc | 1 | — | I1 |
-| WP-24.1 | 24 | CI pipeline: build, type check, unit tests with the 99 % coverage gate, the gates of biz.dfch.SpecMgrDemo except Java, the diagram check (REQ 0eeae506-a7e9-4f41-8bf7-141aaa21c024); prepared at the end of P1 | ci | 4 | task 20 | I1 |
-| WP-25.1 | 25 | Test concept: environment, test types, test cases from the five UCs of the first version with expected results | doc | 3 | — | I1 |
+| ~~WP-26.0~~ | 26 | Time box: choose the OpenTelemetry library for the logs to a file and over the network (for WP-26.6), with a short note of the choice and its reason | doc | 1 | — | I1 |
+| WP-24.1 | 24 | CI pipeline: build, type check, unit tests with the 99 % coverage gate, the gates of biz.dfch.SpecMgrDemo except Java, the diagram check (REQ 0eeae506-a7e9-4f41-8bf7-141aaa21c024); prepared at the end of P1 | ci | 3 | task 20 | I1 |
+| WP-25.1 | 25 | Test concept: environment, test types, test cases from the five UCs of the first version with expected results | doc | 2 | — | I1 |
 | WP-26.1 | 26 | Reader A1 light from spike B: docs folder (REQ e445fab2-3e58-43f6-84dd-165b3c17cf3f), safe frontmatter (REQ 4147c66b-6f56-4753-b909-2b8d5dfe4ff7), title, types (REQ 12682c70-07ab-4469-ad29-2d5c115e2ed3), typed and untyped references with the line-break rule (REQ 87389da8-30de-42ef-929c-1fac77c9dea4), read-only (REQ c2f70569-d631-49ed-8d81-060b5e4334f4) | code | 6 | WP-24.1 | I1 |
 | WP-26.2 | 26 | Docs index B1 in memory: variants, references in both directions, findings, built each time the view opens (TXT 30490230-e764-49f3-acf1-45e597223d25) | code | 5 | WP-26.1 | I1 |
 | WP-26.3 | 26 | RPC methods and the path check (GitHub issue #48); the server part sends all rows (QA 04c20099, 1.0040) | code | 3 | WP-26.2 | I1 |
@@ -83,7 +83,7 @@ Type: code (with its unit tests for 99 % line coverage, REQ 5d94e14a-5632-4d7b-a
 | WP-27.5 | 27 | Copy of the UUID and its confirmation (REQ 0e5b76b5-a109-4b53-8339-e25586372c77, REQ 7a9e0259-9eb4-4ede-87fe-64396fa6a393) | code | 2 | WP-27.4 | I3 |
 | WP-28.1 | 28 | Performance tests with a generated and anonymised corpus of some thousand docs (REQ 316a93c5-4a82-4ebf-8937-36d731c36924, REQ a3ad3ca0-bffc-4fb7-9963-32fc9ba05c2e) and the record of the results | test | 4 | I2 | I3 |
 | WP-28.2 | 28 | Tests from the test concept on Windows and Linux (REQ 055b79d7-6787-4607-a178-c9b59f8c527d) | test | 3 | WP-25.1, I2 | I3 |
-| WP-43.1 | 43 | Data security and roles concept; SECURITY.md and CONTRIBUTING.md from biz.dfch.SpecMgrDemo, fixes for two versions (REQ 73056625-a01a-4e1d-ba9e-a2287bfd9480, REQ a5b71ec1-7e00-44fb-9eda-b43ddbd2c2c5); backup with restore test | doc | 4 | task 20 | I3 |
+| WP-43.1 | 43 | Data security and roles concept; SECURITY.md and CONTRIBUTING.md from biz.dfch.SpecMgrDemo, fixes for two versions (REQ 73056625-a01a-4e1d-ba9e-a2287bfd9480, REQ a5b71ec1-7e00-44fb-9eda-b43ddbd2c2c5); backup with restore test | doc | 3 | task 20 | I3 |
 | WP-31.1 | 31 | Package and versioning: OpenCode plugin package on npm with provenance (REQ 4234b4d7-8b63-487e-ade3-4afab3e52b82, REQ 3c42b28e-8e91-4235-bf4b-e5597e95108f, REQ c123cdb2-e89f-410a-9bc6-5a58ea25c319) | ci | 4 | WP-24.1, task 20 | I3 |
 | WP-30.1 | 30 | Changes to the realisation concept with their reasons; architecture model with the seven viewpoints up to date (REQ 37f868d0-a671-4a02-8316-0a46c52b3007) | doc | 2 | — | I3 |
 | WP-34.1 | 34 | User guide for the client | doc | 2 | I2 | I3 |
@@ -99,6 +99,8 @@ Type: code (with its unit tests for 99 % line coverage, REQ 5d94e14a-5632-4d7b-a
 | WP-PM.2 | — | Changes after the reviews of the pull requests | code | 8 | — | all |
 
 Task 36 (dependency monitoring) is in P4 and not in this breakdown.
+
+Change after D6 of the product owner (2026-12-28, comment on PR #137: strike the work packages that are done and lower the remaining estimates by the hours already spent): WP-26.0 is done (DEC 33c0b2c6-04b4-4182-9302-ea72307c29a6, draft PR #149) and struck through. The estimates are lowered by the hours that the project lead spent on them before P2, estimated from her recorded hours and the record of the work (decided by the project lead on 2026-12-31): WP-25.1 by 1 h, WP-24.1 by 1 h (0.5 h in 2026-W52, 0.5 h in 2026-W53) and WP-43.1 by 1 h, together 3 h in 2026-W52 (of 28 h) and 0.5 h in 2026-W53. D6 names only 2026-W52; the hours of 2026-W53 are included because the rest of P1 (13 h, section Sum and Budget) does not plan them, so that they are not counted twice. WP-26.1 (about 1 h in 2026-W53), WP-26.2 (about 0.5 h) and WP-26.3 (about 0.5 h) are done in content, except Task 100.120 of WP-26.3, and wait for the review (PR #150); they are not struck through and their estimates are not lowered until the product owner decides whether a work package is done when it is done in content or when its pull request is merged (QA 021010d2-5538-4011-89ff-bbdbb09540a4, 0.0035).
 
 How the estimates are lower than in the first draft of 2026-12-27 (129 h), without a change of scope or quality targets:
 
@@ -133,13 +135,13 @@ So about **124 h** are left for P2 and P3 (137 h − 13 h). At two days a week (
 
 | Iteration | Work packages | Project management (WP-PM.1, WP-PM.2) | Sum | Time at two days a week |
 |---|---|---|---|---|
-| I1 (with WP-26.0) | 28 | 4 | 32 | 32 |
+| I1 | 25 | 4 | 29 | 32 |
 | I2 | 26 | 5 | 31 | 32 |
-| I3 (with WP-44.1) | 24 | 4 | 28 | 32 |
+| I3 (with WP-44.1) | 23 | 4 | 27 | 32 |
 | P3 | 13 | 2 | 15 | 16 |
-| **Sum of the proposals for P2 and P3** | **91** | **15** | **106** | **112** |
+| **Sum of the proposals for P2 and P3** | **87** | **15** | **102** | **112** |
 
-The plan fits the budget: 106 h of proposals and a reserve of about 6 h (about 5 %) fit into the 112 h at two days a week; the other 12 h of the budget (124 h − 112 h) are not planned.
+The plan fits the budget: 102 h of proposals and a reserve of about 10 h (about 9 %) fit into the 112 h at two days a week; the other 12 h of the budget (124 h − 112 h) are not planned. Before D6 (state of 2026-12-27), the proposals were 106 h (91 h of work packages) with a reserve of about 6 h, and I1 had 32 h with WP-26.0. If WP-26.1 to WP-26.3 count as done (QA 021010d2-5538-4011-89ff-bbdbb09540a4, 0.0035), their 14 h leave the plan and the reserve grows to about 24 h. The hours of the project lead in 2026-W53 are not recorded yet, except 3 h on 2026-12-28; the 13 h for the rest of P1 stay a proposal until then.
 
 Rule for the reserve (decided by the project lead on 2026-12-27): when an iteration review (task 29) shows that a work package takes more hours, the extra hours come first from the reserve of about 6 h; when the reserve is used up, the project lead tells the product owner at once (project charter TXT d7a57676-d5e3-48f2-88ba-c8673ad181af, Escalation). The project lead decided on 2026-12-27 that the scope and the quality targets (99 % line coverage, seven viewpoints, all gates from iteration 1) stay. The checkpoint (task 42, RSK 77136291-c264-4a44-9e09-e00e7d3a711f) checks this plan; if an iteration review shows that the plan does not hold, the product owner decides at that time (DEC 59fa2ac3-762a-45df-844f-a211fde6a2c9).
 
@@ -167,6 +169,10 @@ The hours of the other roles in P0 and P1 are not recorded; only those of the pr
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-31 10:45:00.000Z - D6 of the product owner
+
+Done D6 of the product owner of 2026-12-28 (comment on PR #137): WP-26.0 struck through; WP-25.1, WP-24.1 and WP-43.1 lowered by 1 h each, by the hours of the project lead in 2026-W52 and 2026-W53, estimated from her recorded hours and the record of the work (decided by the project lead on 2026-12-31); rule 3 in the text of the product owner. The proposals are 102 h with a reserve of about 10 h. WP-26.1 to WP-26.3 are done in content and wait for the decision on the done marker (QA 021010d2-5538-4011-89ff-bbdbb09540a4, 0.0035).
 
 ### 2026-12-27 18:27:28.000Z - Done marker of a work package
 
