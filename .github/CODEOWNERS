@@ -28,3 +28,7 @@
 /.claude/settings.json   @dfch
 /.specmgr/feat/*/bin/    @dfch
 /tests/fixtures/         @dfch
+#
+# The security policy (decided by the product owner on 2026-12-28, D4 in
+# pull request #152).
+/SECURITY.md             @dfch
