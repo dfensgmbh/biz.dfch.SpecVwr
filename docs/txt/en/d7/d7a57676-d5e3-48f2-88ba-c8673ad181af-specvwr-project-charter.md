@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-22T11:34:21.941+01:00'
+updated: '2026-12-26T21:16:22.508+01:00'
 version: 1.0.0
 ---
 
@@ -73,7 +73,7 @@ project plan).
 title SpecVwr Project Plan
 printscale weekly
 Project starts 2026-11-22
-today is 2026-12-22 and is colored in Orange
+today is 2026-12-26 and is colored in Orange
 
 -- P0 Initiation and elicitation --
 [P0 Initiation and elicitation] as [P0] starts 2026-11-22 and ends 2026-12-18
@@ -102,6 +102,7 @@ today is 2026-12-22 and is colored in Orange
 [T13 Proof of concept] as [T13] starts 2026-12-14 and ends 2027-01-01
 [T45 Spike A: SpecMgr MCP server] as [T45] starts 2026-12-20 and ends 2026-12-20
 [T46 Spike B: reader A1 light] as [T46] starts 2026-12-22 and ends 2026-12-22
+[T47 Representation of the docs analysis] as [T47] starts 2026-12-21 and ends 2026-12-21
 [T14 Weighted scoring and DEC] as [T14] starts 2026-12-14 and ends 2027-01-01
 [T15 Analyse a docs folder] as [T15] starts 2026-12-14 and ends 2027-01-01
 [T16 Data model of the index] as [T16] starts 2026-12-14 and ends 2027-01-01
@@ -165,6 +166,8 @@ today is 2026-12-22 and is colored in Orange
 [T15] is 100% completed
 [T39] is 100% completed
 [T41] is 100% completed
+[T46] is 100% completed
+[T47] is 100% completed
 [T1] is colored in LightGreen
 [T2] is colored in LightGreen
 [T3] is colored in LightGreen
@@ -176,6 +179,8 @@ today is 2026-12-22 and is colored in Orange
 [T15] is colored in LightGreen
 [T39] is colored in LightGreen
 [T41] is colored in LightGreen
+[T46] is colored in LightGreen
+[T47] is colored in LightGreen
 ' Done late: ticked in the project plan, but after the first day for which
 ' the project plan planned it.
 [T5] is 100% completed
@@ -183,15 +188,22 @@ today is 2026-12-22 and is colored in Orange
 [T8] is 100% completed
 [T23] is 100% completed
 [T45] is 100% completed
+[T12] is 100% completed
+[T13] is 100% completed
 [T5] is colored in Gold
 [T7] is colored in Gold
 [T8] is colored in Gold
 [T45] is colored in Gold
 [T23] is colored in Gold
-' Late: open after the first day for which the project plan planned it.
-[T12] is colored in Tomato
-[T13] is colored in Tomato
+[T12] is colored in Gold
+[T13] is colored in Gold
+' Late: open after the first day for which the project plan planned it
+' (the schedule of GitHub issue #5).
 [T14] is colored in Tomato
+[T16] is colored in Tomato
+[T17] is colored in Tomato
+[T18] is colored in Tomato
+[T19] is colored in Tomato
 @endgantt
 ```
 
@@ -344,6 +356,10 @@ Escalation: when the deadline is at risk, the project lead informs the product o
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-26 19:48:42.000Z - Gantt chart: progress on 2026-12-26
+
+Today line 2026-12-26. Tasks 12 and 13 are done late (gold): task 13 on 2026-12-17 (PR #39), task 12 on 2026-12-25 (PR #40, issue #37 closed with PR #88); task 46 (spike B) is done on its planned day, 2026-12-22 (green; PR #88). Task 47 (the representation of the docs analysis, PR #87) gets its row and is done on the day it was planned, 2026-12-21 (green). Late (red) by the schedule of GitHub issue #5: task 14 (planned for 2026-12-21), tasks 16 and 17 (2026-12-21), task 18 (2026-12-22) and task 19 (2026-12-23); the work of tasks 14, 16, 17 and 19 is in PR #44, #56, #46 and #115, which wait for the review of the product owner, and a task is done with the merge. Feature feat-92-tick-tasks-12-and-13, GitHub issue #92.
 
 ### 2026-12-22 10:50:00.000Z - Gantt chart: progress on 2026-12-22
 
