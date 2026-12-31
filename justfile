@@ -118,56 +118,24 @@ reference-docs:
     uv run --quiet --script scripts/gates/check-reference-docs.py --update
 
 # The code gates of P2 (task 24 of the project plan, feat-144) for the
-# TypeScript code in poc/specvwr-poc. The tools are devDependencies with
-# exact versions in poc/specvwr-poc/package-lock.json (REQ
+# product code in plugin/ (task 26 of the project plan, feat-153): one npm
+# package with the TUI part and the server part (realisation concept TXT
+# f66c44fd, module organisation). The gates run on plugin/ only, not on
+# the proof of concept in poc/specvwr-poc (decided by the product owner
+# on 2026-12-28, D9 of his review of PR #150). The tools are
+# devDependencies with exact versions in plugin/package-lock.json (REQ
 # 0eeae506-a7e9-4f41-8bf7-141aaa21c024); `npm ci --ignore-scripts`
-# installs them without install scripts.
+# installs them without install scripts. The product code has the 99 %
+# line coverage from its first line (REQ
+# 5d94e14a-5632-4d7b-ad14-eb27b06bf24c).
 #
-# The minimum line coverage of test-poc. 0 = report only, until P2; set
-# it to 99 at the start of P2 (REQ 5d94e14a-5632-4d7b-ad14-eb27b06bf24c).
-coverage_lines := "0"
-
-# Install the pinned tools of poc/specvwr-poc (not a gate).
-poc-install:
-    cd poc/specvwr-poc && npm ci --ignore-scripts --no-audit --no-fund
-
-# Gate: the TypeScript code of poc/specvwr-poc has no type errors.
-typecheck: poc-install
-    cd poc/specvwr-poc && npx --no-install tsc -p tsconfig.json
-
-# Node counts only the files that the tests load: a file without a test
-# is not in the report.
-
-# tui.tsx is not counted: it only draws with OpenTUI inside OpenCode and is
-# rendered and tested end-to-end with tui-test (test concept TXT 1267bd9e,
-# point 3); its logic is in tested modules (feat-144, task 100.140).
-
-# Gate: the unit tests of poc/specvwr-poc pass, with the line coverage.
-test-poc: poc-install
-    cd poc/specvwr-poc && node --test --experimental-test-coverage --test-coverage-include='src/**' --test-coverage-exclude='src/**/*.test.ts' --test-coverage-exclude='src/tui.tsx' --test-coverage-lines={{ coverage_lines }} src/*.test.ts
-
-# oxlint (exact devDependency, package-lock.json) with the rules of
-# poc/specvwr-poc/.oxlintrc.json, which follow the one TypeScript lint
-# config of biz.dfch.SpecMgrDemo (the oxlint config of its react-pipeline-viz
+# The lint is oxlint (exact devDependency) with the rules of
+# plugin/.oxlintrc.json, which follow the one TypeScript lint config of
+# biz.dfch.SpecMgrDemo (the oxlint config of its react-pipeline-viz
 # spike, without the react plugin): the plugins typescript and oxc and the
-# category correctness, here as errors. --deny-warnings: a warning stops
-# the gate too, as in the lint gate of SpecMgrDemo (Spectral with
-# --fail-severity warn). JSON cannot hold a comment, so the reasons are here:
-# the override for tui.tsx (view.ts after PR #132) turns off
-# no-control-regex and no-useless-escape, because clean() must match
-# control characters on purpose (question 5 of TXT 6eeeb7ec); the code
-# stays unchanged until PR #132 is merged (feat-144, task 100.150).
-
-# Gate: the TypeScript code of poc/specvwr-poc has no lint findings.
-lint-poc: poc-install
-    cd poc/specvwr-poc && npx --no-install oxlint --config .oxlintrc.json --deny-warnings src
-
-# The same code gates for the product code in plugin/ (task 26 of the
-# project plan, feat-153): one npm package with the TUI part and the
-# server part (realisation concept TXT f66c44fd, module organisation).
-# The product code has the 99 % line coverage from its first line (REQ
-# 5d94e14a-5632-4d7b-ad14-eb27b06bf24c); the rules of the lint are those
-# of lint-poc, without an override.
+# category correctness, here as errors, without an override.
+# --deny-warnings: a warning stops the gate too, as in the lint gate of
+# SpecMgrDemo (Spectral with --fail-severity warn).
 
 # Install the pinned tools of plugin/ (not a gate).
 plugin-install:

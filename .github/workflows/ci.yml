@@ -202,51 +202,11 @@ jobs:
       - uses: ./.github/actions/setup
       - run: just test-burndown
 
-  # The code gates of P2 for poc/specvwr-poc (task 24, feat-144). Node is
-  # pinned exactly; the tools come from package-lock.json through
+  # The code gates of P2 for the product code in plugin/ (task 24,
+  # feat-144; feat-153), not for the proof of concept in poc/specvwr-poc
+  # (D9 of the product owner, 2026-12-28, PR #150). Node is pinned
+  # exactly; the tools come from plugin/package-lock.json through
   # `npm ci --ignore-scripts` (in the recipes).
-  typecheck:
-    name: typecheck (TypeScript)
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "24.19.0"
-      - uses: ./.github/actions/setup
-      - run: just typecheck
-
-  test-poc:
-    name: test-poc (unit tests and line coverage)
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "24.19.0"
-      - uses: ./.github/actions/setup
-      - run: just test-poc
-
-  lint-poc:
-    name: lint-poc (oxlint)
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "24.19.0"
-      - uses: ./.github/actions/setup
-      - run: just lint-poc
-
   typecheck-plugin:
     name: typecheck-plugin (TypeScript, plugin)
     runs-on: ubuntu-latest
