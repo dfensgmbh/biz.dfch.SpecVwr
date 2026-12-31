@@ -4,7 +4,7 @@ created: '2026-12-31T19:41:08.905+01:00'
 id: feat-159-opencode-server-password-2-6-6
 status: planning
 type: feat
-updated: '2026-12-31T19:41:23.577+01:00'
+updated: '2026-12-31T19:45:52.944+01:00'
 version: 1.0.0
 ---
 
@@ -60,7 +60,7 @@ The product owner asked on 2026-12-28 (comment on PR #46) to check the behaviour
 
 ### Current Status
 
-**As of 2026-12-31, 18:41Z**: Every statement of the answer to question 3 still holds in OpenCode 2.6.6 (tag v2.6.6, commit bd15a6c2). A session cookie of a pairing link is no longer accepted in place of the password. `/global/health` is not a route of its own: the server shows the web shell without a password for every path outside `/api/`, `/auth/` and `/openapi.json`, as in 2.5.1. The result is in TXT 1d93c08a. Next: the pull request (Task 100.120).
+**As of 2026-12-31, 18:41Z**: Every statement of the answer to question 3 still holds in OpenCode 2.6.6 (tag v2.6.6, commit bd15a6c2). A session cookie of a pairing link is no longer accepted in place of the password. `/global/health` is not a route of its own: the server shows the web shell without a password for every path outside `/api/`, `/auth/` and `/openapi.json`, as in 2.5.1. The result is in TXT 1d93c08a. Next: the review of PR #152, on the branch of feat-151 (Task 100.120).
 
 ### Updates
 
