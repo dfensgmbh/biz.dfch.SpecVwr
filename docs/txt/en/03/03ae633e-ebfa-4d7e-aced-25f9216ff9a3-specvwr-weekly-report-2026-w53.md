@@ -4,7 +4,7 @@ created: '2026-12-27T09:18:13.175+01:00'
 id: 03ae633e-ebfa-4d7e-aced-25f9216ff9a3
 status: draft
 type: txt
-updated: '2026-12-28T21:27:15.603+01:00'
+updated: '2026-12-31T15:12:00.000+01:00'
 version: 1.0.0
 ---
 
@@ -30,6 +30,8 @@ Overall status: TODO. TODO: two to four sentences with the most important result
 - 2026-12-28: The limit of 64 files read at the same time is measured with the large test set of feat-8 (3,350 docs) on Windows, in the Linux file system of WSL 2 and on `/mnt/c`: within about 3 % of the fastest limit on all three (issue #153).
 - 2026-12-28: The data model of task 16 (TXT 30490230-e764-49f3-acf1-45e597223d25) says, as the answer of the product owner 1.0070 (QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d) does, that a UUID followed by a `-` is still a reference, so that a link such as `.../<uuid>-slug.md` counts (PR #56).
 - 2026-12-28: The product owner corrected the feature plans on 17 branches before his review, for example the data model (PR #56), the realisation concept (PR #115), the test concept (PR #147) and this report of 2026-W52 (PR #89).
+- 2026-12-29: The review of task 20 with the product owner did not take place. The written answers of the product owner of 2026-12-28 on open points 1, 2 and 6 are in TXT b097e48c-517f-407e-acda-cd40b83a20b4 (PR #137). The open points of tasks 20, 21, 24 and 42 are prepared as questions for the session with the product owner, which moved to 2026-12-31 (QA 021010d2-5538-4011-89ff-bbdbb09540a4, issue #158).
+- 2026-12-30: No work on the project; the session on task 21 moved to 2026-12-31.
 
 ## Decisions This Week
 
@@ -43,6 +45,7 @@ Overall status: TODO. TODO: two to four sentences with the most important result
 - 2026-12-28, the project lead: at most 64 doc files are read at the same time, after the measurement (issue #153).
 - 2026-12-28, the project lead: the incoming references count only docs with rows, and the two rows of a duplicate id each show the type of their own file (issue #154).
 - 2026-12-28, the project lead: the path check of issue #48 is a look-up in the index; no path of the RPC reaches the file system (issue #155).
+- 2026-12-29, the project lead: all points that the product owner has not answered yet go into one QA for the next session (QA 021010d2, issue #158).
 - TODO: the decisions of the rest of the week.
 
 ## Milestones
@@ -59,7 +62,7 @@ Open tasks of P1 in the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 
 | | Hours this week | Hours since the start | Budget until the release |
 |---|---|---|---|
-| Project lead | TODO (3 h on 2026-12-28) | TODO | about 263 h (project charter, Cost) |
+| Project lead | TODO (3 h on 2026-12-28, 3 h on 2026-12-29, 0 h on 2026-12-30) | TODO | about 263 h (project charter, Cost) |
 | All roles | | | about 329 h (project charter, Cost) |
 
 ## Risks and Issues
@@ -92,6 +95,10 @@ Open tasks of P1 in the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3):
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-31 14:12:00.000Z - Entries of 2026-12-29 and 2026-12-30
+
+The entries of 2026-12-29 (the review of task 20 not held, the written answers, the QA for the session) and of 2026-12-30 (no work), and the hours of the project lead: 3 h on 2026-12-29 and 0 h on 2026-12-30 (Irene, 2026-12-31).
 
 ### 2026-12-28 20:27:08.000Z - Entries of 2026-12-28
 
