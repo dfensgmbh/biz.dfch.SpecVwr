@@ -4,7 +4,7 @@ created: '2026-11-30T20:09:56.176+01:00'
 id: 12682c70-07ab-4469-ad29-2d5c115e2ed3
 status: draft
 type: req
-updated: '2026-12-10T07:44:26.687+01:00'
+updated: '2026-12-31T15:00:11.805+01:00'
 version: 1.0.0
 ---
 
@@ -29,6 +29,10 @@ SpecVwr reads the folder layout of specmgr 0.39.0:
 specmgr 0.39.0 no longer has the type ADR; a reference to an ADR in an
 older doc still gets the neutral marker (REQ
 8cc825b6-57c1-4282-9f0b-fc2d6f46982f).
+
+When the type in the frontmatter differs from the type of the folder,
+SpecVwr shows the type of the folder, without its own warning, as specmgr
+0.40.0 does (D2, comment on PR #140).
 
 New types are added through a code change. A doc of an unknown type gets a
 row marked "unsupported type" (DEC d3449452-ae91-4f67-b9c8-821a92985add).
@@ -74,3 +78,6 @@ the frontmatter of SVG docs.
 2026-12-10: specmgr 0.39.0 adds the type SET and removes ADR, and it uses
 the sharded folder layout. The product owner decided that SET is
 supported in the first version.
+
+2026-12-28: the rule for a type in the frontmatter that differs from the
+folder is new (D2 of the product owner on 2026-12-28, comment on PR #140).

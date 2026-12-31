@@ -4,7 +4,7 @@ created: '2026-12-12T21:18:43.321+01:00'
 id: 8271c906-b305-45b9-b7a2-2447efb8f8d5
 status: draft
 type: txt
-updated: '2026-12-20T16:28:50.214+01:00'
+updated: '2026-12-27T16:42:40.933+01:00'
 version: 1.0.0
 ---
 
@@ -58,10 +58,10 @@ note right
   Continue with step 5.
 end note
 end
-alt The docs have a format version that SpecVwr does not support
-SpecVwr -> SpecVwr: SpecVwr shows an error with the format version that it found.
+alt A doc has a format version that SpecVwr does not support
+SpecVwr -> SpecVwr: SpecVwr shows the row of the doc with a warning that names the format version that it found.
 note right
-  The use case ends.
+  Continue with step 5.
 end note
 end
 alt The docs folder has no docs
@@ -375,6 +375,10 @@ end note
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-27 15:42:23.000Z - Extension 4d of UC 88392659
+
+The diagram of UC 88392659-e2a7-4aff-9071-ebc40d7dbafb follows its changed extension 4d: a format version that SpecVwr does not support is a warning on the row of the doc, and the use case continues (decision of the product owner of 2026-12-25, QA 04c20099-b200-46ad-a919-2e82f8b10f70, 1.0030; GitHub issue #146).
 
 ### 2026-12-18 20:00:00.000Z - UC 72ed8ae2 for the first version
 
