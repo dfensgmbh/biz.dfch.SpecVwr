@@ -2,9 +2,9 @@
 classification: null
 created: '2026-12-26T21:35:48.956+01:00'
 id: feat-131-task-18-clickable-prototype
-status: progress
+status: done
 type: feat
-updated: '2026-12-27T19:35:11.703+01:00'
+updated: '2026-12-31T18:35:19.416+01:00'
 version: 1.0.0
 ---
 
@@ -99,7 +99,7 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 - [x] Task 127.150: The search field: Backspace deletes the search text, and it is clear how to go back into the field (0.0010). Done on 2026-12-27: Backspace on the search line clears the search; the search line names ↑, Enter, Backspace and ↓.
 - [x] Task 127.160: Mockup 5b (folder not found): text that says what to do (5.0010; TXT 9d185645-99f7-482f-b0c7-66e1b116da60). Done on 2026-12-27: three steps (check the folder in the Explorer, set SPECMGR_DOCS_DIR in the .env file, open the view again).
 - [x] Task 127.165: Irene tries the changes of Tasks 127.110 to 127.160 in OpenCode on Windows: the colours, 3 docs per page at 113 × 19, the trail with titles, Home, the labels, Backspace on the search line, and mockup 5b with a wrong SPECMGR_DOCS_DIR (undo the change of `poc/try/.env` afterwards). Done on 2026-12-27: all changes work (told by Irene); Home is the key "Pos1" on a Swiss keyboard.
-- [ ] Task 127.170: Wishes outside the prototype, for the product owner: search on every screen, also inside a doc (0.0010; REQ 80be3836-6781-4659-b3c1-d66bb3f51cad covers the columns only); an optional graphical view of where she is (0.0010, 4.0040), which touches DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b (table instead of a diagram). Sort by the columns is already REQ 15c537b0-6922-4690-9eb8-0af7ce4b037c (task 27); F5 is in Vnext (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020).
+- [x] Task 127.170: Wishes outside the prototype, for the product owner: search on every screen, also inside a doc (0.0010; REQ 80be3836-6781-4659-b3c1-d66bb3f51cad covers the columns only); an optional graphical view of where she is (0.0010, 4.0040), which touches DEC 6aebed76-8d20-4fe1-be22-f5f36eec0e0b (table instead of a diagram). Sort by the columns is already REQ 15c537b0-6922-4690-9eb8-0af7ce4b037c (task 27); F5 is in Vnext (QA 9b4d0dec-48d9-4a7d-b383-fb94959b33e6, 1.0020). Done on 2026-12-28: the product owner moved both wishes to Vnext (comment on PR #132, GitHub issue #157).
 
 #### Phase 128: Findings of the review of PR #132
 
@@ -122,6 +122,8 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 
 ### Current Status
 
+**As of 2026-12-31, 17:34Z**: Done. PR #132 is merged (2026-12-28). Task 127.170 is closed: the product owner moved the two wishes of the client to Vnext (comment on PR #132, GitHub issue #157). He also decided that the product cleans the text in the server part, as the realisation concept says, not in the TUI part as this prototype does (D8; tasks 26 and 27).
+
 **As of 2026-12-27, 18:33Z**: All findings of the review are done (Phase 128, ba9f30b), tried by Irene. PR #132 is ready for the review of the product owner. Open after the merge: Task 127.170.
 
 **As of 2026-12-27, 14:00Z**: The review of 2026-12-27 found 3 bugs (E1 to E3); PR #132 went back to draft. Phase 128: E1 to E3, G1, G2 and G4 are fixed (da072db), with 73 unit tests passing, and Irene tried them in OpenCode. PR #132 is ready for the review of the product owner again. Open for later: Task 128.180 and Task 127.170 (the wishes for the product owner).
@@ -141,6 +143,10 @@ Task 18 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; HK g2.1 t
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-31 17:34:44.000Z - Closed after the review of the product owner
+
+The product owner merged PR #132 on 2026-12-28 and asked to close Task 127.170 with a reference to GitHub issue #157 (the two wishes of the client in Vnext), so that this feature can be set to done. D8: the product cleans the text in the server part, not in the TUI part (tasks 26 and 27). Recorded on the branch of the checkpoint (feat-76, PR #77), because PR #132 is merged.
 
 #### 2026-12-27 14:00:39.000Z - Review findings fixed
 

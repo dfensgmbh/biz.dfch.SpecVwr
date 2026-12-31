@@ -4,7 +4,7 @@ created: '2026-11-30T20:12:37.335+01:00'
 id: d7a57676-d5e3-48f2-88ba-c8673ad181af
 status: draft
 type: txt
-updated: '2026-12-26T21:16:22.508+01:00'
+updated: '2026-12-28T23:22:35.000+01:00'
 version: 1.0.0
 ---
 
@@ -73,7 +73,7 @@ project plan).
 title SpecVwr Project Plan
 printscale weekly
 Project starts 2026-11-22
-today is 2026-12-26 and is colored in Orange
+today is 2026-12-28 and is colored in Orange
 
 -- P0 Initiation and elicitation --
 [P0 Initiation and elicitation] as [P0] starts 2026-11-22 and ends 2026-12-18
@@ -190,6 +190,10 @@ today is 2026-12-26 and is colored in Orange
 [T45] is 100% completed
 [T12] is 100% completed
 [T13] is 100% completed
+[T14] is 100% completed
+[T17] is 100% completed
+[T18] is 100% completed
+[T19] is 100% completed
 [T5] is colored in Gold
 [T7] is colored in Gold
 [T8] is colored in Gold
@@ -197,13 +201,29 @@ today is 2026-12-26 and is colored in Orange
 [T23] is colored in Gold
 [T12] is colored in Gold
 [T13] is colored in Gold
+[T14] is colored in Gold
+[T17] is colored in Gold
+[T18] is colored in Gold
+[T19] is colored in Gold
 ' Late: open after the first day for which the project plan planned it
 ' (the schedule of GitHub issue #5).
-[T14] is colored in Tomato
 [T16] is colored in Tomato
-[T17] is colored in Tomato
-[T18] is colored in Tomato
-[T19] is colored in Tomato
+' The legend in the image, so that the colours are clear without the text
+' below the chart (requested by Irene on 2026-12-28).
+<style>
+legend {
+  BackGroundColor White
+}
+</style>
+legend right
+  <back:LightGreen>    </back> done
+  <back:Gold>    </back> done late (after the planned day)
+  <back:Tomato>    </back> late, still open
+  <back:#E2E2F0>    </back> open, not late
+  <back:SteelBlue>    </back> phase
+  <back:LightSteelBlue>    </back> iteration
+  <color:Orange>|</color> today (the last update of the progress)
+endlegend
 @endgantt
 ```
 
@@ -211,7 +231,7 @@ Rendered image (generated from the block above with `scripts/render-diagrams.sh`
 
 ![Gantt chart of the SpecVwr project plan](../../../img/d7a57676-d5e3-48f2-88ba-c8673ad181af-specvwr-project-charter-1.svg)
 
-Legend: green = done (ticked in the project plan); yellow = done late (ticked, but after the first day for which the project plan planned it, so that the slip stays visible after the task is done; decided by the product owner on 2026-12-17, QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0040); red = late (open after the first day for which the project plan planned it; a task that was planned again stays red, so that the slip stays visible); light grey = open and not late; dark blue = phase; light blue = iteration; orange line = the day of the last update of the progress. A task without a planned day is late only when its phase has ended. Change the progress when a task is ticked or becomes late.
+Legend (also in the image): green = done (ticked in the project plan); gold = done late (ticked, but after the first day for which the project plan planned it, so that the slip stays visible after the task is done; decided by the product owner on 2026-12-17, QA 1e1a7781-19c0-4334-88a5-c42907c4fd3d, 0.0040); red = late (open after the first day for which the project plan planned it; a task that was planned again stays red, so that the slip stays visible); light purple = open and not late; dark blue = phase; light blue = iteration; orange line = the day of the last update of the progress. A task without a planned day is late only when its phase has ended. Change the progress when a task is ticked or becomes late.
 
 ## Cost
 
@@ -356,6 +376,14 @@ Escalation: when the deadline is at risk, the project lead informs the product o
 ## Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+### 2026-12-28 22:22:35.000Z - Gantt chart: a legend in the image
+
+Requested by Irene on 2026-12-28: the Gantt chart has a legend in the image, so that the colours are clear without the text below the chart (for example in a pull request). The text below the chart now says gold, not yellow, for "done late", and light purple, not light grey, for "open and not late", as the chart shows them.
+
+### 2026-12-28 21:43:44.000Z - Gantt chart: progress on 2026-12-28
+
+Today line 2026-12-28. Tasks 14, 17, 18 and 19 are done late (gold) on 2026-12-28, with the merges of PR #44, PR #46, PR #132 (with PR #112 and PR #129) and PR #115 by the product owner; they were planned for 2026-12-21 to 2026-12-23 (GitHub issue #5). Task 16 stays late (red) until PR #56 is merged. Feature feat-76-task-42-checkpoint-p1, GitHub issue #76.
 
 ### 2026-12-26 19:48:42.000Z - Gantt chart: progress on 2026-12-26
 
