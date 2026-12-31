@@ -117,6 +117,42 @@ check-reference-docs:
 reference-docs:
     uv run --quiet --script scripts/gates/check-reference-docs.py --update
 
+# The code gates of P2 (task 24 of the project plan, feat-144) for the
+# product code in plugin/ (task 26 of the project plan, feat-153): one npm
+# package with the TUI part and the server part (realisation concept TXT
+# f66c44fd, module organisation). The gates run on plugin/ only, not on
+# the proof of concept in poc/specvwr-poc (decided by the product owner
+# on 2026-12-28, D9 of his review of PR #150). The tools are
+# devDependencies with exact versions in plugin/package-lock.json (REQ
+# 0eeae506-a7e9-4f41-8bf7-141aaa21c024); `npm ci --ignore-scripts`
+# installs them without install scripts. The product code has the 99 %
+# line coverage from its first line (REQ
+# 5d94e14a-5632-4d7b-ad14-eb27b06bf24c).
+#
+# The lint is oxlint (exact devDependency) with the rules of
+# plugin/.oxlintrc.json, which follow the one TypeScript lint config of
+# biz.dfch.SpecMgrDemo (the oxlint config of its react-pipeline-viz
+# spike, without the react plugin): the plugins typescript and oxc and the
+# category correctness, here as errors, without an override.
+# --deny-warnings: a warning stops the gate too, as in the lint gate of
+# SpecMgrDemo (Spectral with --fail-severity warn).
+
+# Install the pinned tools of plugin/ (not a gate).
+plugin-install:
+    cd plugin && npm ci --ignore-scripts --no-audit --no-fund
+
+# Gate: the TypeScript code of plugin/ has no type errors.
+typecheck-plugin: plugin-install
+    cd plugin && npx --no-install tsc -p tsconfig.json
+
+# Gate: the unit tests of plugin/ pass, with at least 99 % line coverage.
+test-plugin: plugin-install
+    cd plugin && node --test --experimental-test-coverage --test-coverage-include='src/**' --test-coverage-exclude='src/**/*.test.ts' --test-coverage-lines=99 'src/**/*.test.ts'
+
+# Gate: the TypeScript code of plugin/ has no lint findings.
+lint-plugin: plugin-install
+    cd plugin && npx --no-install oxlint --config .oxlintrc.json --deny-warnings src
+
 # Runs the own gates (check-pins, check-sudo, commit-check) on the good
 # and bad examples in scripts/gates/fixtures/.
 

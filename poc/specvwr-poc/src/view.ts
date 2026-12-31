@@ -197,7 +197,7 @@ export function wrap(text: string, width: number): string[] {
 }
 
 export function bodyLines(body: string, width = 200): BodyLine[] {
-  return body.split(/\r?\n/).flatMap((line) => {
+  return body.split(/\r?\n/).flatMap((line): BodyLine[] => {
     const h = /^ {0,3}(#{1,6}) +(.*?)\s*#*\s*$/.exec(line)
     if (h) return wrap(shown(h[2], 10_000), width - 2).map((text) => ({ text, heading: true }))
     return wrap(shown(line, 10_000), width).map((text) => ({ text, heading: false }))

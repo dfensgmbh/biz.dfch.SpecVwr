@@ -16,5 +16,14 @@
     "@opentui/core": "0.9.13",
     "@opentui/solid": "0.9.13",
     "solid-js": "1.9.17"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "2.6.6",
+    "@opentui/core": "0.9.13",
+    "@opentui/solid": "0.9.13",
+    "@types/node": "24.19.5",
+    "oxlint": "1.99.0",
+    "solid-js": "1.9.17",
+    "typescript": "7.1.2"
   }
 }

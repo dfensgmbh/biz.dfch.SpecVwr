@@ -6,9 +6,10 @@
 # 850d1d09-40af-480b-b716-33295a157159, 7.0010). Run the same recipes
 # locally with `just <recipe>`.
 #
-# The gates for the code (lint, tests, coverage, mutation, architecture,
-# SBOM, licences, vulnerabilities, traceability) follow after the proof
-# of concept (task 24 of the project plan).
+# The gates for the code: the type check, the unit tests with the line
+# coverage and the lint are here (task 24 of the project plan,
+# feat-144); mutation, architecture, SBOM, licences, vulnerabilities and
+# traceability follow in P2.
 name: CI
 
 on:
@@ -200,3 +201,50 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - run: just test-burndown
+
+  # The code gates of P2 for the product code in plugin/ (task 24,
+  # feat-144; feat-153), not for the proof of concept in poc/specvwr-poc
+  # (D9 of the product owner, 2026-12-28, PR #150). Node is pinned
+  # exactly; the tools come from plugin/package-lock.json through
+  # `npm ci --ignore-scripts` (in the recipes).
+  typecheck-plugin:
+    name: typecheck-plugin (TypeScript, plugin)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.19.0"
+      - uses: ./.github/actions/setup
+      - run: just typecheck-plugin
+
+  test-plugin:
+    name: test-plugin (unit tests and 99 % line coverage, plugin)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.19.0"
+      - uses: ./.github/actions/setup
+      - run: just test-plugin
+
+  lint-plugin:
+    name: lint-plugin (oxlint, plugin)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.19.0"
+      - uses: ./.github/actions/setup
+      - run: just lint-plugin
