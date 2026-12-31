@@ -4,7 +4,7 @@ created: '2026-12-27T12:02:11.862+01:00'
 id: feat-142-burndown-hours
 status: planning
 type: feat
-updated: '2026-12-28T15:00:00.000+01:00'
+updated: '2026-12-31T14:58:30.189+01:00'
 version: 1.0.0
 ---
 
@@ -24,8 +24,8 @@ From 2027-W01, the first week of P2, the burndown chart of the weekly reports sh
 
 ### Acceptance Criteria
 
-- [ ] ACC-001: Unit tests for the new metric pass (`just test-burndown`); `just burndown-check` passes.
-- [ ] ACC-002: The product owner accepts the switch on 2026-12-30 (open question 5 of TXT 5b758a4f).
+- [x] ACC-001: Unit tests for the new metric pass (`just test-burndown`); `just burndown-check` passes. Done on 2026-12-31: 33 tests pass, and `burndown-check` passes with the table after D6.
+- [x] ACC-002: The product owner accepts the switch on 2026-12-30 (open question 5 of TXT 5b758a4f). Done on 2026-12-28 in writing (comment on PR #137): yes.
 - [ ] ACC-003: The code owner reviews the change; PR #137 closes #142.
 
 ### Scope
@@ -64,6 +64,8 @@ From 2027-W01, the first week of P2, the burndown chart of the weekly reports sh
 
 ### Current Status
 
+**As of 2026-12-31, 13:58Z**: The product owner accepted the struck-through id as the done marker and the second chart in remaining hours from 2027-W01 (2026-12-28, comment on PR #137). After D6, the table of TXT 5b758a4f gives 102 h. Open: whether a work package is done when it is done in content or when it is merged (QA 021010d2-5538-4011-89ff-bbdbb09540a4, 0.0035), and ACC-003, the review of the code owner.
+
 **As of 2026-12-27, 18:27Z**: Phase 100 prepared before the answer of the product owner (decided by Irene on 2026-12-27): the script, the tests and the done marker (TXT 5b758a4f). `just burndown-check`, `just test-burndown`, `just test-gates`, `just reuse-lint` and `just check-sudo` pass. It is used from 2027-W01 only if the product owner agrees on 2026-12-30 (ACC-002); the code owner reviews the script (ACC-003).
 
 **As of 2026-12-27**: Work unit created (GitHub issue #142) on the branch `feat-133-task-21-work-breakdown`. Next: the answer of the product owner on 2026-12-30, then Phase 100 in 2026-W53.
@@ -71,6 +73,10 @@ From 2027-W01, the first week of P2, the burndown chart of the weekly reports sh
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-31 13:58:18.000Z - Accepted by the product owner
+
+The product owner answered "yes" on 2026-12-28 (comment on PR #137): the struck-through id is the done marker, and the second chart shows the remaining hours from 2027-W01.
 
 #### 2026-12-27 18:27:28.000Z - Prepared
 
