@@ -4,7 +4,7 @@ created: '2026-12-28T14:08:09.492+01:00'
 id: feat-153-reader-a1-light
 status: planning
 type: feat
-updated: '2026-12-28T22:33:52.911+01:00'
+updated: '2026-12-31T15:08:17.297+01:00'
 version: 1.0.0
 ---
 
@@ -28,7 +28,7 @@ Work package WP-26.1 of the work breakdown (TXT 5b758a4f, PR #137; 6 h, iteratio
 
 ### Acceptance Criteria
 
-- [x] ACC-001: REQ-001 to REQ-007 have unit tests; the line coverage of the reader is at least 99 % (REQ 5d94e14a-5632-4d7b-ad14-eb27b06bf24c). Done on 2026-12-28: 55 tests, 100 % line coverage.
+- [x] ACC-001: REQ-001 to REQ-007 have unit tests; the line coverage of the reader is at least 99 % (REQ 5d94e14a-5632-4d7b-ad14-eb27b06bf24c). Done on 2026-12-28: 55 tests, 100 % line coverage; the test of REQ-007 followed on 2026-12-31 (Task 110.160).
 - [x] ACC-002: The type check, the unit tests and the lint of task 24 pass on Windows and in WSL 2. Done on 2026-12-28, with Node 24.19.0 on both.
 - [x] ACC-003: The reader reads the test set of feat-8 without an error. Done on 2026-12-28 (test of `files.ts`; the large test set of 3,350 docs in the measurement of Task 110.110).
 - [ ] ACC-004: The product owner reviews and merges the pull request, which closes #153.
@@ -70,6 +70,7 @@ Work package WP-26.1 of the work breakdown (TXT 5b758a4f, PR #137; 6 h, iteratio
 - [x] Task 110.140: Show an unquoted date as the date only, as specmgr shows it (REQ-002; spike B, finding 8; data model TXT 30490230-e764-49f3-acf1-45e597223d25, decided by the project lead on 2026-12-26, PR #56). Done on 2026-12-28 (3515530): `created: 2026-12-07` gives `2026-12-07`; an unquoted time stays a time in UTC; 55 tests, 100 % line coverage.
 
 - [x] Task 110.150: A file that starts with a UTF-8 byte order mark is read without it and gets the warning `bom`, which says that specmgr lint does not accept the file (REQ e5afbfa8-8c8b-4a58-a047-e17275703744; product owner, 2026-12-25, GitHub issue #117; edge case `bom`). Done on 2026-12-28: the bytes are checked, because the TextDecoder drops the BOM; the test that expected no warning is corrected, and a test with the case `bom` is added (78 tests in the package).
+- [x] Task 110.160: A test for REQ-007 (never writes), asked by the product owner on 2026-12-28 (D9 of his review of PR #150). Done on 2026-12-31: `plugin/src/server/never-writes.test.ts` with 2 tests: the plugin reads a copy of the test set of feat-8 in a temporary folder through its RPC handlers (`rows` for each language and `doc` for each row), and the kind, size, time of the last change, mode and SHA-256 of each file and folder are the same afterwards; and the modules of the server part import only `readdir`, `readFile` and `stat` from `node:fs/promises`, `node:path`, `yaml` and `@opencode/plugin` (no dynamic import). Both tests fail on a deliberate `writeFile` in `files.ts`. 80 tests in the package, 100 % line coverage on Windows and in WSL 2 (Node 24.19.0).
 
 #### Phase 200: Close
 
@@ -78,6 +79,8 @@ Work package WP-26.1 of the work breakdown (TXT 5b758a4f, PR #137; 6 h, iteratio
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-31, 14:08Z**: Task 110.160 is done: the test of REQ-007 (never writes) in `plugin/src/server/never-writes.test.ts`, asked by the product owner (D9, 2026-12-28); 80 tests in the package, 100 % line coverage on Windows and in WSL 2. Since D9 the CI gates run on `plugin/` only (feat-144). Next: Task 200.100 and the review of the product owner (ACC-004).
 
 **As of 2026-12-28, 13:57Z**: Phase 110 is done: the reader, the reference extractor, the read of the files and the docs folder resolver in `plugin/src/server/`, 55 tests, 100 % line coverage on Windows and in WSL 2; ACC-001 to ACC-003 are met. Next: Task 200.100 (PR #150 is open as a draft with feat-144), then the review of the product owner (ACC-004); after it, WP-26.2 (the docs index B1).
 
@@ -92,6 +95,10 @@ Work package WP-26.1 of the work breakdown (TXT 5b758a4f, PR #137; 6 h, iteratio
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-31 14:08:17.240Z - Test of REQ-007
+
+A subagent wrote the two tests of REQ-007 (Task 110.160) after D9 of the product owner (2026-12-28) and checked that they fail on a deliberate write. Not committed; Irene checks the change.
 
 #### 2026-12-28 13:08:09.492Z - Created
 
