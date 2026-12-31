@@ -4,7 +4,7 @@ created: '2026-12-26T19:33:13.328+01:00'
 id: 5699d19b-1c4e-48e9-96eb-1a4e1b3201b5
 status: open
 type: rsk
-updated: '2026-12-26T19:33:13.328+01:00'
+updated: '2026-12-31T15:17:24.000+01:00'
 version: 1.0.0
 ---
 
@@ -28,6 +28,7 @@ The harmful code runs with the rights of the user: it can read the docs and othe
 
 - The SpecVwr package on npm and its npm dependencies
 - The install of SpecVwr in OpenCode
+- The development tools, for example the native library `koffi` of the end-to-end tool `@microsoft/tui-test`, which runs compiled code in the tests (decided by the product owner on 2026-12-28, comment on PR #147)
 - The release process (task 31 and task 43 of the project plan TSK f7468942-1f7e-4f56-ae74-a143c498b8e3)
 
 ## Initial Assessment

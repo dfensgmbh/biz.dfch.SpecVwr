@@ -4,7 +4,7 @@ created: '2026-12-27T14:18:21.642+01:00'
 id: feat-143-task-25-test-concept
 status: planning
 type: feat
-updated: '2026-12-31T15:00:11.805+01:00'
+updated: '2026-12-31T15:20:12.000+01:00'
 version: 1.0.0
 ---
 
@@ -85,6 +85,10 @@ On this branch also feat-146: UC 88392659, extension 4d, follows the decision of
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-31 14:20:12.000Z - Merge of dev, koffi under T11, UC 88392659 extension 4c
+
+`dev` is merged into the branch (PR #140 and the threat model). RSK 5699d19b-1c4e-48e9-96eb-1a4e1b3201b5 names the native library `koffi` of `@microsoft/tui-test` in its scope, and extension 4c of UC 88392659-e2a7-4aff-9071-ebc40d7dbafb follows REQ 76b86c66 (decided by the product owner on 2026-12-28, comment on PR #147; agreed by Irene on 2026-12-31).
 
 #### 2026-12-31 14:00:11.887Z - Decisions of the product owner of 2026-12-28
 
