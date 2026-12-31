@@ -28,19 +28,15 @@ Do not open a public issue for a security problem.
 
 Report it with GitHub private vulnerability reporting: on the page of the
 repository, choose Security, then "Report a vulnerability". Only the
-maintainers see the report. Until the maintainer switches this on for the
-repository, send a private message to the maintainer, @dfch on GitHub, as for
-biz.dfch.SpecMgr. Please include:
+maintainers see the report. Please include:
 
 - the version of SpecVwr and of OpenCode, and the operating system;
 - what you did, what you expected and what happened;
 - a doc or a docs folder that shows the problem, if you can share it without
   classified content.
 
-Open for the product owner (decided by the project lead on 2026-12-27): to
-switch on private vulnerability reporting for this repository (on 2026-12-27
-it is off), and how fast the project answers a report; no source sets a
-reaction time yet.
+The project acknowledges a report within 5 working days and gives its
+assessment within 14 days (decided by the product owner on 2026-12-28).
 
 ## What Is in Scope
 

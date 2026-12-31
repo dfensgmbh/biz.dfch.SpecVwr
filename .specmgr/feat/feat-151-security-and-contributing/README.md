@@ -4,7 +4,7 @@ created: '2026-12-27T19:13:38.824+01:00'
 id: feat-151-security-and-contributing
 status: planning
 type: feat
-updated: '2026-12-28T15:00:00.000+01:00'
+updated: '2026-12-31T14:57:48.000+01:00'
 version: 1.0.0
 ---
 
@@ -61,10 +61,13 @@ Part of task 43 of the project plan (TSK f7468942-1f7e-4f56-ae74-a143c498b8e3; w
 #### Phase 200: Pull request
 
 - [x] Task 200.100: Commit, push and open the pull request (closes #151). Done on 2026-12-27: draft PR #152.
+- [x] Task 200.110: Put the decisions of the product owner of 2026-12-28 (D4 in PR #152) into the files. Done on 2026-12-31: in `SECURITY.md` the fallback "private message to dfch on GitHub" and the paragraph "Open for the product owner" are removed, and the reaction time is added (acknowledge within 5 working days, assessment within 14 days); `/SECURITY.md` is added to `.github/CODEOWNERS`.
 
 ## Progress
 
 ### Current Status
+
+**As of 2026-12-31, 13:57Z**: The decisions of the product owner of 2026-12-28 (D4 in PR #152) are in the files (Task 200.110). Private vulnerability reporting is switched on (2026-12-28), so `SECURITY.md` has no fallback and no paragraph "Open for the product owner" any more; it gives the reaction time: acknowledge within 5 working days, assessment within 14 days. `/SECURITY.md` is in `.github/CODEOWNERS` (needs the review of the code owner). Private security advisories and the branches from the version tag for fixes of the previous version are accepted; `SECURITY.md` already says so, no change. The version scheme is SemVer; it is recorded in the session of task 20 (2026-12-29), not in this work unit. The product owner informs the CISO about the change of REQ 73056625. Next: the pull request ready for review (ACC-002).
 
 **As of 2026-12-28**: Irene decided that both files stay as close to biz.dfch.SpecMgr as the REQs of SpecVwr allow. The notes on the version scheme and on the open release process in `SECURITY.md` and the note on the release with a merge commit in `CONTRIBUTING.md` are removed; they were not in biz.dfch.SpecMgr, and the merge commit was against the squash rule of `AGENTS.md`. After the session of task 20 (2026-12-29), only what the product owner decides is added. The open points for the product owner below stay. Task 200.100 is done (draft PR #152, 2026-12-27). Next: the answers of the product owner, then the pull request ready for review (ACC-002).
 
@@ -81,6 +84,10 @@ The requests go into the weekly report 2026-W53. Next: Task 200.100 (draft PR, c
 ### Updates
 
 <!-- Newest entry first -- prepend new entries directly below this comment. -->
+
+#### 2026-12-31 13:57:47.000Z - Decisions of the product owner in the files
+
+A subagent put the decisions of the product owner of 2026-12-28 (D4 in PR #152) into `SECURITY.md` and `.github/CODEOWNERS` (Task 200.110). No change to `CONTRIBUTING.md`: D4 asks for none.
 
 #### 2026-12-27 19:01:02.000Z - Drafted and checked
 
